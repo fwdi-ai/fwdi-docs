@@ -41,11 +41,13 @@ const response = await client.chat.completions.create({
 console.log(response.choices[0]?.message.content);
 ```
 
-```bash CLI
+```bash CLI (Python & Rust)
 fwdi models list
 fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2."
 ```
 </CodeGroup>
+
+The native Rust CLI (`fwdi-cli`) also supports live SSE token streaming via `inference chat --stream --max-tokens 256`.
 
 You can also set `OPENAI_BASE_URL=https://api.fwdi.ai/v1` and `OPENAI_API_KEY=$FWDI_API_KEY` to route standard OpenAI-compatible tools with zero code changes.
 

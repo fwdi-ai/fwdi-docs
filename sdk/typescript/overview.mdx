@@ -26,6 +26,65 @@ const deployments = await client.deployments.list({ limit: 10 });
 console.log(models.data.length, deployments.deployments.length);
 ```
 
+## End-to-End Cookbook Examples
+
+<CodeGroup>
+```ts SSE Streaming + Cursor Pagination + Error Handling
+import { ForwardApiError, ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  clientSecret: process.env.FWDI_CLIENT_SECRET,
+});
+
+const modelId = (await client.inference.models.list()).data[0]?.id ?? "grid-auto";
+for await (const chunk of client.inference.chat.completions.stream({
+  model: modelId,
+  messages: [{ role: "user", content: "Summarize clause 4.2 in one sentence." }],
+  max_tokens: 256,
+  temperature: 0,
+})) {
+  process.stdout.write(chunk.choices?.[0]?.delta?.content ?? "");
+}
+
+try {
+  for await (const dep of client.deployments.iterate({ limit: 25 })) {
+    console.log(dep.id, dep.name, dep.status);
+  }
+} catch (err) {
+  if (err instanceof ForwardApiError) {
+    console.error(err.statusCode, err.code, err.requestId, err.missingScope);
+  }
+}
+```
+
+```ts File Upload + File-Backed Batch + Policy Diff
+import { ForwardClient, StaticBearerTokenProvider } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  tokenProvider: new StaticBearerTokenProvider(process.env.FWDI_GRID_TOKEN!),
+  orgId: process.env.FWDI_ORG_ID,
+});
+
+const file = await client.files.upload({
+  filename: "batch-input.jsonl",
+  content: JSON.stringify({
+    custom_id: "req-1",
+    method: "POST",
+    url: "/v1/chat/completions",
+    body: { model: "grid-auto", messages: [{ role: "user", content: "Classify risk." }], max_tokens: 128 },
+  }) + "\n",
+  purpose: "batch",
+});
+const batch = await client.batches.create({ input_file_id: file.id });
+console.log("Batch:", batch.id, batch.status);
+
+const gov = await client.policy.get("governance");
+const diff = await client.policy.diff({ ...gov, requirePrivateTier: true }, "governance");
+console.log("Policy changes:", diff.changedFields);
+```
+</CodeGroup>
+
 ## Namespaces (21 namespaces, 116 operations)
 
 | Namespace | Operations |
