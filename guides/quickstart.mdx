@@ -47,9 +47,11 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
   </Step>
 
   <Step title="Send your first inference request">
+    Note: Smart Router (`grid-auto`) may route to reasoning-capable models, so pass `max_tokens >= 256` to leave room for both reasoning and the final answer.
+
     <CodeGroup>
-    ```bash CLI
-    fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2."
+    ```bash CLI (Python & Rust)
+    fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2 in one sentence."
     ```
 
     ```python Python SDK
@@ -57,27 +59,52 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
     from fwdi import ForwardClient
 
     with ForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
-        models = client.list_models()
-        print(models)
+        catalog = client.list_models()
+        model_id = catalog["data"][0]["id"]
+        reply = client.chat_completions(
+            model=model_id,
+            messages=[{"role": "user", "content": "Summarize clause 4.2 in one sentence."}],
+            max_tokens=256,
+            temperature=0,
+        )
+        print(reply["choices"][0]["message"]["content"])
     ```
 
-    ```ts TypeScript SDK
+    ```ts TypeScript SDK (SSE Streaming)
     import { ForwardClient } from "@fwdi/sdk";
 
     const client = new ForwardClient({ apiKey: process.env.FWDI_API_KEY });
-    const models = await client.inference.models.list();
-    console.log(models.data.length);
+    const catalog = await client.inference.models.list();
+    const modelId = catalog.data[0]?.id ?? "grid-auto";
+
+    for await (const chunk of client.inference.chat.completions.stream({
+      model: modelId,
+      messages: [{ role: "user", content: "Summarize clause 4.2 in one sentence." }],
+      max_tokens: 256,
+      temperature: 0,
+    })) {
+      process.stdout.write(chunk.choices?.[0]?.delta?.content ?? "");
+    }
     ```
 
-    ```rust Rust SDK
+    ```rust Rust SDK (SSE Streaming)
     use fwdi::{AuthMode, ForwardClient, ForwardClientConfig, list_models};
+    use serde_json::json;
 
     let client = ForwardClient::new(ForwardClientConfig {
         auth: AuthMode::ApiKey(std::env::var("FWDI_API_KEY")?),
         ..Default::default()
     })?;
     let models = list_models(&client).await?;
-    println!("{}", models.len());
+    let model_id = models.first().map(|m| m.id.as_str()).unwrap_or("grid-auto");
+
+    let stream = client.chat_completions_stream(&json!({
+        "model": model_id,
+        "messages": [{"role": "user", "content": "Summarize clause 4.2 in one sentence."}],
+        "max_tokens": 256,
+        "temperature": 0
+    })).await?;
+    println!("{}", stream.collect_text().await?);
     ```
     </CodeGroup>
   </Step>

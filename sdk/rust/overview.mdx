@@ -29,6 +29,53 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+## End-to-End Cookbook Example (Service Account + SSE Streaming + Typed Errors)
+
+```rust
+use fwdi::{
+    AuthMode, ClientError, DEFAULT_AUTH_URL, ForwardClient, ForwardClientConfig, list_models,
+};
+use serde_json::json;
+use std::collections::BTreeMap;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = ForwardClient::new(ForwardClientConfig {
+        auth: AuthMode::ClientCredentials {
+            client_id: std::env::var("FWDI_CLIENT_ID")?,
+            client_secret: std::env::var("FWDI_CLIENT_SECRET")?,
+            auth_url: DEFAULT_AUTH_URL.to_string(),
+            scopes: vec!["models:read".into(), "inference:invoke".into(), "deployments:read".into()],
+        },
+        ..Default::default()
+    })?;
+
+    let model_id = list_models(&client)
+        .await?
+        .first()
+        .map(|m| m.id.clone())
+        .unwrap_or_else(|| "grid-auto".to_string());
+
+    let stream = client.chat_completions_stream(&json!({
+        "model": model_id,
+        "messages": [{"role": "user", "content": "Summarize clause 4.2 in one sentence."}],
+        "max_tokens": 256,
+        "temperature": 0
+    })).await?;
+    println!("{}", stream.collect_text().await?);
+
+    let labels = BTreeMap::new();
+    match client.list_deployments(None, &labels, Some(10), None).await {
+        Ok(page) => println!("Deployments: {}", page.deployments.len()),
+        Err(ClientError::Api(err)) => {
+            eprintln!("HTTP {} ({}) req={:?} missing_scope={:?}", err.status_code, err.code, err.request_id, err.missing_scope);
+        }
+        Err(other) => return Err(other.into()),
+    }
+    Ok(())
+}
+```
+
 ## Crates & Coverage
 
 | Crate | Role | Key Exports |

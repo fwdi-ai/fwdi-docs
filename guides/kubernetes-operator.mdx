@@ -45,13 +45,13 @@ fwdi service-accounts create \
   --scope deployments:write \
   --description "Kubernetes ModelDeployment reconciler"
 
-# 2. Bind your Kubernetes cluster OIDC issuer and operator ServiceAccount subject
+# 2. Bind your Kubernetes cluster OIDC issuer and operator ServiceAccount namespace + name
 fwdi service-accounts federation add "$SA_ID" \
   --name k8s-deployments-operator \
   --provider kubernetes \
   --issuer "https://oidc.cluster.example.com" \
   --audience "https://auth.fwdi.ai" \
-  --subject-match-json '{"sub":"system:serviceaccount:fwdi-system:fwdi-deployments-operator"}'
+  --subject-match-json '{"namespace":"fwdi-system","service_account_name":"fwdi-deployments-operator"}'
 ```
 
 ## 3. Install via Helm OCI
