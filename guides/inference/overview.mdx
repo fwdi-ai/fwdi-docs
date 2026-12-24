@@ -1,0 +1,78 @@
+---
+title: "Forward Inference & OpenAI Compatibility"
+description: "Call hosted open models, Forward Gateway models, Dedicated endpoints, and custom LoRA checkpoints behind one OpenAI-compatible API at https://api.fwdi.ai/v1."
+---
+
+**Forward Inference** exposes a single OpenAI-compatible endpoint at `https://api.fwdi.ai/v1` covering Forward Hosted open models, Forward Gateway pass-through models, Dedicated & Checkpoint Deployments, `<50ms` Serverless Multi-LoRA, Batch Inference (`50%` off), and Specialist APIs.
+
+## Drop-In OpenAI SDK Compatibility
+
+Switch existing OpenAI SDK code to Forward Inference in two lines by pointing `base_url` at `https://api.fwdi.ai/v1` and supplying your API key or audience-scoped RS256 bearer token:
+
+<CodeGroup>
+```python OpenAI Python SDK
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.fwdi.ai/v1",
+    api_key=os.environ["FWDI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model=os.environ["GRID_MODEL_ID"],
+    messages=[{"role": "user", "content": "Summarize clause 4.2 with citations."}],
+)
+print(response.choices[0].message.content)
+```
+
+```ts OpenAI TypeScript SDK
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.fwdi.ai/v1",
+  apiKey: process.env.FWDI_API_KEY,
+});
+
+const response = await client.chat.completions.create({
+  model: process.env.GRID_MODEL_ID!,
+  messages: [{ role: "user", content: "Summarize clause 4.2 with citations." }],
+});
+console.log(response.choices[0]?.message.content);
+```
+
+```bash CLI
+fwdi models list
+fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2."
+```
+</CodeGroup>
+
+You can also set `OPENAI_BASE_URL=https://api.fwdi.ai/v1` and `OPENAI_API_KEY=$FWDI_API_KEY` to route standard OpenAI-compatible tools with zero code changes.
+
+## Dynamic Model Discovery (`GET /v1/models`)
+
+Forward's catalog (`https://fwdi.ai/models`) evolves as new open-weight families and private deployments come online. Never hardcode model IDs from docs: query `GET /v1/models` at startup so your application sees the exact model IDs enabled for your organization:
+
+```bash
+curl https://api.fwdi.ai/v1/models \
+  -H "Authorization: Bearer ${FWDI_API_KEY}"
+```
+
+### Three Model Origins, One API
+
+Every model in your catalog is called through the same endpoint regardless of origin:
+
+1. **S Series (`LIVIA Sx`):** Forward-published specialist models served directly on Forward capacity.
+2. **Open Weights (Forward Hosted & Forward Gateway):** Open-weight families (such as GLM, DeepSeek, Qwen, MiniMax, and Nemotron) curated around real workloads without operating your own serving fleet.
+3. **Your Own Weights & LoRAs:** Register custom weights or [Model Factory](/guides/model-factory/overview) LoRA checkpoints to join your private catalog, callable by exact ID or opted into [Smart Router](/guides/inference/run-modes-and-routing).
+
+## Pinning & Version Stability
+
+Passing a concrete model ID pins your request to that model version. Forward does not silently swap weights underneath a pinned ID. Use pinned IDs for benchmarks, regression suites, and deterministic production lanes; opt into Smart Router (`model: "grid-auto"`) per request when you want automatic capability routing.
+
+## Related Reference
+
+- [`fwdi models`](/cli/models) · [`fwdi inference`](/cli/inference) · [`fwdi deployments`](/cli/deployments)
+- [Run Modes, Smart Router & Multi-LoRA](/guides/inference/run-modes-and-routing)
+- [OpenDetector Evaluation Models](/guides/inference/detection)
+- [Inference OpenAPI 3.1 Reference](/api-reference/overview)

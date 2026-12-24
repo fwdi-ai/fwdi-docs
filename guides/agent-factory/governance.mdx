@@ -1,0 +1,57 @@
+---
+title: "Agent Governance & Security"
+description: "Scope agent operating contracts, GKE gVisor + Envoy L7 zero-egress controls, opaque credential injection, OpenDetector guardrails, and strict learning authorization boundaries."
+---
+
+Agent governance defines an explicit written operating contract for every business agent before it touches production data or external systems.
+
+## Prepare the Operating Contract
+
+| Control Domain | Define & Qualify With Your Team |
+| :--- | :--- |
+| **Identity & Access** | Machine identity (`svc_*`), user identity, tenant boundary, least-privilege tool scopes, and `<5s` revocation |
+| **Action Boundaries** | Read, draft/propose, and write permissions; USD/ACU spend caps; mandatory human-in-the-loop approvals and Dual-SoD sign-offs |
+| **Exceptions & Recovery** | Refusal criteria, escalation paths, interrupted-run recovery (`__interrupt__`), external-write reconciliation, and kill-switch ownership |
+| **Evidence & Audit** | Source citation audits (`/reviews/citation_audit/{run_id}.json`), action & approval receipts, config versions, and [Organization Audit Logs](/guides/audit-logs) |
+| **Data & Residency** | Processing region, explicit opt-in trace capture, synchronous PII redaction, retention TTL, and deletion procedures |
+| **Cost Control** | Hard USD run limits, retry caps, external-tool charges, and full cost per accepted task |
+| **Release & Rollback** | Accountable release owner, frozen held-out evaluation set, policy regression suite, and tested rollback plan |
+
+Qualify controls against representative tasks and adversarial failure cases in the actual target deployment. Product documentation or synthetic unit tests alone do not establish customer control coverage.
+
+## GKE gVisor + Envoy L7 `ext_proc` Isolation
+
+Agent Factory sandboxes enforce fail-closed security defaults on the GA GKE gVisor runtime:
+
+- **Hardened Runtime:** Pods execute under `runtimeClassName: gvisor`, `seccompProfile: RuntimeDefault`, non-root UID `65532`, read-only root filesystem, and dropped Linux capabilities with zero host fallback.
+- **Fail-Closed Zero Egress:** Kubernetes `NetworkPolicy` blocks outbound traffic by default. Link-local cloud metadata endpoints (`metadata.google.internal` and link-local IMDS), host cluster API CIDRs, and unauthorized private RFC1918 ranges are blocked unconditionally.
+- **Out-of-Pod Envoy L7 Opaque Secret Injection:** Guest code never receives raw API tokens or database credentials. Instead, guest code sends opaque placeholders (`osh_cred_placeholder_*`) to an allowlisted HTTPS destination. An out-of-pod **Envoy v1.32 `ext_proc`** gRPC broker verifies tenant, sandbox, host, HTTP method, path policy, and TLS certificate chain, injects the real secret strictly on the outbound leg outside the sandbox pod, and writes secret-free SHA-256 audit fingerprints. All placeholders are revoked immediately upon sandbox teardown.
+- **Layered Content & Injection Guardrails:** Pair bounded tool authorization and deterministic citation safety (`warn_only`, `block_invalid_only`, or `block_all`) with separately scoped [OpenDetector](/guides/inference/detection) prompt-injection and AI-text screening.
+
+## Learning Authorization Boundary
+
+<Warning>
+**Execution permission never grants training permission.** Customer prompts, Vault files, tool outputs, and agent traces are never used to train shared models without explicit written authorization.
+</Warning>
+
+Before running any [Agent Learning (RL)](/guides/model-factory/rl-and-rollouts) or fine-tuning job:
+
+- Specify authorized feedback sources, data rights, tenant boundaries, retention TTL, and compute budget in writing.
+- Keep governance, RBAC, and tool-authorization policies strictly **outside** reward optimization: learning can never expand an agent's permissions.
+- Evaluate prompt, retrieval, memory, and tool-config changes on their own regression suite separately from weight updates.
+
+## CLI Governance Commands
+
+```bash
+# Inspect organization governance policy and export audit evidence
+fwdi policy governance get
+fwdi audit status
+fwdi audit events --limit 50
+```
+
+## Related Reference
+
+- [`fwdi policy`](/cli/policy) · [`fwdi audit`](/cli/audit)
+- [Organization & Cluster Audit Logs](/guides/audit-logs)
+- [OpenDetector Evaluation Models](/guides/inference/detection)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)

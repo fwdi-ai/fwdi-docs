@@ -69,7 +69,7 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters hardware-faults` | `Python` | List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23) |
 | `fwdi clusters approve-drain` | `Python` | Record Level-2 customer drain approval for a GPU hardware fault incident (DAC-23/25) |
 | `fwdi clusters remediation-policy` | `Python` | Inspect (GET) or update (PUT with --mode) cluster automated remediation policy (DAC-23/25) |
-| `fwdi clusters create` | `Python` | Provision a Dedicated AI Cluster with Oikos contract sync |
+| `fwdi clusters create` | `Python` | Provision a Dedicated AI Cluster with contract sync |
 | `fwdi clusters storage update` | `Python` | Update cluster 4-tier AI storage configuration |
 | `fwdi clusters storage availability` | `Python` | Inspect live 4-tier AI storage availability and network physics |
 | `fwdi clusters storage lustre-resize` | `Python` | Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod) |
@@ -97,7 +97,7 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters remittance submit` | `Python` | Submit bank wire remittance advice to unlock staging |
 | `fwdi clusters grafana get` | `Python` | Inspect Grafana exposure status and URL |
 | `fwdi clusters grafana set` | `Python` | Enable or disable public Grafana dashboard exposure |
-| `fwdi clusters swap-generation` | `Python` | Swap cluster accelerator generation with Oikos contract amendment (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters swap-generation` | `Python` | Swap cluster accelerator generation with contract amendment (TEST-gated; HTTP 501 in prod) |
 | `fwdi clusters manifests` | `Python` | Fetch rendered supercluster infrastructure manifests |
 | `fwdi clusters delete` | `Python` | Deallocate and decommission a Dedicated AI Cluster |
 | `fwdi clusters audit-logs status` | `Python` | Inspect Kubernetes audit log streaming configuration and policy |
@@ -1092,7 +1092,7 @@ fwdi clusters remediation-policy [-h] [--mode {notify_only,quarantine_and_idle_r
 
 **Runtime:** `Python`
 
-Provision a Dedicated AI Cluster with Oikos contract sync
+Provision a Dedicated AI Cluster with contract sync
 
 ```text
 fwdi clusters create [-h] --name NAME --gpu ACCELERATOR_TYPE --gpus XPU_COUNT [--term-months TERM_MONTHS] [--region REGION] [--isolation-tier {shared_kueue,dedicated_cluster,isolated_sovereign_psc_cmek}] [--storage-tier {rapid_zonal_elastic,s3_posix_low_cost,shared_zonal_lustre,dedicated_spine_lustre}] [--lustre-enabled] [--lustre-capacity-gib LUSTRE_CAPACITY_GIB] [--spec-file SPEC_FILE]
@@ -1576,7 +1576,7 @@ fwdi clusters grafana set [-h] --public {true,false} cluster_id
 
 **Runtime:** `Python`
 
-Swap cluster accelerator generation with Oikos contract amendment (TEST-gated; HTTP 501 in prod)
+Swap cluster accelerator generation with contract amendment (TEST-gated; HTTP 501 in prod)
 
 ```text
 fwdi clusters swap-generation [-h] --target-accelerator TARGET_ACCELERATOR [--target-xpus TARGET_XPUS] [--elapsed-hours ELAPSED_HOURS] [--confirm] cluster_id
@@ -1640,7 +1640,7 @@ fwdi clusters audit-logs status [-h] cluster_id
 Enable non-blocking sidecar Kubernetes audit log streaming
 
 ```text
-fwdi clusters audit-logs enable [-h] [--profile {cis_default,metadata_all,request_all}] [--flush-interval-seconds FLUSH_INTERVAL_SECONDS] [--max-batch-bytes MAX_BATCH_BYTES] cluster_id
+fwdi clusters audit-logs enable [-h] [--profile {cis_default,metadata_all,request_all}] [--flush-interval-seconds FLUSH_INTERVAL_SECONDS] [--max-batch-bytes MAX_BATCH_BYTES] [--query-ingest] [--no-query-ingest] cluster_id
 ```
 
 | Argument / Flag | Required | Default | Description |
@@ -1649,6 +1649,8 @@ fwdi clusters audit-logs enable [-h] [--profile {cis_default,metadata_all,reques
 | `--profile` | No | - | CIS-safe Kubernetes audit policy profile Choices: `cis_default`, `metadata_all`, `request_all`. |
 | `--flush-interval-seconds` | No | - | - |
 | `--max-batch-bytes` | No | - | - |
+| `--query-ingest` | No | - | Automatically mirror redacted Metadata-only events to the Console/CLI query index (default on) |
+| `--no-query-ingest` | No | `true` | Disable automatic mirroring of events to Forward's Console/CLI query index |
 
 ### `fwdi clusters audit-logs disable`
 

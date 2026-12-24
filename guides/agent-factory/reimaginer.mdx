@@ -1,0 +1,43 @@
+---
+title: "Forward Reimaginer (FDE RADAR Delivery)"
+description: "Deliver production enterprise agent workflows with embedded Forward-Deployed Engineers across 72-hour governed prototypes, 6-week sprints, Hybrid Shadow calibration, and Partner FDE Fleets."
+---
+
+**Forward Reimaginer** is the embedded Forward-Deployed Engineer (FDE) delivery path inside Agent Factory (also supporting specialized Model Factory engagements when scoped). Reimaginer pairs Forward engineers with your domain owners to take one high-value workflow from discovery to accepted production operation inside **Forward Agent Studio**.
+
+## Three-Stage Delivery Staircase
+
+| Stage | Indicative Commercial Structure | Deliverable & Boundary |
+| :--- | :--- | :--- |
+| **1. 72-Hour Governed Prototype** | `$0` (Qualified Enterprise) | Working shadow-mode agent running in a zero-egress GKE gVisor + Envoy L7 customer twin against synthetic or scoped fixtures |
+| **2. 6-Week Production Agent Sprint** | `$75k–$150k` Fixed Sprint | End-to-end MCP connector synthesis, Dual-SoD HITL workflow hardening, sealed `fwdi-verifiers` acceptance, and staged rollout |
+| **3. Annual FDE Pod + Pay-Per-Prod-Agent** | Annual Pod + metered usage (`hive_acu`) | Continuous Day-2 drift monitoring, private vertical LoRA RL flywheel, and governed production fleet operation |
+
+All engagements receive a written scope separating discovery/implementation fees from recurring operations and metered consumption, with explicit baseline, success criterion, and acceptance owner.
+
+## RADAR Delivery Methodology & Hybrid Shadow
+
+Every Reimaginer engagement runs through durable RADAR workflow stages with auditable sign-offs:
+
+1. **Scope & Specification:** Define the workflow problem, volume, integrations, permission boundaries, and measurable acceptance criteria (or start from a [Project Brief](https://fwdi.ai/projects#brief) and carry answers into the [Evaluation Planner](https://fwdi.ai/evaluation)).
+2. **Connector Synthesis (`MCP Connector Factory`):** Turn legacy OpenAPI 3.1, WSDL, Postman, or HAR specs (such as GLPI ITSM, ServiceNow Table API, or TOTVS Protheus OData) into read-only or approval-gated FastMCP servers verified inside a zero-egress `.sandbox.internal` twin with Envoy L7 opaque secret placeholders.
+3. **7–14 Day Hybrid Shadow Replay:** Run candidate agent flows in shadow mode against live or mirrored inputs, compare outputs against human baselines, and capture calibrated disagreement traces.
+4. **Dual Separation-of-Duties (SoD) Cutover:** Require independent technical and business-owner approvals before promoting a flow from Shadow to production HITL-gated operation, then hand over ongoing operation in **Forward Agent Studio**.
+
+## Partner FDE Fleets (B2B2B)
+
+Software vendors, MSSPs, and systems integrators can operate multi-client agent fleets with per-client tenant isolation, KMS boundaries, and 4-wave eval-gated canary upgrades (`:upgrade`). Drafts, prototypes, and PR-only connector exports carry `$0` deployment seat fees; active production or live-mirrored Shadow deployments meter via `grid_fde_managed_deployments_month` (see [Billing & Metering](/guides/billing-and-procurement)).
+
+## CLI Workflow
+
+```bash
+# Inspect Reimaginer engagements and validate shadow diffs locally at $0 cloud burn
+fwdi reimaginer workspace
+fwdi local reimaginer shadow --baseline baseline.jsonl --candidate candidate.jsonl
+```
+
+## Related Reference
+
+- [`fwdi reimaginer`](/cli/reimaginer) · [`fwdi local`](/cli/local)
+- [Forward Architect & Agent Studio](/guides/agent-factory/architect-and-studio)
+- [Agent Governance & Security](/guides/agent-factory/governance)

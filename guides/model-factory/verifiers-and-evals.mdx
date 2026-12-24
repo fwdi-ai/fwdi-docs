@@ -1,0 +1,119 @@
+---
+title: "Environments, Verifiers & Hosted Evaluations"
+description: "Author composable evaluation environments with the open-source fwdi-verifiers SDK, block reward hacking with the Interception Proxy, run Hosted Evaluations at $0 sandbox cost on Forward Inference, and score rubrics via POST /v1/evaluations."
+---
+
+Reliable post-training and production agent releases require reproducible environments and tamper-resistant grading. Model Factory unifies environment authoring, Public and Private Hubs, Hosted Evaluations, and non-generative rubric scoring around the open-source **`fwdi-verifiers`** SDK (Apache-2.0).
+
+## Composable Architecture (`fwdi-verifiers`)
+
+Every environment has four composable parts used identically for local debugging and remote `forward eval run --hosted`:
+
+1. **`Taskset`:** Immutable versioned tasks carrying `task_id`, `family_id` (for family-level train/dev/test isolation), prompt payload, fixtures, slice metadata, and optional `dataset_policy_hash`.
+2. **`Harness`:** Interaction loop managing turns and tool calls (`SingleTurnHarness`, `ToolCallHarness`, or `HarborHarness`).
+3. **`Runtime`:** Pluggable execution substrate (`ForwardSandboxRuntime`, `LocalDockerRuntime`, `MockToolRuntime`, or `NoOpRuntime`).
+4. **`Rubric`:** Weighted composition of deterministic Python checks, API or database state-diff assertions, fast `POST /v1/evaluations` scorers, and calibrated LLM judges returning scalar reward `r in [0.0, 1.0]` plus diagnostic sub-scores.
+
+### Open-Source Compatibility (`verifiers v1` & Harbor)
+
+Adopt existing open-source RL and agent benchmarks without rewriting them:
+
+- **`fwdi_verifiers.compat.verifiers_v1`:** Adapts installed upstream `verifiers >= 1.0` environments directly into a native `Taskset × Harness × Runtime × Rubric` bundle.
+- **`fwdi_verifiers.compat.harbor`:** Parses Harbor `tasks.json`, `Dockerfile`, and `tests/` bundles, running containers inside [Forward Sandboxes](/guides/model-factory/sandboxes-and-traces) while keeping `tests/` strictly on the isolated scoring plane.
+
+```python
+from fwdi_verifiers.compat.verifiers_v1 import adapt_verifiers_environment
+
+env = adapt_verifiers_environment("org/upstream-coding-env")
+```
+
+## Anti-Reward-Hacking Interception Proxy
+
+Forward enforces two mandatory isolation boundaries on every Hosted Evaluation and RL rollout:
+
+1. **Isolated Scoring Plane:** Test scripts, gold answers, rubric weights, and verifier secrets are never mounted inside the rollout sandbox. After the episode finishes, the trusted scorer inspects a read-only snapshot or captured API state diffs.
+2. **Ephemeral LLM Interception Proxy:** Every model call inside a sandbox routes through a per-rollout proxy (`http://proxy.sandbox.internal:4000/v1`) that injects credentials outside guest memory, captures exact token IDs and logprobs for off-policy RL importance sampling, and enforces max-turn, max-token, and wall-clock caps fail-closed.
+
+## Four Enterprise Verifier Packs
+
+Install optional regulated-sector packs via `pip install "fwdi-verifiers[enterprise]"`:
+
+| Verifier Pack | Module | What It Verifies |
+| :--- | :--- | :--- |
+| **Legal & Citation Pack** | `fwdi_verifiers.packs.legal_citation` | Verifies statutory articles and precedent references against authoritative tool outputs, flags fabricated dockets or repealed provisions, and separates non-blocking audit warnings from hard invalidations |
+| **Enterprise ERP & Policy Pack** | `fwdi_verifiers.packs.enterprise_erp` | Verifies post-episode database and ERP API state diffs (ledger balance invariants, idempotency keys, RBAC boundaries) with policy violation penalties |
+| **Document Extraction Pack** | `fwdi_verifiers.packs.document_extraction` | Scores PDF, DOCX, and scanned document pipelines on exact cell spans, table geometry, and key-value F1 |
+| **Calibrated Judge Pack** | `fwdi_verifiers.packs.calibrated_judge` | Wraps LLM judges with human-gold calibration samples; computes inter-rater agreement (Cohen's or Krippendorff's `kappa`) and halts runs if agreement falls below threshold (default `0.70`) |
+
+## Public & Private Environments Hub
+
+Publish versioned environment bundles (`org/env-name@v1.2.0`) storing a signed Python wheel (`sha256`), pinned OCI container digest, `dataset_policy_hash`, and automated **13-gram decontamination + `family_id` collision gates** so held-out evaluation tasks cannot leak into training splits:
+
+```bash
+fwdi env push ./contract-citation-verifier --visibility private
+fwdi env install org/contract-citation-verifier@v1.2.0
+```
+
+## Hosted Evaluations (`$0` Sandbox Compute on Forward Inference)
+
+Run multi-seed evaluations across parallel sandboxes from the CLI or Console:
+
+```bash
+fwdi eval run org/contract-citation-verifier@v1.2.0 \
+  --model "$GRID_MODEL_ID" \
+  --seeds 3 \
+  --concurrency 64 \
+  --baseline eval_71c2 \
+  --hosted --follow
+```
+
+Every Hosted Evaluation records mean reward with a **3-seed 95% confidence interval**, per-slice regression diff against `--baseline`, `p50`/`p95` TTFT and episode duration, and **Cost per Accepted Outcome** (`total_inference_usd / accepted_outcomes`, explicitly reported as `N/A` when `accepted_outcomes == 0`).
+
+<Tip>
+When a Hosted Evaluation targets a model served through Forward Inference (Forward Hosted, Forward Gateway, Dedicated Endpoints, or Model Factory Checkpoints), **sandbox compute bills at `$0.00`** (inference usage bills normally). External `--api-base-url` targets bill standard [Forward Sandboxes](/guides/model-factory/sandboxes-and-traces) PAYG rates.
+</Tip>
+
+## Non-Generative Scoring API (`POST /v1/evaluations`)
+
+Score rubrics or separately scoped [OpenDetector](/guides/inference/detection) signals with **`0` output tokens** via `https://bff.fwdi.ai/v1/evaluations` or `fwdi eval score`:
+
+<CodeGroup>
+```bash CLI
+fwdi eval score \
+  --prompt "Summarize clause 4.2 with exact statutory citations." \
+  --candidate "Under Civil Code Art. 422, parties must observe objective good faith..." \
+  --rubric "Every cited article appears verbatim in the retrieved source context." \
+  --mode rubric
+```
+
+```bash cURL
+curl https://bff.fwdi.ai/v1/evaluations \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "forward/eval-judge-v1",
+    "scorerMode": "rubric",
+    "outputKind": "boolean",
+    "prompt": "Summarize clause 4.2 with exact statutory citations.",
+    "candidateOutput": "Under Civil Code Art. 422, parties must observe objective good faith...",
+    "rubric": "Every cited article appears verbatim in the retrieved source context."
+  }'
+```
+</CodeGroup>
+
+Supported `outputKind` values are `boolean`, `choice`, and `score` (`0..1`), across `scorerMode` values `rubric`, `opendetector_ai_text`, and `opendetector_injection`.
+
+## Enterprise Workflow Evaluation Checklist
+
+Before promoting any workflow or trained checkpoint to production:
+
+1. Define the concrete unit of work, accountable acceptance owner, and current human/model baseline.
+2. Separate training, calibration, and untouched held-out acceptance tasks (`family_id` isolated).
+3. Compare baseline and candidate on identical inputs, tools, and review rules with pinned model IDs.
+4. Measure **cost per accepted outcome** across the full boundary (inference, tools, retries, human review, and amortized training/verifiers).
+
+## Related Reference
+
+- [`fwdi env`](/cli/env) · [`fwdi eval`](/cli/eval) · [`fwdi local`](/cli/local)
+- [Forward Sandboxes & Forward Traces](/guides/model-factory/sandboxes-and-traces)
+- [Agent Learning (RL) & RL Rollouts](/guides/model-factory/rl-and-rollouts)

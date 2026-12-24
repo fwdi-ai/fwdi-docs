@@ -1,0 +1,57 @@
+---
+title: "Forward Architect & Agent Studio"
+description: "Build multi-agent apps from plain-language prompts in Forward Architect, auto-register them into Agent Studio, wire MCP connectors and Vaults, and harden SuperFlows in the Simulation Engine."
+---
+
+Agent Factory pairs a business-friendly creation experience (**Forward Architect**) with an engineering workbench and governance control plane (**Forward Agent Studio**). Every workflow created in Architect automatically registers inside Agent Studio so IT, security, and engineering teams retain full visibility and release control.
+
+## Forward Architect: Prompt to Governed Multi-Agent App
+
+Forward Architect (`https://console.fwdi.ai/architect`) supports **Guided Mode** and **One-Shot Mode** (text or voice) across nine functional doorways: Enterprises, Sales Teams, Analysts, Marketing Teams, Legal Teams, Security Teams, FinOps Teams, Finance Ops, and Engineering Teams.
+
+Architect guides teams through three structured stages:
+
+<Steps>
+  <Step title="01. Plan Mode">
+    Architect asks targeted clarifying questions and drafts an editable plain-English PRD, specialist agent roster, approval rules, and UI wireframes. Business owners review and refine requirements before any agent code is generated.
+  </Step>
+  <Step title="02. Agentic Layer">
+    Orchestrates specialized multi-agent workflows with Vault grounding, **GKE gVisor + Envoy L7** sandboxes, and scoped MCP connectors. The resulting SuperFlow automatically registers inside Forward Agent Studio.
+  </Step>
+  <Step title="03. Production App">
+    Generates an interactive workspace UI populated with safe synthetic preview data, human approval queues, and audit exports. Teams validate end-to-end UX before IT binds live credentials and promotes to production.
+  </Step>
+</Steps>
+
+## Forward Agent Studio: Engineering Workbench & Governance Control Plane
+
+Forward Agent Studio (`https://console.fwdi.ai/studio`) is the visual SuperFlow IDE and governance layer for inspecting, hardening, and promoting agent workflows:
+
+- **Visual SuperFlow Canvas:** Compose and inspect `pure_agent`, `workflow`, and `hybrid` Dual-IR graphs with deterministic approval nodes, retry bounds, and merge strategies.
+- **S3 Vaults & Grounding:** Attach tenant-isolated document vaults, check citation provenance gates (`warn_only`, `block_invalid_only`, `block_all`), and inspect 3D Vector Maps.
+- **MCP Connector Factory:** Synthesize read-only or approval-gated FastMCP connectors from OpenAPI 3.1, WSDL, Postman, or HAR specs with out-of-pod Envoy L7 secret placeholders (`osh_cred_placeholder_*`) and zero-egress `.sandbox.internal` twin contract tests.
+- **GKE gVisor + Envoy L7 & Cedar Guardrails:** Test prompt-injection defenses, PII redaction rules, Cedar authorization policies, and egress allowlists interactively before deployment.
+- **Simulation Engine:** Replay synthetic and held-out fixtures, measure agreement and policy violation rates, and enforce release gates before production migration.
+
+## CLI Workflow
+
+Inspect Architect and Studio workspaces, test guardrails locally or remotely, and validate SuperFlows before promoting:
+
+```bash
+# Inspect Architect and Studio workspaces
+fwdi architect workspace
+fwdi studio workspace
+
+# Test guardrails against sample payloads
+fwdi studio guardrails test --text "Contact alice@example.com"
+
+# Run flows and guardrails locally at $0 cloud burn
+fwdi local flow run flow.json --prompt "Post invoice 101" --hitl auto-approve
+fwdi local guardrails test --text "Contact alice@example.com"
+```
+
+## Related Reference
+
+- [`fwdi architect`](/cli/architect) · [`fwdi studio`](/cli/studio) · [`fwdi local`](/cli/local)
+- [Managed Agents, Templates & Packs](/guides/agent-factory/managed-agents-and-packs)
+- [Agent Governance & Security](/guides/agent-factory/governance)

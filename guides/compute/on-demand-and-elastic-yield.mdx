@@ -1,0 +1,82 @@
+---
+title: "On-Demand GPUs & Forward Elastic Yield"
+description: "Launch self-serve GPUs in GCP us-central1, scope quote-backed dedicated H200, B200, and TPU v7 clusters, or join Forward Elastic Yield (Preview / Waitlist) for opt-in <5s idle lending and 4-Gate Forward Verified partner supply."
+---
+
+**Forward Compute** combines active self-serve GPU capacity in **GCP `us-central1`** and quote-scoped dedicated multi-XPU clusters with **Forward Elastic Yield (Preview / Waitlist)**, a two-sided capacity network for monetizing idle hardware under strict hardware verification and tenant isolation guarantees.
+
+## Self-Serve Launch Scope & Reference Waterfall
+
+Scheduling runs across Forward's availability waterfall (**Unused Unlocked Reservation -> Spot -> Flex-Start -> On-Demand**):
+
+| Accelerator | Memory | Primary Workload Fit | Reference On-Demand Rate | Launch Scope |
+| :--- | :--- | :--- | :--- | :--- |
+| **NVIDIA L4** | 24 GB GDDR6 | OCR, evaluations, lightweight serving | `$0.65 / GPU-hr` | Self-serve (`us-central1`) |
+| **NVIDIA RTX PRO 6000** | 96 GB GDDR7 | High-VRAM inference & RL rollouts | `$1.89 / GPU-hr` | Self-serve (`us-central1`) |
+| **NVIDIA H100 80GB** | 80 GB HBM3 | Spot/Flex single-node & 8-GPU TCPX | `$2.99 / GPU-hr` | Self-serve (`us-central1`) |
+| **NVIDIA H200 141GB** | 141 GB HBM3e | Long-context serving & SFT/RL | `$3.89 / GPU-hr` | Quote-scoped / Waitlist |
+| **NVIDIA B200 180GB** | 180 GB HBM3e | RoCEv2 multi-node training & FP4 inference | `$4.99 / GPU-hr` | Quote-scoped / Waitlist |
+| **Google TPU v7 Ironwood** | 192 GB HBM3e | Multi-XPU JAX & vLLM scale | `$4.20 / chip-hr` | Quote-scoped / Waitlist |
+
+### Regional Availability Boundaries
+
+- **Active self-serve region (`us-central1`):** `NVIDIA L4`, `NVIDIA RTX PRO 6000`, and `NVIDIA H100 80GB` are self-serve eligible in GCP `us-central1`.
+- **Quote-scoped / Waitlist SKUs:** `NVIDIA H200 141GB`, `NVIDIA B200 180GB`, `NVIDIA B300`, `GB300 NVL72`, and `Google TPU v7 Ironwood` require quote-scoped quota.
+- **Expansion regions & Elastic Yield:** EU (`europe-west4`), LATAM (`southamerica-east1`), and **Forward Elastic Yield (Modes 1 & 2)** are in **Preview / Waitlist** and scoped in writing.
+
+```bash
+# List eligible GPUs and launch an on-demand allocation in us-central1
+fwdi compute list --gpu H100_80GB
+fwdi compute launch --name h100-run-01 --sku H100_80GB --gpus 8 --ssh
+```
+
+---
+
+## Mode 1: Opt-In Dedicated Idle Lending (Preview / Waitlist)
+
+Dedicated cluster owners frequently carry 25%–45% overnight or inter-job idle capacity. Mode 1 lets eligible dedicated cluster owners opt in to lend whole idle nodes into Forward's opportunistic preemptible pool (batch inference, hosted evals, interruptible sweeps) in exchange for automated monthly invoice offsets (`grid_idle_lending_rebate_credit`).
+
+### Fail-Closed Eligibility & Sovereign Enclave Hard Lock
+
+| Cluster Class | Default `elastic_yield_enabled` | Can Opt In? | Scheduler Enforcement |
+| :--- | :--- | :--- | :--- |
+| **Dedicated Cluster** | `false` | Yes (Org Admin opt-in + written addendum) | Whole-node lending only (never co-located with owner pods); `<5s` preemption |
+| **Sovereign Isolated Enclave** | `false` | **Never (HTTP `422`)** | Hard-locked `LendingLimit = 0` and `BorrowingLimit = 0` |
+
+### Sub-5-Second Kueue Reclamation & Hardware Scrub
+
+When an owner submits a Kubernetes pod or Slurm (Slinky) job, Forward's Kueue cohort preempts borrower pods and scrubs hardware before handoff:
+
+1. **`T0`:** Owner job enters the dedicated `ClusterQueue`.
+2. **`T0 + 0.3s`:** Kueue sends `SIGTERM` (2s grace) to borrower pods and cordons the node.
+3. **`T0 + 2.5s`:** Remaining borrower containers receive `SIGKILL`; the node scrub daemon runs CUDA GPU HBM zero-fill, `blkdiscard`/key rotation on ephemeral Local NVMe scratch, and network/conntrack flushes.
+4. **`T0 + 4.2s` (`p99 < 5.0s`):** Signed scrub attestation completes and the owner workload starts `Running`.
+
+Preview a lending policy diff before applying via the CLI:
+
+```bash
+forward yield diff "$CLUSTER_ID" --enable --lending-limit 4 --floor-rate 2.25
+```
+
+Disable lending immediately at any time (`forward yield disable "$CLUSTER_ID"`), draining borrower pods and resetting `LendingLimit = 0`.
+
+---
+
+## Mode 2: 4-Gate `Forward Verified` External Partner Supply (Preview / Waitlist)
+
+External operators across AWS, GCP, OCI, or bare metal can connect idle GPU clusters via the **Forward Provider SPI** and **vCluster Enterprise Private Nodes** without granting root credentials or inbound public SSH. Nodes remain tainted (`cert-status=pending:NoSchedule`) until all four automated gates pass:
+
+| Gate | Automated Verification Suite | Fail-Closed Pass Criteria | Cadence |
+| :--- | :--- | :--- | :--- |
+| **Gate 1: Silicon Health** | `DCGM Diagnostics Level 3` (`dcgmi diag -r 3`) | Zero uncorrectable ECC errors, zero critical XIDs, thermal/power within spec | Enrollment, weekly, post-crash |
+| **Gate 2: Fabric Bandwidth** | `nccl-tests` (`all_reduce_perf`) | `>= 85%` of reference SKU bus-bandwidth floor (NVLink + InfiniBand/RoCEv2) | Enrollment, weekly |
+| **Gate 3: Storage I/O** | `fio` and `IOR` sequential & random R/W | Meets tier IOPS/throughput floor with clean scratch isolation | Enrollment |
+| **Gate 4: Security & Scrub** | Driver/boot digest attestation, metadata-IP egress block, synthetic scrub probe | Verified driver tuple, metadata IP blocked, post-job HBM/NVMe scrub `<5s` | Enrollment + continuous watchdog |
+
+Any critical XID, sustained thermal throttling (`>60s`), or elevated failure rate automatically cordons the node, revokes `Forward Verified`, drains workloads, and pauses credit accrual until re-certified.
+
+## Related Reference
+
+- [`fwdi compute`](/cli/compute) · [`fwdi yield`](/cli/yield) · [`fwdi marketplace`](/cli/marketplace) · [`fwdi reseller`](/cli/reseller)
+- [Dedicated Multi-XPU Clusters & Day-2 Operations](/guides/compute/dedicated-clusters)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)

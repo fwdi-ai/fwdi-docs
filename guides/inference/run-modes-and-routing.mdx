@@ -1,0 +1,66 @@
+---
+title: "Run Modes, Smart Router & Multi-LoRA"
+description: "Choose across Serverless, Batch (50% off), Dedicated, and Private run modes on the same API, hot-load Serverless Multi-LoRA adapters in <50ms, and opt into Smart Router per request."
+---
+
+A run mode controls how serving capacity is provisioned, not the API shape. Your client code stays portable as you move workloads from Serverless to Batch, Dedicated, or Private capacity.
+
+## Four Run Modes
+
+| Run Mode | Best Fit | Metering & Characteristics |
+| :--- | :--- | :--- |
+| **Serverless** | Variable traffic and rapid prototyping | Elastic pay-per-token capacity that scales to zero when idle. Idle lanes answer cold starts explicitly with HTTP `503` + `Retry-After` (see [Errors & Cold Start](/guides/errors-and-retries)). |
+| **Batch** | Async, queueable workloads (document extraction, evals, corpus sweeps) | Runs asynchronously in controlled windows at **50% of the eligible Serverless token rate** (including model-specific cached-input rates). |
+| **Dedicated** | Steady, predictable traffic needing zero cold starts and guaranteed throughput | Single-tenant committed endpoints for catalog models or trained checkpoints with pinned versions and defined concurrency (quoted). |
+| **Private** | Regulated workloads with strict residency, isolation, and audit boundaries | Your weights inside your agreed network and compliance boundary, scoped per engagement. |
+
+### Serverless Multi-LoRA & Batch CLI
+
+Hot-load custom LoRA adapters trained in [Model Factory](/guides/model-factory/overview) onto Serverless lanes (`<50ms` adapter swap) or submit file-backed Batch jobs via the CLI:
+
+```bash
+# Manage deployments and submit asynchronous Batch jobs
+fwdi deployments list
+fwdi files upload inputs.jsonl --purpose batch
+fwdi batch submit --input-file "$FILE_ID" --endpoint /v1/chat/completions
+fwdi batch list
+```
+
+## Smart Router (`model: "grid-auto"`)
+
+Smart Router is **opt-in per request**. Setting `model` to `grid-auto` instructs Forward Inference to match each request against your enabled catalog and select a capable lane (serving from safe semantic cache where applicable).
+
+<Note>
+`grid-auto` is a virtual router ID and is not returned by `GET /v1/models`. Confirm Smart Router is enabled for your organization before relying on it in production.
+</Note>
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.fwdi.ai/v1",
+    api_key=os.environ["FWDI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model="grid-auto",
+    messages=[{"role": "user", "content": "Summarize this contract clause."}],
+)
+```
+
+### Full Auditability (`x-grid-routed-model`)
+
+Every response, routed or pinned, returns the `x-grid-routed-model` header naming the exact model that served the call:
+
+```http
+x-grid-routed-model: livia-e1-mini
+```
+
+Log `x-grid-routed-model` alongside `X-Request-Id` so every output can be reconstructed and reconciled against your Console usage export. Token billing always reflects the resolved model's rates (plus any routing fee stated in your agreement). Pin an explicit model ID whenever you need deterministic regression suites or repeatable benchmarks.
+
+## Related Reference
+
+- [`fwdi deployments`](/cli/deployments) · [`fwdi files`](/cli/files) · [`fwdi batch`](/cli/batch)
+- [Errors, Cold Start, Status & Exit Codes](/guides/errors-and-retries)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)

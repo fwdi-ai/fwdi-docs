@@ -1,0 +1,126 @@
+---
+title: "Forward Sandboxes & Forward Traces"
+description: "Burst tier-free GKE gVisor sandboxes at $0/mo base with per-second metering and Envoy L7 secret injection, then capture opt-in PII-redacted Traces and promote failures into Eval or RL Tasksets."
+---
+
+**Forward Sandboxes** and **Forward Traces** form the runtime and feedback backbone of the `Train -> Deploy -> Improve` loop across Model Factory and Agent Factory.
+
+---
+
+## Forward Sandboxes
+
+Run agent tools, code execution, and evaluation tasks in isolated workspaces co-located on the same internal VPC fabric (`<1ms` hop) as Forward Inference and training rollouts.
+
+### Core Properties
+
+- **Tier-Free Concurrency:** Burst from `0` to `1,024` concurrent sandboxes per organization at **`$0/mo` base fee** (no paid platform tier required).
+- **Per-Second Metering:** CPU and RAM meter strictly from `READY` to `PAUSED` or `TERMINATED`, with **`$0` charged during queue wait or container image pull**. Paused sandboxes and retained snapshots bill disk storage only.
+- **Default GA Runtime (`GKE gVisor + Envoy L7`):** Pods run under `runtimeClassName: gvisor`, `seccompProfile: RuntimeDefault`, non-root UID `65532`, read-only rootfs, dropped Linux capabilities, and fail-closed zero-egress `NetworkPolicy`. Link-local cloud metadata endpoints (`metadata.google.internal` and link-local IMDS) and unauthorized private ranges are blocked unconditionally. Confirm requirements for nested containers, dedicated pools, or optional NVIDIA OpenShell KVM opt-in with Forward in writing before deployment.
+- **Out-of-Pod Envoy L7 `ext_proc` Secret Injection:** Guest code uses opaque placeholders (`osh_cred_placeholder_*`) toward allowlisted HTTPS domains; the external Envoy proxy validates policy and TLS SNI, injects secrets outside the sandbox pod, emits SHA-256 audit fingerprints, and revokes all placeholders on teardown.
+
+### Private Sandbox Networks (`.sandbox.internal`) & Tunnels
+
+When Private Sandbox Networks are enabled for your workspace, each `SandboxNetwork` allocates an isolated overlay with internal DNS answering `<sandbox-name>.<network>.sandbox.internal`. East-west traffic is **default-deny** and opened only via explicit directed tag ACLs:
+
+```json
+{
+  "name": "eval-net",
+  "rules": [
+    { "from": "tag:agent", "to": "tag:postgres", "protocol": "tcp", "ports": [5432] },
+    { "from": "tag:agent", "to": "tag:mock-erp", "protocol": "tcp", "ports": [8080] }
+  ],
+  "localhost_peer_forwarding": true
+}
+```
+
+Save important artifacts to approved storage before terminating a sandbox. Authenticated Forward Tunnels require a configured regional gateway; until confirmed for your workspace, execute tests inside the sandbox with `exec`.
+
+### Sandbox CLI & Control Plane Endpoints (`https://bff.fwdi.ai`)
+
+```bash
+# Create, inspect, execute commands, and clean up a sandbox
+fwdi sandbox create --name eval-worker --vcpus 2 --memory-gib 4
+fwdi sandbox list
+fwdi sandbox exec "$SANDBOX_ID" -- echo ready
+fwdi sandbox terminate "$SANDBOX_ID"
+```
+
+| Endpoint | Purpose |
+| :--- | :--- |
+| `POST /v1/sandboxes` | Create a sandbox |
+| `GET /v1/sandboxes` | List sandboxes and check status |
+| `POST /v1/sandboxes/{id}/exec` | Execute a command inside a running sandbox |
+| `DELETE /v1/sandboxes/{id}` | Terminate a sandbox |
+
+---
+
+## Forward Traces (`Trace -> Episode -> Run`)
+
+Capture structured execution telemetry across Agent Factory, Forward Inference, Hosted Evaluations, and RL rollouts, then promote low-reward or human-corrected episodes directly into held-out Eval Tasksets or RL Datasets.
+
+### Three-Level Telemetry Schema
+
+| Level | Scope | Stored Fields |
+| :--- | :--- | :--- |
+| **`Run`** | Single model call, tool invocation, sandbox step, or verifier check | Model ID or `x-grid-routed-model`, latency, prompt/cached/output tokens, tool args, exit code, reward sub-score |
+| **`Episode`** | One multi-turn agent thread, eval task attempt, or RL rollout | Ordered `Run` spans, HITL approval or edit diffs, terminal citation audit status, scalar reward |
+| **`Trace`** | End-to-end workflow session spanning parent and sub-agent episodes | Organization ID, project ID, slice tags, `family_id`, `dataset_policy_hash`, retention expiry |
+
+### Privacy & Governance Defaults
+
+1. **Off by Default (Explicit Opt-In):** Trace capture is disabled unless turned on per project in Console or passed explicitly per request (`X-Forward-Trace: enabled`). Configurable TTLs (`7d`, `30d`, `90d`, `365d`) enforce automatic expiration.
+2. **Synchronous Pre-Write PII Redaction:** Sensitive patterns (emails, national/tax IDs such as CPF/CNPJ/SSN, API keys, and `Authorization` headers) are scrubbed synchronously before payloads reach regional per-tenant DEK-encrypted object storage.
+3. **Zero Cross-Tenant Training:** Customer traces stay strictly inside your organization and are never used to train shared models.
+
+### Opt In Per Request & Promote Failures to Tasksets
+
+<CodeGroup>
+```python Python (OpenAI SDK)
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.fwdi.ai/v1",
+    api_key=os.environ["FWDI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model=os.environ["GRID_MODEL_ID"],
+    messages=[{"role": "user", "content": "Draft an intake summary for claim 4092."}],
+    extra_headers={
+        "X-Forward-Trace": "enabled",
+        "X-Forward-Trace-Project": "claims-intake-prod",
+        "X-Forward-Trace-Slice": "auto-triage",
+    },
+)
+```
+
+```bash CLI Promotion
+# Inspect low-reward agent episodes
+fwdi traces list \
+  --source agentic_os \
+  --filter "reward<0.5" \
+  --limit 50
+
+# Export a versioned fwdi-verifiers Taskset with family_id lineage intact
+fwdi traces export-env \
+  --source agentic_os \
+  --filter "reward<0.5" \
+  --split held-out-eval \
+  --out ./claims-hard-cases
+```
+</CodeGroup>
+
+Promoted bundles preserve redacted prompts, deterministic fixtures, approved HITL edit targets, source `dataset_policy_hash`, and `family_id` isolation so held-out eval cases cannot leak into training splits.
+
+### Indicative Metering
+
+- **Sandboxes:** `grid_sandbox_vcpu_hours` (`$0.018–$0.020/vCPU-hr`), `grid_sandbox_memory_gib_hours` (`$0.011–$0.0125/GiB-hr`), `grid_sandbox_disk_gib_hours` (`$0.0002/GiB-hr`). **`$0.00` sandbox compute** during Hosted Evaluations targeting Forward Inference models.
+- **Traces:** Volume-only (`grid_traces_ingest_gib` `$0.80–$1.00/GiB`, `grid_traces_storage_gib_month` `$0.08–$0.10/GiB-mo`) with **`$0.00` query, search, and dataset export fees**.
+
+See [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement) for complete schedules.
+
+## Related Reference
+
+- [`fwdi sandbox`](/cli/sandbox) · [`fwdi tunnel`](/cli/tunnel) · [`fwdi traces`](/cli/traces)
+- [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)

@@ -7,8 +7,8 @@ Auto-generated from `fwdi.client` (`v0.9.0`). `AsyncForwardClient` mirrors `Forw
 
 ## Method Parity Summary
 
-- `ForwardClient`: **327** public methods
-- `AsyncForwardClient`: **327** public methods
+- `ForwardClient`: **336** public methods
+- `AsyncForwardClient`: **336** public methods
 
 ## `ForwardClient`
 
@@ -318,6 +318,14 @@ def create_hosted_app(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str 
 def create_key(self, name: 'str', *, purpose: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.create_org_audit_logs_sink`
+
+```python
+def create_org_audit_logs_sink(self, *, name: 'str', sink_type: "Literal['gcs', 's3', 'webhook']", bucket: 'str | None' = None, prefix: 'str | None' = 'org-audit-logs', auth_mode: "Literal['per_org_gsa', 'customer_wif'] | None" = None, wif_audience: 'str | None' = None, wif_service_account_email: 'str | None' = None, region: 'str | None' = None, role_arn: 'str | None' = None, url: 'str | None' = None, secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Register an organization-wide GCS, S3 (STS + ExternalId), or HTTPS webhook audit log sink.
+
 ### `ForwardClient.create_reimaginer_engagement`
 
 ```python
@@ -448,6 +456,14 @@ def delete_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
 def delete_file(self, file_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.delete_org_audit_logs_sink`
+
+```python
+def delete_org_audit_logs_sink(self, sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Delete an organization audit log streaming sink.
+
 ### `ForwardClient.delete_vault_file`
 
 ```python
@@ -552,6 +568,14 @@ Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
 def export_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
 ```
 
+### `ForwardClient.export_org_audit_logs_events`
+
+```python
+def export_org_audit_logs_events(self, *, fmt: "Literal['ndjson', 'csv']" = 'ndjson', category: 'str | None' = None, service: 'str | None' = None, action: 'str | None' = None, actor: 'str | None' = None, resource_type: 'str | None' = None, resource_id: 'str | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 200) -> 'str'
+```
+
+Export filtered organization & serverless audit events as NDJSON or CSV.
+
 ### `ForwardClient.export_traces_to_rollouts`
 
 ```python
@@ -563,6 +587,14 @@ def export_traces_to_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any
 ```python
 def export_usage_csv(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'str'
 ```
+
+### `ForwardClient.flush_org_audit_logs_sinks`
+
+```python
+def flush_org_audit_logs_sinks(self) -> 'dict[str, Any]'
+```
+
+Trigger immediate delivery of pending organization & serverless audit events to active sinks.
 
 ### `ForwardClient.fork_sandbox`
 
@@ -875,6 +907,14 @@ def get_installation_roe(self, installation_id: 'str') -> 'dict[str, Any]'
 ```python
 def get_onboarding_status(self) -> 'dict[str, Any]'
 ```
+
+### `ForwardClient.get_org_audit_logs_config`
+
+```python
+def get_org_audit_logs_config(self) -> 'dict[str, Any]'
+```
+
+Inspect organization-wide Serverless & Control Plane audit log streaming config and IAM setup guide.
 
 ### `ForwardClient.get_organization_settings`
 
@@ -1332,6 +1372,14 @@ def list_on_demand_allocations(self) -> 'dict[str, Any]'
 def list_on_demand_skus(self) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.list_org_audit_logs_sinks`
+
+```python
+def list_org_audit_logs_sinks(self) -> 'dict[str, Any]'
+```
+
+List configured organization-wide audit log streaming sinks (GCS, S3, HTTPS Webhook).
+
 ### `ForwardClient.list_partner_nodes`
 
 ```python
@@ -1552,6 +1600,14 @@ def query_cluster_audit_logs_events(self, cluster_id: 'str', *, verb: 'str | Non
 
 Query recent Kubernetes `audit.k8s.io/v1` events for a Dedicated AI Cluster.
 
+### `ForwardClient.query_org_audit_logs_events`
+
+```python
+def query_org_audit_logs_events(self, *, category: 'str | None' = None, service: 'str | None' = None, action: 'str | None' = None, actor: 'str | None' = None, resource_type: 'str | None' = None, resource_id: 'str | None' = None, since: 'str | None' = None, until: 'str | None' = None, cursor: 'int | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
+Query tenant-isolated organization & serverless audit events.
+
 ### `ForwardClient.query_vector_map_point`
 
 ```python
@@ -1640,7 +1696,7 @@ def request_template_roe(self, template_id: 'str', payload: 'Mapping[str, Any]')
 def resize_cluster_lustre(self, cluster_id: 'str', *, new_capacity_gib: 'int', requested_tier_mbps_per_tib: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
-Perform an online Managed Lustre capacity/throughput resize with Oikos contract amendment.
+Perform an online Managed Lustre capacity/throughput resize with contract amendment.
 
 ### `ForwardClient.resume_agent_run`
 
@@ -1872,7 +1928,7 @@ def suspend_reseller_sub_org(self, child_org_id: 'str', *, reason: 'str' = 'rese
 def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator: 'str', target_xpu_count: 'int | None' = None, elapsed_hours: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
-Swap cluster hardware generation with Oikos contract amendment.
+Swap cluster hardware generation with contract amendment.
 
 ### `ForwardClient.terminate_on_demand`
 
@@ -1915,7 +1971,7 @@ Trigger an automated hot-spare self-healing replacement on a cluster.
 ### `ForwardClient.update_cluster_audit_logs_config`
 
 ```python
-def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None) -> 'dict[str, Any]'
+def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None, query_ingest_enabled: 'bool | None' = None) -> 'dict[str, Any]'
 ```
 
 Enable/disable audit log streaming or update the cluster Kubernetes audit policy profile.
@@ -1965,6 +2021,14 @@ def update_elastic_yield_policy(self, cluster_id: 'str', spec: 'dict[str, Any]')
 ```python
 def update_governance_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
 ```
+
+### `ForwardClient.update_org_audit_logs_config`
+
+```python
+def update_org_audit_logs_config(self, *, streaming_enabled: 'bool | None' = None, include_categories: 'list[str] | None' = None, flush_interval_seconds: 'int | None' = None, retention_days: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+Enable/disable organization-wide audit log streaming or update included categories and retention.
 
 ### `ForwardClient.update_organization_settings`
 
@@ -2065,6 +2129,14 @@ Verify access and connectivity for an external cluster bucket mount.
 ```python
 def verify_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
 ```
+
+### `ForwardClient.verify_org_audit_logs_sink`
+
+```python
+def verify_org_audit_logs_sink(self, sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Live-probe an organization audit log sink and persist verified status honestly.
 
 ### `ForwardClient.wait_cluster_addon_operation`
 
@@ -2390,6 +2462,12 @@ async def create_hosted_app(self, spec: 'Mapping[str, Any]', *, idempotency_key:
 async def create_key(self, name: 'str', *, purpose: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.create_org_audit_logs_sink`
+
+```python
+async def create_org_audit_logs_sink(self, *, name: 'str', sink_type: "Literal['gcs', 's3', 'webhook']", bucket: 'str | None' = None, prefix: 'str | None' = 'org-audit-logs', auth_mode: "Literal['per_org_gsa', 'customer_wif'] | None" = None, wif_audience: 'str | None' = None, wif_service_account_email: 'str | None' = None, region: 'str | None' = None, role_arn: 'str | None' = None, url: 'str | None' = None, secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.create_reimaginer_engagement`
 
 ```python
@@ -2520,6 +2598,12 @@ async def delete_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
 async def delete_file(self, file_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.delete_org_audit_logs_sink`
+
+```python
+async def delete_org_audit_logs_sink(self, sink_id: 'str') -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.delete_vault_file`
 
 ```python
@@ -2624,6 +2708,12 @@ Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
 async def export_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
 ```
 
+### `AsyncForwardClient.export_org_audit_logs_events`
+
+```python
+async def export_org_audit_logs_events(self, *, fmt: "Literal['ndjson', 'csv']" = 'ndjson', category: 'str | None' = None, service: 'str | None' = None, action: 'str | None' = None, actor: 'str | None' = None, resource_type: 'str | None' = None, resource_id: 'str | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 200) -> 'str'
+```
+
 ### `AsyncForwardClient.export_traces_to_rollouts`
 
 ```python
@@ -2634,6 +2724,12 @@ async def export_traces_to_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[st
 
 ```python
 async def export_usage_csv(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'str'
+```
+
+### `AsyncForwardClient.flush_org_audit_logs_sinks`
+
+```python
+async def flush_org_audit_logs_sinks(self) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.fork_sandbox`
@@ -2946,6 +3042,12 @@ async def get_installation_roe(self, installation_id: 'str') -> 'dict[str, Any]'
 
 ```python
 async def get_onboarding_status(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_org_audit_logs_config`
+
+```python
+async def get_org_audit_logs_config(self) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.get_organization_settings`
@@ -3404,6 +3506,12 @@ async def list_on_demand_allocations(self) -> 'dict[str, Any]'
 async def list_on_demand_skus(self) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.list_org_audit_logs_sinks`
+
+```python
+async def list_org_audit_logs_sinks(self) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.list_partner_nodes`
 
 ```python
@@ -3624,6 +3732,12 @@ async def query_cluster_audit_logs_events(self, cluster_id: 'str', *, verb: 'str
 
 Query recent Kubernetes `audit.k8s.io/v1` events for a Dedicated AI Cluster.
 
+### `AsyncForwardClient.query_org_audit_logs_events`
+
+```python
+async def query_org_audit_logs_events(self, *, category: 'str | None' = None, service: 'str | None' = None, action: 'str | None' = None, actor: 'str | None' = None, resource_type: 'str | None' = None, resource_id: 'str | None' = None, since: 'str | None' = None, until: 'str | None' = None, cursor: 'int | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.query_vector_map_point`
 
 ```python
@@ -3712,7 +3826,7 @@ async def request_template_roe(self, template_id: 'str', payload: 'Mapping[str, 
 async def resize_cluster_lustre(self, cluster_id: 'str', *, new_capacity_gib: 'int', requested_tier_mbps_per_tib: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
-Perform an online Managed Lustre capacity/throughput resize with Oikos contract amendment.
+Perform an online Managed Lustre capacity/throughput resize with contract amendment.
 
 ### `AsyncForwardClient.resume_agent_run`
 
@@ -3944,7 +4058,7 @@ async def suspend_reseller_sub_org(self, child_org_id: 'str', *, reason: 'str' =
 async def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator: 'str', target_xpu_count: 'int | None' = None, elapsed_hours: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
-Swap cluster hardware generation with Oikos contract amendment.
+Swap cluster hardware generation with contract amendment.
 
 ### `AsyncForwardClient.terminate_on_demand`
 
@@ -3987,7 +4101,7 @@ Trigger an automated hot-spare self-healing replacement on a cluster.
 ### `AsyncForwardClient.update_cluster_audit_logs_config`
 
 ```python
-async def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None) -> 'dict[str, Any]'
+async def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None, query_ingest_enabled: 'bool | None' = None) -> 'dict[str, Any]'
 ```
 
 Enable/disable audit log streaming or update the cluster Kubernetes audit policy profile.
@@ -4036,6 +4150,12 @@ async def update_elastic_yield_policy(self, cluster_id: 'str', spec: 'dict[str, 
 
 ```python
 async def update_governance_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_org_audit_logs_config`
+
+```python
+async def update_org_audit_logs_config(self, *, streaming_enabled: 'bool | None' = None, include_categories: 'list[str] | None' = None, flush_interval_seconds: 'int | None' = None, retention_days: 'int | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.update_organization_settings`
@@ -4136,6 +4256,12 @@ Verify access and connectivity for an external cluster bucket mount.
 
 ```python
 async def verify_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.verify_org_audit_logs_sink`
+
+```python
+async def verify_org_audit_logs_sink(self, sink_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.wait_cluster_addon_operation`

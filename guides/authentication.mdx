@@ -1,32 +1,69 @@
 ---
-title: "Authentication & Service Accounts"
-description: "Canonical hosts, API keys, OAuth 2.1 browser login, scoped service accounts, and keyless OIDC."
+title: "Authentication, Service Accounts & OIDC"
+description: "Canonical hosts, audience-separated RS256 JWTs at auth.fwdi.ai, scoped service accounts, keyless GitHub Actions & Kubernetes OIDC federation (RFC 8693), overlapping rotation, and <5s revocation."
 ---
 
-Forward Intelligence enforces audience-separated authentication across three canonical hosts:
+Forward Intelligence enforces audience-separated authentication across three canonical API hosts so credentials compromised on one surface cannot move laterally to another:
 
 | Host | Environment Variable | Canonical Surface |
 | :--- | :--- | :--- |
-| `https://api.fwdi.ai` | `FWDI_BASE_URL` | OpenAI-compatible inference, files, batches, and Agent execution (`/v1/agent/*`) |
-| `https://bff.fwdi.ai` | `FWDI_GRID_URL` | Control plane: deployments, clusters, sandboxes, training, evals, governance, usage, keys, audit |
-| `https://auth.fwdi.ai` | `FWDI_AUTH_URL` | OAuth 2.1 token issuance, service accounts, and OIDC federation exchange |
+| `https://api.fwdi.ai` | `FWDI_BASE_URL` | OpenAI-compatible Inference (`/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, `/v1/files`, `/v1/batches`) and Agent Factory execution (`/v1/agent/*`) |
+| `https://bff.fwdi.ai` | `FWDI_GRID_URL` | Control Plane: deployments, service accounts, Dedicated AI Clusters, sandboxes, training, evals, traces, volumes, templates, apps, org & cluster audit logs, governance, usage, keys |
+| `https://auth.fwdi.ai` | `FWDI_AUTH_URL` | OAuth 2.1 token issuance (`client_credentials`, PKCE S256, RFC 8693 token exchange), JWKS, and signed revocation feed |
+
+Console interactive SSO operates via `https://console.fwdi.ai` backed by our custom Auth API domain (`https://id.fwdi.ai`).
 
 ## Interactive CLI Login
 
 ```bash
-# Authenticate with a workspace API key
+# Authenticate with a workspace API key (accepts FWDI_API_KEY, FORWARD_API_KEY, or legacy FORLEX_API_KEY)
 fwdi auth login --key "$FWDI_API_KEY"
 
-# Inspect active profile and organization binding
+# Inspect active profile, scopes, and organization context
 fwdi auth status
 fwdi context list
 ```
 
 If you use the native Rust CLI (`brew install fwdi-ai/tap/fwdi`), you can also authenticate interactively via OAuth 2.1 PKCE S256 in your browser (`fwdi auth login --browser`).
 
-## Scoped Service Accounts (Recommended for Production)
+## Scoped Service Accounts (`svc_*` & `fwsa_*`)
 
-Create least-privilege machine identities with explicit scopes instead of sharing personal tokens:
+For backend services, CI/CD pipelines, and Kubernetes operators, use **Scoped Service Accounts** rather than user API keys. Every service account (`svc_*`) exchanges static `fwsa_*` credentials or external workload OIDC tokens at `https://auth.fwdi.ai/v1/oauth/token` for short-lived, audience-bound RS256 JWTs.
+
+| Artifact or Endpoint | Format / URL | Role |
+| :--- | :--- | :--- |
+| Service account ID | `svc_*` | Organization-scoped machine principal (`client_id`) |
+| Static credential secret | `fwsa_*` | One-time secret shown only at creation for `client_credentials` grants |
+| Token endpoint | `https://auth.fwdi.ai/v1/oauth/token` | Mints audience-bound RS256 JWT access tokens (`client_credentials` and RFC 8693) |
+| JWKS discovery | `https://auth.fwdi.ai/.well-known/jwks.json` | Public RS256 signing keys for JWT verification |
+| OpenID discovery | `https://auth.fwdi.ai/.well-known/openid-configuration` | Standard OIDC provider metadata |
+| Revocation feed | `https://auth.fwdi.ai/.well-known/revocations` | Signed revocation feed enforced across `api.fwdi.ai` and `bff.fwdi.ai` in `<5s` |
+
+### Audience Separation
+
+A token minted with `resource=https://api.fwdi.ai` is rejected by `https://bff.fwdi.ai` even if the underlying `svc_*` principal holds control-plane scopes. Official Python, TypeScript, and Rust SDKs automatically acquire and cache one token per target audience.
+
+### Least-Privilege Scopes
+
+Grant each service account only the scopes needed for its job. Requesting an ungranted scope fails closed with HTTP `403` and `missingScope`.
+
+| Scope | Target Plane | Permitted Operations |
+| :--- | :--- | :--- |
+| `models:read` | `api.fwdi.ai` | Discover enabled models via `GET /v1/models` |
+| `inference:write` | `api.fwdi.ai` | Invoke chat completions, streaming, embeddings, and batches |
+| `files:write` | `api.fwdi.ai` | Upload and manage batch or evaluation files |
+| `deployments:read` / `deployments:write` | `bff.fwdi.ai` | List, create, update, reconcile, and delete model deployments |
+| `agents:run` | `bff.fwdi.ai` | Execute and inspect governed Agent Factory (Forward HIVE) runs |
+| `sandboxes:write` | `bff.fwdi.ai` | Create, execute commands in, and terminate sandboxes |
+| `training:write` | `bff.fwdi.ai` | Manage invited training submissions, datasets, and artifacts |
+| `evals:write` | `bff.fwdi.ai` | Launch and inspect Hosted Evaluations |
+| `traces:read` | `bff.fwdi.ai` | Query redacted traces and export eval or RL datasets |
+| `clusters:read` / `clusters:audit` | `bff.fwdi.ai` | Inspect Dedicated AI Clusters, health, SLA, and Kubernetes audit logs |
+| `usage:read` | `bff.fwdi.ai` | Read quota and export decimal-exact UTC usage |
+| `audit:read` | `bff.fwdi.ai` | Query, stream, and export organization audit trails |
+| `service_accounts:admin` | `bff.fwdi.ai` | Create, rotate, federate, disable, and enable service accounts |
+
+### Create & Authenticate with a Service Account
 
 ```bash
 fwdi service-accounts create \
@@ -39,6 +76,16 @@ fwdi service-accounts create \
 ```
 
 <CodeGroup>
+```bash Direct Token Exchange (cURL)
+curl -sS https://auth.fwdi.ai/v1/oauth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "grant_type=client_credentials" \
+  --data-urlencode "client_id=${FWDI_CLIENT_ID}" \
+  --data-urlencode "client_secret=${FWDI_CLIENT_SECRET}" \
+  --data-urlencode "resource=https://api.fwdi.ai" \
+  --data-urlencode "scope=models:read inference:write"
+```
+
 ```python Python SDK
 import os
 from fwdi import AsyncForwardClient
@@ -76,9 +123,42 @@ let client = ForwardClient::new(ForwardClientConfig {
 ```
 </CodeGroup>
 
-## Keyless OIDC Federation (GitHub Actions & Kubernetes)
+## Keyless OIDC Federation (RFC 8693)
 
-Bind a service account to an OIDC issuer (`github_actions` or `kubernetes`) so CI pipelines never store long-lived secrets:
+Eliminate static `fwsa_*` secrets by binding a service account to your external workload OIDC provider (`github_actions`, `kubernetes`, or generic `oidc`). At runtime, workloads exchange their external JWT at `https://auth.fwdi.ai/v1/oauth/token` with `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`.
+
+### GitHub Actions Federation
+
+```bash
+fwdi service-accounts federation add "$SA_ID" \
+  --name gh-main-prod \
+  --provider github_actions \
+  --issuer "https://token.actions.githubusercontent.com" \
+  --audience "https://auth.fwdi.ai" \
+  --subject-match-json '{"repository":"your-org/your-repo","ref":"refs/heads/main","environment":"production"}'
+```
+
+Grant `id-token: write` in your workflow and configure `FWDI_CLIENT_ID` without any static secret:
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      FWDI_CLIENT_ID: svc_replace_with_client_id
+      FWDI_OIDC_PROVIDER: github_actions
+      FWDI_AUTH_URL: https://auth.fwdi.ai
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -e FWDI_CLIENT_ID -e FWDI_OIDC_PROVIDER -e FWDI_AUTH_URL -e ACTIONS_ID_TOKEN_REQUEST_URL -e ACTIONS_ID_TOKEN_REQUEST_TOKEN ghcr.io/fwdi-ai/fwdi:latest doctor --live
+```
+
+In TypeScript, pass `oidcProvider: "github_actions"`:
 
 ```ts
 import { ForwardClient } from "@fwdi/sdk";
@@ -91,8 +171,65 @@ const models = await client.inference.models.list();
 console.log(models.data.length);
 ```
 
+### Kubernetes ServiceAccount Federation
+
+```bash
+fwdi service-accounts federation add "$SA_ID" \
+  --name k8s-deployments-operator \
+  --provider kubernetes \
+  --issuer "https://oidc.cluster.example.com" \
+  --audience "https://auth.fwdi.ai" \
+  --subject-match-json '{"sub":"system:serviceaccount:fwdi-system:fwdi-deployments-operator"}'
+```
+
+Mount a projected ServiceAccount token volume with `audience: https://auth.fwdi.ai`:
+
+```yaml
+volumes:
+  - name: fwdi-oidc-token
+    projected:
+      sources:
+        - serviceAccountToken:
+            audience: https://auth.fwdi.ai
+            expirationSeconds: 3600
+            path: token
+```
+
+## Overlapping Credential Rotation
+
+When static `fwsa_*` credentials are required, rotate them with zero downtime by maintaining two active credentials during rollout:
+
+```bash
+# 1. Inspect the service account and its active credentials
+fwdi service-accounts get "$SA_ID"
+
+# 2. Mint an overlapping replacement credential (writes one-time fwsa_* secret with 0600 permissions)
+fwdi service-accounts credentials create "$SA_ID" \
+  --name prod-2026q4 \
+  --expires-in-days 90 \
+  --secret-out ~/.forward/ci-deployer-next.json
+
+# 3. Deploy the replacement secret and verify token issuance
+# 4. Revoke the retiring credential
+fwdi service-accounts credentials revoke "$SA_ID" "$OLD_CREDENTIAL_ID"
+```
+
+Never disable a `svc_*` service account during routine rotation: disabling immediately invalidates all active tokens for that principal across every credential and OIDC federation rule.
+
+## Rapid Revocation (`<5s` Propagation)
+
+```bash
+# Emergency principal containment (blocks new exchanges and revokes active JWTs within <5s)
+fwdi service-accounts disable "$SA_ID"
+
+# Restore after remediation
+fwdi service-accounts enable "$SA_ID"
+```
+
+Every revocation publishes to the signed feed at `https://auth.fwdi.ai/.well-known/revocations`, enforced continuously by both `https://api.fwdi.ai` and `https://bff.fwdi.ai`. Inspect issuance, rotation, and revocation trails via [Organization & Cluster Audit Logs](/guides/audit-logs).
+
 ## Credential Hygiene
 
-- Profiles are stored locally under `~/.forward/config.json` with mode `0600`.
-- CLI structured errors and diagnostic bundles automatically redact `fwk_*`, `axk_*`, `fwsa_*`, `sk_*`, and `Bearer` tokens.
-- Keep `FWDI_CLIENT_SECRET` and API keys strictly on server-side runtimes, never in browser bundles.
+- Profiles persist locally at `~/.forward/config.json` with mode `0600`.
+- CLI structured errors and support bundles automatically redact `fwk_*`, `axk_*`, `fwsa_*`, `sk_*`, and `Bearer` tokens.
+- Keep `FWDI_CLIENT_SECRET` and API keys strictly on server-side runtimes, never in client-side browser bundles.

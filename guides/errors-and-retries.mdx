@@ -1,13 +1,42 @@
 ---
-title: "Errors, Retries & Exit Codes"
-description: "Canonical Public API v1 error envelope, X-Request-Id correlation, Idempotency-Key retries, pagination, and CLI exit codes."
+title: "Errors, Cold Start, Status & Exit Codes"
+description: "Handle Serverless 503 Retry-After cold starts, canonical Public API v1 error envelopes, X-Request-Id correlation, Idempotency-Key retries, CLI exit codes 0-9, and live service status."
 ---
 
 Every Forward Public API v1 endpoint and official SDK shares one deterministic error, retry, and pagination contract.
 
+## Cold Start on Serverless (`503` + `Retry-After`)
+
+Forward Serverless scales to zero when a lane is idle. Instead of holding your connection open until a client timeout fires, Forward returns an explicit `503 Service Unavailable` with a `Retry-After` header:
+
+```http
+HTTP/1.1 503 Service Unavailable
+Retry-After: 5
+```
+
+**This is a documented operating state, not a client defect.** Wait for the interval in `Retry-After` and retry with backoff. Official Forward SDKs honor `Retry-After` automatically; if you call `https://api.fwdi.ai/v1` with the OpenAI SDK, ensure your wrapper retries `503`:
+
+```python
+import time
+import openai
+
+
+def complete(client, **kwargs):
+    for attempt in range(5):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except openai.APIStatusError as exc:
+            if exc.status_code != 503 or attempt == 4:
+                raise
+            wait = float(exc.response.headers.get("retry-after") or 2**attempt)
+            time.sleep(wait)
+```
+
+Workloads that cannot tolerate cold-start wake-up latency should use [Dedicated](/guides/inference/run-modes-and-routing) deployments.
+
 ## Canonical Error Envelope
 
-All non-2xx JSON responses preserve `detail` while emitting structured machine-readable fields:
+Non-2xx JSON responses preserve `detail` while emitting structured machine-readable fields:
 
 ```json
 {
@@ -20,10 +49,31 @@ All non-2xx JSON responses preserve `detail` while emitting structured machine-r
 }
 ```
 
-- **Correlation:** Every response emits `X-Request-Id` (echoing a valid caller header or minting `req_<uuid>`). Include this ID in `fwdi support bundle --request-id "$REQUEST_ID"`.
-- **Retries:** `429` and `503` responses return an integer `Retry-After` header and `retryable: true`. All official SDKs honor `Retry-After` automatically and preserve the same `Idempotency-Key` across retries.
-- **Optimistic Concurrency:** Update and delete mutations accept `If-Match` / `ETag` headers and return `412 PRECONDITION_FAILED` on stale writes.
-- **Cursor Pagination:** Control-plane list routes accept `limit` (default `50`, max `200`) and `after` (HMAC-signed, tenant-bound cursor) and return `nextCursor` and `hasMore`.
+<Note>
+Some edge authentication failures (`401`) may return `content-type: text/plain` rather than a JSON body. Always branch on the HTTP status code first and fall back to raw response text if JSON decoding fails.
+</Note>
+
+### HTTP Status Handling
+
+| Code | Meaning | Action |
+| :--- | :--- | :--- |
+| `400` / `422` | Malformed request or validation error | Fix request parameters; do not retry unchanged |
+| `401` | Missing, invalid, expired, or revoked credentials | Verify `Authorization` header, token audience (`api.fwdi.ai` vs `bff.fwdi.ai`), and service account status |
+| `402` | Billing hold or insufficient wallet balance | Check billing status in Console; do not retry blindly |
+| `403` | Missing scope, role permission, or entitlement | Inspect `missingScope` or confirm the model is enabled for your account |
+| `404` | Route, resource, or model not found in tenant scope | Verify path and run `fwdi models list` |
+| `409` / `412` | Idempotency mismatch or stale `If-Match` / `ETag` | Re-fetch current resource state before retrying mutation |
+| `429` | Rate limit or quota exceeded | Honor `Retry-After` and back off; persistent `429` indicates a quota ceiling |
+| `503` / `5xx` | Cold start or transient upstream error | Honor `Retry-After` and retry with exponential backoff |
+
+### Reliability Headers & Pagination
+
+- **Correlation (`X-Request-Id`):** Every response emits `X-Request-Id` (echoing a valid caller header or minting `req_<uuid>`). Include it in `fwdi support bundle --request-id "$REQUEST_ID"`.
+- **Routed Model (`x-grid-routed-model`):** Present on every inference response (routed or pinned). Log it next to `X-Request-Id` for auditability.
+- **Idempotency (`Idempotency-Key`):** Official SDKs preserve the same `Idempotency-Key` across safe automatic retries.
+- **Optimistic Concurrency (`If-Match` / `ETag`):** Update and delete mutations accept `If-Match` and return `412 PRECONDITION_FAILED` on stale writes.
+- **Cursor Pagination:** Control-plane list routes accept `limit` (default `50`, max `200`) and tenant-bound HMAC-signed `after`, returning `nextCursor` and `hasMore`.
+- **Streaming Failures:** An SSE stream can still fail after HTTP `200` and the first token arrive; treat truncated or error-terminated streams distinctly from completed generations.
 
 ## CLI Exit Codes (`0` to `9`)
 
@@ -41,3 +91,9 @@ Both Python `fwdi` and native Rust `fwdi-cli` return identical exit codes:
 | `7` | `RATE_LIMITED` | `429` rate limit exceeded (honor `Retry-After`) |
 | `8` | `TRANSIENT` | `5xx` upstream failure or network transport error |
 | `9` | `TIMEOUT` | Polling or client request timeout |
+
+## Live Service Status & Support
+
+- **Public Status Dashboard:** [fwdi.ai/status](https://fwdi.ai/status) (localized across all five languages)
+- **Incident Subscriptions:** [status.fwdi.ai](https://status.fwdi.ai) (RSS, Slack, and email notices)
+- **Redacted Diagnostic Bundle:** run `fwdi support bundle --request-id "$REQUEST_ID"` to collect scrubbed troubleshooting context without leaking tokens.

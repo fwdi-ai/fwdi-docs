@@ -1,0 +1,103 @@
+---
+title: "Agent Factory & Agentic OS"
+description: "Build, govern, simulate, deploy, and operate enterprise multi-agent workflows on Agentic OS (Forward HIVE) with two-lane execution, approvals, Vaults, and 3D Vector Maps."
+---
+
+**Agent Factory** is Forward Intelligence's end-to-end platform for building, grounding, guarding, simulating, deploying, and operating governed business agents. At runtime, Agent Factory runs on **Agentic OS**, powered by **Forward HIVE**.
+
+## How Agent Factory Fits Together
+
+| Surface | Role | Entry Point |
+| :--- | :--- | :--- |
+| **Agentic OS (Forward HIVE)** | Two-lane execution runtime (**Fast Interactive** and **Durable Worker**) with checkpointed state, `__interrupt__` approvals, pre-flight USD cost estimates, and step-level receipts | `https://api.fwdi.ai/v1/agent/*`, [`fwdi agent`](/cli/agent) |
+| **Forward Architect** | Prompt-to-agentic-app builder for business and engineering teams (Plan Mode, Agentic Layer, Production App) | `console.fwdi.ai/architect`, [`fwdi architect`](/cli/architect) |
+| **Forward Agent Studio** | Visual SuperFlow workbench and governance control plane for MCP connectors, S3 Vaults, Cedar & Envoy L7 guardrails, and Simulation Engine hardening | `console.fwdi.ai/studio`, [`fwdi studio`](/cli/studio) |
+| **Templates & Managed Agents** | 76 signed templates across 18 verticals, vertical packs (`pack:fde`, `pack:secops`, `pack:finops`, `pack:backoffice`), shared GKE gVisor plans, and by-request Dedicated Agent Compute | `console.fwdi.ai/templates`, [`fwdi templates`](/cli/templates) |
+| **Forward Reimaginer (FDE)** | Embedded Forward-Deployed Engineer RADAR delivery path (72h Prototype, 6-week Production Sprint, Annual FDE Pod) | `fwdi.ai/reimaginer`, [`fwdi reimaginer`](/cli/reimaginer) |
+
+## Two-Lane Execution & Dual-IR Workflows
+
+Agent Factory supports three execution representations (Dual-IR):
+
+- **`pure_agent`:** Goal-driven autonomous runs inside bounded tool and budget envelopes.
+- **`workflow`:** Deterministic state-machine graphs (`SuperFlows`) supporting durable sleep, resume, and expiry states polled via `/v1/agent/workflows/runs/{run_id}`.
+- **`hybrid`:** Deterministic approval and reconciliation workflows delegating bounded reasoning sub-tasks to specialist agents.
+
+Every run executes on one of two runtime lanes:
+
+1. **Fast Interactive Lane:** Low-latency triage, research, and interactive workspace turns.
+2. **Durable Worker Lane:** Long-running multi-step workflows with checkpointed state, approval pauses, and explicit reconciliation gates for uncertain external writes.
+
+## Delegate, Inspect, and Approve a Run
+
+<Info>
+Agent API access is enabled per workspace. Confirm your enabled `agent_id`, authorized tools, approval thresholds, and commercial terms during onboarding. Always test with synthetic data first.
+</Info>
+
+1. Create a request payload (`first-agent.json`) with an explicit budget cap:
+
+```json
+{
+  "agent_id": "<enabled-agent-id>",
+  "goal": "Review the synthetic supplier note and return a short summary with unresolved questions. Do not contact the supplier.",
+  "context": {
+    "supplier_note": "Synthetic example: delivery is proposed for 30 days after acceptance. The warranty period is unspecified."
+  },
+  "budget": {
+    "max_acu": 2,
+    "max_wall_clock_s": 60
+  }
+}
+```
+
+2. Estimate and delegate the run:
+
+```bash
+curl --fail-with-body --silent --show-error \
+  -X POST "https://api.fwdi.ai/v1/agent/delegate" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  --data-binary @first-agent.json \
+  --output run.json
+```
+
+A successful delegation returns HTTP `202` with `run_id`, `thread_id`, `status`, and stream metadata. Keep `run.json` private.
+
+3. Inspect status, stream events, and resume human-in-the-loop interrupts:
+
+- **Inspect state:** `GET /v1/agent/runs/{run_id}`
+- **Event stream:** `GET /v1/agent/runs/{run_id}/stream`
+- **Approve or reject interrupts:** `POST /v1/agent/runs/{run_id}/resume` with `decision` (`approve` or `reject`), optional `note`, and optional nonnegative `additional_acu`.
+- **Inspect step-level receipt:** `GET /v1/agent/runs/{run_id}/receipt`
+
+<Note>
+A checkpoint does not by itself guarantee that an external write is idempotent, and a matching citation does not prove a factual conclusion is correct. Qualify connector idempotency, external-effect reconciliation, and approval thresholds before production cutover.
+</Note>
+
+## Vaults & 3D Vector Maps
+
+Agent Factory grounds runs against tenant-isolated **Vaults** (`/v1/{org}/vaults/...`) with unified dense vector and lexical indexing plus interactive **3D Vector Maps** for inspecting embedding clusters and verifying retrieval boundaries:
+
+```bash
+fwdi agent catalog
+fwdi apps run "$APP_SLUG" --prompt "Investigate anomaly" --require-approval
+fwdi agent traces list
+fwdi vector-maps query "$MAP_ID" --query "indemnity cap"
+```
+
+## Continue Exploring Agent Factory
+
+<CardGroup cols={2}>
+  <Card title="Forward Architect & Agent Studio" icon="wand-magic-sparkles" href="/guides/agent-factory/architect-and-studio">
+    Go from plain-language prompt to governed SuperFlow with Simulation Engine hardening.
+  </Card>
+  <Card title="Managed Agents, Templates & Packs" icon="cubes" href="/guides/agent-factory/managed-agents-and-packs">
+    Explore 76 signed templates, Shadow-to-HITL promotion, and GKE gVisor capacity tiers.
+  </Card>
+  <Card title="Forward Reimaginer (FDE)" icon="people-group" href="/guides/agent-factory/reimaginer">
+    Deliver production workflows in 72-hour prototypes, 6-week sprints, or embedded FDE pods.
+  </Card>
+  <Card title="Agent Governance & Security" icon="shield-halved" href="/guides/agent-factory/governance">
+    Operating contracts, GKE gVisor + Envoy L7 zero-egress controls, and learning authorization.
+  </Card>
+</CardGroup>

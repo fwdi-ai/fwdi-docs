@@ -1,0 +1,48 @@
+---
+title: "OpenDetector Evaluation Models"
+description: "Scope OpenDetector-AI (AI-text signals) and OpenDetector-Injection (prompt-injection & jailbreak signals) with a separate serving contract, calibration protocol, and layered policy controls."
+---
+
+**OpenDetector** comprises two distinct model families evaluated by request under a separate serving and commercial contract outside the standard chat-completion catalog:
+
+- **OpenDetector-AI:** Produces AI-generation signals for text review and triage.
+- **OpenDetector-Injection:** Produces prompt-injection and jailbreak signals for application and Agent Factory protection.
+
+Keep these two signals and their evaluation sets strictly separate: AI-generated text can be benign, and human-written text can carry a prompt-injection payload.
+
+<Info>
+OpenDetector access is **evaluation by request** ([fwdi.ai/detection](https://fwdi.ai/detection#pilot)). Do not send detector names to `/v1/chat/completions` or assume Smart Router automatically invokes detection checks.
+</Info>
+
+## Integration Patterns to Scope
+
+| Pattern | Placement | Policy Decision |
+| :--- | :--- | :--- |
+| **Standalone Detection API** | Application-submitted text alongside any model provider | Record signal or route for human review |
+| **Inference Guardrail** | Before untrusted user input or retrieved context enters a model | Observe, flag for review, or block per policy |
+| **Agent Factory Guardrail** | Retrieved Vault passages and external tool outputs prior to next reasoning step | Escalate suspicious passages while enforcing independent tool permissions |
+| **Private Deployment** | Dedicated environment and reserved capacity | Confirm region, retention, pinned version, and operating ownership |
+
+## Serving Contract Design
+
+Confirm API base, pinned model version, auth, text limits, timeouts, and fail-closed error behavior during pilot onboarding. Responses separate model signal and coverage from customer policy actions (illustrative contract shape):
+
+```json
+{
+  "request_id": "example-request",
+  "status": "completed",
+  "model_version": "agreed-pinned-version",
+  "coverage": { "complete": true, "reason": null },
+  "signals": [{ "kind": "prompt_injection", "score": 0.82 }],
+  "policy": { "version": "customer-policy-version", "action": "review" }
+}
+```
+
+### Calibration & Governance Principles
+
+- **Signals, Not Binary Certificates:** Interpret scores via calibrated thresholds on your target domain, languages, and document lengths. AI-text signals support human triage and should not independently authorize adverse decisions about individuals.
+- **Explicit Incomplete States:** Never coerce unsupported inputs, insufficient text, truncation, timeouts, or unavailable checks into a clean verdict.
+- **Evaluate Before Blocking:** Separate training, calibration, and untouched acceptance datasets. Start in observation mode, measure false positives, missed detections, abstentions, latency, and review cost, and enforce blocking only after acceptance criteria pass.
+- **Layered Defense:** Combine OpenDetector-Injection with bounded tool authorization, GKE gVisor + Envoy L7 zero-egress sandboxes, and human approvals for consequential writes.
+
+Accounts with an approved OpenDetector scope can also invoke `scorerMode` values `opendetector_ai_text` and `opendetector_injection` via `POST /v1/evaluations` (see [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)).

@@ -1,6 +1,6 @@
 ---
 title: "Quickstart"
-description: "Install fwdi, authenticate, run inference, and validate workflows offline in 60 seconds."
+description: "Install fwdi, authenticate, discover enabled models, run inference, and validate workflows offline in 60 seconds."
 ---
 
 Get from zero to a live Forward Intelligence API call and an offline `$0`-burn validation loop in four steps.
@@ -8,12 +8,12 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
 <Steps>
   <Step title="Install the CLI or SDK">
     <CodeGroup>
-    ```bash Python CLI (400+ commands)
+    ```bash Python CLI (400+ commands, v0.9.0)
     uv tool install fwdi
     fwdi --version
     ```
 
-    ```bash Rust Native CLI (Homebrew)
+    ```bash Rust Native CLI (Homebrew, v0.2.2)
     brew install fwdi-ai/tap/fwdi
     fwdi --version
     ```
@@ -30,6 +30,8 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
     cargo add fwdi fwdi-client
     ```
     </CodeGroup>
+
+    Both `fwdi` and `forward` command aliases are installed by the Python package (and the equivalent `fwdi-cli` meta-package). For production containers, signed distroless images are published at `ghcr.io/fwdi-ai/fwdi:latest`.
   </Step>
 
   <Step title="Authenticate and discover enabled models">
@@ -40,6 +42,8 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
     forward doctor
     fwdi models list
     ```
+
+    For production services, CI/CD, and Kubernetes workloads, use [Scoped Service Accounts & Keyless OIDC](/guides/authentication) instead of static user API keys.
   </Step>
 
   <Step title="Send your first inference request">
@@ -79,7 +83,7 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
   </Step>
 
   <Step title="Validate locally at $0 cloud burn">
-    Before spending remote tokens or GPU hours, verify datasets, evals, and sandboxes locally with `fwdi local`:
+    Before spending remote tokens or GPU hours, verify datasets, verifiers, flows, guardrails, and sandboxes locally with `fwdi local`:
 
     ```bash
     fwdi local dataset validate train.jsonl --task sft
@@ -93,9 +97,15 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
 
 <CardGroup cols={2}>
   <Card title="Authentication & Service Accounts" icon="key" href="/guides/authentication">
-    Set up scoped OAuth 2.1 service accounts and keyless GitHub Actions or Kubernetes OIDC.
+    Set up audience-separated RS256 service accounts and keyless GitHub Actions or Kubernetes OIDC.
+  </Card>
+  <Card title="Agent Factory Overview" icon="network-wired" href="/guides/agent-factory/overview">
+    Build, govern, simulate, and deploy multi-agent workflows with Architect, Agent Studio, and Forward HIVE.
   </Card>
   <Card title="Local $0-Burn Emulator" icon="flask" href="/guides/local-emulator">
-    Run multi-tenant integration tests with LocalForwardServer and fail-closed promotion.
+    Run multi-tenant integration tests with LocalForwardServer and fail-closed promotion receipts.
+  </Card>
+  <Card title="Connect Your Coding Agent" icon="bot" href="/guides/coding-agents">
+    Configure Cursor, Claude Code, Codex, OpenCode, and the hosted Docs MCP server.
   </Card>
 </CardGroup>

@@ -2,7 +2,148 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Forward Intelligence Docs",
-  "description": "Developer documentation, CLI reference, Python/TypeScript/Rust SDKs, and OpenAPI 3.1 playground for Forward Intelligence.",
+  "description": "Adapt models. Put agents to work. Developer documentation for Agent Factory, Model Factory, Inference, and Compute.",
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "canonical": "https://fwdi.ai/docs",
+      "og:site_name": "Forward Intelligence Docs"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/get-started",
+      "destination": "/guides/quickstart"
+    },
+    {
+      "source": "/concepts",
+      "destination": "/guides/quickstart"
+    },
+    {
+      "source": "/forward-cli",
+      "destination": "/cli/overview"
+    },
+    {
+      "source": "/typescript-sdk",
+      "destination": "/sdk/typescript/overview"
+    },
+    {
+      "source": "/rust-sdk-and-cli",
+      "destination": "/sdk/rust/overview"
+    },
+    {
+      "source": "/service-accounts",
+      "destination": "/guides/authentication"
+    },
+    {
+      "source": "/errors",
+      "destination": "/guides/errors-and-retries"
+    },
+    {
+      "source": "/kubernetes-operator",
+      "destination": "/guides/kubernetes-operator"
+    },
+    {
+      "source": "/connect",
+      "destination": "/guides/coding-agents"
+    },
+    {
+      "source": "/agentic-os",
+      "destination": "/guides/agent-factory/overview"
+    },
+    {
+      "source": "/governance",
+      "destination": "/guides/agent-factory/governance"
+    },
+    {
+      "source": "/projects",
+      "destination": "/guides/agent-factory/reimaginer"
+    },
+    {
+      "source": "/openai-compatibility",
+      "destination": "/guides/inference/overview"
+    },
+    {
+      "source": "/models",
+      "destination": "/guides/inference/overview"
+    },
+    {
+      "source": "/smart-router",
+      "destination": "/guides/inference/run-modes-and-routing"
+    },
+    {
+      "source": "/run-modes",
+      "destination": "/guides/inference/run-modes-and-routing"
+    },
+    {
+      "source": "/detection",
+      "destination": "/guides/inference/detection"
+    },
+    {
+      "source": "/training",
+      "destination": "/guides/model-factory/overview"
+    },
+    {
+      "source": "/training-rl",
+      "destination": "/guides/model-factory/rl-and-rollouts"
+    },
+    {
+      "source": "/agent-rl",
+      "destination": "/guides/model-factory/rl-and-rollouts"
+    },
+    {
+      "source": "/rl-rollouts",
+      "destination": "/guides/model-factory/rl-and-rollouts"
+    },
+    {
+      "source": "/environments-and-verifiers",
+      "destination": "/guides/model-factory/verifiers-and-evals"
+    },
+    {
+      "source": "/evaluation",
+      "destination": "/guides/model-factory/verifiers-and-evals"
+    },
+    {
+      "source": "/sandboxes",
+      "destination": "/guides/model-factory/sandboxes-and-traces"
+    },
+    {
+      "source": "/traces",
+      "destination": "/guides/model-factory/sandboxes-and-traces"
+    },
+    {
+      "source": "/elastic-yield",
+      "destination": "/guides/compute/on-demand-and-elastic-yield"
+    },
+    {
+      "source": "/billing",
+      "destination": "/guides/billing-and-procurement"
+    },
+    {
+      "source": "/purchasing",
+      "destination": "/guides/billing-and-procurement"
+    },
+    {
+      "source": "/evidence-and-procurement",
+      "destination": "/guides/billing-and-procurement"
+    },
+    {
+      "source": "/guides/pillars/agents",
+      "destination": "/guides/agent-factory/overview"
+    },
+    {
+      "source": "/guides/pillars/model-factory",
+      "destination": "/guides/model-factory/overview"
+    },
+    {
+      "source": "/guides/pillars/inference",
+      "destination": "/guides/inference/overview"
+    },
+    {
+      "source": "/guides/pillars/compute",
+      "destination": "/guides/compute/dedicated-clusters"
+    }
+  ],
   "colors": {
     "primary": "#0C6DFF",
     "light": "#2A7EFF",
@@ -19,6 +160,10 @@
       {
         "label": "Console",
         "href": "https://console.fwdi.ai"
+      },
+      {
+        "label": "Status",
+        "href": "https://fwdi.ai/status"
       },
       {
         "label": "GitHub",
@@ -57,19 +202,46 @@
             ]
           },
           {
-            "group": "Platform Pillars",
+            "group": "Agent Factory",
             "pages": [
-              "guides/pillars/model-factory",
-              "guides/pillars/agents",
-              "guides/pillars/inference",
-              "guides/pillars/compute"
+              "guides/agent-factory/overview",
+              "guides/agent-factory/architect-and-studio",
+              "guides/agent-factory/managed-agents-and-packs",
+              "guides/agent-factory/reimaginer",
+              "guides/agent-factory/governance"
             ]
           },
           {
-            "group": "Contracts & Operations",
+            "group": "Model Factory",
             "pages": [
+              "guides/model-factory/overview",
+              "guides/model-factory/verifiers-and-evals",
+              "guides/model-factory/rl-and-rollouts",
+              "guides/model-factory/sandboxes-and-traces"
+            ]
+          },
+          {
+            "group": "Inference",
+            "pages": [
+              "guides/inference/overview",
+              "guides/inference/run-modes-and-routing",
+              "guides/inference/detection"
+            ]
+          },
+          {
+            "group": "Compute",
+            "pages": [
+              "guides/compute/dedicated-clusters",
+              "guides/compute/on-demand-and-elastic-yield"
+            ]
+          },
+          {
+            "group": "Contracts, Security & Operations",
+            "pages": [
+              "guides/audit-logs",
               "guides/errors-and-retries",
-              "guides/kubernetes-operator"
+              "guides/kubernetes-operator",
+              "guides/billing-and-procurement"
             ]
           }
         ]
@@ -119,7 +291,7 @@
             ]
           },
           {
-            "group": "Agents, Studio & Reimaginer",
+            "group": "Agent Factory, Studio & Reimaginer",
             "pages": [
               "cli/agent",
               "cli/architect",
@@ -214,7 +386,7 @@
             "openapi": "openapi/inference.openapi.json"
           },
           {
-            "group": "Agent API (api.fwdi.ai)",
+            "group": "Agent Factory API (api.fwdi.ai)",
             "openapi": "openapi/agent.openapi.json"
           },
           {

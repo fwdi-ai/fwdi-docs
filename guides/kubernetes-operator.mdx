@@ -1,23 +1,132 @@
 ---
 title: "Kubernetes Operator"
-description: "Declarative model deployment management with fwdi-deployments-operator and Helm."
+description: "Declaratively reconcile Forward Intelligence ModelDeployment custom resources from Kubernetes using the Cosign-signed fwdi-deployments-operator Helm OCI chart and keyless OIDC."
 ---
 
-The open-source Forward Kubernetes Operator (`fwdi-ai/fwdi-operator`) reconciles `ForwardDeployment` custom resources against the Forward Control Plane (`https://bff.fwdi.ai`) using keyless Kubernetes ServiceAccount OIDC federation (`https://auth.fwdi.ai`).
+The open-source Forward **Kubernetes Operator** ([`fwdi-ai/fwdi-operator`](https://github.com/fwdi-ai/fwdi-operator)) reconciles `ModelDeployment` (`deployments.fwdi.ai/v1alpha1`) custom resources against `https://bff.fwdi.ai`, integrates natively with Argo CD and Flux, authenticates via keyless Kubernetes OIDC to `https://auth.fwdi.ai`, and continuously detects out-of-band configuration drift.
 
-## Key Capabilities
+## Distribution Artifacts
 
-- Declarative `ForwardDeployment` CRDs with drift detection and `If-Match` / `ETag` optimistic concurrency.
-- Keyless Kubernetes OIDC token exchange (zero static API keys in Kubernetes Secrets).
-- Built-in preflight checks and Helm post-renderer compatibility via [`fwdi clusters`](/cli/clusters).
+| Artifact | Reference |
+| :--- | :--- |
+| **Helm OCI Chart** | `oci://ghcr.io/fwdi-ai/charts/fwdi-deployments-operator` |
+| **Operator Container Image** | `ghcr.io/fwdi-ai/fwdi-deployments-operator` |
+| **Source Repository** | `https://github.com/fwdi-ai/fwdi-operator` |
+| **Custom Resource API** | `deployments.fwdi.ai/v1alpha1` (`kind: ModelDeployment`) |
 
-## Preflight Helm Manifests with the CLI
+## 1. Verify Artifact Signatures with Sigstore Cosign
 
-Before applying charts onto a Dedicated AI Cluster, validate manifests against cluster admission policies:
+Every official operator container image and Helm OCI chart is signed via GitHub Actions OIDC. Verify signatures and pin immutable `@sha256:...` digests before deploying to production:
+
+```bash
+OPERATOR_VERSION="0.2.0"
+
+cosign verify \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+  --certificate-identity-regexp "^https://github.com/fwdi-ai/fwdi-operator/.github/workflows/" \
+  "ghcr.io/fwdi-ai/fwdi-deployments-operator:${OPERATOR_VERSION}"
+
+cosign verify \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+  --certificate-identity-regexp "^https://github.com/fwdi-ai/fwdi-operator/.github/workflows/" \
+  "ghcr.io/fwdi-ai/charts/fwdi-deployments-operator:${OPERATOR_VERSION}"
+```
+
+## 2. Configure Keyless Kubernetes OIDC Federation
+
+Eliminate static `fwsa_*` secrets in Kubernetes by creating a least-privilege service account and binding your cluster's OIDC issuer and operator ServiceAccount subject:
+
+```bash
+# 1. Create a service account with deployment read/write scopes
+fwdi service-accounts create \
+  --name k8s-deployments-operator \
+  --owner-contact platform@example.com \
+  --scope deployments:read \
+  --scope deployments:write \
+  --description "Kubernetes ModelDeployment reconciler"
+
+# 2. Bind your Kubernetes cluster OIDC issuer and operator ServiceAccount subject
+fwdi service-accounts federation add "$SA_ID" \
+  --name k8s-deployments-operator \
+  --provider kubernetes \
+  --issuer "https://oidc.cluster.example.com" \
+  --audience "https://auth.fwdi.ai" \
+  --subject-match-json '{"sub":"system:serviceaccount:fwdi-system:fwdi-deployments-operator"}'
+```
+
+## 3. Install via Helm OCI
+
+```bash
+OPERATOR_VERSION="0.2.0"
+
+helm upgrade --install fwdi-deployments-operator \
+  oci://ghcr.io/fwdi-ai/charts/fwdi-deployments-operator \
+  --version "${OPERATOR_VERSION}" \
+  --namespace fwdi-system \
+  --create-namespace \
+  --set auth.clientId="${FWDI_CLIENT_ID}" \
+  --set auth.issuerUrl="https://auth.fwdi.ai" \
+  --set auth.oidc.enabled=true \
+  --set auth.oidc.audience="https://auth.fwdi.ai" \
+  --set api.gridUrl="https://bff.fwdi.ai"
+
+kubectl -n fwdi-system rollout status deployment/fwdi-deployments-operator
+kubectl get crd modeldeployments.deployments.fwdi.ai
+```
+
+For air-gapped clusters whose OIDC issuer cannot be reached by `https://auth.fwdi.ai`, store `clientSecret` (`fwsa_*`) in a Kubernetes `Secret` and pass `--set auth.oidc.enabled=false --set auth.existingSecret=fwdi-operator-credentials`.
+
+## 4. Declare a `ModelDeployment` Resource
+
+```yaml
+apiVersion: deployments.fwdi.ai/v1alpha1
+kind: ModelDeployment
+metadata:
+  name: legal-rag-prod
+  namespace: ai-workloads
+spec:
+  displayName: legal-rag-prod
+  modelId: replace-with-an-enabled-model-id
+  region: us-central1
+  accelerator:
+    type: H100
+    count: 1
+  scaling:
+    minReplicas: 1
+    maxReplicas: 4
+  reconcilePolicy: Enforce
+  deletionPolicy: Delete
+  syncInterval: 60s
+```
+
+Apply and inspect:
+
+```bash
+kubectl apply -f model-deployment.yaml
+kubectl -n ai-workloads get modeldeployments
+kubectl -n ai-workloads describe modeldeployment legal-rag-prod
+```
+
+## Reconciliation, Drift Detection & Deletion Policy
+
+- **Status Conditions:** `Ready` (serving at least `minReplicas`), `Synced` (remote config matches `spec` generation), `AuthHealthy` (`auth.fwdi.ai` OIDC exchange healthy and `svc_*` active), and `Degraded` (actionable `reason`/`message` on validation or quota errors).
+- **Drift Detection:** Every `spec.syncInterval`, the controller diffs live remote state on `https://bff.fwdi.ai` against the Kubernetes manifest and emits a `DriftDetected` warning on out-of-band Console/API edits. `reconcilePolicy: Enforce` converges remote state back to GitOps desired state; `Observe` reports drift without mutating remote deployments.
+- **Safe Deletion:** Finalizer `deployments.fwdi.ai/finalizer` honors `deletionPolicy: Delete` (tears down remote deployment first) or `Retain` (removes finalizer while leaving the remote deployment running).
+
+## Preflight Helm Manifests on Dedicated AI Clusters
+
+Before applying any chart onto a Forward Dedicated AI Cluster, validate manifests against cluster admission policies:
 
 ```bash
 forward clusters helm check rendered.yaml --cluster "$CLUSTER_ID" --suggest-values --namespace workloads
 forward clusters doctor "$CLUSTER_ID" --local-only
 ```
 
-Source repository and Helm chart: [github.com/fwdi-ai/fwdi-operator](https://github.com/fwdi-ai/fwdi-operator).
+## Troubleshooting
+
+| Symptom | Cause & Remediation |
+| :--- | :--- |
+| `AuthHealthy=False` (`401`) | Verify `auth.clientId`, OIDC issuer URL, audience (`https://auth.fwdi.ai`), ServiceAccount subject match, and that the `svc_*` principal is enabled |
+| `Synced=False` (`403`) | Confirm the service account grants both `deployments:read` and `deployments:write` |
+| `DriftDetected` warning | Review recent mutations with `fwdi audit events --limit 50` and either update Git or allow `reconcilePolicy: Enforce` to converge |
+| `Degraded=True` (`429`/`503`) | Check quota with `fwdi usage quota` and inspect controller logs (`kubectl -n fwdi-system logs deploy/fwdi-deployments-operator`) |

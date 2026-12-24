@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""End-to-end documentation regeneration, docs.json wiring, parity verification, and leak scanning."""
+"""End-to-end documentation regeneration, docs.json wiring, parity verification, truth guards, and leak scanning."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import runpy
 import subprocess
 import tempfile
@@ -25,6 +26,19 @@ def _run(cmd: list[str], *, cwd: Path, env: dict[str, str] | None = None) -> str
     return proc.stdout
 
 
+# Public-surface truth and naming guards aligned with fwdi.site and cloud CI contracts.
+# Note: sensitive customer/account/internal digests are enforced via fwdi-python's hashed scanner.
+_FORBIDDEN_PUBLIC_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "AF-01 OpenShell GA claim",
+        re.compile(r"dedicated\s+openshell\s+ga|openshell\s+default\s+ga|openshell\s+is\s+the\s+default", re.IGNORECASE),
+    ),
+    ("Withdrawn node SKU c4-highmem-64", re.compile(r"\bc4-highmem-64\b", re.IGNORECASE)),
+    ("Retired public brand term", re.compile(r"\b(?:Forlex\s+Grid|Forlex\s+Labs|Axiom\s+Cloud)\b", re.IGNORECASE)),
+    ("Internal platform/billing codename", re.compile(r"\b(?:Oikos|Lago|NOBYPASSRLS)\b")),
+)
+
+
 def _scan_docs_for_leaks(docs_root: Path, scanner_script: Path) -> list[str]:
     scanner = runpy.run_path(str(scanner_script))
     scan_text = scanner["scan_text"]
@@ -39,7 +53,52 @@ def _scan_docs_for_leaks(docs_root: Path, scanner_script: Path) -> list[str]:
         rel = path.relative_to(docs_root).as_posix()
         text = path.read_text(encoding="utf-8", errors="ignore")
         violations.extend(scan_text(rel, text, is_python=path.suffix == ".py"))
+        if path.suffix.lower() in {".mdx", ".md"} and rel != "README.md":
+            for label, pattern in _FORBIDDEN_PUBLIC_PATTERNS:
+                if pattern.search(text):
+                    violations.append(f"{rel}: failed public-surface guard ({label})")
+            if "docs.fwdi.ai" in text:
+                violations.append(f"{rel}: stale docs.fwdi.ai URL found (use canonical https://fwdi.ai/docs)")
     return violations
+
+
+# Permanent 308 redirects preserving SEO authority for all 29 legacy `fwdi.ai/docs/*` URLs
+# plus backwards-compatible redirects for the initial v1 Mintlify `/guides/pillars/*` paths.
+LEGACY_FWDI_SITE_REDIRECTS: list[dict[str, str]] = [
+    {"source": "/get-started", "destination": "/guides/quickstart"},
+    {"source": "/concepts", "destination": "/guides/quickstart"},
+    {"source": "/forward-cli", "destination": "/cli/overview"},
+    {"source": "/typescript-sdk", "destination": "/sdk/typescript/overview"},
+    {"source": "/rust-sdk-and-cli", "destination": "/sdk/rust/overview"},
+    {"source": "/service-accounts", "destination": "/guides/authentication"},
+    {"source": "/errors", "destination": "/guides/errors-and-retries"},
+    {"source": "/kubernetes-operator", "destination": "/guides/kubernetes-operator"},
+    {"source": "/connect", "destination": "/guides/coding-agents"},
+    {"source": "/agentic-os", "destination": "/guides/agent-factory/overview"},
+    {"source": "/governance", "destination": "/guides/agent-factory/governance"},
+    {"source": "/projects", "destination": "/guides/agent-factory/reimaginer"},
+    {"source": "/openai-compatibility", "destination": "/guides/inference/overview"},
+    {"source": "/models", "destination": "/guides/inference/overview"},
+    {"source": "/smart-router", "destination": "/guides/inference/run-modes-and-routing"},
+    {"source": "/run-modes", "destination": "/guides/inference/run-modes-and-routing"},
+    {"source": "/detection", "destination": "/guides/inference/detection"},
+    {"source": "/training", "destination": "/guides/model-factory/overview"},
+    {"source": "/training-rl", "destination": "/guides/model-factory/rl-and-rollouts"},
+    {"source": "/agent-rl", "destination": "/guides/model-factory/rl-and-rollouts"},
+    {"source": "/rl-rollouts", "destination": "/guides/model-factory/rl-and-rollouts"},
+    {"source": "/environments-and-verifiers", "destination": "/guides/model-factory/verifiers-and-evals"},
+    {"source": "/evaluation", "destination": "/guides/model-factory/verifiers-and-evals"},
+    {"source": "/sandboxes", "destination": "/guides/model-factory/sandboxes-and-traces"},
+    {"source": "/traces", "destination": "/guides/model-factory/sandboxes-and-traces"},
+    {"source": "/elastic-yield", "destination": "/guides/compute/on-demand-and-elastic-yield"},
+    {"source": "/billing", "destination": "/guides/billing-and-procurement"},
+    {"source": "/purchasing", "destination": "/guides/billing-and-procurement"},
+    {"source": "/evidence-and-procurement", "destination": "/guides/billing-and-procurement"},
+    {"source": "/guides/pillars/agents", "destination": "/guides/agent-factory/overview"},
+    {"source": "/guides/pillars/model-factory", "destination": "/guides/model-factory/overview"},
+    {"source": "/guides/pillars/inference", "destination": "/guides/inference/overview"},
+    {"source": "/guides/pillars/compute", "destination": "/guides/compute/dedicated-clusters"},
+]
 
 
 def _build_docs_json(docs_root: Path) -> dict[str, Any]:
@@ -50,7 +109,15 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
         "$schema": "https://mintlify.com/docs.json",
         "theme": "mint",
         "name": "Forward Intelligence Docs",
-        "description": "Developer documentation, CLI reference, Python/TypeScript/Rust SDKs, and OpenAPI 3.1 playground for Forward Intelligence.",
+        "description": "Adapt models. Put agents to work. Developer documentation for Agent Factory, Model Factory, Inference, and Compute.",
+        "seo": {
+            "indexing": "navigable",
+            "metatags": {
+                "canonical": "https://fwdi.ai/docs",
+                "og:site_name": "Forward Intelligence Docs",
+            },
+        },
+        "redirects": LEGACY_FWDI_SITE_REDIRECTS,
         "colors": {
             "primary": "#0C6DFF",
             "light": "#2A7EFF",
@@ -65,6 +132,7 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
         "navbar": {
             "links": [
                 {"label": "Console", "href": "https://console.fwdi.ai"},
+                {"label": "Status", "href": "https://fwdi.ai/status"},
                 {"label": "GitHub", "href": "https://github.com/fwdi-ai"},
             ],
             "primary": {
@@ -99,19 +167,46 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
                             ],
                         },
                         {
-                            "group": "Platform Pillars",
+                            "group": "Agent Factory",
                             "pages": [
-                                "guides/pillars/model-factory",
-                                "guides/pillars/agents",
-                                "guides/pillars/inference",
-                                "guides/pillars/compute",
+                                "guides/agent-factory/overview",
+                                "guides/agent-factory/architect-and-studio",
+                                "guides/agent-factory/managed-agents-and-packs",
+                                "guides/agent-factory/reimaginer",
+                                "guides/agent-factory/governance",
                             ],
                         },
                         {
-                            "group": "Contracts & Operations",
+                            "group": "Model Factory",
                             "pages": [
+                                "guides/model-factory/overview",
+                                "guides/model-factory/verifiers-and-evals",
+                                "guides/model-factory/rl-and-rollouts",
+                                "guides/model-factory/sandboxes-and-traces",
+                            ],
+                        },
+                        {
+                            "group": "Inference",
+                            "pages": [
+                                "guides/inference/overview",
+                                "guides/inference/run-modes-and-routing",
+                                "guides/inference/detection",
+                            ],
+                        },
+                        {
+                            "group": "Compute",
+                            "pages": [
+                                "guides/compute/dedicated-clusters",
+                                "guides/compute/on-demand-and-elastic-yield",
+                            ],
+                        },
+                        {
+                            "group": "Contracts, Security & Operations",
+                            "pages": [
+                                "guides/audit-logs",
                                 "guides/errors-and-retries",
                                 "guides/kubernetes-operator",
+                                "guides/billing-and-procurement",
                             ],
                         },
                     ],
@@ -162,7 +257,7 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
                             "openapi": "openapi/inference.openapi.json",
                         },
                         {
-                            "group": "Agent API (api.fwdi.ai)",
+                            "group": "Agent Factory API (api.fwdi.ai)",
                             "openapi": "openapi/agent.openapi.json",
                         },
                         {
@@ -276,10 +371,10 @@ def main() -> int:
             if helper.is_file():
                 helper.unlink()
 
-        print("8. Running public OSS leak scan across fwdi-docs...")
+        print("8. Running public OSS leak & truth guards across fwdi-docs...")
         leaks = _scan_docs_for_leaks(docs_root, args.fwdi_python / "scripts" / "scan_dist_artifacts.py")
         if leaks:
-            raise RuntimeError("Leakage detected in fwdi-docs:\n" + "\n".join(leaks))
+            raise RuntimeError("Leakage or truth-guard violation detected in fwdi-docs:\n" + "\n".join(leaks))
 
         print("9. Running executable CLI docs-parity gate across fwdi-docs...")
         parity_out = _run(

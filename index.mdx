@@ -1,19 +1,21 @@
 ---
 title: "Forward Intelligence Documentation"
-description: "Build governed enterprise agents, run OpenAI-compatible inference, train domain models, and operate Dedicated AI Clusters."
+description: "Adapt models. Put agents to work. Developer documentation for Agent Factory, Model Factory, Inference, and Compute."
 ---
 
-Welcome to **Forward Intelligence** (`https://fwdi.ai`). Forward combines four integrated pillars under one unified CLI (`fwdi` / `forward`), typed SDKs in Python, TypeScript, and Rust, and a sanitized Public API v1 OpenAPI 3.1 contract.
+Welcome to **Forward Intelligence** (`https://fwdi.ai`). **Adapt models. Put agents to work.**
+
+Forward unifies four integrated platform pillars behind one CLI (`fwdi` / `forward`), official typed SDKs in Python, TypeScript, and Rust, and a sanitized OpenAPI 3.1 contract across `api.fwdi.ai`, `bff.fwdi.ai`, and `auth.fwdi.ai`.
 
 <CardGroup cols={2}>
   <Card title="60-Second Quickstart" icon="rocket" href="/guides/quickstart">
-    Install the CLI or SDK, authenticate, run your first inference call, and validate offline at $0 cloud burn.
+    Install the Python or native Rust CLI, authenticate, discover enabled models, and validate offline at $0 cloud burn.
   </Card>
   <Card title="Connect Your Coding Agent" icon="bot" href="/guides/coding-agents">
-    Wire Cursor, Claude Code, Codex, and OpenCode to Forward Inference, skill.md, and our hosted Docs MCP server.
+    Wire Cursor, Claude Code, Codex, OpenCode, and Cline to Forward Inference, skill.md, and our hosted Docs MCP server.
   </Card>
   <Card title="CLI Reference (45 Groups)" icon="terminal" href="/cli/overview">
-    Auto-generated reference for 400+ commands across Python fwdi and native single-binary Rust fwdi-cli.
+    Auto-generated reference for 400+ commands across Python fwdi and the single-binary Rust CLI.
   </Card>
   <Card title="SDK & OpenAPI Reference" icon="code" href="/sdk/overview">
     Synced Python, TypeScript, and Rust SDK docs alongside the interactive OpenAPI 3.1 API playground.
@@ -23,23 +25,33 @@ Welcome to **Forward Intelligence** (`https://fwdi.ai`). Forward combines four i
 ## Four Platform Pillars
 
 <CardGroup cols={2}>
-  <Card title="Agents (Forward HIVE)" icon="network-wired" href="/guides/pillars/agents">
-    Governed enterprise agent runtime with written operating specs, human-in-the-loop approvals, Architect, Agent Studio, and Reimaginer.
+  <Card title="Agent Factory" icon="network-wired" href="/guides/agent-factory/overview">
+    Governed Agentic OS (Forward HIVE), Forward Architect, Agent Studio, 76 signed templates, Managed Agents, and Forward Reimaginer (FDE).
   </Card>
-  <Card title="Model Factory" icon="microchip" href="/guides/pillars/model-factory">
-    Hosted RL/SFT/DPO/CPT training by invitation, Auto-Training, open fwdi-verifiers, Hosted Evaluations, Sandboxes, and Traces.
+  <Card title="Model Factory" icon="microchip" href="/guides/model-factory/overview">
+    Hosted SFT/DPO/ORPO/RL training by invitation, 6-stage Auto-Training, open fwdi-verifiers, Hosted Evaluations, Sandboxes, and Traces.
   </Card>
-  <Card title="Inference" icon="bolt" href="/guides/pillars/inference">
-    One OpenAI-compatible endpoint (api.fwdi.ai/v1) for hosted open models, Smart Router, Serverless Multi-LoRA, and 50% off Batch API.
+  <Card title="Inference" icon="bolt" href="/guides/inference/overview">
+    One OpenAI-compatible endpoint (api.fwdi.ai/v1) for hosted open models, Smart Router, Dedicated & Serverless Multi-LoRA, and 50% off Batch API.
   </Card>
-  <Card title="Compute & Dedicated Clusters" icon="server" href="/guides/pillars/compute">
-    On-demand GPUs, Dedicated Multi-XPU Clusters, Forward AI Storage, vCluster Enterprise control planes, and written-scope isolation.
+  <Card title="Compute" icon="server" href="/guides/compute/dedicated-clusters">
+    Dedicated Multi-XPU Clusters (B200/B300/NVL72 & TPU v7), WEKA AI Storage, vCluster Enterprise, self-serve us-central1 GPUs, and Elastic Yield.
   </Card>
 </CardGroup>
 
+## Platform Surfaces & Hosts
+
+| Host | Role |
+| :--- | :--- |
+| `https://api.fwdi.ai` | OpenAI-compatible Inference (`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`, `/v1/files`, `/v1/batches`) and Agent Factory execution (`/v1/agent/*`) |
+| `https://bff.fwdi.ai` | Control Plane API (deployments, Dedicated AI Clusters, sandboxes, training, evals, traces, templates, apps, service accounts, org & cluster audit logs, usage, keys) |
+| `https://auth.fwdi.ai` | OAuth 2.1 token issuance (`client_credentials`, PKCE S256, RFC 8693 OIDC token exchange), JWKS, and `<5s` revocation feed |
+| `https://console.fwdi.ai` | Forward Console for Inference, Agent Factory, Model Factory, Compute, Service Accounts, and Usage |
+| `https://fwdi.ai/status` | Live service health (`status.fwdi.ai` for RSS, Slack, and email incident subscriptions) |
+
 ## AI-Native Documentation Endpoints
 
-- **Docs Index:** `https://docs.fwdi.ai/llms.txt` and `https://docs.fwdi.ai/llms-full.txt`
+- **Docs Index:** `https://fwdi.ai/docs/llms.txt` and `https://fwdi.ai/docs/llms-full.txt`
 - **Raw Markdown:** append `.md` to any documentation URL or send `Accept: text/markdown`
-- **Hosted Docs MCP Server:** `https://docs.fwdi.ai/mcp`
+- **Hosted Docs MCP Server:** `https://fwdi.ai/docs/mcp`
 - **Agent Operational Skill:** `https://fwdi.ai/skill.md`

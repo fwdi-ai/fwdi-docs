@@ -14,7 +14,7 @@ Preview redacted diagnostic bundles and manage org-scoped Forward Support reques
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
 | `fwdi support bundle` | `Python` | Preview or save a redacted diagnostic bundle for a request ID |
-| `fwdi support create` | `Python` | Preview (default) or submit (--confirm) an org-scoped Forward Support request backed by Oikos/Pylon |
+| `fwdi support create` | `Python` | Preview (default) or submit (--confirm) an org-scoped Forward Support request |
 | `fwdi support list` | `Python` | List support requests scoped to your organization |
 | `fwdi support get` | `Python` | Inspect a single organization-scoped support request by receipt ID |
 
@@ -42,7 +42,7 @@ fwdi support bundle [-h] --request-id REQUEST_ID [--route-class ROUTE_CLASS] [--
 
 **Runtime:** `Python`
 
-Preview (default) or submit (--confirm) an org-scoped Forward Support request backed by Oikos/Pylon
+Preview (default) or submit (--confirm) an org-scoped Forward Support request
 
 ```text
 fwdi support create [-h] --subject SUBJECT --message MESSAGE [--severity {low,normal,high,urgent}] [--cluster CLUSTER_ID] [--request-id CORRELATED_REQUEST_ID] [--bundle-file BUNDLE_FILE] [--offline] [--preview] [--confirm]

@@ -1,0 +1,44 @@
+---
+title: "Agent Learning (RL) & RL Rollouts"
+description: "Optimize multi-step tool-use policies against deterministic verifiers, run Own-Trainer RL Rollouts on reserved capacity, and gate checkpoint promotion on held-out evidence."
+---
+
+**Agent Learning (RL)** trains models on multi-step tool-use trajectories, error recovery, and long-horizon workflows using deterministic verifiers and calibrated rubrics. Both Scoped Agent RL and Own-Trainer RL Rollouts operate **by invitation** and are quoted per engagement.
+
+## Choosing the Right Adaptation Method
+
+Establish a measured baseline and frozen held-out evaluation before committing training compute. SFT and DPO are not prerequisites for RL, and methods can be combined:
+
+| Signal | Method | Best Fit | Output |
+| :--- | :--- | :--- | :--- |
+| **Baseline** | Context & Harness Engineering | Prompting, retrieval, tool schemas, and verification gates solve the task without weight updates | Versioned harness & eval suite on [Agent Factory](/guides/agent-factory/overview) |
+| **Demonstrations** | Supervised Fine-Tuning (SFT / LoRA) | Strong reference traces exist and you want lower latency or higher structural reliability | Private LoRA adapter or checkpoint via [Model Factory](/guides/model-factory/overview) |
+| **Preferences** | Preference Optimization (DPO / ORPO) | Paired preferred vs. rejected completions for style, structure, or policy adherence | Preference-aligned checkpoint |
+| **Outcome Rewards** | Trajectory Agent RL | Multi-step tool calls, recovery from sandbox/API errors, and verifiable end-state rewards | RL-optimized policy checkpoint |
+
+## Scoped Agent RL vs. Own-Trainer RL Rollouts
+
+| Model | Who Owns the Trainer? | What Forward Provides |
+| :--- | :--- | :--- |
+| **Scoped Agent RL** | Forward co-designs and runs the optimization loop with your team | Trajectory schema, `fwdi-verifiers` harness, rollout sandboxes, policy updates, and promotion gates |
+| **Own-Trainer RL Rollouts** | Your ML team keeps its own training algorithm and weight updates | Reserved high-throughput, session-sticky OpenAI-compatible sampling replicas with prefix-cache reuse (no anonymous Serverless path) |
+
+## Designing a Bounded RL Pilot
+
+Before allocating GPU capacity, align on five explicit contracts:
+
+1. **Exact Checkpoint & License:** Pin model revision, license, and eligible training/serving formats. For bounded pilots with a strong verifier, we generally recommend starting with a smaller dense checkpoint (such as Qwen 3.8 27B) before scaling to distributed post-training on larger architectures (such as GLM 5.3 BF16 or Nemotron 30B/120B).
+2. **Held-Out Baseline:** Keep evaluation tasks strictly outside training and reward engineering; record quality, policy violations, tool failure rate, latency, and full cost per accepted task (including training amortization, verifiers, and rollouts).
+3. **Rollout Environment:** Define sandbox runtime, tool permissions, sequence length, and max episode duration.
+4. **Tamper-Resistant Reward:** Test verifiers against reward shortcuts, no-op states, and adversarial failure cases. Calibrate LLM judges against human labels (`kappa >= 0.70`); self-scores never replace independent evidence.
+5. **On-Policy Episode Contract & Stop Conditions:** For on-policy RL, capture exact action tokens, masks, logprobs (via the Interception Proxy), tool observations, and terminal status rather than reconstructed narrative logs. Define compute budget caps and promotion/rollback ownership upfront.
+
+## Governance Invariant
+
+Execution permission and training permission are strictly separate. Confirm data rights, tenant boundaries, retention TTL, and compute budget in writing before starting a learning run. Keep RBAC and tool-authorization policies **outside** the reward objective: RL cannot expand agent permissions.
+
+## Related Reference
+
+- [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)
+- [Forward Sandboxes & Forward Traces](/guides/model-factory/sandboxes-and-traces)
+- [Agent Governance & Security](/guides/agent-factory/governance)

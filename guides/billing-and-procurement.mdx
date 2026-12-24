@@ -1,0 +1,80 @@
+---
+title: "Billing, Metering & Enterprise Procurement"
+description: "Token, cached-input, and Batch formulas, Direct USD and hive_acu metering, Forward 2.0 platform meters, Dedicated Agent Compute by-request pricing, Purchasing Checklist, and security evidence review."
+---
+
+Forward publishes indicative USD references on [fwdi.ai/pricing](https://fwdi.ai/pricing) for new-account planning. Self-serve Console and API onboarding covers eligible Forward Inference models, Shared Agent Factory plans, and Forward Sandboxes; dedicated capacity, sovereign enclaves, and enterprise contracts are governed by your written account agreement.
+
+---
+
+## Inference Token & Batch Metering
+
+Inference bills separately across three token meters (each input token is counted once — cached tokens use the cached rate rather than double-billing as uncached input):
+
+```text
+monthly_usd = (uncached_input / 1,000,000) * input_rate
+            + (cached_input   / 1,000,000) * cached_input_rate
+            + (output_tokens  / 1,000,000) * output_rate
+```
+
+- **Cached Input:** Uses the model-specific cached rate where published, or `50%` of the model's input rate otherwise.
+- **Batch Inference:** Priced at **`50%` of the eligible Serverless rate** across input, cached-input, and output tokens.
+- **Smart Router (`grid-auto`):** Billed at the resolved model's rates (identifiable per response via `x-grid-routed-model`), plus any routing fee specified in your account agreement.
+- **OpenDetector & Training:** Priced under separate meters and quotes — inference token rates and Batch discounts do not price OpenDetector checks or fine-tuning jobs.
+
+---
+
+## Agent Factory & Forward 2.0 Platform Meters
+
+Agent Factory execution meters in **Direct USD** and Agentic Compute Units (`hive_acu`), with invoice-level guards preventing double charges when model inference is included in an agreed ACU package.
+
+### Managed Agents & Dedicated Agent Compute
+
+- **Shared Builder (Self-serve):** `$0/mo` base (`$15` included usage) on shared GKE gVisor warm-pool sandboxes.
+- **Shared Pro (Self-serve):** `$150/mo` (`$150` included usage) on shared GKE gVisor warm-pool sandboxes.
+- **Dedicated Agent Compute (By request):** Single-tenant GKE gVisor + Envoy L7 node pools (`Dedicated Standard` `$1,500/mo` min, 2+ nodes, `$300` included usage; `Dedicated Enterprise` `$3,000/mo` min, 4+ nodes + isolated vCluster Enterprise control plane, `$600` included usage). Node options: `c4-standard-32` (`$750/node/mo`), `c4-highmem-48` (`$1,500/node/mo`), `c4a-standard-32` (`$650/node/mo`), and `n4a-standard-64` (`$1,100/node/mo`).
+
+### Additive Platform Meters (Indicative Reference Bands)
+
+Effective rates and activation dates are confirmed in Console or in writing:
+
+| Product Surface | Billable Metric Code | Indicative Reference Band | Billing Boundary |
+| :--- | :--- | :--- | :--- |
+| **Forward Sandboxes** | `grid_sandbox_vcpu_hours`, `grid_sandbox_memory_gib_hours`, `grid_sandbox_disk_gib_hours` | `$0.018–$0.020/vCPU-hr` · `$0.011–$0.0125/GiB-hr` · `$0.0002/disk-GiB-hr` | `$0/mo` base (`0–1,024` concurrent); per-second `READY -> PAUSED/TERMINATED`; `$0` during queue/image pull |
+| **Hosted Evaluations** | Forward Inference target | **`$0.00` sandbox compute** | Inference tokens/GPU-seconds bill normally; external `--api-base-url` targets bill standard Sandbox PAYG rates |
+| **Non-Generative Scoring** | `POST /v1/evaluations` | Prompt tokens only (`0` completion tokens) | Rubric scoring; OpenDetector retains separate scope |
+| **Forward Traces** | `grid_traces_ingest_gib`, `grid_traces_storage_gib_month` | `$0.80–$1.00/GiB` ingest · `$0.08–$0.10/GiB-mo` storage | Volume-only after synchronous PII redaction; **`$0.00` query, search, and export fees** |
+| **Forward Elastic Yield** | `grid_idle_lending_rebate_credit` | Illustrative 85% owner share offset | Opt-in Mode 1 dedicated idle lending (Preview/Waitlist); sovereign enclaves locked at `LendingLimit = 0` |
+| **SecOps SIEM-Lite (`pack:secops`)** | `grid_secops_ocsf_ingest_gib`, `grid_secops_lake_storage_gib_month` | `$0.85/GiB` (`lake_ingest`) · `$0.25/GiB` (`agent_telemetry`) · `$0.00` (`federated_query`) · `$0.09/$0.025 GiB-mo` storage | OCSF 1.1.0 ingestion & ClickHouse/Parquet storage; **`$0.00` query & compliance export fees** |
+| **FDE Managed Deployments (`pack:fde`)** | `grid_fde_managed_deployments_month` | `$299/active prod deployment/mo` direct · `$109–$199` partner wholesale (modeled) | Drafts, prototypes, and PR-only exports carry **`$0.00` deployment seat fee** |
+
+### CLI Usage & Reconciliation
+
+Export decimal-exact UTC usage, inspect quota ceilings, and reconcile per-run receipts directly from the CLI or Console:
+
+```bash
+fwdi usage summary
+fwdi usage quota
+fwdi usage export --export-format csv --out ./usage-utc.csv
+```
+
+---
+
+## Enterprise Purchasing & Evidence Checklist
+
+Before signing a production agreement for Forward Inference, Agent Factory, Dedicated AI Clusters, or Reimaginer engagements, verify these items with technical, finance, and procurement stakeholders:
+
+| Area | Confirm in Writing |
+| :--- | :--- |
+| **Service & Commercial Terms** | Eligible models/versions, run modes, currency, effective rates, minimums, inclusions (storage, egress, support, included usage), overages, and acceptance test |
+| **Data Processing & Residency** | Processing region (`us-central1` active launch; EU `europe-west4` & LATAM `southamerica-east1` scoped by quote), subprocessors, explicit opt-in trace/retention TTLs, and deletion procedures |
+| **Architecture & Isolation** | Identity/OIDC boundaries, key control, GKE gVisor + Envoy L7 vs Dedicated/Private isolation, and shared vs customer operating responsibilities |
+| **Security & Assurance Evidence** | Applicable security controls, audit logging sinks, incident escalation, and scope/date of independent reports. Forward Intelligence is **pursuing ISO/IEC 27001 and 42001**; do not treat pursuit as completed certification. |
+
+Start a deployment brief or security document review at [fwdi.ai/trust](https://fwdi.ai/trust) and review commercial comparisons at [fwdi.ai/pricing](https://fwdi.ai/pricing).
+
+## Related Reference
+
+- [`fwdi usage`](/cli/usage) · [`fwdi audit`](/cli/audit)
+- [Organization & Cluster Audit Logs](/guides/audit-logs)
+- [Agent Governance & Security](/guides/agent-factory/governance)
