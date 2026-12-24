@@ -1,13 +1,28 @@
 ---
 title: "fwdi audit"
-description: "Export organization audit evidence"
+description: "Query, stream, and export organization & serverless multi-tenant audit logs"
 ---
 
-**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Runtime support:** `Python` (`10` commands) · `Rust` (`1` commands in `fwdi-cli v0.2.2`)  
 **Aliases:** `fwdi audit` / `forward audit`  
-**Leaf commands:** 1
+**Leaf commands:** 10
 
-Export organization audit evidence
+Query, stream, and export organization & serverless multi-tenant audit logs
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi audit export` | `Python` `Rust` | Export organization audit log in CSV or JSONL format |
+| `fwdi audit status` | `Python` | Inspect organization audit log streaming config, writer GSA, and AWS ExternalId |
+| `fwdi audit enable` | `Python` | Enable organization & serverless audit log streaming |
+| `fwdi audit disable` | `Python` | Disable organization & serverless audit log streaming |
+| `fwdi audit sinks list` | `Python` | List configured organization audit log sinks |
+| `fwdi audit sinks create` | `Python` | Create an organization GCS, S3, or HTTPS webhook audit sink |
+| `fwdi audit sinks verify` | `Python` | Verify IAM, ExternalId, and HTTPS reachability for a sink |
+| `fwdi audit sinks delete` | `Python` | Delete an organization audit log sink |
+| `fwdi audit sinks flush` | `Python` | Flush pending organization & serverless audit events to active sinks |
+| `fwdi audit events` | `Python` | Query or export filtered organization & serverless audit events |
 
 ## Commands
 
@@ -24,4 +39,137 @@ fwdi audit export [-h] [--export-format {csv,jsonl}] [--out OUTPUT_PATH]
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--export-format` | No | `jsonl` | Choices: `csv`, `jsonl`. |
+| `--out` | No | - | - |
+
+### `fwdi audit status`
+
+**Runtime:** `Python`
+
+Inspect organization audit log streaming config, writer GSA, and AWS ExternalId
+
+```text
+fwdi audit status [-h]
+```
+
+### `fwdi audit enable`
+
+**Runtime:** `Python`
+
+Enable organization & serverless audit log streaming
+
+```text
+fwdi audit enable [-h] [--categories CATEGORIES] [--flush-interval-seconds FLUSH_INTERVAL_SECONDS] [--retention-days RETENTION_DAYS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--categories` | No | - | Comma-separated categories (control_plane,auth,inference,sandbox,training,batch,billing,security) |
+| `--flush-interval-seconds` | No | - | - |
+| `--retention-days` | No | - | - |
+
+### `fwdi audit disable`
+
+**Runtime:** `Python`
+
+Disable organization & serverless audit log streaming
+
+```text
+fwdi audit disable [-h]
+```
+
+### `fwdi audit sinks list`
+
+**Runtime:** `Python`
+
+List configured organization audit log sinks
+
+```text
+fwdi audit sinks list [-h]
+```
+
+### `fwdi audit sinks create`
+
+**Runtime:** `Python`
+
+Create an organization GCS, S3, or HTTPS webhook audit sink
+
+```text
+fwdi audit sinks create [-h] --name NAME --type {gcs,s3,webhook} [--bucket BUCKET] [--prefix PREFIX] [--auth-mode {per_org_gsa,customer_wif}] [--wif-audience WIF_AUDIENCE] [--wif-service-account WIF_SERVICE_ACCOUNT] [--region REGION] [--role-arn ROLE_ARN] [--url URL] [--secret-ref SECRET_REF]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | RFC-1123 sink name (3-63 lowercase chars) |
+| `--type` | Yes | - | Choices: `gcs`, `s3`, `webhook`. |
+| `--bucket` | No | - | - |
+| `--prefix` | No | `org-audit-logs` | - |
+| `--auth-mode` | No | - | Choices: `per_org_gsa`, `customer_wif`. |
+| `--wif-audience` | No | - | - |
+| `--wif-service-account` | No | - | - |
+| `--region` | No | - | - |
+| `--role-arn` | No | - | - |
+| `--url` | No | - | - |
+| `--secret-ref` | No | - | - |
+
+### `fwdi audit sinks verify`
+
+**Runtime:** `Python`
+
+Verify IAM, ExternalId, and HTTPS reachability for a sink
+
+```text
+fwdi audit sinks verify [-h] sink_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sink_id` | Yes | - | - |
+
+### `fwdi audit sinks delete`
+
+**Runtime:** `Python`
+
+Delete an organization audit log sink
+
+```text
+fwdi audit sinks delete [-h] sink_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sink_id` | Yes | - | - |
+
+### `fwdi audit sinks flush`
+
+**Runtime:** `Python`
+
+Flush pending organization & serverless audit events to active sinks
+
+```text
+fwdi audit sinks flush [-h]
+```
+
+### `fwdi audit events`
+
+**Runtime:** `Python`
+
+Query or export filtered organization & serverless audit events
+
+```text
+fwdi audit events [-h] [--category CATEGORY] [--service SERVICE] [--event-action EVENT_ACTION] [--actor ACTOR] [--resource-type RESOURCE_TYPE] [--resource-id RESOURCE_ID] [--since SINCE] [--until UNTIL] [--cursor CURSOR] [--limit LIMIT] [--export-format {ndjson,csv}] [--out OUTPUT_PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--category` | No | - | - |
+| `--service` | No | - | - |
+| `--event-action` | No | - | - |
+| `--actor` | No | - | - |
+| `--resource-type` | No | - | - |
+| `--resource-id` | No | - | - |
+| `--since` | No | - | - |
+| `--until` | No | - | - |
+| `--cursor` | No | - | - |
+| `--limit` | No | `50` | - |
+| `--export-format` | No | `ndjson` | Choices: `ndjson`, `csv`. |
 | `--out` | No | - | - |

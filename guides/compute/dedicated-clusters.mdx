@@ -1,0 +1,62 @@
+---
+title: "Dedicated Multi-XPU Clusters & Day-2 Operations"
+description: "Operate Forward-managed NVIDIA Blackwell (B200/B300/GB300 NVL72) and Google TPU v7 clusters with WEKA AI Storage, vCluster Enterprise control planes, SSO kubeconfig, Helm preflight, GPU fault remediation, and Kubernetes audit streaming."
+---
+
+**Forward AI Clusters** engineer, integrate, and operate dedicated multi-XPU infrastructure around your workload: **NVIDIA B200 / B300 / GB300 NVL72** and **Google TPU v7 Ironwood** clusters backed by **Forward AI Storage** (`25 TB` to `5 PB+` linearly coupled capacity and throughput powered by **WEKA**, plus BYO-S3) and **vCluster Enterprise** isolated tenant control planes.
+
+Residency, interconnect topology, storage tiers, isolation boundaries, and operating responsibilities are scoped in writing per engagement ([fwdi.ai/dedicated](https://fwdi.ai/dedicated)).
+
+## Day-2 Cluster Operations via CLI (`fwdi clusters`)
+
+Connect to Dedicated AI Clusters using WorkOS SSO or Google Workspace OIDC with automatic exec-credential kubeconfig merging (no VPN or Tailscale dependency), live 11-check diagnostics, Helm admission preflight, managed add-on lifecycle, GPU hardware-fault remediation, and Kubernetes audit log streaming:
+
+```bash
+# List clusters and merge SSO/OIDC kubeconfig automatically
+forward clusters list
+forward clusters connect "$CLUSTER_ID" --merge-kubeconfig
+
+# Run 11-check diagnostics (local-only or live cluster probes)
+forward clusters doctor "$CLUSTER_ID" --local-only
+
+# Preflight rendered Helm manifests against cluster admission policies
+forward clusters helm check rendered.yaml \
+  --cluster "$CLUSTER_ID" \
+  --suggest-values \
+  --namespace workloads
+
+# Inspect health, SLA delivery, managed add-ons, and GPU hardware faults
+forward clusters health "$CLUSTER_ID"
+forward clusters sla "$CLUSTER_ID"
+forward clusters addons list --cluster "$CLUSTER_ID"
+forward clusters hardware-faults "$CLUSTER_ID"
+```
+
+### Zero-Disruption Upgrades & GPU Fault Remediation
+
+- **3-Plane vCluster Enterprise Lifecycle:** Upgrade control-plane components without restarting running GPU training or serving jobs, governed by configurable maintenance policies (`forward clusters maintenance`).
+- **GPU Hardware-Fault Ledger & L2 Drain Approval:** Inspect automated silicon/XID fault telemetry, approve controlled node drains (`forward clusters approve-drain`), and configure automated remediation policies (`forward clusters remediation-policy`).
+
+### Dedicated Cluster Kubernetes Audit Log Streaming
+
+Stream real-time `audit.k8s.io/v1` events from your dedicated control plane to customer-owned **GCS** (per-cluster GSA or customer Workload Identity Federation), **AWS S3**, or **HTTPS Webhook** sinks with optional automatic Console/CLI query indexing (`--query-ingest`, enabled by default):
+
+```bash
+# Inspect OIDC issuer/JWKS for WIF trust and enable CIS-safe audit streaming
+forward clusters audit-logs oidc-identity "$CLUSTER_ID"
+forward clusters audit-logs enable "$CLUSTER_ID" --profile cis_default --query-ingest
+forward clusters audit-logs status "$CLUSTER_ID"
+```
+
+See [Organization & Cluster Audit Logs](/guides/audit-logs) for sink creation, WIF setup, and event queries.
+
+<Note>
+Seven specialized Day-2 cluster routes (`lustre-resize`, `swap-generation`, `self-heal`, `s3-mounts create/verify`, and `private-links create/verify`) are currently TEST-gated and return HTTP `501` in production until live-provisioned for your cluster. See [`fwdi clusters`](/cli/clusters) for the complete command reference.
+</Note>
+
+## Related Reference
+
+- [`fwdi clusters`](/cli/clusters) · [`fwdi volumes`](/cli/volumes)
+- [On-Demand GPUs & Forward Elastic Yield](/guides/compute/on-demand-and-elastic-yield)
+- [Organization & Cluster Audit Logs](/guides/audit-logs)
+- [Kubernetes Operator](/guides/kubernetes-operator)

@@ -1,0 +1,92 @@
+---
+title: "Organization & Cluster Audit Logs"
+description: "Stream, query, and export redacted organization/serverless multi-tenant audit logs and Dedicated AI Cluster Kubernetes audit.k8s.io/v1 trails to GCS (GSA/WIF), AWS S3 (STS + ExternalId), or HTTPS webhooks."
+---
+
+Forward Intelligence provides tamper-evident audit trails at two complementary layers:
+
+1. **Organization & Serverless Audit Logs (`fwdi audit`):** Multi-tenant control-plane, authentication, inference, sandbox, training, batch, billing, and security events across your workspace (`https://bff.fwdi.ai`).
+2. **Dedicated Cluster Kubernetes Audit Logs (`fwdi clusters audit-logs`):** Real-time non-blocking sidecar streaming of `audit.k8s.io/v1` events from your Dedicated AI Cluster's isolated control plane.
+
+Both layers support customer-owned **Google Cloud Storage (GCS)** (per-org/cluster GSA or keyless Workload Identity Federation), **Amazon S3** (IAM Role STS + ExternalId), and **HTTPS Webhook** sinks, alongside interactive Console/CLI event queries and NDJSON/CSV exports.
+
+---
+
+## Organization & Serverless Audit Log Streaming
+
+Enable streaming across selected categories (`control_plane`, `auth`, `inference`, `sandbox`, `training`, `batch`, `billing`, `security`), configure destination sinks, verify IAM/network reachability, and query or export filtered events:
+
+```bash
+# Inspect current streaming status, writer GSA email, and AWS ExternalId
+fwdi audit status
+
+# Enable multi-tenant audit streaming for key categories
+fwdi audit enable \
+  --categories control_plane,auth,inference,sandbox,training,batch,billing,security \
+  --flush-interval-seconds 60 \
+  --retention-days 90
+
+# Create a GCS sink using customer Workload Identity Federation (or per_org_gsa)
+fwdi audit sinks create \
+  --name secops-gcs \
+  --type gcs \
+  --bucket my-company-audit-logs \
+  --prefix org-audit-logs \
+  --auth-mode customer_wif \
+  --wif-audience "//iam.googleapis.com/projects/123456/locations/global/workloadIdentityPools/fwdi/providers/org" \
+  --wif-service-account "audit-writer@my-company.iam.gserviceaccount.com"
+
+# Or create an AWS S3 sink using IAM Role STS + ExternalId (read ExternalId from `fwdi audit status`)
+fwdi audit sinks create \
+  --name secops-s3 \
+  --type s3 \
+  --bucket my-company-audit-logs \
+  --region us-east-1 \
+  --role-arn "arn:aws:iam::123456789012:role/ForwardAuditLogWriter"
+
+# Verify IAM permissions and flush pending events
+fwdi audit sinks verify "$SINK_ID"
+fwdi audit sinks flush
+```
+
+### Query & Export Filtered Organization Events
+
+```bash
+# Query recent authentication or security events interactively
+fwdi audit events --category auth --limit 50
+
+# Export filtered events to NDJSON or CSV
+fwdi audit events \
+  --category security \
+  --since 2026-12-01T00:00:00Z \
+  --export-format ndjson \
+  --out ./security-audit.ndjson
+
+# Full legacy organization audit export
+fwdi audit export --export-format jsonl --out ./org-audit.jsonl
+```
+
+---
+
+## Dedicated Cluster Kubernetes Audit Log Streaming
+
+For Dedicated AI Clusters, enable CIS-safe Kubernetes `audit.k8s.io/v1` log streaming with your choice of policy profile (`cis_default`, `metadata_all`, or `request_all`). By default, `--query-ingest` mirrors redacted Metadata-only events into the Console and CLI query index (pass `--no-query-ingest` if you want strictly push-only delivery to your own GCS/S3/Webhook sinks):
+
+```bash
+# Retrieve the cluster's OIDC issuer, public JWKS (/openid/v1/jwks), writer GSA, and WIF guide
+fwdi clusters audit-logs oidc-identity "$CLUSTER_ID"
+
+# Enable non-blocking sidecar streaming with CIS-safe defaults
+fwdi clusters audit-logs enable "$CLUSTER_ID" --profile cis_default --query-ingest
+
+# Inspect status, list sinks, and query recent Kubernetes audit events
+fwdi clusters audit-logs status "$CLUSTER_ID"
+fwdi clusters audit-logs sinks list "$CLUSTER_ID"
+fwdi clusters audit-logs events "$CLUSTER_ID" --limit 50
+```
+
+## Related Reference
+
+- [`fwdi audit`](/cli/audit) · [`fwdi clusters`](/cli/clusters)
+- [Authentication, Service Accounts & OIDC](/guides/authentication)
+- [Agent Governance & Security](/guides/agent-factory/governance)

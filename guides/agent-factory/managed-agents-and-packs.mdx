@@ -1,0 +1,75 @@
+---
+title: "Managed Agents, Templates & Vertical Packs"
+description: "Deploy from 76 signed enterprise and startup templates across 18 verticals, govern Shadow-to-HITL autonomy promotion, and choose between shared GKE gVisor and by-request Dedicated Agent Compute."
+---
+
+**Forward Managed Agents** provides a production catalog of HMAC-signed templates, domain tool packs, autonomy promotion controls, and isolated GKE gVisor execution pools.
+
+## 76-Template Enterprise & Startup Catalog
+
+Agent Factory ships **76 live signed templates** (`console.fwdi.ai/templates`) spanning **18 verticals** (Engineering, Legal, SecOps, FinOps, Finance & Back-Office, Healthcare, Banking & Insurance, Retail & Telco, Energy & Industrial, GTM/RevOps, Startup Ops, and People/Workplace).
+
+Every template declares:
+
+- **Certification Tier:** `community`, `forward_verified`, or `regulated_enterprise_certified`.
+- **Execution IR Kind:** `pure_agent`, `workflow`, or `hybrid`.
+- **Signed Rules of Engagement (RoE):** Required for sensitive operational packs (such as SecOps and FDE) to enforce explicit allowed domains, target repositories, protected tags, and instant kill-switch revocation.
+
+### Flagship Vertical Packs
+
+| Pack | Focus | Key Safeguards |
+| :--- | :--- | :--- |
+| **`pack:fde`** | Autonomous MCP Connector Factory (GLPI, ServiceNow, TOTVS Protheus OData), Digital RADAR Delivery Pod, Day-2 Drift Guardian | Read/draft default (`pr_and_staging`), Envoy L7 opaque secret injection, zero-egress `.sandbox.internal` twin contract tests |
+| **`pack:secops`** | SOC triage, OCSF 1.1.0 SIEM-Lite Lake, Purple-Team & Breach Bridge, MSSP partner fleet | Signed RoE + hard Kill-Switch latching back to `shadow_recommend_only`, IOC gates, analyst shadow feedback & SOC LoRA RL qualification |
+| **`pack:finops`** | AI token & GPU waste auditing, unit-economics margin analysis, realized savings ledger | Shadow-readiness gates, net-of-commitments ledger, provenance verification, human approval on remediation |
+| **`pack:backoffice`** | Back-Office Exception Desk, invoice/ERP/bank 3-way reconciliation, fiscal compliance | Bank-mismatch BEC alerts, prompt-injection screening, strict human disposition rail before external writes |
+
+## Shadow Mode to HITL-Gated Promotion
+
+Regulated templates do not jump straight to autonomous writes. Every installation progresses through server-verified gates:
+
+1. **Shadow Mode (`shadow_recommend_only`):** Agent runs alongside existing operations, generates recommendations and diffs, and records analyst feedback without mutating external systems.
+2. **Readiness Evaluation:** Server-verified shadow agreement rates, zero active kill-switch latches, and passing verifier gates unlock Day-0 promotion.
+3. **HITL-Gated Production (`hitl_gated`):** External mutations pause at `__interrupt__` checkpoints until an authorized human reviewer approves (with Dual Separation-of-Duties where configured).
+4. **Instant Kill-Switch:** Triggering the kill-switch immediately revokes autonomy back to `shadow_recommend_only` and fences any in-flight promotion requests.
+
+## Runtime Isolation & Capacity Tiers
+
+<Info>
+**Default GA Runtime:** Forward Managed Agents runs on **GKE gVisor + Envoy L7 (`ext_proc`)** isolation (`runtimeClassName: gvisor`, non-root UID `65532`, read-only rootfs, zero-egress default). Optional **NVIDIA OpenShell KVM** isolation is available strictly as a **qualified opt-in scoped in writing**, not as an unqualified GA default.
+</Info>
+
+| Plan | Purchase Mode | Tenancy & Isolation | Monthly Base & Included Usage |
+| :--- | :--- | :--- | :--- |
+| **Shared Builder** | Self-serve | Shared multi-tenant GKE gVisor warm pool | `$0/mo` base (`$15` included usage) |
+| **Shared Pro** | Self-serve | Shared multi-tenant GKE gVisor warm pool | `$150/mo` (`$150` included usage) |
+| **Dedicated Standard** | **By request** | Single-tenant GKE gVisor + Envoy L7 node pool (2+ dedicated nodes) | `$1,500/mo` min (`$300` included usage) |
+| **Dedicated Enterprise** | **By request** | Single-tenant GKE gVisor + Envoy L7 node pool (4+ dedicated nodes) + isolated vCluster Enterprise control plane | `$3,000/mo` min (`$600` included usage) |
+
+### Dedicated Agent Compute Node Options (By Request)
+
+Single-tenant **Dedicated Agent Compute** is scoped and provisioned by request. We confirm region, storage requirements, and final quote before setup:
+
+| Node Option | Architecture | vCPU / Memory | Reference Monthly Rate |
+| :--- | :--- | :--- | :--- |
+| `c4-standard-32` | `x86_64` | 32 vCPU / 128 GiB | `$750 / node / mo` |
+| `c4-highmem-48` | `x86_64` | 48 vCPU / 372 GiB | `$1,500 / node / mo` |
+| `c4a-standard-32` | `arm64` | 32 vCPU / 128 GiB | `$650 / node / mo` |
+| `n4a-standard-64` | `arm64` | 64 vCPU / 256 GiB | `$1,100 / node / mo` |
+
+## CLI Workflow
+
+```bash
+# List installed templates and run a hosted agent app
+fwdi templates list
+fwdi templates installations list
+fwdi apps list
+
+# Validate Rules of Engagement (RoE) locally before remote deployment
+fwdi local roe-check roe.json --target-host api.staging.example --target-cidr 198.51.100.0/26
+```
+
+## Related Reference
+
+- [`fwdi templates`](/cli/templates) · [`fwdi apps`](/cli/apps) · [`fwdi secops`](/cli/secops)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)

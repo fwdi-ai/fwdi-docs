@@ -1,6 +1,6 @@
 # Forward Intelligence Documentation (`fwdi-docs`)
 
-Public Mintlify documentation repository for **Forward Intelligence** (`https://docs.fwdi.ai`).
+Public Mintlify documentation repository for **Forward Intelligence** (`https://fwdi.ai/docs`, with `https://docs.fwdi.ai` permanently redirecting to `https://fwdi.ai/docs`).
 
 ## Architecture (4 Top-Level Tabs)
 

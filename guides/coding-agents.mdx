@@ -1,25 +1,25 @@
 ---
 title: "Connect Your Coding Agent"
-description: "Wire Cursor, Claude Code, Codex, and OpenCode to Forward Inference, skill.md, and our hosted Docs MCP server."
+description: "Wire Cursor, Claude Code, Codex, OpenCode, and Cline to Forward Inference (Connect), skill.md, and our hosted Docs MCP server."
 ---
 
 Forward documentation and inference APIs are built for coding agents out of the box.
 
 ## 1. Connect the Hosted Docs MCP Server
 
-Point your coding agent to the Forward Docs MCP server so it always searches current CLI flags, SDK methods, and OpenAPI schemas instead of guessing from training data:
+Point your coding agent to the Forward Docs MCP server so it searches current CLI flags, SDK methods, and OpenAPI schemas instead of guessing from training data:
 
-- **MCP Endpoint:** `https://docs.fwdi.ai/mcp`
+- **Hosted Docs MCP Endpoint:** `https://fwdi.ai/docs/mcp`
 - **Operational Skill File:** `https://fwdi.ai/skill.md`
-- **Full Documentation Index:** `https://docs.fwdi.ai/llms.txt` (`https://docs.fwdi.ai/llms-full.txt`)
-- **Raw Markdown Pages:** append `.md` to any page URL (for example, `https://docs.fwdi.ai/cli/clusters.md`)
+- **Full Documentation Index:** `https://fwdi.ai/docs/llms.txt` (`https://fwdi.ai/docs/llms-full.txt`)
+- **Raw Markdown Pages:** append `.md` to any documentation URL (for example, `https://fwdi.ai/docs/cli/clusters.md`)
 
 <CodeGroup>
 ```json Cursor / Windsurf (.cursor/mcp.json)
 {
   "mcpServers": {
     "forward-docs": {
-      "url": "https://docs.fwdi.ai/mcp"
+      "url": "https://fwdi.ai/docs/mcp"
     }
   }
 }
@@ -30,24 +30,36 @@ Point your coding agent to the Forward Docs MCP server so it always searches cur
   "mcp": {
     "forward-docs": {
       "type": "remote",
-      "url": "https://docs.fwdi.ai/mcp"
+      "url": "https://fwdi.ai/docs/mcp"
     }
   }
 }
 ```
 
 ```bash Claude Code CLI
-claude mcp add --transport http forward-docs https://docs.fwdi.ai/mcp
+claude mcp add --transport http forward-docs https://fwdi.ai/docs/mcp
 ```
 </CodeGroup>
 
-## 2. Connect Forward Inference (Connect)
+## 2. Connect Coding Tools to Forward Inference (Connect)
 
-Configure any OpenAI-compatible coding harness (Cursor, Claude Code, Codex, OpenCode, Cline) with Forward Connect:
+Configure any OpenAI-compatible coding harness (Cursor, Claude Code, Codex, OpenCode, or Cline) with Forward Connect:
 
-- **Base URL:** `https://api.fwdi.ai/v1`
-- **API Key:** `$FWDI_API_KEY` (or `$FORLEX_API_KEY`)
-- **Model ID:** Discover enabled models with `fwdi models list`. Pin a concrete enabled model ID for reproducible engineering benchmarks, or opt into Smart Router by setting `model` to `grid-auto`.
+| Setting | Value |
+| :--- | :--- |
+| **API Format** | OpenAI-compatible Chat Completions (`POST /v1/chat/completions`) and Responses API |
+| **Base URL** | `https://api.fwdi.ai/v1` |
+| **API Key** | `$FWDI_API_KEY` (stored in your tool's credential store or local environment; `$FORWARD_API_KEY` and legacy `$FORLEX_API_KEY` also work) |
+| **Model ID** | Exact enabled model ID from `fwdi models list` (or opt into Smart Router with `grid-auto`) |
+
+### Cline & OpenCode Recipes
+
+- **Cline:** Select **OpenAI Compatible**, set Base URL to `https://api.fwdi.ai/v1`, supply your API key, and enter an exact enabled model ID from `fwdi models list`.
+- **OpenCode:** Configure a custom OpenAI-compatible provider pointing to `https://api.fwdi.ai/v1` reading `{env:FWDI_API_KEY}` and declare your enabled models and confirmed context limits.
+
+### Pinning vs. Smart Router (`grid-auto`)
+
+Start pinned to a concrete enabled model ID when benchmarking a coding workflow so baseline and candidate comparisons stay deterministic. Opt into [Smart Router](/guides/inference/run-modes-and-routing) per request with `model: "grid-auto"` and log the `x-grid-routed-model` response header alongside your request ID:
 
 ```python
 import os
@@ -65,8 +77,8 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 ```
 
-## 3. Agent Safety Guidance
+## 3. Coding Agent Safety Checklist
 
 - Run `fwdi local` validators before launching remote training jobs, clusters, or sandboxes.
 - Never hardcode API keys, service account secrets, or unverified model IDs in generated scripts.
-- Verify any generated CLI documentation or recipes locally with `fwdi qualify docs-parity`.
+- Verify any generated CLI commands or docs recipes against the live parser with `fwdi qualify docs-parity`.

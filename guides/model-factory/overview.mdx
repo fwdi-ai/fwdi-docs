@@ -1,0 +1,66 @@
+---
+title: "Model Factory & Hosted Training"
+description: "Adapt domain-specialized models with Managed SFT/DPO/ORPO jobs, 6-stage Auto-Training, the Training API, and quoted Custom Training engagements."
+---
+
+**Model Factory** turns authorized task outcomes, verifier environments, and calibrated feedback into domain-specialized models that deploy directly onto Forward Inference (`Dedicated` endpoints or `<50ms` Serverless Multi-LoRA).
+
+<Info>
+Hosted fine-tuning and Model Factory training paths operate **by invitation** and receive a separate commercial scope from inference token rates. Request access at [fwdi.ai/training](https://fwdi.ai/training).
+</Info>
+
+## Three Training Paths
+
+| Path | Who It Is For | How It Works |
+| :--- | :--- | :--- |
+| **Managed Training Jobs** | ML engineers running standard adaptation | Built-in SFT, DPO, or ORPO jobs on your OpenAI-compatible chat/preference JSONL datasets (LoRA adapters; invitation) |
+| **Training API** | Teams writing custom training loops | Connect your training loop to shared Serverless LoRA trainers or Dedicated full-parameter trainers, paired with [RL Rollouts](/guides/model-factory/rl-and-rollouts) (invitation) |
+| **Custom Training** | Organizations needing co-designed ML adaptation | Forward ML engineers co-design, qualify, and operate custom distillation, multimodal, or distributed post-training jobs (quoted) |
+
+For multi-step agent trajectories trained against deterministic verifiers, see [Agent Learning (RL) & RL Rollouts](/guides/model-factory/rl-and-rollouts).
+
+## Supported Adaptation Methods
+
+- **SFT (Supervised Fine-Tuning):** Text and vision labeled chat JSONL (`messages` with `role` and `content`). The standard starting point.
+- **DPO / ORPO (Preference Optimization):** One-turn preference pairs (`preferred_output` and `non_preferred_output`). ORPO adds a supervised term without holding a separate reference model.
+- **Agent RL / RFT:** Trajectory optimization against deterministic verifiers and calibrated rubrics (scoped pilot).
+- **Distillation & Full-Parameter Updates:** Custom dedicated loops (not managed presets).
+
+## Candidate Model Families for Scoping
+
+Published open checkpoints establish scoping candidates; actual trainer compatibility, sequence length, license, and serving format are confirmed per engagement:
+
+| Family | Candidate Checkpoints | Notes |
+| :--- | :--- | :--- |
+| **Qwen** | Qwen 3.8 27B (BF16 LoRA & Unsloth 4-bit QLoRA) | Native vision-language Apache-2.0 dense model; recommended starting point for bounded SFT/LoRA pilots before scaling |
+| **NVIDIA Nemotron** | Nano 4B, Nano 30B A3B, 3.5 Lightning, Super 120B A12B, Ultra 550B A55B, Nano Omni | Scope architecture, license, method, and modalities per checkpoint |
+| **GLM** | GLM 5.3 BF16, GLM 5.3 Flash BF16 | Distributed post-training by custom scope; Flash uses a separate architecture requiring independent review |
+| **Inkling** | Inkling, Inkling Small (BF16) | Custom multimodal training quoted after compatibility review |
+| **Kimi** | Kimi K3 (MXFP4) | Confirm viable training checkpoint, quantization support, and license during scoping |
+
+## Submit a Supervised Job & 6-Stage Auto-Training
+
+Prepare a TOML job config (`configs/sft.toml`) specifying `kind = "sft"`, your approved `baseModel`, `datasetUri`, a writable `outputUri` in the agreed region, `gpuType`, `gpuCount`, and `maxRuntimeSeconds`. Hosted jobs write directly to object storage (do not attach persistent volumes to hosted SFT jobs).
+
+```bash
+# Validate dataset locally at $0 cloud burn before uploading
+fwdi local dataset validate train.jsonl --task sft
+
+# Submit and monitor an invited hosted training job
+fwdi train submit configs/sft.toml
+fwdi train status "$RUN_ID"
+
+# Inspect Auto-Training dataset imports, policy previews, and promoted artifacts
+fwdi train dataset-imports preview --spec-file import_spec.json
+fwdi train auto preview --spec-file auto_spec.json
+fwdi train artifacts list
+```
+
+Once a checkpoint passes your held-out [Hosted Evaluation](/guides/model-factory/verifiers-and-evals), promote it to your account catalog as a private Dedicated endpoint or `<50ms` Serverless Multi-LoRA adapter.
+
+## Related Reference
+
+- [`fwdi train`](/cli/train) · [`fwdi volumes`](/cli/volumes) · [Python Training & Sampling Clients](/sdk/python/training)
+- [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)
+- [Agent Learning (RL) & RL Rollouts](/guides/model-factory/rl-and-rollouts)
+- [Forward Sandboxes & Forward Traces](/guides/model-factory/sandboxes-and-traces)
