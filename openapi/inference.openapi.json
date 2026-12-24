@@ -868,6 +868,7 @@
             "type": "boolean"
           },
           "incident_id": {
+            "description": "Incident, run or recommendation ID recorded by the agent, or a containment approval ID.",
             "maxLength": 160,
             "minLength": 1,
             "title": "Incident Id",

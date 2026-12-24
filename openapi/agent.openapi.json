@@ -796,6 +796,7 @@
             "type": "boolean"
           },
           "incident_id": {
+            "description": "Incident, run or recommendation ID recorded by the agent, or a containment approval ID.",
             "maxLength": 160,
             "minLength": 1,
             "title": "Incident Id",
@@ -16301,7 +16302,7 @@
     },
     "/v1/agent/templates/{template_id}:secops-shadow-feedback": {
       "post": {
-        "description": "Record server-timestamped analyst shadow feedback scoped strictly to `(principal.tenant_id, template_id)`.\n\nAlso serves the CX, ITSM/SRE, FinServ, and Healthcare templates, whose shadow ramps read the same history.",
+        "description": "Record server-timestamped analyst shadow feedback scoped strictly to `(principal.tenant_id, template_id)`.\n\nSecOps feedback must refer to an incident the template's agent recorded for this tenant. Also serves the\nCX, ITSM/SRE, FinServ, and Healthcare templates, whose shadow ramps read the same history.",
         "operationId": "recordAgentTemplateSecopsShadowFeedback2",
         "parameters": [
           {
