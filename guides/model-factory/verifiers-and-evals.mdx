@@ -1,25 +1,25 @@
 ---
 title: "Environments, Verifiers & Hosted Evaluations"
-description: "Author composable evaluation environments with the open-source fwdi-verifiers SDK, block reward hacking with the Interception Proxy, run Hosted Evaluations at $0 sandbox cost on Forward Inference, and score rubrics via POST /v1/evaluations."
+description: "Author composable evaluation environments with the open-source fwdi-verifiers SDK, run deterministic verifier packs and single-turn Hosted Evaluations, and score rubrics via POST /v1/evaluations."
 ---
 
-Reliable post-training and production agent releases require reproducible environments and tamper-resistant grading. Model Factory unifies environment authoring, Public and Private Hubs, Hosted Evaluations, and non-generative rubric scoring around the open-source **`fwdi-verifiers`** SDK (Apache-2.0).
+Reliable post-training and production agent releases require reproducible environments and deterministic grading. Model Factory unifies environment authoring, Public and Private Hubs, Hosted Evaluations, and non-generative rubric scoring around the open-source **`fwdi-verifiers`** SDK (Apache-2.0).
 
 ## Composable Architecture (`fwdi-verifiers`)
 
-Every environment has four composable parts used identically for local debugging and remote `forward eval run --hosted`:
+In the SDK, every environment has four composable parts used for local authoring and remote `fwdi eval run --hosted`:
 
 1. **`Taskset`:** Immutable versioned tasks carrying `task_id`, `family_id` (for family-level train/dev/test isolation), prompt payload, fixtures, slice metadata, and optional `dataset_policy_hash`.
-2. **`Harness`:** Interaction loop managing turns and tool calls (`SingleTurnHarness`, `ToolCallHarness`, or `HarborHarness`).
-3. **`Runtime`:** Pluggable execution substrate (`ForwardSandboxRuntime`, `LocalDockerRuntime`, `MockToolRuntime`, or `NoOpRuntime`).
-4. **`Rubric`:** Weighted composition of deterministic Python checks, API or database state-diff assertions, fast `POST /v1/evaluations` scorers, and calibrated LLM judges returning scalar reward `r in [0.0, 1.0]` plus diagnostic sub-scores.
+2. **`Harness`:** Interaction loop abstraction in the SDK (`Harness`). Today, Hosted Evaluations execute single-turn chat completion calls from the API process; multi-turn sandboxed Hosted Evaluation workers are planned.
+3. **`Runtime`:** Execution configuration (`RuntimeConfig`) declaring the target image name and resource constraints.
+4. **`Rubric`:** Deterministic Python checks, structured state comparisons, and calibrated judge verifiers returning scalar reward `r in [0.0, 1.0]` plus diagnostic sub-scores.
 
 ### Open-Source Compatibility (`verifiers v1` & Harbor)
 
 Adopt existing open-source RL and agent benchmarks without rewriting them:
 
-- **`fwdi_verifiers.compat.verifiers_v1`:** Adapts installed upstream `verifiers >= 1.0` environments directly into a native `Taskset × Harness × Runtime × Rubric` bundle.
-- **`fwdi_verifiers.compat.harbor`:** Parses Harbor `tasks.json`, `Dockerfile`, and `tests/` bundles, running containers inside [Forward Sandboxes](/guides/model-factory/sandboxes-and-traces) while keeping `tests/` strictly on the isolated scoring plane.
+- **`fwdi_verifiers.compat.verifiers_v1`:** Adapts installed upstream `verifiers >= 1.0` environments directly into a native `Taskset x Harness x RuntimeConfig x Rubric` bundle.
+- **`fwdi_verifiers.compat.harbor`:** Parses Harbor `tasks.json`, `Dockerfile`, and workspace files while stripping `tests/` and withheld grading paths from local mount dicts via `AntiRewardHackingProxy.sanitize_sandbox_mounts`.
 
 ```python
 from fwdi_verifiers.compat.verifiers_v1 import adapt_verifiers_environment
@@ -27,36 +27,42 @@ from fwdi_verifiers.compat.verifiers_v1 import adapt_verifiers_environment
 env = adapt_verifiers_environment("org/upstream-coding-env")
 ```
 
-## Anti-Reward-Hacking Interception Proxy
+## Execution Model & Planned Isolation
 
-Forward enforces two mandatory isolation boundaries on every Hosted Evaluation and RL rollout:
+<Note>
+**Today:** Hosted Evaluations run **single-turn chat completion calls** directly from the API process rather than inside per-task rollout sandboxes (only FDE connector contract checks execute inside a Kubernetes sandbox). If a worker restarts or its lease expires before completion, the run is marked `failed` and must be resubmitted; interrupted runs do not resume automatically.
+</Note>
 
-1. **Isolated Scoring Plane:** Test scripts, gold answers, rubric weights, and verifier secrets are never mounted inside the rollout sandbox. After the episode finishes, the trusted scorer inspects a read-only snapshot or captured API state diffs.
-2. **Ephemeral LLM Interception Proxy:** Every model call inside a sandbox routes through a per-rollout proxy (`http://proxy.sandbox.internal:4000/v1`) that injects credentials outside guest memory, captures exact token IDs and logprobs for off-policy RL importance sampling, and enforces max-turn, max-token, and wall-clock caps fail-closed.
+- **Available today in the `fwdi-verifiers` SDK:** `AntiRewardHackingProxy` provides local mount-path filtering (`sanitize_sandbox_mounts`), command and path pattern checks (`assert_command_safe`, `assert_path_safe`), and in-memory turn logging (`record_gateway_turn`).
+- **Planned for Hosted Evaluations:** Durable sandboxed Hosted Evaluation workers with an isolated scoring plane, container-registry image mirroring, and a per-rollout network interception proxy are planned and not yet enabled in production.
 
 ## Four Enterprise Verifier Packs
 
 Install optional regulated-sector packs via `pip install "fwdi-verifiers[enterprise]"`:
 
-| Verifier Pack | Module | What It Verifies |
+| Verifier Pack | Module | What It Verifies Today |
 | :--- | :--- | :--- |
-| **Legal & Citation Pack** | `fwdi_verifiers.packs.legal_citation` | Verifies statutory articles and precedent references against authoritative tool outputs, flags fabricated dockets or repealed provisions, and separates non-blocking audit warnings from hard invalidations |
-| **Enterprise ERP & Policy Pack** | `fwdi_verifiers.packs.enterprise_erp` | Verifies post-episode database and ERP API state diffs (ledger balance invariants, idempotency keys, RBAC boundaries) with policy violation penalties |
-| **Document Extraction Pack** | `fwdi_verifiers.packs.document_extraction` | Scores PDF, DOCX, and scanned document pipelines on exact cell spans, table geometry, and key-value F1 |
-| **Calibrated Judge Pack** | `fwdi_verifiers.packs.calibrated_judge` | Wraps LLM judges with human-gold calibration samples; computes inter-rater agreement (Cohen's or Krippendorff's `kappa`) and halts runs if agreement falls below threshold (default `0.70`) |
+| **Legal & Citation Pack** | `fwdi_verifiers.packs.legal_citation` | Deterministically matches required and forbidden citation text with boundary-safe normalization. The SDK accepts an optional `citation_auditor` callback; default Hosted Evaluations do not connect an external authoritative legal corpus checker yet (planned). |
+| **Enterprise ERP & Policy Pack** | `fwdi_verifiers.packs.enterprise_erp` | Compares JSON or `key=value` state parsed from model output against `expected_state`, paired with built-in regex PII and prompt-injection checks. Optional OpenDetector scanner integration in default Hosted Evaluations is planned. |
+| **Document Extraction Pack** | `fwdi_verifiers.packs.document_extraction` | Parses strict JSON from candidate output and grades `expected_fields` and `expected_tables` exact numeric spans and token overlap. Live Docling and Nemotron Parse pipeline integration in Hosted Evaluations is planned. |
+| **Calibrated Judge Pack** | `fwdi_verifiers.packs.calibrated_judge` | Requires paired boolean `human_labels` and `judge_labels` and halts fail-closed if Cohen's `kappa` falls below `min_kappa` (default `0.70`). Without a configured `judge_fn` callback, scoring falls back to deterministic `rubric_keywords` coverage (`>= 0.75`). |
 
 ## Public & Private Environments Hub
 
-Publish versioned environment bundles (`org/env-name@v1.2.0`) storing a signed Python wheel (`sha256`), pinned OCI container digest, `dataset_policy_hash`, and automated **13-gram decontamination + `family_id` collision gates** so held-out evaluation tasks cannot leak into training splits:
+Publish versioned environment bundles (`org/env-name@v1.2.0`) storing an optional `wheelSha256`, a `sha256:...` content digest, `dataset_policy_hash`, and automated **13-gram decontamination + `family_id` collision checks** so held-out evaluation tasks do not overlap with training splits:
 
 ```bash
 fwdi env push ./contract-citation-verifier --visibility private
 fwdi env install org/contract-citation-verifier@v1.2.0
 ```
 
+<Note>
+Today, built-in environments compute `ociImageDigest` as a deterministic `sha256` hash of the environment manifest text, and `fwdi env push` hashes the local bundle directory when `ociImageDigest` is not set in `forward-env.json`. Mirroring and pinning container images in Forward's container registry is planned.
+</Note>
+
 ## Hosted Evaluations (`$0` Sandbox Compute on Forward Inference)
 
-Run multi-seed evaluations across parallel sandboxes from the CLI or Console:
+Run multi-seed, single-turn hosted evaluations with bounded concurrency from the CLI or Console:
 
 ```bash
 fwdi eval run org/contract-citation-verifier@v1.2.0 \
@@ -67,10 +73,10 @@ fwdi eval run org/contract-citation-verifier@v1.2.0 \
   --hosted --follow
 ```
 
-Every Hosted Evaluation records mean reward with a **3-seed 95% confidence interval**, per-slice regression diff against `--baseline`, `p50`/`p95` TTFT and episode duration, and **Cost per Accepted Outcome** (`total_inference_usd / accepted_outcomes`, explicitly reported as `N/A` when `accepted_outcomes == 0`).
+Every Hosted Evaluation records mean reward with a **3-seed 95% confidence interval**, per-slice regression diff against `--baseline`, `p50`/`p95` response latency, and **Cost per Accepted Outcome** (`total_cost_usd / accepted_outcomes`, explicitly reported as `N/A` when `accepted_outcomes == 0`). Tasks are single-turn, and a run interrupted by a worker restart fails and must be resubmitted.
 
 <Tip>
-When a Hosted Evaluation targets a model served through Forward Inference (Forward Hosted, Forward Gateway, Dedicated Endpoints, or Model Factory Checkpoints), **sandbox compute bills at `$0.00`** (inference usage bills normally). External `--api-base-url` targets bill standard [Forward Sandboxes](/guides/model-factory/sandboxes-and-traces) PAYG rates.
+When a Hosted Evaluation targets a model served through Forward Inference (Forward Hosted, Forward Gateway, Dedicated Endpoints, or Model Factory Checkpoints), **sandbox compute bills at `$0.00`** (inference usage bills normally). External `--api-base-url` targets show an estimated latency-based `sandboxCostUsd` in the run record today and are not yet billed through [Forward Sandboxes](/guides/model-factory/sandboxes-and-traces) PAYG metering (measured sandbox billing is planned).
 </Tip>
 
 ## Non-Generative Scoring API (`POST /v1/evaluations`)
@@ -101,7 +107,7 @@ curl https://bff.fwdi.ai/v1/evaluations \
 ```
 </CodeGroup>
 
-Supported `outputKind` values are `boolean`, `choice`, and `score` (`0..1`), across `scorerMode` values `rubric`, `opendetector_ai_text`, and `opendetector_injection`.
+Supported `outputKind` values are `boolean`, `choice`, and `score` (`0..1`), across `scorerMode` values `rubric`, `opendetector_ai_text`, and `opendetector_injection`. Default `rubric` mode currently uses deterministic heuristic scoring until the hosted decision-model scorer is rolled out.
 
 ## Enterprise Workflow Evaluation Checklist
 

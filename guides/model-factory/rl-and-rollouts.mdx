@@ -31,7 +31,7 @@ Before allocating GPU capacity, align on five explicit contracts:
 2. **Held-Out Baseline:** Keep evaluation tasks strictly outside training and reward engineering; record quality, policy violations, tool failure rate, latency, and full cost per accepted task (including training amortization, verifiers, and rollouts).
 3. **Rollout Environment:** Define sandbox runtime, tool permissions, sequence length, and max episode duration.
 4. **Tamper-Resistant Reward:** Test verifiers against reward shortcuts, no-op states, and adversarial failure cases. Calibrate LLM judges against human labels (`kappa >= 0.70`); self-scores never replace independent evidence.
-5. **On-Policy Episode Contract & Stop Conditions:** For on-policy RL, capture exact action tokens, masks, logprobs (via the Interception Proxy), tool observations, and terminal status rather than reconstructed narrative logs. Define compute budget caps and promotion/rollback ownership upfront.
+5. **On-Policy Episode Contract & Stop Conditions:** For on-policy RL, capture exact action tokens, masks, logprobs (planned rollout proxy capture), tool observations, and terminal status rather than reconstructed narrative logs. Define compute budget caps and promotion/rollback ownership upfront.
 
 ## Governance Invariant
 

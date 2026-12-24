@@ -15,7 +15,7 @@ Hosted Evaluations & Non-Generative Scorer
 | :--- | :--- | :--- |
 | `fwdi eval list` | `Python` `Rust` | List hosted evaluation runs |
 | `fwdi eval leaderboard` | `Python` `Rust` | Show Forward-EnterpriseBench leaderboard |
-| `fwdi eval run` | `Python` `Rust` | Run a hosted evaluation ($0 sandbox on Forward Inference) |
+| `fwdi eval run` | `Python` `Rust` | Run a single-turn hosted evaluation (resubmit if interrupted; $0 sandbox fee on Forward Inference) |
 | `fwdi eval score` | `Python` `Rust` | Call non-generative POST /v1/evaluations |
 
 ## Commands
@@ -48,7 +48,7 @@ fwdi eval leaderboard [-h] [--env ENV]
 
 **Runtime:** `Python` `Rust`
 
-Run a hosted evaluation ($0 sandbox on Forward Inference)
+Run a single-turn hosted evaluation (resubmit if interrupted; $0 sandbox fee on Forward Inference)
 
 ```text
 fwdi eval run [-h] [--env ENV_OPT] --model MODEL [--seeds SEEDS] [--max-tasks MAX_TASKS] [--concurrency CONCURRENCY] [--baseline BASELINE] [--hosted] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--min-score MIN_SCORE] [--provider {forward_hosted,external}] [--external-api-base-url EXTERNAL_API_BASE_URL] [env_pos]
@@ -69,7 +69,7 @@ fwdi eval run [-h] [--env ENV_OPT] --model MODEL [--seeds SEEDS] [--max-tasks MA
 | `--timeout` | No | `600.0` | - |
 | `--min-score` | No | - | Optional CI release gate threshold; fail closed if final score &lt; min-score |
 | `--provider` | No | `forward_hosted` | Choices: `forward_hosted`, `external`. |
-| `--external-api-base-url, --api-base-url` | No | - | OpenAI-compatible base URL required when --provider=external |
+| `--external-api-base-url, --api-base-url` | No | - | OpenAI-compatible HTTPS base URL when --provider=external (shows latency estimate; not billed as Sandbox PAYG) |
 
 ### `fwdi eval score`
 
