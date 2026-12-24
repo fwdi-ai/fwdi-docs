@@ -1,0 +1,221 @@
+---
+title: "Clusters, Helm, SecOps & Workspace"
+description: "Day-2 cluster helpers, Helm preflight, SecOpsClient, and docs-parity (fwdi v0.9.0)."
+---
+
+Auto-generated from `fwdi.cluster_ops`, `fwdi.helm_preflight`, `fwdi.workspace_ops`, `fwdi.secops`, `fwdi.docs_parity`, and `fwdi.qualification` (`v0.9.0`).
+
+## `SecOpsClient`
+
+Synchronous Forward SecOps (`pack:secops`) control-plane & SIEM-Lite client.
+
+### `SecOpsClient.__init__`
+
+```python
+def __init__(self, grid_client: 'httpx.Client') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `SecOpsClient.crypto_shred_tenant`
+
+```python
+def crypto_shred_tenant(self, *, confirm_organization_id: 'str', reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.export_lake`
+
+```python
+def export_lake(self, *, export_format: 'str' = 'jsonl', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.ingest_ai_fleet`
+
+```python
+def ingest_ai_fleet(self, events: 'Sequence[Mapping[str, Any]]', *, idempotency_key: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.ingest_ocsf`
+
+```python
+def ingest_ocsf(self, events: 'Sequence[Mapping[str, Any]]', *, pipeline_mode: 'str' = 'lake_ingest', source_tier: 'str' = 'cloud_audit', idempotency_key: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_cogs_csv`
+
+```python
+def mssp_cogs_csv(self, partner_org_id: 'str', *, pack_grant_envelope: 'str | None' = None) -> 'str'
+```
+
+### `SecOpsClient.mssp_overview`
+
+```python
+def mssp_overview(self, partner_org_id: 'str', *, target_version: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_publish_private_template`
+
+```python
+def mssp_publish_private_template(self, partner_org_id: 'str', *, base_template_id: 'str', partner_template_slug: 'str', version: 'str', display_name: 'str', summary: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_register_client`
+
+```python
+def mssp_register_client(self, partner_org_id: 'str', payload: 'Mapping[str, Any]', *, pack_grant_envelope: 'str | None' = None, child_delegation_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_rollback`
+
+```python
+def mssp_rollback(self, partner_org_id: 'str', *, reason: 'str', child_org_ids: 'Sequence[str] | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_upgrade`
+
+```python
+def mssp_upgrade(self, partner_org_id: 'str', *, target_version: 'str', stage: 'str' = 'fleet_batch', child_org_ids: 'Sequence[str] | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.mssp_white_label_dossier`
+
+```python
+def mssp_white_label_dossier(self, partner_org_id: 'str', client_org_id: 'str', *, brand_name: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.qualify_soc_rl`
+
+```python
+def qualify_soc_rl(self, payload: 'Mapping[str, Any]', *, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.quarantine_agent`
+
+```python
+def quarantine_agent(self, deployment_id: 'str', *, reason: 'str', roe_attestation_id: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.query_lake`
+
+```python
+def query_lake(self, sql: 'str', *, limit: 'int' = 100, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.unquarantine_agent`
+
+```python
+def unquarantine_agent(self, deployment_id: 'str', *, reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `SecOpsClient.validate_purple_team`
+
+```python
+def validate_purple_team(self, *, protected_asset_tags: 'Sequence[str] | None' = None, secops_template_id: 'str | None' = None, purple_pod_template_id: 'str | None' = None, probes: 'Sequence[Mapping[str, Any]] | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+## `AsyncSecOpsClient`
+
+Asynchronous Forward SecOps (`pack:secops`) control-plane & SIEM-Lite client.
+
+### `AsyncSecOpsClient.__init__`
+
+```python
+def __init__(self, grid_client: 'httpx.AsyncClient') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncSecOpsClient.ingest_ai_fleet`
+
+```python
+async def ingest_ai_fleet(self, events: 'Sequence[Mapping[str, Any]]', *, idempotency_key: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.ingest_ocsf`
+
+```python
+async def ingest_ocsf(self, events: 'Sequence[Mapping[str, Any]]', *, pipeline_mode: 'str' = 'lake_ingest', source_tier: 'str' = 'cloud_audit', idempotency_key: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.mssp_cogs_csv`
+
+```python
+async def mssp_cogs_csv(self, partner_org_id: 'str', *, pack_grant_envelope: 'str | None' = None) -> 'str'
+```
+
+### `AsyncSecOpsClient.mssp_overview`
+
+```python
+async def mssp_overview(self, partner_org_id: 'str', *, target_version: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.mssp_publish_private_template`
+
+```python
+async def mssp_publish_private_template(self, partner_org_id: 'str', *, base_template_id: 'str', partner_template_slug: 'str', version: 'str', display_name: 'str', summary: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.mssp_white_label_dossier`
+
+```python
+async def mssp_white_label_dossier(self, partner_org_id: 'str', client_org_id: 'str', *, brand_name: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.qualify_soc_rl`
+
+```python
+async def qualify_soc_rl(self, payload: 'Mapping[str, Any]', *, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.quarantine_agent`
+
+```python
+async def quarantine_agent(self, deployment_id: 'str', *, reason: 'str', roe_attestation_id: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.query_lake`
+
+```python
+async def query_lake(self, sql: 'str', *, limit: 'int' = 100, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.unquarantine_agent`
+
+```python
+async def unquarantine_agent(self, deployment_id: 'str', *, reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncSecOpsClient.validate_purple_team`
+
+```python
+async def validate_purple_team(self, *, protected_asset_tags: 'Sequence[str] | None' = None, secops_template_id: 'str | None' = None, purple_pod_template_id: 'str | None' = None, probes: 'Sequence[Mapping[str, Any]] | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+## Cluster, Helm, Workspace & Qualification Helpers
+
+| Symbol | Signature | Summary |
+| :--- | :--- | :--- |
+| `build_exec_kubeconfig` | `def build_exec_kubeconfig(*, cluster_id: 'str', api_server: 'str', ca_data: 'str \| None' = None, ca_file: 'str \| None' = None, tls_server_name: 'str \| None' = None, impersonate_user: 'str \| None' = None, impersonate_groups: 'Sequence[str]' = (), namespace: 'str \| None' = None, exec_command: 'str \| None' = None, exec_args: 'Sequence[str] \| None' = None, base_dir: 'Path \| None' = None) -> 'dict[str, Any]'` | Build a secret-free Kubernetes kubeconfig using `fwdi clusters exec-credential`. |
+| `resolve_exec_credential` | `def resolve_exec_credential(cluster_id: 'str', *, base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf1fca7a41a80>, http_client: 'httpx.Client \| None' = None, warn_stream: 'Any' = None) -> 'dict[str, Any]'` | Produce a Kubernetes `client.authentication.k8s.io/v1` `ExecCredential` payload. |
+| `run_live_cluster_doctor_checks` | `def run_live_cluster_doctor_checks(cluster_id: 'str', *, kubeconfig_path: 'Path', base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf1fca7a42ca0>, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf1fca828ccc0>, dns_resolver: 'Callable[[str], str]' = <built-in function gethostbyname>, tcp_probe_fn: 'Callable[[str, int], tuple[bool, str]] \| None' = None, tls_probe_fn: 'Callable[[str, int, str \| None, str \| None], tuple[bool, str]] \| None' = None) -> 'list[dict[str, Any]]'` | Run client-side live diagnostics (tooling, DNS, TCP, TLS, token expiry, API discovery, RBAC, identity). |
+| `run_managed_helm_install` | `def run_managed_helm_install(*, release: 'str', chart: 'str', namespace: 'str \| None' = None, create_namespace: 'bool' = False, version: 'str \| None' = None, values_files: 'Sequence[str]' = (), set_values: 'Sequence[str]' = (), kubeconfig: 'str \| None' = None, kube_context: 'str \| None' = None, kube_as_user: 'str \| None' = None, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', adapt: 'str \| None' = None, dry_run: 'bool' = False, skip_server_dry_run: 'bool' = False, wait: 'bool' = False, timeout: 'str \| None' = None, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf1fca828ccc0>) -> 'dict[str, Any]'` | Preflight, optionally adapt with explicit consent, server-dry-run, and install a Helm chart cleanly. |
+| `adapt_rendered_helm_manifests` | `def adapt_rendered_helm_manifests(raw_text: 'str', *, profile: 'AdaptationProfile') -> 'HelmAdaptationResult'` | Apply a deterministic, audited Plane 2B post-renderer profile to rendered Helm YAML. |
+| `analyze_rendered_helm_manifests` | `def analyze_rendered_helm_manifests(manifests: 'Sequence[Mapping[str, Any]]', *, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', protected_namespaces: 'Sequence[str]' = ('ceph-csi-cephfs', 'external-secrets', 'forward-addon-eso', 'forward-addon-jobset', 'forward-addon-kueue', 'forward-system', 'gpu-operator', 'kube-flannel', 'kube-node-lease', 'kube-public', 'kube-system', 'network-operator', 'vcluster-platform'), require_explicit_approved_shape_selector: 'bool' = False) -> 'HelmPreflightReport'` | Analyze parsed Kubernetes manifests against Plane 2B tenant boundaries (`DAC-15` / `FCLI-13`). |
+| `analyze_rendered_helm_text` | `def analyze_rendered_helm_text(rendered_text: 'str', *, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', require_explicit_approved_shape_selector: 'bool' = False) -> 'HelmPreflightReport'` | Parse rendered JSON or multi-document YAML text and run offline Plane 2B preflight analysis. |
+| `explain_policy_error` | `def explain_policy_error(error_text: 'str') -> 'dict[str, Any]'` | Translate raw Kubernetes / Helm admission or RBAC errors into actionable plain-English guidance. |
+| `suggest_helm_values_diff` | `def suggest_helm_values_diff(manifest_text: 'str', *, cluster_id: 'str \| None' = None, installed_crds: 'Sequence[str] \| None' = None, node_access_level: 'str' = 'managed_no_ssh', target_namespace: 'str' = 'workloads') -> 'dict[str, Any]'` | Run Plane 2B Helm compatibility check and synthesize a safe suggested `values` YAML diff (`FCLI-15`). |
+| `build_addon_lifecycle_plan` | `def build_addon_lifecycle_plan(*, action: 'str', addon_name: 'str', cluster_id: 'str \| None' = None, target_version: 'str \| None' = None, values: 'Mapping[str, Any] \| None' = None, installed_crds: 'Sequence[str] \| None' = None, cluster_record: 'Mapping[str, Any] \| None' = None) -> 'dict[str, Any]'` | Plan or preview a Plane 2B platform-managed add-on lifecycle action (`FCLI-15` / `FCLI-19a` / `DAC-22`). |
+| `build_cluster_namespace_delegation` | `def build_cluster_namespace_delegation(*, cluster_id: 'str', subject: 'str', namespace: 'str', role: 'str' = 'developer', subject_kind: 'str' = 'User', tier: 'str' = 'direct_customer', child_org_id: 'str \| None' = None, apply_live: 'bool' = False, write_ledger: 'bool' = True, kubeconfig_path: 'Path \| None' = None, base_dir: 'Path \| None' = None) -> 'dict[str, Any]'` | Create a fail-closed namespace-scoped OIDC RBAC delegation manifest (`FCLI-16` / `FCLI-19b` / `DAC-07`). |
+| `list_cluster_namespace_delegations` | `def list_cluster_namespace_delegations(cluster_id: 'str', *, base_dir: 'Path \| None' = None) -> 'dict[str, Any]'` | - |
+| `revoke_cluster_namespace_delegation` | `def revoke_cluster_namespace_delegation(cluster_id: 'str', delegation_id: 'str', *, apply_live: 'bool' = False, kubeconfig_path: 'Path \| None' = None, base_dir: 'Path \| None' = None) -> 'dict[str, Any]'` | - |
+| `rotate_workspace_key` | `def rotate_workspace_key(*, create_fn: 'Callable[[], dict[str, Any]]', verify_fn: 'Callable[[str], dict[str, Any]]', revoke_fn: 'Callable[[str], dict[str, Any]]', old_key_id: 'str', secret_out: 'Path \| None' = None) -> 'dict[str, Any]'` | Execute safe key rotation: create -&gt; verify new key -&gt; revoke old key. |
+| `parse_usage_export` | `def parse_usage_export(csv_text: 'str', *, from_ts: 'str \| None' = None, to_ts: 'str \| None' = None, summary: 'Mapping[str, Any] \| None' = None) -> 'dict[str, Any]'` | Parse `/v1/usage/export?format=csv` into decimal-exact totals with explicit UTC bounds and settlement status. |
+| `compute_policy_diff` | `def compute_policy_diff(current: 'Mapping[str, Any]', proposed: 'Mapping[str, Any]', *, policy_name: 'str') -> 'dict[str, Any]'` | Compute a deterministic JSON field diff and unified diff between current and proposed policy. |
+| `compute_yield_policy_diff` | `def compute_yield_policy_diff(current: 'Mapping[str, Any]', *, enable: 'bool', lending_limit: 'int', floor_rate: 'float', cluster_record: 'Mapping[str, Any] \| None' = None) -> 'dict[str, Any]'` | Inspect/diff Elastic Yield policy changes and flag ineligible sovereign or root-access capacity (`FCLI-16`). |
+| `build_support_bundle` | `def build_support_bundle(*, request_id: 'str', cli_version: 'str', profile_info: 'Mapping[str, Any]', base_url: 'str', grid_base_url: 'str', health_payload: 'Mapping[str, Any] \| None' = None, public_status_payload: 'Mapping[str, Any] \| None' = None, route_class: 'str' = 'control_plane', failure_reason: 'str \| None' = None, output_path: 'Path \| None' = None) -> 'dict[str, Any]'` | Assemble an allowlisted, default-deny redacted diagnostic bundle for Forward support (`FCLI-15`). |
+| `prepare_support_request_payload` | `def prepare_support_request_payload(*, subject: 'str', message: 'str', severity: 'str' = 'normal', cluster_id: 'str \| None' = None, correlated_request_id: 'str \| None' = None, bundle_sha256: 'str \| None' = None, diagnostic_bundle: 'Mapping[str, Any] \| None' = None, source: 'str' = 'forward_cli', idempotency_key: 'str \| None' = None) -> 'tuple[dict[str, Any], str]'` | Sanitize and allowlist an org-scoped support request payload + deterministic Idempotency-Key (`FCLI-19c`). |
+| `sanitize_support_text` | `def sanitize_support_text(text: 'str') -> 'str'` | Strip secrets, signed URL query tokens, private key blocks, and session cookies. |
+| `verify_docs_parity` | `def verify_docs_parity(paths: 'Sequence[Path]', *, parser_factory: 'Any', validate_runtime: 'bool' = True) -> 'dict[str, Any]'` | Parse every executable `fwdi`/`forward` command in Markdown, MDX, Vue, and shell files. |
+| `evaluate_release_qualification` | `def evaluate_release_qualification(results: 'Sequence[Mapping[str, Any]]', *, cli_version: 'str', sdk_version: 'str \| None' = None, server_version: 'str \| None' = None, docs_version: 'str \| None' = None, environment: 'str' = 'test', wheel_path: 'Path \| None' = None, negative_controls: 'Mapping[str, Any] \| None' = None, inventory: 'Sequence[WorkflowSpec]' = (WorkflowSpec(workflow_id='I1', scope='inference', name='Discover enabled Forward Hosted and Gateway models', critical=True, cli_command='forward models list', sdk_method='ForwardClient.list_models', api_endpoints=('GET /v1/models',), required_entitlement_keys=('ent_fwdi_serverless_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='I2', scope='inference', name='Run OpenAI-compatible inference smoke test', critical=True, cli_command='forward inference test --model <id> --prompt <text>', sdk_method='ForwardClient.chat_completions', api_endpoints=('POST /v1/chat/completions',), required_entitlement_keys=('ent_fwdi_serverless_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='I3', scope='inference', name='Submit and monitor offline file-backed batch inference jobs', critical=False, cli_command='forward files upload / forward batch submit\|list\|get\|wait\|cancel', sdk_method='ForwardClient.create_batch', api_endpoints=('POST /v1/files', 'POST /v1/batches', 'GET /v1/batches/{id}', 'POST /v1/batches/{id}/cancel'), required_entitlement_keys=('ent_fwdi_batch_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='I4', scope='inference', name='Manage dedicated inference deployments and LoRA adapters', critical=False, cli_command='forward deployments list\|get\|create\|reconcile\|delete', sdk_method='ForwardClient.list_deployments', api_endpoints=('GET /v1/deployments', 'POST /v1/deployments', 'POST /v1/deployments/{id}/reconcile', 'DELETE /v1/deployments/{id}'), required_entitlement_keys=('ent_fwdi_managed_inference_dedicated',), status='implemented', notes=''), WorkflowSpec(workflow_id='I5', scope='inference', name='Run non-generative rubric and detector scoring', critical=False, cli_command='forward eval score --prompt <p> --candidate <c>', sdk_method='ForwardClient.score_non_generative', api_endpoints=('POST /v1/evaluations',), required_entitlement_keys=('ent_fwdi_serverless_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='F1', scope='model_factory', name='Publish and install pinned fwdi-verifiers environment bundles', critical=True, cli_command='forward env push <dir> / forward env install <slug@ver>', sdk_method='ForwardClient.register_environment', api_endpoints=('GET /v1/environments', 'POST /v1/environments'), required_entitlement_keys=('ent_fwdi_serverless_training',), status='implemented', notes=''), WorkflowSpec(workflow_id='F2', scope='model_factory', name='Run and follow Hosted Evaluations & inspect leaderboard', critical=True, cli_command='forward eval run <env> --model <id> --hosted --follow', sdk_method='ForwardClient.run_hosted_eval', api_endpoints=('POST /v1/evaluations/hosted', 'GET /v1/evaluations/hosted', 'GET /v1/evaluations/leaderboard'), required_entitlement_keys=('ent_fwdi_serverless_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='F3', scope='model_factory', name='Inspect Forward Traces and export/promote hard cases to Tasksets', critical=True, cli_command='forward traces list\|export-env\|promote', sdk_method='ForwardClient.list_traces', api_endpoints=('GET /v1/traces', 'POST /v1/traces/{id}/promote'), required_entitlement_keys=('ent_fwdi_serverless_inference',), status='implemented', notes=''), WorkflowSpec(workflow_id='F4', scope='model_factory', name='Manage persistent training volumes across storage tiers', critical=False, cli_command='forward volumes list\|create\|delete', sdk_method='ForwardClient.create_volume', api_endpoints=('GET /v1/volumes', 'POST /v1/volumes', 'DELETE /v1/volumes/{id}'), required_entitlement_keys=('ent_fwdi_serverless_training',), status='implemented', notes=''), WorkflowSpec(workflow_id='F5', scope='model_factory', name='Submit, monitor, pause/resume, and deploy Hosted Training checkpoints', critical=True, cli_command='forward train submit\|status\|pause\|resume\|deploy', sdk_method='ForwardClient.submit_training_job', api_endpoints=('POST /v1/training/jobs', 'GET /v1/training/jobs/{id}', 'POST /v1/training/jobs/{id}:pause', 'POST /v1/training/jobs/{id}:resume', 'POST /v1/training/jobs/{id}:deploy'), required_entitlement_keys=('ent_fwdi_serverless_training',), status='implemented', notes=''), WorkflowSpec(workflow_id='A1', scope='agents', name='Create, exec, pause/resume, and terminate Forward Sandboxes', critical=True, cli_command='forward sandbox create\|list\|exec\|ssh\|pause\|resume\|terminate', sdk_method='ForwardClient.create_sandbox', api_endpoints=('POST /v1/sandboxes', 'POST /v1/sandboxes/{id}/exec', 'DELETE /v1/sandboxes/{id}'), required_entitlement_keys=('ent_fwdi_managed_agents_shared',), status='implemented', notes=''), WorkflowSpec(workflow_id='A2', scope='agents', name='Snapshot, checkpoint, and live-fork sandbox memory for parallel rollouts', critical=True, cli_command='forward sandbox snapshot\|checkpoint\|fork', sdk_method='ForwardClient.fork_sandbox', api_endpoints=('POST /v1/sandboxes/{id}/snapshot', 'POST /v1/sandboxes/{id}/checkpoint', 'POST /v1/sandboxes/{id}/fork'), required_entitlement_keys=('ent_fwdi_managed_agents_shared',), status='implemented', notes=''), WorkflowSpec(workflow_id='A3', scope='agents', name='Create Private Sandbox Networks and authenticated Forward Tunnels', critical=True, cli_command='forward sandbox network create / forward tunnel start', sdk_method='ForwardClient.create_sandbox_tunnel', api_endpoints=('POST /v1/sandboxes/networks', 'POST /v1/sandboxes/{id}/tunnels'), required_entitlement_keys=('ent_fwdi_managed_agents_shared',), status='implemented', notes=''), WorkflowSpec(workflow_id='A4', scope='agents', name='Estimate, delegate, inspect receipts, and approve/resume Agent runs', critical=True, cli_command='forward agent estimate\|run\|status\|receipt\|resume', sdk_method='ForwardClient.delegate_agent_run', api_endpoints=('POST /v1/agent/estimate', 'POST /v1/agent/delegate', 'GET /v1/agent/runs/{id}', 'GET /v1/agent/runs/{id}/receipt', 'POST /v1/agent/runs/{id}/resume'), required_entitlement_keys=('ent_fwdi_managed_agents_shared',), status='implemented', notes=''), WorkflowSpec(workflow_id='A5', scope='agents', name='Upgrade sandboxes to Dedicated OpenShell single-tenant isolation', critical=False, cli_command='forward sandbox upgrade-openshell <id> --tier <tier>', sdk_method='ForwardClient.upgrade_sandbox_openshell', api_endpoints=('POST /v1/sandboxes/{id}/upgrade-openshell',), required_entitlement_keys=('ent_fwdi_managed_agents_dedicated',), status='implemented', notes=''), WorkflowSpec(workflow_id='C1', scope='compute', name='Inspect On-Demand GPU/TPU SKUs and launch/exec/terminate allocations', critical=True, cli_command='forward compute skus\|list\|launch\|exec\|terminate', sdk_method='ForwardClient.launch_on_demand', api_endpoints=('GET /v1/clusters/on-demand/skus', 'POST /v1/clusters/on-demand/launch', 'POST /v1/clusters/on-demand/{id}/exec', 'DELETE /v1/clusters/on-demand/{id}'), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes=''), WorkflowSpec(workflow_id='C2', scope='compute', name='List and inspect Dedicated AI Clusters and contract status', critical=True, cli_command='forward clusters list\|get <id>', sdk_method='ForwardClient.list_clusters', api_endpoints=('GET /v1/clusters', 'GET /v1/clusters/{id}'), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes=''), WorkflowSpec(workflow_id='C3', scope='compute', name='Connect to Dedicated AI Cluster via SSO/OIDC kubeconfig (FWDI Connect)', critical=True, cli_command='forward clusters connect <id> / forward clusters kubeconfig <id>', sdk_method='ForwardClient.get_cluster_kubeconfig', api_endpoints=('GET /v1/clusters/{id}/kubeconfig',), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes='Defaults to workos_oidc SSO without requiring Tailscale (DAC-16 / DAC-17).'), WorkflowSpec(workflow_id='C4', scope='compute', name='Inspect Private Node SSH access details & firewall posture', critical=False, cli_command='forward clusters ssh <id>', sdk_method='ForwardClient.get_cluster_ssh', api_endpoints=('GET /v1/clusters/{id}/ssh',), required_entitlement_keys=('ent_fwdi_ai_cluster_custom_stack',), status='implemented', notes=''), WorkflowSpec(workflow_id='C5', scope='compute', name='Run Helm compatibility preflight/values diff, managed add-on lifecycle, and cluster health/SLA/maintenance', critical=False, cli_command='forward clusters helm check\|post-renderer\|install / forward clusters addons\|health\|events\|sla\|maintenance\|access\|hardware-faults\|approve-drain\|remediation-policy', sdk_method='ForwardClient.run_cluster_addon_action', api_endpoints=('GET /v1/clusters/{id}/addons', 'POST /v1/clusters/{id}/addons/{addon}:{action}', 'GET /v1/clusters/{id}/addons/operations/{op_id}', 'GET /v1/clusters/{id}/access/delegations', 'POST /v1/clusters/{id}/access/delegations', 'DELETE /v1/clusters/{id}/access/delegations/{delegation_id}', 'GET /v1/clusters/{id}/observability', 'GET /v1/clusters/{id}/contract-delivery/snapshot', 'GET /v1/clusters/{id}/upgrade-paths', 'PUT /v1/clusters/{id}/maintenance-policy', 'GET /v1/clusters/{id}/hardware-faults', 'POST /v1/clusters/{id}/hardware-faults/{incident_id}/approve-drain', 'GET /v1/clusters/{id}/remediation-policy', 'PUT /v1/clusters/{id}/remediation-policy'), required_entitlement_keys=('ent_fwdi_ai_cluster_custom_stack',), status='implemented', notes=''), WorkflowSpec(workflow_id='W1', scope='workspace', name='Authenticate, manage profiles, rotate scoped API keys, and inspect onboarding/settings', critical=True, cli_command='forward auth login\|logout\|status\|whoami / forward keys list\|create\|rotate\|revoke / forward onboarding\|settings', sdk_method='ForwardClient.list_keys', api_endpoints=('GET /health', 'GET /v1/access-control/entitlements/summary', 'GET /v1/keys', 'POST /v1/keys', 'DELETE /v1/keys/{id}', 'GET /v1/onboarding/status', 'GET /v1/settings/organization'), required_entitlement_keys=(), status='implemented', notes=''), WorkflowSpec(workflow_id='W2', scope='workspace', name='Manage named workspace contexts, governance/routing policies, audit export, and quota webhooks', critical=True, cli_command='forward context list\|current\|use\|set / forward policy governance\|routing / forward audit export / forward webhooks quota', sdk_method='ForwardClient.get_governance_policy', api_endpoints=('GET /v1/governance/policy', 'PUT /v1/governance/policy', 'GET /v1/policies/routing', 'PUT /v1/policies/routing', 'GET /v1/audit/export', 'POST /v1/webhooks/quota'), required_entitlement_keys=(), status='implemented', notes=''), WorkflowSpec(workflow_id='W3', scope='workspace', name='Discover enabled account capabilities and CLI automation coverage', critical=True, cli_command='forward capabilities [--scorecard] / forward qualify scorecard\|docs-parity', sdk_method='ForwardClient.get_entitlements_summary', api_endpoints=('GET /v1/access-control/entitlements/summary',), required_entitlement_keys=(), status='implemented', notes=''), WorkflowSpec(workflow_id='W4', scope='workspace', name='Run end-to-end local/API diagnostics, public service status, and redacted support bundles', critical=True, cli_command='forward doctor / forward status / forward support bundle\|create\|list\|get', sdk_method='ForwardClient.create_support_request', api_endpoints=('GET /health', 'GET /v1/status/public', 'POST /v1/support/requests', 'GET /v1/support/requests', 'GET /v1/support/requests/{id}'), required_entitlement_keys=(), status='implemented', notes=''), WorkflowSpec(workflow_id='W5', scope='workspace', name='Inspect workspace usage summaries, quota ledger, per-run receipts, alerts, and decimal-exact CSV/JSON exports', critical=True, cli_command='forward usage summary\|alerts\|quota\|run\|export\|check', sdk_method='ForwardClient.get_usage_summary', api_endpoints=('GET /v1/usage', 'GET /v1/usage/alerts', 'GET /v1/usage/quota', 'GET /v1/usage/runs/{id}', 'GET /v1/usage/export', 'POST /v1/usage/authorization-check'), required_entitlement_keys=(), status='implemented', notes=''), WorkflowSpec(workflow_id='E1', scope='elastic_yield', name='Inspect & diff Mode 1 P0a Elastic Yield lending status and sovereign/root-access eligibility', critical=True, cli_command='forward yield status\|diff <cluster_id>', sdk_method='ForwardClient.get_elastic_yield_policy', api_endpoints=('GET /v1/exchange/elastic-yield/clusters/{id}',), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes=''), WorkflowSpec(workflow_id='E2', scope='elastic_yield', name='Enable or disable opt-in P0a idle lending with floor rate and limit', critical=True, cli_command='forward yield enable\|disable <cluster_id>', sdk_method='ForwardClient.update_elastic_yield_policy', api_endpoints=('PUT /v1/exchange/elastic-yield/clusters/{id}',), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes=''), WorkflowSpec(workflow_id='E3', scope='elastic_yield', name='Trigger <5s P0 priority capacity reclaim and operate Exchange marketplace listings/leases & AWS grants', critical=True, cli_command='forward yield reclaim <cluster_id> / forward marketplace listings\|access-requests\|servers\|lease / forward grants aws', sdk_method='ForwardClient.reclaim_elastic_yield_cluster', api_endpoints=('POST /v1/exchange/elastic-yield/clusters/{id}/reclaim', 'GET /v1/exchange/listings', 'POST /v1/exchange/access-requests', 'GET /v1/marketplace/servers', 'POST /v1/marketplace/servers/{id}/lease', 'POST /v1/aws-connections/grants'), required_entitlement_keys=('ent_fwdi_ai_cluster_gke_slurm',), status='implemented', notes=''), WorkflowSpec(workflow_id='E4', scope='elastic_yield', name='Enroll and operate Mode 2 external partner supply for 4-Gate certification', critical=False, cli_command='forward yield enroll-partner / forward yield partner list\|heartbeat\|certify\|withdraw', sdk_method='ForwardClient.enroll_partner_node', api_endpoints=('POST /v1/exchange/partner-nodes', 'POST /v1/exchange/partner-nodes/{id}/heartbeat', 'POST /v1/exchange/partner-nodes/{id}/certify', 'DELETE /v1/exchange/partner-nodes/{id}'), required_entitlement_keys=('ent_fwdi_partner_capacity_lease',), status='implemented', notes=''), WorkflowSpec(workflow_id='E5', scope='elastic_yield', name='Inspect 4-Gate certification reports and operate authorized Mode 2B reseller child delegations', critical=False, cli_command='forward yield cert-report / forward reseller sub-orgs\|allocations\|suspend / forward clusters access', sdk_method='ForwardClient.list_reseller_allocations', api_endpoints=('GET /v1/exchange/partner-nodes', 'POST /v1/reseller/sub-organizations', 'GET /v1/reseller/allocations', 'POST /v1/reseller/sub-organizations/{id}/allocations', 'POST /v1/reseller/sub-organizations/{id}/suspend'), required_entitlement_keys=('ent_fwdi_partner_capacity_lease',), status='implemented', notes=''))) -> 'dict[str, Any]'` | Compute a fail-closed FCLI-17 release qualification scorecard from real workflow outcomes. |
+| `render_scorecard_markdown` | `def render_scorecard_markdown(scorecard: 'Mapping[str, Any]') -> 'str'` | Render a deterministic Markdown qualification report for release evidence. |
+| `compute_coverage_scorecard` | `def compute_coverage_scorecard(granted_entitlement_keys: 'Sequence[str] \| None' = None) -> 'dict[str, Any]'` | Compute the 30-workflow automation scorecard (`ENG-9105` / `FCLI-02`). |

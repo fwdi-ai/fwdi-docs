@@ -1,0 +1,234 @@
+---
+title: "fwdi studio"
+description: "Operate Forward Agent Studio (flows, connectors, guardrails, simulations)"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi studio ...` if using the Rust binary)  
+**Aliases:** `fwdi studio` / `forward studio`  
+**Leaf commands:** 14
+
+Operate Forward Agent Studio (flows, connectors, guardrails, simulations)
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi studio workspace` | `Python` | Inspect complete 4-pillar Agent Studio workspace state |
+| `fwdi studio connectors list` | `Python` | List tenant OAuth/MCP connectors |
+| `fwdi studio connectors connect` | `Python` | Initiate or bind an OAuth/MCP connector |
+| `fwdi studio connectors complete` | `Python` | Complete a pending OAuth callback with state nonce |
+| `fwdi studio connectors disconnect` | `Python` | Revoke a tenant-owned OAuth/MCP connector |
+| `fwdi studio flows generate` | `Python` | Generate or merge a SuperFlow with Build with AI |
+| `fwdi studio flows save` | `Python` | Save a SuperFlow graph from a JSON/YAML file |
+| `fwdi studio flows validate` | `Python` | Validate a draft SuperFlow graph against governance rules |
+| `fwdi studio flows publish` | `Python` | Publish an immutable versioned flow after passing simulation |
+| `fwdi studio flows version` | `Python` | Inspect a frozen immutable published flow version |
+| `fwdi studio guardrails set` | `Python` | Save tenant Responsible AI guardrail policy |
+| `fwdi studio guardrails test` | `Python` | Run inline Test-this-policy evaluation |
+| `fwdi studio simulations run` | `Python` | Execute 4-step Agent Simulation Engine on a saved flow |
+| `fwdi studio simulations harden` | `Python` | Apply 1-click Agent Hardening patches from a simulation run |
+
+## Commands
+
+### `fwdi studio workspace`
+
+**Runtime:** `Python`
+
+Inspect complete 4-pillar Agent Studio workspace state
+
+```text
+fwdi studio workspace [-h]
+```
+
+### `fwdi studio connectors list`
+
+**Runtime:** `Python`
+
+List tenant OAuth/MCP connectors
+
+```text
+fwdi studio connectors list [-h]
+```
+
+### `fwdi studio connectors connect`
+
+**Runtime:** `Python`
+
+Initiate or bind an OAuth/MCP connector
+
+```text
+fwdi studio connectors connect [-h] [--scope SCOPES] [--redirect-uri REDIRECT_URI] [--broker-tier BROKER_TIER] provider_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `provider_id` | Yes | - | - |
+| `--scope` | No | `[]` | - |
+| `--redirect-uri` | No | - | - |
+| `--broker-tier` | No | - | - |
+
+### `fwdi studio connectors complete`
+
+**Runtime:** `Python`
+
+Complete a pending OAuth callback with state nonce
+
+```text
+fwdi studio connectors complete [-h] --state STATE connection_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `connection_id` | Yes | - | - |
+| `--state` | Yes | - | - |
+
+### `fwdi studio connectors disconnect`
+
+**Runtime:** `Python`
+
+Revoke a tenant-owned OAuth/MCP connector
+
+```text
+fwdi studio connectors disconnect [-h] connection_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `connection_id` | Yes | - | - |
+
+### `fwdi studio flows generate`
+
+**Runtime:** `Python`
+
+Generate or merge a SuperFlow with Build with AI
+
+```text
+fwdi studio flows generate [-h] --prompt PROMPT [--name NAME] [--flow-id FLOW_ID] [--merge-mode MERGE_MODE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--prompt` | Yes | - | - |
+| `--name` | No | - | - |
+| `--flow-id` | No | - | - |
+| `--merge-mode` | No | - | - |
+
+### `fwdi studio flows save`
+
+**Runtime:** `Python`
+
+Save a SuperFlow graph from a JSON/YAML file
+
+```text
+fwdi studio flows save [-h] --file FLOW_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | - |
+
+### `fwdi studio flows validate`
+
+**Runtime:** `Python`
+
+Validate a draft SuperFlow graph against governance rules
+
+```text
+fwdi studio flows validate [-h] --file FLOW_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | - |
+
+### `fwdi studio flows publish`
+
+**Runtime:** `Python`
+
+Publish an immutable versioned flow after passing simulation
+
+```text
+fwdi studio flows publish [-h] --simulation-run-id SIMULATION_RUN_ID [--release-notes RELEASE_NOTES] flow_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `flow_id` | Yes | - | - |
+| `--simulation-run-id` | Yes | - | - |
+| `--release-notes` | No | - | - |
+
+### `fwdi studio flows version`
+
+**Runtime:** `Python`
+
+Inspect a frozen immutable published flow version
+
+```text
+fwdi studio flows version [-h] flow_id version
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `flow_id` | Yes | - | - |
+| `version` | Yes | - | - |
+
+### `fwdi studio guardrails set`
+
+**Runtime:** `Python`
+
+Save tenant Responsible AI guardrail policy
+
+```text
+fwdi studio guardrails set [-h] [--name NAME] [--apply-on APPLY_ON] [--file POLICY_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | No | `enterprise_default_policy` | - |
+| `--apply-on` | No | `input_and_output` | - |
+| `--file` | No | - | - |
+
+### `fwdi studio guardrails test`
+
+**Runtime:** `Python`
+
+Run inline Test-this-policy evaluation
+
+```text
+fwdi studio guardrails test [-h] --text TEXT [--file POLICY_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--text` | Yes | - | - |
+| `--file` | No | - | - |
+
+### `fwdi studio simulations run`
+
+**Runtime:** `Python`
+
+Execute 4-step Agent Simulation Engine on a saved flow
+
+```text
+fwdi studio simulations run [-h] --target-id TARGET_ID --target-name TARGET_NAME [--scenarios SCENARIOS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--target-id` | Yes | - | - |
+| `--target-name` | Yes | - | - |
+| `--scenarios` | No | `18` | - |
+
+### `fwdi studio simulations harden`
+
+**Runtime:** `Python`
+
+Apply 1-click Agent Hardening patches from a simulation run
+
+```text
+fwdi studio simulations harden [-h] simulation_run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `simulation_run_id` | Yes | - | - |

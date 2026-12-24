@@ -1,0 +1,85 @@
+---
+title: "fwdi vector-maps"
+description: "Build, inspect, and query tenant-isolated 3D Vector Maps"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi vector-maps ...` if using the Rust binary)  
+**Aliases:** `fwdi vector-maps` / `forward vector-maps`  
+**Leaf commands:** 4
+
+Build, inspect, and query tenant-isolated 3D Vector Maps
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi vector-maps jobs create` | `Python` | Start a 3D Vector Map projection job |
+| `fwdi vector-maps jobs get` | `Python` | Get status & manifest of a 3D Vector Map job |
+| `fwdi vector-maps points` | `Python` | Fetch 3D Vector Map points (json or binary byte count) |
+| `fwdi vector-maps query` | `Python` | Project a live semantic query into an existing 3D Vector Map |
+
+## Commands
+
+### `fwdi vector-maps jobs create`
+
+**Runtime:** `Python`
+
+Start a 3D Vector Map projection job
+
+```text
+fwdi vector-maps jobs create [-h] [--scope SCOPES] [--method METHOD] [--max-points MAX_POINTS] [--vault-id VAULT_IDS] [--file SPEC_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--scope` | No | `[]` | - |
+| `--method` | No | `pca` | - |
+| `--max-points` | No | `10000` | - |
+| `--vault-id` | No | `[]` | - |
+| `--file` | No | - | - |
+
+### `fwdi vector-maps jobs get`
+
+**Runtime:** `Python`
+
+Get status & manifest of a 3D Vector Map job
+
+```text
+fwdi vector-maps jobs get [-h] [--source-backend SOURCE_BACKEND] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+| `--source-backend` | No | - | - |
+
+### `fwdi vector-maps points`
+
+**Runtime:** `Python`
+
+Fetch 3D Vector Map points (json or binary byte count)
+
+```text
+fwdi vector-maps points [-h] [--format {json,binary}] map_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `map_id` | Yes | - | - |
+| `--format` | No | `json` | Choices: `json`, `binary`. |
+
+### `fwdi vector-maps query`
+
+**Runtime:** `Python`
+
+Project a live semantic query into an existing 3D Vector Map
+
+```text
+fwdi vector-maps query [-h] --query QUERY [--top-k TOP_K] map_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `map_id` | Yes | - | - |
+| `--query` | Yes | - | - |
+| `--top-k` | No | `10` | - |

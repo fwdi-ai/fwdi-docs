@@ -1,0 +1,73 @@
+---
+title: "Python SDK Overview"
+description: "Typed sync and async Python SDK (fwdi v0.9.0) with LocalForwardServer."
+---
+
+`fwdi` (`v0.9.0`) ships synchronous (`ForwardClient`) and asynchronous (`AsyncForwardClient`) clients with 100% method parity across Model Factory, Agents, Inference, and Dedicated AI Clusters, plus the zero-dependency `$0`-burn `LocalForwardServer`.
+
+## Install
+
+```bash
+pip install fwdi
+# Or with uv:
+uv add fwdi
+```
+
+## Quickstart
+
+<CodeGroup>
+```python Sync (ForwardClient)
+import os
+from fwdi import ForwardClient
+
+with ForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
+    models = client.list_models()
+    print(models)
+```
+
+```python Async (AsyncForwardClient)
+import asyncio, os
+from fwdi import AsyncForwardClient
+
+async def main() -> None:
+    async with AsyncForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
+        models = await client.list_models()
+        print(models)
+
+asyncio.run(main())
+```
+
+```python Offline $0-Burn Testing (LocalForwardServer)
+from fwdi import ForwardClient, LocalForwardServer
+
+with LocalForwardServer() as srv:
+    with ForwardClient(
+        base_url=srv.base_url,
+        api_key=srv.org_a_owner_key,
+        grid_base_url=srv.base_url,
+        grid_token=srv.org_a_owner_key,
+        org_id=srv.org_a_id,
+    ) as client:
+        print(client.list_models())
+```
+</CodeGroup>
+
+## Reference Modules
+
+<CardGroup cols={2}>
+  <Card title="ForwardClient & AsyncForwardClient" icon="code" href="/sdk/python/client">
+    327 sync and 327 async methods across inference, deployments, clusters, sandboxes, agents, and training.
+  </Card>
+  <Card title="Service Accounts, Auth & Errors" icon="shield-halved" href="/sdk/python/service-accounts">
+    Scoped service accounts, OIDC token exchange, ForwardApiError, pagination, and lifecycle waiters.
+  </Card>
+  <Card title="Training & Sampling Clients" icon="microchip" href="/sdk/python/training">
+    ServiceClient, TrainingClient, SamplingClient, and APIFuture (sync and async).
+  </Card>
+  <Card title="Local Emulator & Testing" icon="flask" href="/sdk/python/local-and-testing">
+    $0-burn LocalForwardServer and local dataset, verifier, guardrail, RoE, and sandbox helpers.
+  </Card>
+  <Card title="Clusters, Helm & SecOps" icon="server" href="/sdk/python/cluster-and-workspace">
+    Kubernetes OIDC exec credentials, Helm preflight, SecOpsClient, and docs-parity validators.
+  </Card>
+</CardGroup>

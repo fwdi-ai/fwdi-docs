@@ -1,0 +1,238 @@
+---
+title: "fwdi secops"
+description: "Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi secops ...` if using the Rust binary)  
+**Aliases:** `fwdi secops` / `forward secops`  
+**Leaf commands:** 13
+
+Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi secops ingest` | `Python` | Ingest OCSF 1.1.0 security events into Forward SIEM-Lite |
+| `fwdi secops query` | `Python` | Execute a read-only SQL query against the isolated OCSF lake ($0 query fee) |
+| `fwdi secops ai-fleet ingest` | `Python` | Ingest AI-Fleet MCP/OpenDetector/Envoy/ACU telemetry batch |
+| `fwdi secops ai-fleet quarantine` | `Python` | Quarantine an AI agent deployment under signed RoE |
+| `fwdi secops ai-fleet unquarantine` | `Python` | Restore a quarantined AI agent deployment |
+| `fwdi secops rl qualify` | `Python` | Scrub, 13-gram-decontaminate, and qualify a SOC LoRA RL trace batch |
+| `fwdi secops purple-team validate` | `Python` | Run continuous adversary-emulation purple-team validation |
+| `fwdi secops mssp overview` | `Python` | Show aggregated MSSP fleet queue & canary readiness |
+| `fwdi secops mssp upgrade` | `Python` | Promote canary or wave installations for an MSSP fleet |
+| `fwdi secops mssp rollback` | `Python` | Roll back canary or scoped MSSP client installations |
+| `fwdi secops mssp cogs-csv` | `Python` | Download formula-safe RFC 4180 per-client wholesale COGS CSV |
+| `fwdi secops mssp dossier` | `Python` | Fetch white-label executive dossier for an isolated client org |
+| `fwdi secops mssp publish-private` | `Python` | Publish a partner_private derived pack:secops template |
+
+## Group Options
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--pack-grant-envelope` | No | - | Optional signed X-Fwdi-Pack-Grant-Envelope header token |
+
+## Commands
+
+### `fwdi secops ingest`
+
+**Runtime:** `Python`
+
+Ingest OCSF 1.1.0 security events into Forward SIEM-Lite
+
+```text
+fwdi secops ingest [-h] --file EVENTS_FILE [--mode {lake_ingest,federated_query}] [--source-tier SOURCE_TIER]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | JSON/YAML file or inline JSON list/object |
+| `--mode` | No | `lake_ingest` | Choices: `lake_ingest`, `federated_query`. |
+| `--source-tier` | No | `cloud_audit` | - |
+
+### `fwdi secops query`
+
+**Runtime:** `Python`
+
+Execute a read-only SQL query against the isolated OCSF lake ($0 query fee)
+
+```text
+fwdi secops query [-h] --sql SQL [--limit LIMIT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--sql` | Yes | - | Read-only SELECT query |
+| `--limit` | No | `100` | - |
+
+### `fwdi secops ai-fleet ingest`
+
+**Runtime:** `Python`
+
+Ingest AI-Fleet MCP/OpenDetector/Envoy/ACU telemetry batch
+
+```text
+fwdi secops ai-fleet ingest [-h] --file EVENTS_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | - |
+
+### `fwdi secops ai-fleet quarantine`
+
+**Runtime:** `Python`
+
+Quarantine an AI agent deployment under signed RoE
+
+```text
+fwdi secops ai-fleet quarantine [-h] --reason REASON [--roe-attestation-id ROE_ATTESTATION_ID] deployment_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `deployment_id` | Yes | - | - |
+| `--reason` | Yes | - | - |
+| `--roe-attestation-id` | No | - | - |
+
+### `fwdi secops ai-fleet unquarantine`
+
+**Runtime:** `Python`
+
+Restore a quarantined AI agent deployment
+
+```text
+fwdi secops ai-fleet unquarantine [-h] --reason REASON deployment_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `deployment_id` | Yes | - | - |
+| `--reason` | Yes | - | - |
+
+### `fwdi secops rl qualify`
+
+**Runtime:** `Python`
+
+Scrub, 13-gram-decontaminate, and qualify a SOC LoRA RL trace batch
+
+```text
+fwdi secops rl qualify [-h] --file RL_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | JSON/YAML qualification request payload |
+
+### `fwdi secops purple-team validate`
+
+**Runtime:** `Python`
+
+Run continuous adversary-emulation purple-team validation
+
+```text
+fwdi secops purple-team validate [-h] [--protected-tag PROTECTED_TAGS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--protected-tag` | No | - | - |
+
+### `fwdi secops mssp overview`
+
+**Runtime:** `Python`
+
+Show aggregated MSSP fleet queue & canary readiness
+
+```text
+fwdi secops mssp overview [-h] [--target-version TARGET_VERSION] partner_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `--target-version` | No | - | - |
+
+### `fwdi secops mssp upgrade`
+
+**Runtime:** `Python`
+
+Promote canary or wave installations for an MSSP fleet
+
+```text
+fwdi secops mssp upgrade [-h] --target-version TARGET_VERSION [--stage {canary,fleet_batch}] [--child-org-id CHILD_ORG_IDS] partner_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `--target-version` | Yes | - | - |
+| `--stage` | No | `fleet_batch` | Choices: `canary`, `fleet_batch`. |
+| `--child-org-id` | No | - | - |
+
+### `fwdi secops mssp rollback`
+
+**Runtime:** `Python`
+
+Roll back canary or scoped MSSP client installations
+
+```text
+fwdi secops mssp rollback [-h] --reason REASON [--child-org-id CHILD_ORG_IDS] partner_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `--reason` | Yes | - | - |
+| `--child-org-id` | No | - | - |
+
+### `fwdi secops mssp cogs-csv`
+
+**Runtime:** `Python`
+
+Download formula-safe RFC 4180 per-client wholesale COGS CSV
+
+```text
+fwdi secops mssp cogs-csv [-h] [--out OUT] partner_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `--out` | No | - | Optional output file path |
+
+### `fwdi secops mssp dossier`
+
+**Runtime:** `Python`
+
+Fetch white-label executive dossier for an isolated client org
+
+```text
+fwdi secops mssp dossier [-h] [--brand-name BRAND_NAME] partner_org_id client_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `client_org_id` | Yes | - | - |
+| `--brand-name` | No | - | - |
+
+### `fwdi secops mssp publish-private`
+
+**Runtime:** `Python`
+
+Publish a partner_private derived pack:secops template
+
+```text
+fwdi secops mssp publish-private [-h] --base-template BASE_TEMPLATE --slug SLUG --version VERSION --name NAME --summary SUMMARY partner_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `partner_org_id` | Yes | - | - |
+| `--base-template` | Yes | - | - |
+| `--slug` | Yes | - | - |
+| `--version` | Yes | - | - |
+| `--name` | Yes | - | - |
+| `--summary` | Yes | - | - |

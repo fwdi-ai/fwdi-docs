@@ -1,0 +1,115 @@
+---
+title: "fwdi traces"
+description: "Forward Traces observability & Eval/RL promotion"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi traces ...` if using the Rust binary)  
+**Aliases:** `fwdi traces` / `forward traces`  
+**Leaf commands:** 5
+
+Forward Traces observability & Eval/RL promotion
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi traces list` | `Python` | List traces |
+| `fwdi traces ingest` | `Python` | Ingest a redacted trace record |
+| `fwdi traces promote` | `Python` | Promote trace to an eval taskset or RL dataset |
+| `fwdi traces export-env` | `Python` | Export filtered traces as a local fwdi-verifiers Taskset bundle |
+| `fwdi traces export-rollouts` | `Python` | Export governed traces directly into RL rollouts |
+
+## Commands
+
+### `fwdi traces list`
+
+**Runtime:** `Python`
+
+List traces
+
+```text
+fwdi traces list [-h] [--source SOURCE] [--project PROJECT] [--filter REWARD_FILTER] [--max-reward MAX_REWARD] [--limit LIMIT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--source` | No | - | - |
+| `--project` | No | - | - |
+| `--filter` | No | - | - |
+| `--max-reward` | No | - | - |
+| `--limit` | No | - | - |
+
+### `fwdi traces ingest`
+
+**Runtime:** `Python`
+
+Ingest a redacted trace record
+
+```text
+fwdi traces ingest [-h] [--source {agentic_os,managed_agents,inference,hosted_eval,rl_rollout}] --episode-id EPISODE_ID --run-id RUN_ID --prompt PROMPT --completion COMPLETION --model MODEL [--reward REWARD] [--family-id FAMILY_ID] [--partition {train,dev,test}] [--training-opt-in]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--source` | No | `inference` | Choices: `agentic_os`, `managed_agents`, `inference`, `hosted_eval`, `rl_rollout`. |
+| `--episode-id` | Yes | - | Episode identifier (required by Grid API) |
+| `--run-id` | Yes | - | Run identifier (required by Grid API) |
+| `--prompt` | Yes | - | - |
+| `--completion` | Yes | - | - |
+| `--model` | Yes | - | - |
+| `--reward` | No | - | - |
+| `--family-id` | No | - | - |
+| `--partition` | No | `train` | Choices: `train`, `dev`, `test`. |
+| `--training-opt-in` | No | `false` | - |
+
+### `fwdi traces promote`
+
+**Runtime:** `Python`
+
+Promote trace to an eval taskset or RL dataset
+
+```text
+fwdi traces promote [-h] --target-kind {eval_taskset,rl_dataset} --target-name TARGET_NAME trace_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `trace_id` | Yes | - | - |
+| `--target-kind` | Yes | - | Choices: `eval_taskset`, `rl_dataset`. |
+| `--target-name` | Yes | - | - |
+
+### `fwdi traces export-env`
+
+**Runtime:** `Python`
+
+Export filtered traces as a local fwdi-verifiers Taskset bundle
+
+```text
+fwdi traces export-env [-h] [--source SOURCE] [--project PROJECT] [--filter REWARD_FILTER] [--max-reward MAX_REWARD] [--split SPLIT] --out OUT
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--source` | No | - | - |
+| `--project` | No | - | - |
+| `--filter` | No | - | Filter expression e.g. 'reward&lt;0.5' |
+| `--max-reward` | No | - | - |
+| `--split` | No | - | Optional target partition label (overrides trace partition) |
+| `--out` | Yes | - | Output directory for exported Taskset files |
+
+### `fwdi traces export-rollouts`
+
+**Runtime:** `Python`
+
+Export governed traces directly into RL rollouts
+
+```text
+fwdi traces export-rollouts [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON] [--source SOURCE] [--target-dataset TARGET_DATASET]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+| `--source` | No | - | - |
+| `--target-dataset` | No | - | - |

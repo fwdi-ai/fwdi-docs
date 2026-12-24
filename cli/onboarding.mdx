@@ -1,0 +1,43 @@
+---
+title: "fwdi onboarding"
+description: "Inspect or complete workspace onboarding status"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi onboarding ...` if using the Rust binary)  
+**Aliases:** `fwdi onboarding` / `forward onboarding`  
+**Leaf commands:** 2
+
+Inspect or complete workspace onboarding status
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi onboarding status` | `Python` | Show workspace onboarding readiness and eligibility |
+| `fwdi onboarding complete` | `Python` | Complete workspace onboarding with optional invite code |
+
+## Commands
+
+### `fwdi onboarding status`
+
+**Runtime:** `Python`
+
+Show workspace onboarding readiness and eligibility
+
+```text
+fwdi onboarding status [-h]
+```
+
+### `fwdi onboarding complete`
+
+**Runtime:** `Python`
+
+Complete workspace onboarding with optional invite code
+
+```text
+fwdi onboarding complete [-h] [--invite-code INVITE_CODE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--invite-code` | No | - | - |

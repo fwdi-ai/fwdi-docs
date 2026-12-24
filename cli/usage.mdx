@@ -1,0 +1,104 @@
+---
+title: "fwdi usage"
+description: "Inspect Forward workspace usage, quota, run receipts, and CSV/JSON exports"
+---
+
+**Runtime support:** `Python` (`6` commands) · `Rust` (`4` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi usage` / `forward usage`  
+**Leaf commands:** 6
+
+Inspect Forward workspace usage, quota, run receipts, and CSV/JSON exports
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi usage summary` | `Python` `Rust` | Show usage summary for the active workspace |
+| `fwdi usage alerts` | `Python` `Rust` | Show active workspace quota and spend alerts |
+| `fwdi usage quota` | `Python` `Rust` | Show authoritative workspace quota ledger and spend headroom |
+| `fwdi usage run` | `Python` | Look up per-run aggregated ACU usage receipt |
+| `fwdi usage export` | `Python` | Export metered usage with decimal-exact UTC totals (CSV or JSON) |
+| `fwdi usage check` | `Python` `Rust` | Pre-flight quota authorization check for estimated ACU spend |
+
+## Commands
+
+### `fwdi usage summary`
+
+**Runtime:** `Python` `Rust`
+
+Show usage summary for the active workspace
+
+```text
+fwdi usage summary [-h] [--from FROM_TS] [--to TO_TS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--from` | No | - | Optional start Unix timestamp or ISO-8601 UTC |
+| `--to` | No | - | Optional end Unix timestamp or ISO-8601 UTC |
+
+### `fwdi usage alerts`
+
+**Runtime:** `Python` `Rust`
+
+Show active workspace quota and spend alerts
+
+```text
+fwdi usage alerts [-h]
+```
+
+### `fwdi usage quota`
+
+**Runtime:** `Python` `Rust`
+
+Show authoritative workspace quota ledger and spend headroom
+
+```text
+fwdi usage quota [-h]
+```
+
+### `fwdi usage run`
+
+**Runtime:** `Python`
+
+Look up per-run aggregated ACU usage receipt
+
+```text
+fwdi usage run [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi usage export`
+
+**Runtime:** `Python`
+
+Export metered usage with decimal-exact UTC totals (CSV or JSON)
+
+```text
+fwdi usage export [-h] [--from FROM_TS] [--to TO_TS] [--export-format {json,csv}] [--out OUTPUT_PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--from` | No | - | - |
+| `--to` | No | - | - |
+| `--export-format` | No | `json` | Choices: `json`, `csv`. |
+| `--out` | No | - | Optional local file path to save export |
+
+### `fwdi usage check`
+
+**Runtime:** `Python` `Rust`
+
+Pre-flight quota authorization check for estimated ACU spend
+
+```text
+fwdi usage check [-h] [--estimated-acu ESTIMATED_ACU] [--estimated-credits ESTIMATED_CREDITS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--estimated-acu` | No | `1.0` | - |
+| `--estimated-credits` | No | - | - |

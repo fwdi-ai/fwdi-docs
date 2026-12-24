@@ -1,0 +1,4155 @@
+---
+title: "ForwardClient & AsyncForwardClient"
+description: "Method reference for ForwardClient and AsyncForwardClient (fwdi v0.9.0)."
+---
+
+Auto-generated from `fwdi.client` (`v0.9.0`). `AsyncForwardClient` mirrors `ForwardClient` with `async def` equivalents for every I/O method.
+
+## Method Parity Summary
+
+- `ForwardClient`: **327** public methods
+- `AsyncForwardClient`: **327** public methods
+
+## `ForwardClient`
+
+Synchronous client for Forward Inference (`api.fwdi.ai`) and Control Plane (`bff.fwdi.ai`).
+
+### `ForwardClient.__init__`
+
+```python
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.BaseTransport | None' = None, grid_transport: 'httpx.BaseTransport | None' = None, auth_transport: 'httpx.BaseTransport | None' = None) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `ForwardClient.add_cluster_ssh_key`
+
+```python
+def add_cluster_ssh_key(self, cluster_id: 'str', public_key: 'str', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Append one SSH public key to a Dedicated AI Cluster's authorized key set.
+
+### `ForwardClient.approve_auto_training_plan`
+
+```python
+def approve_auto_training_plan(self, plan_id: 'str', *, notes: 'str' = '') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.approve_hardware_fault_drain`
+
+```python
+def approve_hardware_fault_drain(self, cluster_id: 'str', incident_id: 'str', *, boot_id: 'str', reason: 'str' = '', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Record Level-2 customer drain approval for a GPU hardware fault incident.
+
+### `ForwardClient.approve_reimaginer_skill_patch`
+
+```python
+def approve_reimaginer_skill_patch(self, engagement_id: 'str', cluster_id: 'str', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Approve a Teach-by-Correcting SKILL.md patch from a Shadow-Mode disagreement cluster.
+
+### `ForwardClient.approve_training_plan`
+
+```python
+def approve_training_plan(self, plan_id: 'str', *, notes: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.assign_cluster_compute_nodes`
+
+```python
+def assign_cluster_compute_nodes(self, cluster_id: 'str', spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Assign or scale compute node pools on a Managed AI Cluster.
+
+### `ForwardClient.attest_installation_roe`
+
+```python
+def attest_installation_roe(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.attest_template_roe`
+
+```python
+def attest_template_roe(self, template_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.build_architect_app`
+
+```python
+def build_architect_app(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.call_app_mcp`
+
+```python
+def call_app_mcp(self, slug: 'str', rpc_payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.cancel_agent_run`
+
+```python
+def cancel_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.cancel_batch`
+
+```python
+def cancel_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.cancel_cluster_validation_run`
+
+```python
+def cancel_cluster_validation_run(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.cancel_training_job`
+
+```python
+def cancel_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.certify_partner_node`
+
+```python
+def certify_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.chat_completions`
+
+```python
+def chat_completions(self, **kwargs: 'Any') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.check_usage_authorization`
+
+```python
+def check_usage_authorization(self, *, estimated_acu: 'float' = 1.0, estimated_credits: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.checkpoint_sandbox`
+
+```python
+def checkpoint_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.close`
+
+```python
+def close(self) -> 'None'
+```
+
+### `ForwardClient.close_training_session`
+
+```python
+def close_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.complete_cluster_node_access_reimage`
+
+```python
+def complete_cluster_node_access_reimage(self, cluster_id: 'str', *, workflow_id: 'str', hardware_erase_evidence: 'Mapping[str, Any]', provider_reimage_evidence: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+Complete a Level-2 Node Admin reimage downgrade with hardware scrub & provider evidence.
+
+### `ForwardClient.complete_dataset_upload`
+
+```python
+def complete_dataset_upload(self, dataset_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.complete_onboarding`
+
+```python
+def complete_onboarding(self, *, invite_code: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.complete_studio_connector`
+
+```python
+def complete_studio_connector(self, connection_id: 'str', *, state: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.connect_studio_connector`
+
+```python
+def connect_studio_connector(self, provider_id: 'str', *, scopes: 'list[str] | None' = None, redirect_uri: 'str | None' = None, broker_tier: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.control_auto_training_trial`
+
+```python
+def control_auto_training_trial(self, plan_id: 'str', job_id: 'str', *, action: 'str', expected_version: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.control_generation_run`
+
+```python
+def control_generation_run(self, run_id: 'str', *, expected_revision: 'int', action: 'str', preview_sha256: 'str | None' = None, reason: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.converge_cluster_gpu_nodes`
+
+```python
+def converge_cluster_gpu_nodes(self, cluster_id: 'str', *, disruption_mode: 'str' = 'checkpoint_gated_maintenance_window', soak_duration_seconds: 'int' = 3600, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Converge deferred physical GPU node pools up to the Plane-1 host Kubernetes version.
+
+### `ForwardClient.create_architect_plan`
+
+```python
+def create_architect_plan(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_auto_training_plan`
+
+```python
+def create_auto_training_plan(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_batch`
+
+```python
+def create_batch(self, *, input_file_id: 'str', endpoint: 'str' = '/v1/chat/completions', completion_window: 'str' = '24h', metadata: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_cluster`
+
+```python
+def create_cluster(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_cluster_access_delegation`
+
+```python
+def create_cluster_access_delegation(self, cluster_id: 'str', *, subject: 'str', namespace: 'str', role: 'str' = 'developer', subject_kind: 'str' = 'User', tier: 'str' = 'direct_customer', child_org_id: 'str | None' = None, child_delegation_envelope: 'dict[str, Any] | str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Create and reconcile an authoritative namespace-scoped OIDC RBAC delegation.
+
+### `ForwardClient.create_cluster_audit_logs_sink`
+
+```python
+def create_cluster_audit_logs_sink(self, cluster_id: 'str', *, name: 'str', sink_type: "Literal['gcs', 's3', 'webhook']", bucket: 'str | None' = None, prefix: 'str | None' = None, auth_mode: "Literal['per_cluster_gsa', 'customer_wif'] | None" = None, wif_audience: 'str | None' = None, wif_service_account_email: 'str | None' = None, region: 'str | None' = None, role_arn: 'str | None' = None, url: 'str | None' = None, secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Register a GCS (GSA or customer WIF), S3, or HTTPS webhook audit log streaming sink.
+
+### `ForwardClient.create_cluster_private_link`
+
+```python
+def create_cluster_private_link(self, cluster_id: 'str', *, connectivity_type: 'str' = 'aws_privatelink', customer_cloud_account_id: 'str', customer_vpc_or_network: 'str', customer_region: 'str' = 'us-east-1', allowed_principals: 'Sequence[str] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Provision a PrivateLink / PSC / cross-cloud VPN endpoint for a Dedicated AI Cluster.
+
+### `ForwardClient.create_cluster_s3_mount`
+
+```python
+def create_cluster_s3_mount(self, cluster_id: 'str', *, mount_name: 'str', bucket_name: 'str', provider_type: 'str' = 'aws_s3', region: 'str' = 'us-east-1', endpoint_url: 'str | None' = None, prefix: 'str' = '', read_only: 'bool' = True, auth_mode: 'str' = 'aws_iam_role_sts', iam_role_arn: 'str | None' = None, kms_secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Create an external object-storage bucket mount for a Dedicated AI Cluster.
+
+### `ForwardClient.create_cluster_validation_run`
+
+```python
+def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_dataset_generation`
+
+```python
+def create_dataset_generation(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_dataset_import`
+
+```python
+def create_dataset_import(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_dataset_import_upload_endpoint`
+
+```python
+def create_dataset_import_upload_endpoint(self, *, filename: 'str', kind: 'str', content_type: 'str' = 'application/octet-stream') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_dataset_upload_endpoint`
+
+```python
+def create_dataset_upload_endpoint(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_deployment`
+
+```python
+def create_deployment(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_exchange_access_request`
+
+```python
+def create_exchange_access_request(self, listing_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_generation_run`
+
+```python
+def create_generation_run(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_hosted_app`
+
+```python
+def create_hosted_app(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_key`
+
+```python
+def create_key(self, name: 'str', *, purpose: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_reimaginer_engagement`
+
+```python
+def create_reimaginer_engagement(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_reseller_allocation`
+
+```python
+def create_reseller_allocation(self, child_org_id: 'str', spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, child_delegation_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_reseller_sub_org`
+
+```python
+def create_reseller_sub_org(self, spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, child_delegation_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_sandbox`
+
+```python
+def create_sandbox(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_sandbox_network`
+
+```python
+def create_sandbox_network(self, name: 'str', *, rules: 'Sequence[dict[str, Any]]' = ()) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_sandbox_tunnel`
+
+```python
+def create_sandbox_tunnel(self, sandbox_id: 'str', target_port: 'int', *, require_auth: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_support_request`
+
+```python
+def create_support_request(self, *, subject: 'str', message: 'str', severity: 'str' = 'normal', cluster_id: 'str | None' = None, correlated_request_id: 'str | None' = None, bundle_sha256: 'str | None' = None, diagnostic_bundle: 'dict[str, Any] | None' = None, source: 'str' = 'forward_cli', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Submit an org-scoped support request and require an authoritative ``scr_...`` receipt.
+
+### `ForwardClient.create_vector_map_job`
+
+```python
+def create_vector_map_job(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_volume`
+
+```python
+def create_volume(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.decide_dataset_generation`
+
+```python
+def decide_dataset_generation(self, generation_id: 'str', *, draft_sha256: 'str', decisions: 'list[Mapping[str, Any]]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.decide_guest_hitl`
+
+```python
+def decide_guest_hitl(self, token: 'str', *, decision: 'str', note: 'str | None' = None, decided_by: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.decide_hosted_app_approval`
+
+```python
+def decide_hosted_app_approval(self, slug: 'str', approval_id: 'str', *, decision: 'str', note: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delegate_agent_run`
+
+```python
+def delegate_agent_run(self, *, goal: 'str', agent_id: 'str' = 'forward_triage', tools: 'Sequence[str]' = (), budget: 'dict[str, Any] | None' = None, max_acu: 'float | None' = None, grounding: 'str' = 'strict', latency_class: 'str' = 'standard', context: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delete_app_channel`
+
+```python
+def delete_app_channel(self, slug: 'str', channel_type: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delete_cluster`
+
+```python
+def delete_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Deallocate and decommission a Dedicated AI Cluster (requires org owner/admin).
+
+### `ForwardClient.delete_cluster_audit_logs_sink`
+
+```python
+def delete_cluster_audit_logs_sink(self, cluster_id: 'str', sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Remove a configured Kubernetes audit log streaming sink from a cluster.
+
+### `ForwardClient.delete_cluster_private_link`
+
+```python
+def delete_cluster_private_link(self, cluster_id: 'str', link_id: 'str') -> 'dict[str, Any]'
+```
+
+Delete a PrivateLink / PSC endpoint from a cluster.
+
+### `ForwardClient.delete_cluster_s3_mount`
+
+```python
+def delete_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> 'dict[str, Any]'
+```
+
+Remove an external object-storage bucket mount from a cluster.
+
+### `ForwardClient.delete_deployment`
+
+```python
+def delete_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delete_file`
+
+```python
+def delete_file(self, file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delete_vault_file`
+
+```python
+def delete_vault_file(self, vault_id: 'str', file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.delete_volume`
+
+```python
+def delete_volume(self, volume_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.deploy_training_checkpoint`
+
+```python
+def deploy_training_checkpoint(self, job_id: 'str', *, step: 'int', mode: 'str' = 'multi_lora', adapter_name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.disconnect_mcp_server`
+
+```python
+def disconnect_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.disconnect_studio_connector`
+
+```python
+def disconnect_studio_connector(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.download_aws_grant_template`
+
+```python
+def download_aws_grant_template(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.download_cluster_validation_artifact`
+
+```python
+def download_cluster_validation_artifact(self, cluster_id: 'str', run_id: 'str', artifact_id: 'str') -> 'bytes'
+```
+
+### `ForwardClient.download_file_bytes`
+
+```python
+def download_file_bytes(self, file_id: 'str') -> 'bytes'
+```
+
+### `ForwardClient.dry_run_template`
+
+```python
+def dry_run_template(self, template_id: 'str', spec: 'dict[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.enroll_partner_node`
+
+```python
+def enroll_partner_node(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.estimate_agent_run`
+
+```python
+def estimate_agent_run(self, *, goal: 'str', tools: 'Sequence[str]' = (), tier_policy: 'str' = 'flash-first', history_length: 'int' = 0) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.exec_on_demand`
+
+```python
+def exec_on_demand(self, allocation_id: 'str', command: 'str', *, node_index: 'int' = 0, timeout_seconds: 'int' = 120) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.exec_sandbox`
+
+```python
+def exec_sandbox(self, sandbox_id: 'str', command: 'str', *, workdir: 'str' = '/workspace') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.execute_async_rl_step`
+
+```python
+def execute_async_rl_step(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.export_audit`
+
+```python
+def export_audit(self, *, fmt: 'str' = 'csv') -> 'str'
+```
+
+### `ForwardClient.export_cluster_audit_logs_events_ndjson`
+
+```python
+def export_cluster_audit_logs_events_ndjson(self, cluster_id: 'str', *, verb: 'str | None' = None, namespace: 'str | None' = None, resource: 'str | None' = None, user: 'str | None' = None, min_status_code: 'int | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 100) -> 'str'
+```
+
+Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
+
+### `ForwardClient.export_cluster_validation_run`
+
+```python
+def export_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
+```
+
+### `ForwardClient.export_traces_to_rollouts`
+
+```python
+def export_traces_to_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.export_usage_csv`
+
+```python
+def export_usage_csv(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'str'
+```
+
+### `ForwardClient.fork_sandbox`
+
+```python
+def fork_sandbox(self, sandbox_id: 'str', *, count: 'int' = 1, with_memory: 'bool' = True, name: 'str | None' = None, prefix: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.generate_studio_flow`
+
+```python
+def generate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_agent_catalog`
+
+```python
+def get_agent_catalog(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_agent_receipt`
+
+```python
+def get_agent_receipt(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_agent_run`
+
+```python
+def get_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_agent_run_by_idempotency_key`
+
+```python
+def get_agent_run_by_idempotency_key(self, idempotency_key: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_app_embed_metadata`
+
+```python
+def get_app_embed_metadata(self, slug: 'str', *, embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_app_embed_run`
+
+```python
+def get_app_embed_run(self, slug: 'str', run_id: 'str', *, embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_architect_admin_insights`
+
+```python
+def get_architect_admin_insights(self, *, demo: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_architect_workspace`
+
+```python
+def get_architect_workspace(self, *, persona_id: 'str | None' = None, demo: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_auto_training_plan`
+
+```python
+def get_auto_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_aws_grant`
+
+```python
+def get_aws_grant(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_batch`
+
+```python
+def get_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster`
+
+```python
+def get_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_addon_operation`
+
+```python
+def get_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'str') -> 'dict[str, Any]'
+```
+
+Poll a managed add-on lifecycle operation receipt.
+
+### `ForwardClient.get_cluster_audit_logs_config`
+
+```python
+def get_cluster_audit_logs_config(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Inspect Kubernetes API audit log streaming configuration for a Dedicated AI Cluster.
+
+### `ForwardClient.get_cluster_audit_logs_oidc_identity`
+
+```python
+def get_cluster_audit_logs_oidc_identity(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch cluster OIDC issuer, public-only JWKS (`/openid/v1/jwks`), writer GSA, and WIF setup guide.
+
+### `ForwardClient.get_cluster_contract_delivery_reconciliation`
+
+```python
+def get_cluster_contract_delivery_reconciliation(self, cluster_id: 'str', *, environment: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_contract_delivery_snapshot`
+
+```python
+def get_cluster_contract_delivery_snapshot(self, cluster_id: 'str', *, environment: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_grafana_observability`
+
+```python
+def get_cluster_grafana_observability(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_kubeconfig`
+
+```python
+def get_cluster_kubeconfig(self, cluster_id: 'str', *, auth_mode: 'str' = 'workos_oidc') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_logs`
+
+```python
+def get_cluster_logs(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_manifests`
+
+```python
+def get_cluster_manifests(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch rendered supercluster infrastructure manifests for a cluster.
+
+### `ForwardClient.get_cluster_observability`
+
+```python
+def get_cluster_observability(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_provisioning_status`
+
+```python
+def get_cluster_provisioning_status(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_ssh`
+
+```python
+def get_cluster_ssh(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_storage_availability`
+
+```python
+def get_cluster_storage_availability(self, *, region: 'str' = 'us-central1', accelerator_type: 'str' = 'b200', tier1_networking_enabled: 'bool' = False) -> 'dict[str, Any]'
+```
+
+Return live 4-tier AI storage availability and network throughput physics.
+
+### `ForwardClient.get_cluster_upgrade_operation`
+
+```python
+def get_cluster_upgrade_operation(self, cluster_id: 'str', operation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_upgrade_paths`
+
+```python
+def get_cluster_upgrade_paths(self, cluster_id: 'str', *, target_kubernetes_track: 'str | None' = None, target_kubernetes_version: 'str | None' = None, target_vcluster_version: 'str | None' = None, disruption_mode: 'str | None' = None, allow_multi_hop: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_validation_run`
+
+```python
+def get_cluster_validation_run(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_vcluster`
+
+```python
+def get_cluster_vcluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset`
+
+```python
+def get_dataset(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_card`
+
+```python
+def get_dataset_card(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_generation`
+
+```python
+def get_dataset_generation(self, generation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_import`
+
+```python
+def get_dataset_import(self, import_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_import_preview`
+
+```python
+def get_dataset_import_preview(self, import_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_import_preview_evidence`
+
+```python
+def get_dataset_import_preview_evidence(self, import_id: 'str', name: 'str', *, offset: 'int' = 0, limit: 'int' = 25, uncertain_only: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_dataset_policy`
+
+```python
+def get_dataset_policy(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_deployment`
+
+```python
+def get_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_elastic_yield_policy`
+
+```python
+def get_elastic_yield_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_entitlements_summary`
+
+```python
+def get_entitlements_summary(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_environment`
+
+```python
+def get_environment(self, env_id_or_slug: 'str', *, version: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_eval_leaderboard`
+
+```python
+def get_eval_leaderboard(self, *, environment_slug: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_file`
+
+```python
+def get_file(self, file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_generation_run`
+
+```python
+def get_generation_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_governance_policy`
+
+```python
+def get_governance_policy(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_hosted_app`
+
+```python
+def get_hosted_app(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_hosted_eval`
+
+```python
+def get_hosted_eval(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+Look up a hosted evaluation run status from `GET /v1/evaluations/hosted`.
+
+### `ForwardClient.get_installation_roe`
+
+```python
+def get_installation_roe(self, installation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_onboarding_status`
+
+```python
+def get_onboarding_status(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_organization_settings`
+
+```python
+def get_organization_settings(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_public_status`
+
+```python
+def get_public_status(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_reimaginer_workbench`
+
+```python
+def get_reimaginer_workbench(self, engagement_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement.
+
+### `ForwardClient.get_reimaginer_workspace`
+
+```python
+def get_reimaginer_workspace(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_remediation_policy`
+
+```python
+def get_remediation_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch the active automated hardware-fault remediation policy for a cluster.
+
+### `ForwardClient.get_roe_attestation`
+
+```python
+def get_roe_attestation(self, attestation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_roe_request`
+
+```python
+def get_roe_request(self, request_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_routing_policy`
+
+```python
+def get_routing_policy(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_run_usage`
+
+```python
+def get_run_usage(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_sandbox`
+
+```python
+def get_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_studio_flow_version`
+
+```python
+def get_studio_flow_version(self, flow_id: 'str', version: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_studio_workspace`
+
+```python
+def get_studio_workspace(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_support_request`
+
+```python
+def get_support_request(self, support_request_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch a single organization-scoped support request by receipt ID (``scr_...``).
+
+### `ForwardClient.get_template`
+
+```python
+def get_template(self, template_id: 'str', *, version: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_template_installation`
+
+```python
+def get_template_installation(self, installation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_activation_request`
+
+```python
+def get_training_activation_request(self, request_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_artifact`
+
+```python
+def get_training_artifact(self, artifact_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_checkpoints`
+
+```python
+def get_training_checkpoints(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_events`
+
+```python
+def get_training_events(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_job`
+
+```python
+def get_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_plan`
+
+```python
+def get_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_primitive_capabilities`
+
+```python
+def get_training_primitive_capabilities(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_report`
+
+```python
+def get_training_report(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_reward_curve`
+
+```python
+def get_training_reward_curve(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_scoreboard`
+
+```python
+def get_training_scoreboard(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_training_session`
+
+```python
+def get_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_usage_alerts`
+
+```python
+def get_usage_alerts(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_usage_quota`
+
+```python
+def get_usage_quota(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_usage_summary`
+
+```python
+def get_usage_summary(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_vault`
+
+```python
+def get_vault(self, vault_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_vector_map_job`
+
+```python
+def get_vector_map_job(self, job_id: 'str', *, source_backend: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_vector_map_points`
+
+```python
+def get_vector_map_points(self, map_id: 'str', *, response_format: 'str' = 'json') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.grant_cluster_grafana_viewer`
+
+```python
+def grant_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.handoff_cluster_validation_run`
+
+```python
+def handoff_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, action: 'str', package_sha256: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.harden_studio_simulation`
+
+```python
+def harden_studio_simulation(self, simulation_run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.health`
+
+```python
+def health(self) -> 'dict[str, str]'
+```
+
+### `ForwardClient.heartbeat_partner_node`
+
+```python
+def heartbeat_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.import_cluster_customer_acceptance`
+
+```python
+def import_cluster_customer_acceptance(self, cluster_id: 'str', run_id: 'str', *, metadata: 'Mapping[str, Any]', artifacts: 'Mapping[str, str]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.ingest_trace`
+
+```python
+def ingest_trace(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.instantiate_template`
+
+```python
+def instantiate_template(self, template_id: 'str', spec: 'Mapping[str, Any] | None' = None, *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.launch_on_demand`
+
+```python
+def launch_on_demand(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.lease_marketplace_server`
+
+```python
+def lease_marketplace_server(self, server_unit_id: 'str', spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_agent_runs`
+
+```python
+def list_agent_runs(self, *, limit: 'int' = 20) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_agent_traces`
+
+```python
+def list_agent_traces(self, *, artifact_id: 'str | None' = None, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_app_channels`
+
+```python
+def list_app_channels(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_auto_training_trials`
+
+```python
+def list_auto_training_trials(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_batches`
+
+```python
+def list_batches(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_cluster_access_delegations`
+
+```python
+def list_cluster_access_delegations(self, cluster_id: 'str', *, child_org_id: 'str | None' = None, namespace: 'str | None' = None, include_revoked: 'bool' = False) -> 'dict[str, Any]'
+```
+
+List authoritative namespace-scoped OIDC RBAC delegations for a cluster.
+
+### `ForwardClient.list_cluster_addons`
+
+```python
+def list_cluster_addons(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Read authoritative digest-pinned managed add-ons catalog and installed state for a cluster.
+
+### `ForwardClient.list_cluster_audit_logs_sinks`
+
+```python
+def list_cluster_audit_logs_sinks(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List configured Kubernetes audit log streaming sinks for a Dedicated AI Cluster.
+
+### `ForwardClient.list_cluster_grafana_members`
+
+```python
+def list_cluster_grafana_members(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_cluster_grafana_viewers`
+
+```python
+def list_cluster_grafana_viewers(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_cluster_private_links`
+
+```python
+def list_cluster_private_links(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List AWS PrivateLink / GCP PSC / cross-cloud VPN endpoints attached to a cluster.
+
+### `ForwardClient.list_cluster_s3_mounts`
+
+```python
+def list_cluster_s3_mounts(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List external S3 / GCS / R2 / MinIO / Wasabi bucket mounts configured for a cluster.
+
+### `ForwardClient.list_cluster_validation_runs`
+
+```python
+def list_cluster_validation_runs(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_clusters`
+
+```python
+def list_clusters(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_datasets`
+
+```python
+def list_datasets(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_deployments`
+
+```python
+def list_deployments(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_environments`
+
+```python
+def list_environments(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_exchange_access_requests`
+
+```python
+def list_exchange_access_requests(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_exchange_listings`
+
+```python
+def list_exchange_listings(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_files`
+
+```python
+def list_files(self, *, purpose: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_flow_versions`
+
+```python
+def list_flow_versions(self, flow_id: 'str', *, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_hardware_faults`
+
+```python
+def list_hardware_faults(self, cluster_id: 'str', *, status: 'str | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
+List GPU hardware fault incidents for a Dedicated AI Cluster.
+
+### `ForwardClient.list_hosted_app_approvals`
+
+```python
+def list_hosted_app_approvals(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_hosted_apps`
+
+```python
+def list_hosted_apps(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_hosted_evals`
+
+```python
+def list_hosted_evals(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_keys`
+
+```python
+def list_keys(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_marketplace_servers`
+
+```python
+def list_marketplace_servers(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_mcp_servers`
+
+```python
+def list_mcp_servers(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_models`
+
+```python
+def list_models(self, *, hosting_provider: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_on_demand_allocations`
+
+```python
+def list_on_demand_allocations(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_on_demand_skus`
+
+```python
+def list_on_demand_skus(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_partner_nodes`
+
+```python
+def list_partner_nodes(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_reseller_allocations`
+
+```python
+def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_roe_audit_receipts`
+
+```python
+def list_roe_audit_receipts(self, attestation_id: 'str', *, run_id: 'str | None' = None, temporal_workflow_id: 'str | None' = None, limit: 'int' = 200) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_sandbox_networks`
+
+```python
+def list_sandbox_networks(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_sandbox_tunnels`
+
+```python
+def list_sandbox_tunnels(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_sandboxes`
+
+```python
+def list_sandboxes(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_studio_connectors`
+
+```python
+def list_studio_connectors(self) -> 'list[dict[str, Any]]'
+```
+
+### `ForwardClient.list_support_requests`
+
+```python
+def list_support_requests(self, *, limit: 'int' = 50, offset: 'int' = 0) -> 'dict[str, Any]'
+```
+
+List support requests scoped to the authenticated organization.
+
+### `ForwardClient.list_template_installations`
+
+```python
+def list_template_installations(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_templates`
+
+```python
+def list_templates(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_traces`
+
+```python
+def list_traces(self, *, source: 'str | None' = None, max_reward: 'float | None' = None, limit: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_artifacts`
+
+```python
+def list_training_artifacts(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_jobs`
+
+```python
+def list_training_jobs(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_plans`
+
+```python
+def list_training_plans(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_session_checkpoints`
+
+```python
+def list_training_session_checkpoints(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_session_futures`
+
+```python
+def list_training_session_futures(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_training_sessions`
+
+```python
+def list_training_sessions(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_vault_files`
+
+```python
+def list_vault_files(self, vault_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_vaults`
+
+```python
+def list_vaults(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_volumes`
+
+```python
+def list_volumes(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.mint_guest_hitl_link`
+
+```python
+def mint_guest_hitl_link(self, slug: 'str', *, approval_id: 'str', ttl_seconds: 'int' = 3600, reviewer_email: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.park_training_session`
+
+```python
+def park_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.pause_sandbox`
+
+```python
+def pause_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.pause_training_job`
+
+```python
+def pause_training_job(self, job_id: 'str', *, reason: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.presign_vault_upload`
+
+```python
+def presign_vault_upload(self, vault_id: 'str', *, filename: 'str', content_type: 'str' = 'application/octet-stream', ttl_seconds: 'int' = 900) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.preview_auto_training`
+
+```python
+def preview_auto_training(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.preview_dataset_import`
+
+```python
+def preview_dataset_import(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.promote_trace`
+
+```python
+def promote_trace(self, trace_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.promote_trace_correction`
+
+```python
+def promote_trace_correction(self, correction_id: 'str', payload: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.promote_training_adapter`
+
+```python
+def promote_training_adapter(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.promote_training_artifact`
+
+```python
+def promote_training_artifact(self, artifact_id: 'str', *, target_profile: 'str', mode: 'str' = 'lora_adapter', adapter_name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.propose_trace_correction`
+
+```python
+def propose_trace_correction(self, trace_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.publish_generation_run`
+
+```python
+def publish_generation_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.publish_studio_flow`
+
+```python
+def publish_studio_flow(self, flow_id: 'str', *, simulation_run_id: 'str', release_notes: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.publish_template`
+
+```python
+def publish_template(self, spec: 'Mapping[str, Any]', *, visibility: 'str' = 'tenant_private', run_eval_gate: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.query_cluster_audit_logs_events`
+
+```python
+def query_cluster_audit_logs_events(self, cluster_id: 'str', *, verb: 'str | None' = None, namespace: 'str | None' = None, resource: 'str | None' = None, user: 'str | None' = None, min_status_code: 'int | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
+Query recent Kubernetes `audit.k8s.io/v1` events for a Dedicated AI Cluster.
+
+### `ForwardClient.query_vector_map_point`
+
+```python
+def query_vector_map_point(self, map_id: 'str', *, query: 'str', top_k: 'int' = 10) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.quote_cluster`
+
+```python
+def quote_cluster(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.reclaim_elastic_yield_cluster`
+
+```python
+def reclaim_elastic_yield_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.reconcile_cluster_contract_delivery`
+
+```python
+def reconcile_cluster_contract_delivery(self, cluster_id: 'str', spec: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+Run a dry-run SLA / contract-delivery drift reconciliation for a cluster.
+
+### `ForwardClient.reconcile_deployment`
+
+```python
+def reconcile_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.record_reimaginer_dual_sod_sign_off`
+
+```python
+def record_reimaginer_dual_sod_sign_off(self, engagement_id: 'str', *, stage_id: 'str', business_owner_principal: 'str', security_approver_principal: 'str', callback_channel: 'str' = 'console', callback_message_ref: 'str | None' = None, notes: 'str' = '', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Record named Business Owner + Security Approver Dual-SoD RADAR sign-off.
+
+### `ForwardClient.register_aws_grant`
+
+```python
+def register_aws_grant(self, connection_id: 'str', *, role_arn: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.register_environment`
+
+```python
+def register_environment(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.register_quota_webhook`
+
+```python
+def register_quota_webhook(self, url: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.render_dataset_samples`
+
+```python
+def render_dataset_samples(self, dataset_id: 'str', *, limit: 'int' = 5, base_model: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.request_aws_grant`
+
+```python
+def request_aws_grant(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.request_installation_roe`
+
+```python
+def request_installation_roe(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.request_template_roe`
+
+```python
+def request_template_roe(self, template_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.resize_cluster_lustre`
+
+```python
+def resize_cluster_lustre(self, cluster_id: 'str', *, new_capacity_gib: 'int', requested_tier_mbps_per_tib: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Perform an online Managed Lustre capacity/throughput resize with Oikos contract amendment.
+
+### `ForwardClient.resume_agent_run`
+
+```python
+def resume_agent_run(self, run_id: 'str', *, decision: 'str', note: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.resume_sandbox`
+
+```python
+def resume_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.resume_training_job`
+
+```python
+def resume_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.resume_training_session`
+
+```python
+def resume_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.review_dataset_import_extraction`
+
+```python
+def review_dataset_import_extraction(self, import_id: 'str', *, accepted_row_ids: 'list[str]', note: 'str', accept_rejections: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_cluster_access_delegation`
+
+```python
+def revoke_cluster_access_delegation(self, cluster_id: 'str', delegation_id: 'str', *, child_org_id: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Revoke an authoritative namespace-scoped OIDC RBAC delegation idempotently.
+
+### `ForwardClient.revoke_cluster_grafana_viewer`
+
+```python
+def revoke_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_installation_roe`
+
+```python
+def revoke_installation_roe(self, installation_id: 'str', *, reason: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_key`
+
+```python
+def revoke_key(self, key_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_roe_attestation`
+
+```python
+def revoke_roe_attestation(self, attestation_id: 'str', *, reason: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_template_version`
+
+```python
+def revoke_template_version(self, template_id: 'str', *, version: 'str', reason: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.rollback_cluster_upgrade`
+
+```python
+def rollback_cluster_upgrade(self, cluster_id: 'str', upgrade_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.rollback_flow_version`
+
+```python
+def rollback_flow_version(self, flow_id: 'str', target_version: 'int', *, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.rollback_template_installation`
+
+```python
+def rollback_template_installation(self, installation_id: 'str', *, reason: 'str' = 'operator_requested_rollback') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.run_app_embed`
+
+```python
+def run_app_embed(self, slug: 'str', *, prompt: 'str', embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.run_cluster_addon_action`
+
+```python
+def run_cluster_addon_action(self, cluster_id: 'str', addon_id: 'str', action: 'str', *, target_version: 'str | None' = None, values: 'Mapping[str, Any] | None' = None, active_dependent_cr_count: 'int' = 0, allow_compatible_rollback: 'bool' = False, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Execute a digest-pinned managed add-on lifecycle action (`preview|enable|upgrade|rollback|disable`).
+
+### `ForwardClient.run_hosted_app`
+
+```python
+def run_hosted_app(self, slug: 'str', *, prompt: 'str', thread_id: 'str | None' = None, parameters: 'Mapping[str, Any] | None' = None, requested_tool: 'str | None' = None, require_approval: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.run_hosted_eval`
+
+```python
+def run_hosted_eval(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.run_studio_simulation`
+
+```python
+def run_studio_simulation(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.save_studio_flow`
+
+```python
+def save_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.score_non_generative`
+
+```python
+def score_non_generative(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.set_cluster_ssh_keys`
+
+```python
+def set_cluster_ssh_keys(self, cluster_id: 'str', public_keys: 'Sequence[str]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Replace the authorized SSH public key set for a Dedicated AI Cluster (empty list disables login).
+
+### `ForwardClient.set_dataset_policy`
+
+```python
+def set_dataset_policy(self, dataset_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.sign_off_reimaginer_stage`
+
+```python
+def sign_off_reimaginer_stage(self, engagement_id: 'str', *, stage_id: 'str', signer_name: 'str', notes: 'str' = '') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.snapshot_sandbox`
+
+```python
+def snapshot_sandbox(self, sandbox_id: 'str', *, name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_agentic_rl_job`
+
+```python
+def submit_agentic_rl_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_auto_training_plan`
+
+```python
+def submit_auto_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_cluster_remittance_advice`
+
+```python
+def submit_cluster_remittance_advice(self, cluster_id: 'str', *, bank_wire_reference: 'str', invoice_id: 'str | None' = None, remitter_bank_name: 'str | None' = None, remitted_amount_usd: 'float | None' = None, submitted_by: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Submit bank wire remittance advice to unlock control-plane staging during prepayment verification.
+
+### `ForwardClient.submit_cluster_upgrade`
+
+```python
+def submit_cluster_upgrade(self, cluster_id: 'str', spec: 'dict[str, Any] | None' = None, *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_pretrain_job`
+
+```python
+def submit_pretrain_job(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_rl_job`
+
+```python
+def submit_rl_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_secops_shadow_feedback`
+
+```python
+def submit_secops_shadow_feedback(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_sft_job`
+
+```python
+def submit_sft_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_training_job`
+
+```python
+def submit_training_job(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.submit_training_plan`
+
+```python
+def submit_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.suspend_reseller_sub_org`
+
+```python
+def suspend_reseller_sub_org(self, child_org_id: 'str', *, reason: 'str' = 'reseller_initiated_suspension', grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.swap_cluster_generation`
+
+```python
+def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator: 'str', target_xpu_count: 'int | None' = None, elapsed_hours: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Swap cluster hardware generation with Oikos contract amendment.
+
+### `ForwardClient.terminate_on_demand`
+
+```python
+def terminate_on_demand(self, allocation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.terminate_sandbox`
+
+```python
+def terminate_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.test_quota_webhook`
+
+```python
+def test_quota_webhook(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.test_studio_guardrails`
+
+```python
+def test_studio_guardrails(self, sample_text: 'str', *, policy: 'Mapping[str, Any] | None' = None, tool_action: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.toggle_app_cron_channel`
+
+```python
+def toggle_app_cron_channel(self, slug: 'str', *, paused: 'bool') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.trigger_cluster_self_heal`
+
+```python
+def trigger_cluster_self_heal(self, cluster_id: 'str', *, faulted_unit_id: 'str | None' = None, fault_trigger: 'str' = 'DCGM_FI_DEV_XID_ERRORS=79', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Trigger an automated hot-spare self-healing replacement on a cluster.
+
+### `ForwardClient.update_cluster_audit_logs_config`
+
+```python
+def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+Enable/disable audit log streaming or update the cluster Kubernetes audit policy profile.
+
+### `ForwardClient.update_cluster_firewall`
+
+```python
+def update_cluster_firewall(self, cluster_id: 'str', *, authorized_cidrs: 'list[str] | None' = None, public_access_enabled: 'bool' = False, security_risk_acknowledged: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_cluster_grafana_observability`
+
+```python
+def update_cluster_grafana_observability(self, cluster_id: 'str', *, public_grafana: 'bool') -> 'dict[str, Any]'
+```
+
+Enable or disable public Grafana dashboard exposure for a cluster.
+
+### `ForwardClient.update_cluster_maintenance_policy`
+
+```python
+def update_cluster_maintenance_policy(self, cluster_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_cluster_node_access`
+
+```python
+def update_cluster_node_access(self, cluster_id: 'str', *, node_remote_access_enabled: 'bool', node_admin_enabled: 'bool' = False, node_admin_risk_acknowledged: 'bool' = False, authorized_cidrs: 'Sequence[str] | None' = None, reimage_workflow_requested: 'bool' = False) -> 'dict[str, Any]'
+```
+
+Update Dedicated AI Cluster 3-level Node Remote Access posture.
+
+### `ForwardClient.update_cluster_storage`
+
+```python
+def update_cluster_storage(self, cluster_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_elastic_yield_policy`
+
+```python
+def update_elastic_yield_policy(self, cluster_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_governance_policy`
+
+```python
+def update_governance_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_organization_settings`
+
+```python
+def update_organization_settings(self, *, name: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_reimaginer_shadow_calibration`
+
+```python
+def update_reimaginer_shadow_calibration(self, engagement_id: 'str', *, shadow_days_observed: 'int', replayed_cases: 'int', human_agreement_rate: 'Decimal | int | float | str', accepted_outcomes: 'int', total_cost_usd: 'Decimal | int | float | str', min_human_agreement_rate: 'Decimal | int | float | str' = Decimal('0.92'), p95_latency_regression_pct: 'Decimal | int | float | str' = Decimal('0.0'), ungrounded_schema_refs: 'int' = 0, disagreement_clusters: 'Sequence[Mapping[str, Any]] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Update Shadow-Mode agreement curve, disagreement clusters, and Cost per Accepted Outcome.
+
+### `ForwardClient.update_remediation_policy`
+
+```python
+def update_remediation_policy(self, cluster_id: 'str', *, mode: "Literal['notify_only', 'quarantine_and_idle_reboot']", fleet_circuit_breaker_pct: 'float' = 20.0, repeat_fault_window_hours: 'int' = 72, repeat_fault_max_count: 'int' = 2, idle_grace_seconds: 'int' = 60, customer_opt_in_receipt_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Update the automated hardware-fault remediation policy for a cluster.
+
+### `ForwardClient.update_routing_policy`
+
+```python
+def update_routing_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.update_studio_guardrail_policy`
+
+```python
+def update_studio_guardrail_policy(self, *, name: 'str' = 'enterprise_default_policy', apply_on: 'str' = 'input_and_output', enabled_guardrails: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.upgrade_sandbox_openshell`
+
+```python
+def upgrade_sandbox_openshell(self, sandbox_id: 'str', *, target_tier: 'str' = 'dedicated_openshell_c4a') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.upgrade_template_installation`
+
+```python
+def upgrade_template_installation(self, installation_id: 'str', *, target_version: 'str', parameter_overrides: 'Mapping[str, Any] | None' = None, guardrail_overrides: 'Mapping[str, Any] | None' = None, roe_attestation_id: 'str | None' = None, run_eval_gate: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.upload_file`
+
+```python
+def upload_file(self, filename: 'str', content: 'bytes', *, purpose: 'str' = 'batch') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.upload_vault_file`
+
+```python
+def upload_vault_file(self, vault_id: 'str', file_path: 'str | Path', *, content_type: 'str' = 'application/octet-stream', max_bytes: 'int' = 52428800) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.upsert_app_channel`
+
+```python
+def upsert_app_channel(self, slug: 'str', *, channel_type: 'str', enabled: 'bool' = True, config: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.validate_studio_flow`
+
+```python
+def validate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.verify_cluster_audit_logs_sink`
+
+```python
+def verify_cluster_audit_logs_sink(self, cluster_id: 'str', sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify IAM, TLS, and SSRF policy checks for a configured cluster audit log sink.
+
+### `ForwardClient.verify_cluster_private_link`
+
+```python
+def verify_cluster_private_link(self, cluster_id: 'str', link_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify PrivateLink / PSC connectivity for a cluster endpoint.
+
+### `ForwardClient.verify_cluster_s3_mount`
+
+```python
+def verify_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify access and connectivity for an external cluster bucket mount.
+
+### `ForwardClient.verify_mcp_server`
+
+```python
+def verify_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.wait_cluster_addon_operation`
+
+```python
+def wait_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'str', *, poll_interval: 'float' = 2.0, timeout: 'float' = 300.0, sleep_fn: 'Callable[[float], None] | None' = None) -> 'dict[str, Any]'
+```
+
+Poll a managed add-on operation until terminal (`succeeded`, `failed`, `preview_ready`).
+
+### `ForwardClient.withdraw_partner_node`
+
+```python
+def withdraw_partner_node(self, node_id: 'str') -> 'dict[str, Any]'
+```
+
+Withdraw and deregister an enrolled Mode 2 partner supply node.
+
+## `AsyncForwardClient`
+
+Asynchronous client for Forward Intelligence (`https://api.fwdi.ai` and `https://bff.fwdi.ai`).
+
+### `AsyncForwardClient.__init__`
+
+```python
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.AsyncBaseTransport | None' = None, grid_transport: 'httpx.AsyncBaseTransport | None' = None, auth_transport: 'httpx.AsyncBaseTransport | None' = None) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncForwardClient.aclose`
+
+```python
+async def aclose(self) -> 'None'
+```
+
+### `AsyncForwardClient.add_cluster_ssh_key`
+
+```python
+async def add_cluster_ssh_key(self, cluster_id: 'str', public_key: 'str', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Append one SSH public key to a Dedicated AI Cluster's authorized key set.
+
+### `AsyncForwardClient.approve_auto_training_plan`
+
+```python
+async def approve_auto_training_plan(self, plan_id: 'str', *, notes: 'str' = '') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.approve_hardware_fault_drain`
+
+```python
+async def approve_hardware_fault_drain(self, cluster_id: 'str', incident_id: 'str', *, boot_id: 'str', reason: 'str' = '', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Record Level-2 customer drain approval for a GPU hardware fault incident.
+
+### `AsyncForwardClient.approve_reimaginer_skill_patch`
+
+```python
+async def approve_reimaginer_skill_patch(self, engagement_id: 'str', cluster_id: 'str', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Approve a Teach-by-Correcting SKILL.md patch from a Shadow-Mode disagreement cluster.
+
+### `AsyncForwardClient.approve_training_plan`
+
+```python
+async def approve_training_plan(self, plan_id: 'str', *, notes: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.assign_cluster_compute_nodes`
+
+```python
+async def assign_cluster_compute_nodes(self, cluster_id: 'str', spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Assign or scale compute node pools on a Managed AI Cluster.
+
+### `AsyncForwardClient.attest_installation_roe`
+
+```python
+async def attest_installation_roe(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.attest_template_roe`
+
+```python
+async def attest_template_roe(self, template_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.build_architect_app`
+
+```python
+async def build_architect_app(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.call_app_mcp`
+
+```python
+async def call_app_mcp(self, slug: 'str', rpc_payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.cancel_agent_run`
+
+```python
+async def cancel_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.cancel_batch`
+
+```python
+async def cancel_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.cancel_cluster_validation_run`
+
+```python
+async def cancel_cluster_validation_run(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.cancel_training_job`
+
+```python
+async def cancel_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.certify_partner_node`
+
+```python
+async def certify_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.chat_completions`
+
+```python
+async def chat_completions(self, **kwargs: 'Any') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.check_usage_authorization`
+
+```python
+async def check_usage_authorization(self, *, estimated_acu: 'float' = 1.0, estimated_credits: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.checkpoint_sandbox`
+
+```python
+async def checkpoint_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.close_training_session`
+
+```python
+async def close_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.complete_cluster_node_access_reimage`
+
+```python
+async def complete_cluster_node_access_reimage(self, cluster_id: 'str', *, workflow_id: 'str', hardware_erase_evidence: 'Mapping[str, Any]', provider_reimage_evidence: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+Complete a Level-2 Node Admin reimage downgrade with hardware scrub & provider evidence.
+
+### `AsyncForwardClient.complete_dataset_upload`
+
+```python
+async def complete_dataset_upload(self, dataset_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.complete_onboarding`
+
+```python
+async def complete_onboarding(self, *, invite_code: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.complete_studio_connector`
+
+```python
+async def complete_studio_connector(self, connection_id: 'str', *, state: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.connect_studio_connector`
+
+```python
+async def connect_studio_connector(self, provider_id: 'str', *, scopes: 'list[str] | None' = None, redirect_uri: 'str | None' = None, broker_tier: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.control_auto_training_trial`
+
+```python
+async def control_auto_training_trial(self, plan_id: 'str', job_id: 'str', *, action: 'str', expected_version: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.control_generation_run`
+
+```python
+async def control_generation_run(self, run_id: 'str', *, expected_revision: 'int', action: 'str', preview_sha256: 'str | None' = None, reason: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.converge_cluster_gpu_nodes`
+
+```python
+async def converge_cluster_gpu_nodes(self, cluster_id: 'str', *, disruption_mode: 'str' = 'checkpoint_gated_maintenance_window', soak_duration_seconds: 'int' = 3600, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Converge deferred physical GPU node pools up to the Plane-1 host Kubernetes version.
+
+### `AsyncForwardClient.create_architect_plan`
+
+```python
+async def create_architect_plan(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_auto_training_plan`
+
+```python
+async def create_auto_training_plan(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_batch`
+
+```python
+async def create_batch(self, *, input_file_id: 'str', endpoint: 'str' = '/v1/chat/completions', completion_window: 'str' = '24h', metadata: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_cluster`
+
+```python
+async def create_cluster(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_cluster_access_delegation`
+
+```python
+async def create_cluster_access_delegation(self, cluster_id: 'str', *, subject: 'str', namespace: 'str', role: 'str' = 'developer', subject_kind: 'str' = 'User', tier: 'str' = 'direct_customer', child_org_id: 'str | None' = None, child_delegation_envelope: 'dict[str, Any] | str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Create and reconcile an authoritative namespace-scoped OIDC RBAC delegation.
+
+### `AsyncForwardClient.create_cluster_audit_logs_sink`
+
+```python
+async def create_cluster_audit_logs_sink(self, cluster_id: 'str', *, name: 'str', sink_type: "Literal['gcs', 's3', 'webhook']", bucket: 'str | None' = None, prefix: 'str | None' = None, auth_mode: "Literal['per_cluster_gsa', 'customer_wif'] | None" = None, wif_audience: 'str | None' = None, wif_service_account_email: 'str | None' = None, region: 'str | None' = None, role_arn: 'str | None' = None, url: 'str | None' = None, secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Register a GCS (GSA or customer WIF), S3, or HTTPS webhook audit log streaming sink.
+
+### `AsyncForwardClient.create_cluster_private_link`
+
+```python
+async def create_cluster_private_link(self, cluster_id: 'str', *, connectivity_type: 'str' = 'aws_privatelink', customer_cloud_account_id: 'str', customer_vpc_or_network: 'str', customer_region: 'str' = 'us-east-1', allowed_principals: 'Sequence[str] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Provision a PrivateLink / PSC / cross-cloud VPN endpoint for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.create_cluster_s3_mount`
+
+```python
+async def create_cluster_s3_mount(self, cluster_id: 'str', *, mount_name: 'str', bucket_name: 'str', provider_type: 'str' = 'aws_s3', region: 'str' = 'us-east-1', endpoint_url: 'str | None' = None, prefix: 'str' = '', read_only: 'bool' = True, auth_mode: 'str' = 'aws_iam_role_sts', iam_role_arn: 'str | None' = None, kms_secret_ref: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Create an external object-storage bucket mount for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.create_cluster_validation_run`
+
+```python
+async def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_dataset_generation`
+
+```python
+async def create_dataset_generation(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_dataset_import`
+
+```python
+async def create_dataset_import(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_dataset_import_upload_endpoint`
+
+```python
+async def create_dataset_import_upload_endpoint(self, *, filename: 'str', kind: 'str', content_type: 'str' = 'application/octet-stream') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_dataset_upload_endpoint`
+
+```python
+async def create_dataset_upload_endpoint(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_deployment`
+
+```python
+async def create_deployment(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_exchange_access_request`
+
+```python
+async def create_exchange_access_request(self, listing_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_generation_run`
+
+```python
+async def create_generation_run(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_hosted_app`
+
+```python
+async def create_hosted_app(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_key`
+
+```python
+async def create_key(self, name: 'str', *, purpose: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_reimaginer_engagement`
+
+```python
+async def create_reimaginer_engagement(self, spec: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_reseller_allocation`
+
+```python
+async def create_reseller_allocation(self, child_org_id: 'str', spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, child_delegation_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_reseller_sub_org`
+
+```python
+async def create_reseller_sub_org(self, spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, child_delegation_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_sandbox`
+
+```python
+async def create_sandbox(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_sandbox_network`
+
+```python
+async def create_sandbox_network(self, name: 'str', *, rules: 'Sequence[dict[str, Any]]' = ()) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_sandbox_tunnel`
+
+```python
+async def create_sandbox_tunnel(self, sandbox_id: 'str', target_port: 'int', *, require_auth: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_support_request`
+
+```python
+async def create_support_request(self, *, subject: 'str', message: 'str', severity: 'str' = 'normal', cluster_id: 'str | None' = None, correlated_request_id: 'str | None' = None, bundle_sha256: 'str | None' = None, diagnostic_bundle: 'dict[str, Any] | None' = None, source: 'str' = 'forward_cli', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Submit an org-scoped support request asynchronously and require an ``scr_...`` receipt.
+
+### `AsyncForwardClient.create_vector_map_job`
+
+```python
+async def create_vector_map_job(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_volume`
+
+```python
+async def create_volume(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.decide_dataset_generation`
+
+```python
+async def decide_dataset_generation(self, generation_id: 'str', *, draft_sha256: 'str', decisions: 'list[Mapping[str, Any]]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.decide_guest_hitl`
+
+```python
+async def decide_guest_hitl(self, token: 'str', *, decision: 'str', note: 'str | None' = None, decided_by: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.decide_hosted_app_approval`
+
+```python
+async def decide_hosted_app_approval(self, slug: 'str', approval_id: 'str', *, decision: 'str', note: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delegate_agent_run`
+
+```python
+async def delegate_agent_run(self, *, goal: 'str', agent_id: 'str' = 'forward_triage', tools: 'Sequence[str]' = (), budget: 'dict[str, Any] | None' = None, max_acu: 'float | None' = None, grounding: 'str' = 'strict', latency_class: 'str' = 'standard', context: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delete_app_channel`
+
+```python
+async def delete_app_channel(self, slug: 'str', channel_type: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delete_cluster`
+
+```python
+async def delete_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Deallocate and decommission a Dedicated AI Cluster (requires org owner/admin).
+
+### `AsyncForwardClient.delete_cluster_audit_logs_sink`
+
+```python
+async def delete_cluster_audit_logs_sink(self, cluster_id: 'str', sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Remove a configured Kubernetes audit log streaming sink from a cluster.
+
+### `AsyncForwardClient.delete_cluster_private_link`
+
+```python
+async def delete_cluster_private_link(self, cluster_id: 'str', link_id: 'str') -> 'dict[str, Any]'
+```
+
+Delete a PrivateLink / PSC endpoint from a cluster.
+
+### `AsyncForwardClient.delete_cluster_s3_mount`
+
+```python
+async def delete_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> 'dict[str, Any]'
+```
+
+Remove an external object-storage bucket mount from a cluster.
+
+### `AsyncForwardClient.delete_deployment`
+
+```python
+async def delete_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delete_file`
+
+```python
+async def delete_file(self, file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delete_vault_file`
+
+```python
+async def delete_vault_file(self, vault_id: 'str', file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.delete_volume`
+
+```python
+async def delete_volume(self, volume_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.deploy_training_checkpoint`
+
+```python
+async def deploy_training_checkpoint(self, job_id: 'str', *, step: 'int', mode: 'str' = 'multi_lora', adapter_name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.disconnect_mcp_server`
+
+```python
+async def disconnect_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.disconnect_studio_connector`
+
+```python
+async def disconnect_studio_connector(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.download_aws_grant_template`
+
+```python
+async def download_aws_grant_template(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.download_cluster_validation_artifact`
+
+```python
+async def download_cluster_validation_artifact(self, cluster_id: 'str', run_id: 'str', artifact_id: 'str') -> 'bytes'
+```
+
+### `AsyncForwardClient.download_file_bytes`
+
+```python
+async def download_file_bytes(self, file_id: 'str') -> 'bytes'
+```
+
+### `AsyncForwardClient.dry_run_template`
+
+```python
+async def dry_run_template(self, template_id: 'str', spec: 'dict[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.enroll_partner_node`
+
+```python
+async def enroll_partner_node(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.estimate_agent_run`
+
+```python
+async def estimate_agent_run(self, *, goal: 'str', tools: 'Sequence[str]' = (), tier_policy: 'str' = 'flash-first', history_length: 'int' = 0) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.exec_on_demand`
+
+```python
+async def exec_on_demand(self, allocation_id: 'str', command: 'str', *, node_index: 'int' = 0, timeout_seconds: 'int' = 120) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.exec_sandbox`
+
+```python
+async def exec_sandbox(self, sandbox_id: 'str', command: 'str', *, workdir: 'str' = '/workspace') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.execute_async_rl_step`
+
+```python
+async def execute_async_rl_step(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.export_audit`
+
+```python
+async def export_audit(self, *, fmt: 'str' = 'csv') -> 'str'
+```
+
+### `AsyncForwardClient.export_cluster_audit_logs_events_ndjson`
+
+```python
+async def export_cluster_audit_logs_events_ndjson(self, cluster_id: 'str', *, verb: 'str | None' = None, namespace: 'str | None' = None, resource: 'str | None' = None, user: 'str | None' = None, min_status_code: 'int | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 100) -> 'str'
+```
+
+Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
+
+### `AsyncForwardClient.export_cluster_validation_run`
+
+```python
+async def export_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
+```
+
+### `AsyncForwardClient.export_traces_to_rollouts`
+
+```python
+async def export_traces_to_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.export_usage_csv`
+
+```python
+async def export_usage_csv(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'str'
+```
+
+### `AsyncForwardClient.fork_sandbox`
+
+```python
+async def fork_sandbox(self, sandbox_id: 'str', *, count: 'int' = 1, with_memory: 'bool' = True, name: 'str | None' = None, prefix: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.generate_studio_flow`
+
+```python
+async def generate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_agent_catalog`
+
+```python
+async def get_agent_catalog(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_agent_receipt`
+
+```python
+async def get_agent_receipt(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_agent_run`
+
+```python
+async def get_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_agent_run_by_idempotency_key`
+
+```python
+async def get_agent_run_by_idempotency_key(self, idempotency_key: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_app_embed_metadata`
+
+```python
+async def get_app_embed_metadata(self, slug: 'str', *, embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_app_embed_run`
+
+```python
+async def get_app_embed_run(self, slug: 'str', run_id: 'str', *, embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_architect_admin_insights`
+
+```python
+async def get_architect_admin_insights(self, *, demo: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_architect_workspace`
+
+```python
+async def get_architect_workspace(self, *, persona_id: 'str | None' = None, demo: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_auto_training_plan`
+
+```python
+async def get_auto_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_aws_grant`
+
+```python
+async def get_aws_grant(self, connection_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_batch`
+
+```python
+async def get_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster`
+
+```python
+async def get_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_addon_operation`
+
+```python
+async def get_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'str') -> 'dict[str, Any]'
+```
+
+Poll a managed add-on lifecycle operation receipt.
+
+### `AsyncForwardClient.get_cluster_audit_logs_config`
+
+```python
+async def get_cluster_audit_logs_config(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Inspect Kubernetes API audit log streaming configuration for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.get_cluster_audit_logs_oidc_identity`
+
+```python
+async def get_cluster_audit_logs_oidc_identity(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch cluster OIDC issuer, public-only JWKS (`/openid/v1/jwks`), writer GSA, and WIF setup guide.
+
+### `AsyncForwardClient.get_cluster_contract_delivery_reconciliation`
+
+```python
+async def get_cluster_contract_delivery_reconciliation(self, cluster_id: 'str', *, environment: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_contract_delivery_snapshot`
+
+```python
+async def get_cluster_contract_delivery_snapshot(self, cluster_id: 'str', *, environment: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_grafana_observability`
+
+```python
+async def get_cluster_grafana_observability(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch Grafana exposure configuration and status for a cluster.
+
+### `AsyncForwardClient.get_cluster_kubeconfig`
+
+```python
+async def get_cluster_kubeconfig(self, cluster_id: 'str', *, auth_mode: 'str' = 'workos_oidc') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_logs`
+
+```python
+async def get_cluster_logs(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_manifests`
+
+```python
+async def get_cluster_manifests(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch rendered supercluster infrastructure manifests for a cluster.
+
+### `AsyncForwardClient.get_cluster_observability`
+
+```python
+async def get_cluster_observability(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_provisioning_status`
+
+```python
+async def get_cluster_provisioning_status(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_ssh`
+
+```python
+async def get_cluster_ssh(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_storage_availability`
+
+```python
+async def get_cluster_storage_availability(self, *, region: 'str' = 'us-central1', accelerator_type: 'str' = 'b200', tier1_networking_enabled: 'bool' = False) -> 'dict[str, Any]'
+```
+
+Return live 4-tier AI storage availability and network throughput physics.
+
+### `AsyncForwardClient.get_cluster_upgrade_operation`
+
+```python
+async def get_cluster_upgrade_operation(self, cluster_id: 'str', operation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_upgrade_paths`
+
+```python
+async def get_cluster_upgrade_paths(self, cluster_id: 'str', *, target_kubernetes_track: 'str | None' = None, target_kubernetes_version: 'str | None' = None, target_vcluster_version: 'str | None' = None, disruption_mode: 'str | None' = None, allow_multi_hop: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_validation_run`
+
+```python
+async def get_cluster_validation_run(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_vcluster`
+
+```python
+async def get_cluster_vcluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset`
+
+```python
+async def get_dataset(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_card`
+
+```python
+async def get_dataset_card(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_generation`
+
+```python
+async def get_dataset_generation(self, generation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_import`
+
+```python
+async def get_dataset_import(self, import_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_import_preview`
+
+```python
+async def get_dataset_import_preview(self, import_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_import_preview_evidence`
+
+```python
+async def get_dataset_import_preview_evidence(self, import_id: 'str', name: 'str', *, offset: 'int' = 0, limit: 'int' = 25, uncertain_only: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_dataset_policy`
+
+```python
+async def get_dataset_policy(self, dataset_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_deployment`
+
+```python
+async def get_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_elastic_yield_policy`
+
+```python
+async def get_elastic_yield_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_entitlements_summary`
+
+```python
+async def get_entitlements_summary(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_environment`
+
+```python
+async def get_environment(self, env_id_or_slug: 'str', *, version: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_eval_leaderboard`
+
+```python
+async def get_eval_leaderboard(self, *, environment_slug: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_file`
+
+```python
+async def get_file(self, file_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_generation_run`
+
+```python
+async def get_generation_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_governance_policy`
+
+```python
+async def get_governance_policy(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_hosted_app`
+
+```python
+async def get_hosted_app(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_hosted_eval`
+
+```python
+async def get_hosted_eval(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_installation_roe`
+
+```python
+async def get_installation_roe(self, installation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_onboarding_status`
+
+```python
+async def get_onboarding_status(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_organization_settings`
+
+```python
+async def get_organization_settings(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_public_status`
+
+```python
+async def get_public_status(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_reimaginer_workbench`
+
+```python
+async def get_reimaginer_workbench(self, engagement_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement.
+
+### `AsyncForwardClient.get_reimaginer_workspace`
+
+```python
+async def get_reimaginer_workspace(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_remediation_policy`
+
+```python
+async def get_remediation_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch the active automated hardware-fault remediation policy for a cluster.
+
+### `AsyncForwardClient.get_roe_attestation`
+
+```python
+async def get_roe_attestation(self, attestation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_roe_request`
+
+```python
+async def get_roe_request(self, request_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_routing_policy`
+
+```python
+async def get_routing_policy(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_run_usage`
+
+```python
+async def get_run_usage(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_sandbox`
+
+```python
+async def get_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_studio_flow_version`
+
+```python
+async def get_studio_flow_version(self, flow_id: 'str', version: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_studio_workspace`
+
+```python
+async def get_studio_workspace(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_support_request`
+
+```python
+async def get_support_request(self, support_request_id: 'str') -> 'dict[str, Any]'
+```
+
+Fetch a single organization-scoped support request by receipt ID (``scr_...``).
+
+### `AsyncForwardClient.get_template`
+
+```python
+async def get_template(self, template_id: 'str', *, version: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_template_installation`
+
+```python
+async def get_template_installation(self, installation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_activation_request`
+
+```python
+async def get_training_activation_request(self, request_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_artifact`
+
+```python
+async def get_training_artifact(self, artifact_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_checkpoints`
+
+```python
+async def get_training_checkpoints(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_events`
+
+```python
+async def get_training_events(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_job`
+
+```python
+async def get_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_plan`
+
+```python
+async def get_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_primitive_capabilities`
+
+```python
+async def get_training_primitive_capabilities(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_report`
+
+```python
+async def get_training_report(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_reward_curve`
+
+```python
+async def get_training_reward_curve(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_scoreboard`
+
+```python
+async def get_training_scoreboard(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_training_session`
+
+```python
+async def get_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_usage_alerts`
+
+```python
+async def get_usage_alerts(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_usage_quota`
+
+```python
+async def get_usage_quota(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_usage_summary`
+
+```python
+async def get_usage_summary(self, *, from_ts: 'str | None' = None, to_ts: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_vault`
+
+```python
+async def get_vault(self, vault_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_vector_map_job`
+
+```python
+async def get_vector_map_job(self, job_id: 'str', *, source_backend: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_vector_map_points`
+
+```python
+async def get_vector_map_points(self, map_id: 'str', *, response_format: 'str' = 'json') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.grant_cluster_grafana_viewer`
+
+```python
+async def grant_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.handoff_cluster_validation_run`
+
+```python
+async def handoff_cluster_validation_run(self, cluster_id: 'str', run_id: 'str', *, action: 'str', package_sha256: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.harden_studio_simulation`
+
+```python
+async def harden_studio_simulation(self, simulation_run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.health`
+
+```python
+async def health(self) -> 'dict[str, str]'
+```
+
+### `AsyncForwardClient.heartbeat_partner_node`
+
+```python
+async def heartbeat_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.import_cluster_customer_acceptance`
+
+```python
+async def import_cluster_customer_acceptance(self, cluster_id: 'str', run_id: 'str', *, metadata: 'Mapping[str, Any]', artifacts: 'Mapping[str, str]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.ingest_trace`
+
+```python
+async def ingest_trace(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.instantiate_template`
+
+```python
+async def instantiate_template(self, template_id: 'str', spec: 'Mapping[str, Any] | None' = None, *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.launch_on_demand`
+
+```python
+async def launch_on_demand(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.lease_marketplace_server`
+
+```python
+async def lease_marketplace_server(self, server_unit_id: 'str', spec: 'dict[str, Any]', *, grant_envelope: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_agent_runs`
+
+```python
+async def list_agent_runs(self, *, limit: 'int' = 20) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_agent_traces`
+
+```python
+async def list_agent_traces(self, *, artifact_id: 'str | None' = None, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_app_channels`
+
+```python
+async def list_app_channels(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_auto_training_trials`
+
+```python
+async def list_auto_training_trials(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_batches`
+
+```python
+async def list_batches(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_cluster_access_delegations`
+
+```python
+async def list_cluster_access_delegations(self, cluster_id: 'str', *, child_org_id: 'str | None' = None, namespace: 'str | None' = None, include_revoked: 'bool' = False) -> 'dict[str, Any]'
+```
+
+List authoritative namespace-scoped OIDC RBAC delegations for a cluster.
+
+### `AsyncForwardClient.list_cluster_addons`
+
+```python
+async def list_cluster_addons(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+Read authoritative digest-pinned managed add-ons catalog and installed state for a cluster.
+
+### `AsyncForwardClient.list_cluster_audit_logs_sinks`
+
+```python
+async def list_cluster_audit_logs_sinks(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List configured Kubernetes audit log streaming sinks for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.list_cluster_grafana_members`
+
+```python
+async def list_cluster_grafana_members(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_cluster_grafana_viewers`
+
+```python
+async def list_cluster_grafana_viewers(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_cluster_private_links`
+
+```python
+async def list_cluster_private_links(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List AWS PrivateLink / GCP PSC / cross-cloud VPN endpoints attached to a cluster.
+
+### `AsyncForwardClient.list_cluster_s3_mounts`
+
+```python
+async def list_cluster_s3_mounts(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+List external S3 / GCS / R2 / MinIO / Wasabi bucket mounts configured for a cluster.
+
+### `AsyncForwardClient.list_cluster_validation_runs`
+
+```python
+async def list_cluster_validation_runs(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_clusters`
+
+```python
+async def list_clusters(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_datasets`
+
+```python
+async def list_datasets(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_deployments`
+
+```python
+async def list_deployments(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_environments`
+
+```python
+async def list_environments(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_exchange_access_requests`
+
+```python
+async def list_exchange_access_requests(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_exchange_listings`
+
+```python
+async def list_exchange_listings(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_files`
+
+```python
+async def list_files(self, *, purpose: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_flow_versions`
+
+```python
+async def list_flow_versions(self, flow_id: 'str', *, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_hardware_faults`
+
+```python
+async def list_hardware_faults(self, cluster_id: 'str', *, status: 'str | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
+List GPU hardware fault incidents for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.list_hosted_app_approvals`
+
+```python
+async def list_hosted_app_approvals(self, slug: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_hosted_apps`
+
+```python
+async def list_hosted_apps(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_hosted_evals`
+
+```python
+async def list_hosted_evals(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_keys`
+
+```python
+async def list_keys(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_marketplace_servers`
+
+```python
+async def list_marketplace_servers(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_mcp_servers`
+
+```python
+async def list_mcp_servers(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_models`
+
+```python
+async def list_models(self, *, hosting_provider: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_on_demand_allocations`
+
+```python
+async def list_on_demand_allocations(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_on_demand_skus`
+
+```python
+async def list_on_demand_skus(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_partner_nodes`
+
+```python
+async def list_partner_nodes(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_reseller_allocations`
+
+```python
+async def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_roe_audit_receipts`
+
+```python
+async def list_roe_audit_receipts(self, attestation_id: 'str', *, run_id: 'str | None' = None, temporal_workflow_id: 'str | None' = None, limit: 'int' = 200) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_sandbox_networks`
+
+```python
+async def list_sandbox_networks(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_sandbox_tunnels`
+
+```python
+async def list_sandbox_tunnels(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_sandboxes`
+
+```python
+async def list_sandboxes(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_studio_connectors`
+
+```python
+async def list_studio_connectors(self) -> 'list[dict[str, Any]]'
+```
+
+### `AsyncForwardClient.list_support_requests`
+
+```python
+async def list_support_requests(self, *, limit: 'int' = 50, offset: 'int' = 0) -> 'dict[str, Any]'
+```
+
+List support requests scoped to the authenticated organization.
+
+### `AsyncForwardClient.list_template_installations`
+
+```python
+async def list_template_installations(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_templates`
+
+```python
+async def list_templates(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_traces`
+
+```python
+async def list_traces(self, *, source: 'str | None' = None, max_reward: 'float | None' = None, limit: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_artifacts`
+
+```python
+async def list_training_artifacts(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_jobs`
+
+```python
+async def list_training_jobs(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_plans`
+
+```python
+async def list_training_plans(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_session_checkpoints`
+
+```python
+async def list_training_session_checkpoints(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_session_futures`
+
+```python
+async def list_training_session_futures(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_training_sessions`
+
+```python
+async def list_training_sessions(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_vault_files`
+
+```python
+async def list_vault_files(self, vault_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_vaults`
+
+```python
+async def list_vaults(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_volumes`
+
+```python
+async def list_volumes(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.mint_guest_hitl_link`
+
+```python
+async def mint_guest_hitl_link(self, slug: 'str', *, approval_id: 'str', ttl_seconds: 'int' = 3600, reviewer_email: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.park_training_session`
+
+```python
+async def park_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.pause_sandbox`
+
+```python
+async def pause_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.pause_training_job`
+
+```python
+async def pause_training_job(self, job_id: 'str', *, reason: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.presign_vault_upload`
+
+```python
+async def presign_vault_upload(self, vault_id: 'str', *, filename: 'str', content_type: 'str' = 'application/octet-stream', ttl_seconds: 'int' = 900) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.preview_auto_training`
+
+```python
+async def preview_auto_training(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.preview_dataset_import`
+
+```python
+async def preview_dataset_import(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.promote_trace`
+
+```python
+async def promote_trace(self, trace_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.promote_trace_correction`
+
+```python
+async def promote_trace_correction(self, correction_id: 'str', payload: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.promote_training_adapter`
+
+```python
+async def promote_training_adapter(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.promote_training_artifact`
+
+```python
+async def promote_training_artifact(self, artifact_id: 'str', *, target_profile: 'str', mode: 'str' = 'lora_adapter', adapter_name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.propose_trace_correction`
+
+```python
+async def propose_trace_correction(self, trace_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.publish_generation_run`
+
+```python
+async def publish_generation_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.publish_studio_flow`
+
+```python
+async def publish_studio_flow(self, flow_id: 'str', *, simulation_run_id: 'str', release_notes: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.publish_template`
+
+```python
+async def publish_template(self, spec: 'Mapping[str, Any]', *, visibility: 'str' = 'tenant_private', run_eval_gate: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.query_cluster_audit_logs_events`
+
+```python
+async def query_cluster_audit_logs_events(self, cluster_id: 'str', *, verb: 'str | None' = None, namespace: 'str | None' = None, resource: 'str | None' = None, user: 'str | None' = None, min_status_code: 'int | None' = None, since: 'str | None' = None, until: 'str | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'
+```
+
+Query recent Kubernetes `audit.k8s.io/v1` events for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.query_vector_map_point`
+
+```python
+async def query_vector_map_point(self, map_id: 'str', *, query: 'str', top_k: 'int' = 10) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.quote_cluster`
+
+```python
+async def quote_cluster(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.reclaim_elastic_yield_cluster`
+
+```python
+async def reclaim_elastic_yield_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.reconcile_cluster_contract_delivery`
+
+```python
+async def reconcile_cluster_contract_delivery(self, cluster_id: 'str', spec: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+Run a dry-run SLA / contract-delivery drift reconciliation for a cluster.
+
+### `AsyncForwardClient.reconcile_deployment`
+
+```python
+async def reconcile_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.record_reimaginer_dual_sod_sign_off`
+
+```python
+async def record_reimaginer_dual_sod_sign_off(self, engagement_id: 'str', *, stage_id: 'str', business_owner_principal: 'str', security_approver_principal: 'str', callback_channel: 'str' = 'console', callback_message_ref: 'str | None' = None, notes: 'str' = '', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Record named Business Owner + Security Approver Dual-SoD RADAR sign-off.
+
+### `AsyncForwardClient.register_aws_grant`
+
+```python
+async def register_aws_grant(self, connection_id: 'str', *, role_arn: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.register_environment`
+
+```python
+async def register_environment(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.register_quota_webhook`
+
+```python
+async def register_quota_webhook(self, url: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.render_dataset_samples`
+
+```python
+async def render_dataset_samples(self, dataset_id: 'str', *, limit: 'int' = 5, base_model: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.request_aws_grant`
+
+```python
+async def request_aws_grant(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.request_installation_roe`
+
+```python
+async def request_installation_roe(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.request_template_roe`
+
+```python
+async def request_template_roe(self, template_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.resize_cluster_lustre`
+
+```python
+async def resize_cluster_lustre(self, cluster_id: 'str', *, new_capacity_gib: 'int', requested_tier_mbps_per_tib: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Perform an online Managed Lustre capacity/throughput resize with Oikos contract amendment.
+
+### `AsyncForwardClient.resume_agent_run`
+
+```python
+async def resume_agent_run(self, run_id: 'str', *, decision: 'str', note: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.resume_sandbox`
+
+```python
+async def resume_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.resume_training_job`
+
+```python
+async def resume_training_job(self, job_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.resume_training_session`
+
+```python
+async def resume_training_session(self, session_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.review_dataset_import_extraction`
+
+```python
+async def review_dataset_import_extraction(self, import_id: 'str', *, accepted_row_ids: 'list[str]', note: 'str', accept_rejections: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_cluster_access_delegation`
+
+```python
+async def revoke_cluster_access_delegation(self, cluster_id: 'str', delegation_id: 'str', *, child_org_id: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Revoke an authoritative namespace-scoped OIDC RBAC delegation idempotently.
+
+### `AsyncForwardClient.revoke_cluster_grafana_viewer`
+
+```python
+async def revoke_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_installation_roe`
+
+```python
+async def revoke_installation_roe(self, installation_id: 'str', *, reason: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_key`
+
+```python
+async def revoke_key(self, key_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_roe_attestation`
+
+```python
+async def revoke_roe_attestation(self, attestation_id: 'str', *, reason: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_template_version`
+
+```python
+async def revoke_template_version(self, template_id: 'str', *, version: 'str', reason: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.rollback_cluster_upgrade`
+
+```python
+async def rollback_cluster_upgrade(self, cluster_id: 'str', upgrade_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.rollback_flow_version`
+
+```python
+async def rollback_flow_version(self, flow_id: 'str', target_version: 'int', *, artifact_kind: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.rollback_template_installation`
+
+```python
+async def rollback_template_installation(self, installation_id: 'str', *, reason: 'str' = 'operator_requested_rollback') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.run_app_embed`
+
+```python
+async def run_app_embed(self, slug: 'str', *, prompt: 'str', embed_token: 'str | None' = None, origin: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.run_cluster_addon_action`
+
+```python
+async def run_cluster_addon_action(self, cluster_id: 'str', addon_id: 'str', action: 'str', *, target_version: 'str | None' = None, values: 'Mapping[str, Any] | None' = None, active_dependent_cr_count: 'int' = 0, allow_compatible_rollback: 'bool' = False, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Execute a digest-pinned managed add-on lifecycle action (`preview|enable|upgrade|rollback|disable`).
+
+### `AsyncForwardClient.run_hosted_app`
+
+```python
+async def run_hosted_app(self, slug: 'str', *, prompt: 'str', thread_id: 'str | None' = None, parameters: 'Mapping[str, Any] | None' = None, requested_tool: 'str | None' = None, require_approval: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.run_hosted_eval`
+
+```python
+async def run_hosted_eval(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.run_studio_simulation`
+
+```python
+async def run_studio_simulation(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.save_studio_flow`
+
+```python
+async def save_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.score_non_generative`
+
+```python
+async def score_non_generative(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.set_cluster_ssh_keys`
+
+```python
+async def set_cluster_ssh_keys(self, cluster_id: 'str', public_keys: 'Sequence[str]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Replace the authorized SSH public key set for a Dedicated AI Cluster.
+
+### `AsyncForwardClient.set_dataset_policy`
+
+```python
+async def set_dataset_policy(self, dataset_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.sign_off_reimaginer_stage`
+
+```python
+async def sign_off_reimaginer_stage(self, engagement_id: 'str', *, stage_id: 'str', signer_name: 'str', notes: 'str' = '') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.snapshot_sandbox`
+
+```python
+async def snapshot_sandbox(self, sandbox_id: 'str', *, name: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_agentic_rl_job`
+
+```python
+async def submit_agentic_rl_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_auto_training_plan`
+
+```python
+async def submit_auto_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_cluster_remittance_advice`
+
+```python
+async def submit_cluster_remittance_advice(self, cluster_id: 'str', *, bank_wire_reference: 'str', invoice_id: 'str | None' = None, remitter_bank_name: 'str | None' = None, remitted_amount_usd: 'float | None' = None, submitted_by: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Submit bank wire remittance advice to unlock control-plane staging during prepayment verification.
+
+### `AsyncForwardClient.submit_cluster_upgrade`
+
+```python
+async def submit_cluster_upgrade(self, cluster_id: 'str', spec: 'Mapping[str, Any] | None' = None, *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_pretrain_job`
+
+```python
+async def submit_pretrain_job(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_rl_job`
+
+```python
+async def submit_rl_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_secops_shadow_feedback`
+
+```python
+async def submit_secops_shadow_feedback(self, installation_id: 'str', payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_sft_job`
+
+```python
+async def submit_sft_job(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_training_job`
+
+```python
+async def submit_training_job(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.submit_training_plan`
+
+```python
+async def submit_training_plan(self, plan_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.suspend_reseller_sub_org`
+
+```python
+async def suspend_reseller_sub_org(self, child_org_id: 'str', *, reason: 'str' = 'reseller_initiated_suspension', grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.swap_cluster_generation`
+
+```python
+async def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator: 'str', target_xpu_count: 'int | None' = None, elapsed_hours: 'int | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Swap cluster hardware generation with Oikos contract amendment.
+
+### `AsyncForwardClient.terminate_on_demand`
+
+```python
+async def terminate_on_demand(self, allocation_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.terminate_sandbox`
+
+```python
+async def terminate_sandbox(self, sandbox_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.test_quota_webhook`
+
+```python
+async def test_quota_webhook(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.test_studio_guardrails`
+
+```python
+async def test_studio_guardrails(self, sample_text: 'str', *, policy: 'Mapping[str, Any] | None' = None, tool_action: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.toggle_app_cron_channel`
+
+```python
+async def toggle_app_cron_channel(self, slug: 'str', *, paused: 'bool') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.trigger_cluster_self_heal`
+
+```python
+async def trigger_cluster_self_heal(self, cluster_id: 'str', *, faulted_unit_id: 'str | None' = None, fault_trigger: 'str' = 'DCGM_FI_DEV_XID_ERRORS=79', idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Trigger an automated hot-spare self-healing replacement on a cluster.
+
+### `AsyncForwardClient.update_cluster_audit_logs_config`
+
+```python
+async def update_cluster_audit_logs_config(self, cluster_id: 'str', *, enabled: 'bool | None' = None, policy_profile: "Literal['cis_default', 'metadata_all', 'request_all'] | None" = None, flush_interval_seconds: 'int | None' = None, max_batch_bytes: 'int | None' = None) -> 'dict[str, Any]'
+```
+
+Enable/disable audit log streaming or update the cluster Kubernetes audit policy profile.
+
+### `AsyncForwardClient.update_cluster_firewall`
+
+```python
+async def update_cluster_firewall(self, cluster_id: 'str', *, authorized_cidrs: 'list[str] | None' = None, public_access_enabled: 'bool' = False, security_risk_acknowledged: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_cluster_grafana_observability`
+
+```python
+async def update_cluster_grafana_observability(self, cluster_id: 'str', *, public_grafana: 'bool') -> 'dict[str, Any]'
+```
+
+Enable or disable public Grafana dashboard exposure for a cluster.
+
+### `AsyncForwardClient.update_cluster_maintenance_policy`
+
+```python
+async def update_cluster_maintenance_policy(self, cluster_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_cluster_node_access`
+
+```python
+async def update_cluster_node_access(self, cluster_id: 'str', *, node_remote_access_enabled: 'bool', node_admin_enabled: 'bool' = False, node_admin_risk_acknowledged: 'bool' = False, authorized_cidrs: 'Sequence[str] | None' = None, reimage_workflow_requested: 'bool' = False) -> 'dict[str, Any]'
+```
+
+Update Dedicated AI Cluster 3-level Node Remote Access posture.
+
+### `AsyncForwardClient.update_cluster_storage`
+
+```python
+async def update_cluster_storage(self, cluster_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_elastic_yield_policy`
+
+```python
+async def update_elastic_yield_policy(self, cluster_id: 'str', spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_governance_policy`
+
+```python
+async def update_governance_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_organization_settings`
+
+```python
+async def update_organization_settings(self, *, name: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_reimaginer_shadow_calibration`
+
+```python
+async def update_reimaginer_shadow_calibration(self, engagement_id: 'str', *, shadow_days_observed: 'int', replayed_cases: 'int', human_agreement_rate: 'Decimal | int | float | str', accepted_outcomes: 'int', total_cost_usd: 'Decimal | int | float | str', min_human_agreement_rate: 'Decimal | int | float | str' = Decimal('0.92'), p95_latency_regression_pct: 'Decimal | int | float | str' = Decimal('0.0'), ungrounded_schema_refs: 'int' = 0, disagreement_clusters: 'Sequence[Mapping[str, Any]] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Update Shadow-Mode agreement curve, disagreement clusters, and Cost per Accepted Outcome.
+
+### `AsyncForwardClient.update_remediation_policy`
+
+```python
+async def update_remediation_policy(self, cluster_id: 'str', *, mode: "Literal['notify_only', 'quarantine_and_idle_reboot']", fleet_circuit_breaker_pct: 'float' = 20.0, repeat_fault_window_hours: 'int' = 72, repeat_fault_max_count: 'int' = 2, idle_grace_seconds: 'int' = 60, customer_opt_in_receipt_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Update the automated hardware-fault remediation policy for a cluster.
+
+### `AsyncForwardClient.update_routing_policy`
+
+```python
+async def update_routing_policy(self, policy: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.update_studio_guardrail_policy`
+
+```python
+async def update_studio_guardrail_policy(self, *, name: 'str' = 'enterprise_default_policy', apply_on: 'str' = 'input_and_output', enabled_guardrails: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.upgrade_sandbox_openshell`
+
+```python
+async def upgrade_sandbox_openshell(self, sandbox_id: 'str', *, target_tier: 'str' = 'dedicated_openshell_c4a') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.upgrade_template_installation`
+
+```python
+async def upgrade_template_installation(self, installation_id: 'str', *, target_version: 'str', parameter_overrides: 'Mapping[str, Any] | None' = None, guardrail_overrides: 'Mapping[str, Any] | None' = None, roe_attestation_id: 'str | None' = None, run_eval_gate: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.upload_file`
+
+```python
+async def upload_file(self, filename: 'str', content: 'bytes', *, purpose: 'str' = 'batch') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.upload_vault_file`
+
+```python
+async def upload_vault_file(self, vault_id: 'str', file_path: 'str | Path', *, content_type: 'str' = 'application/octet-stream', max_bytes: 'int' = 52428800) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.upsert_app_channel`
+
+```python
+async def upsert_app_channel(self, slug: 'str', *, channel_type: 'str', enabled: 'bool' = True, config: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.validate_studio_flow`
+
+```python
+async def validate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.verify_cluster_audit_logs_sink`
+
+```python
+async def verify_cluster_audit_logs_sink(self, cluster_id: 'str', sink_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify IAM, TLS, and SSRF policy checks for a configured cluster audit log sink.
+
+### `AsyncForwardClient.verify_cluster_private_link`
+
+```python
+async def verify_cluster_private_link(self, cluster_id: 'str', link_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify PrivateLink / PSC connectivity for a cluster endpoint.
+
+### `AsyncForwardClient.verify_cluster_s3_mount`
+
+```python
+async def verify_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> 'dict[str, Any]'
+```
+
+Verify access and connectivity for an external cluster bucket mount.
+
+### `AsyncForwardClient.verify_mcp_server`
+
+```python
+async def verify_mcp_server(self, server_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.wait_cluster_addon_operation`
+
+```python
+async def wait_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'str', *, poll_interval: 'float' = 2.0, timeout: 'float' = 300.0, sleep_fn: 'Callable[[float], Awaitable[None]] | None' = None) -> 'dict[str, Any]'
+```
+
+Asynchronously poll a managed add-on operation until terminal (`succeeded`, `failed`, `preview_ready`).
+
+### `AsyncForwardClient.withdraw_partner_node`
+
+```python
+async def withdraw_partner_node(self, node_id: 'str') -> 'dict[str, Any]'
+```
+
+Withdraw and deregister an enrolled Mode 2 partner supply node.

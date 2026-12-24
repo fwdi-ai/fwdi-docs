@@ -1,0 +1,15 @@
+<svg width="414" height="414" viewBox="0 0 414 414" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="414" height="414" rx="72" fill="#0A1A33"/>
+  <path d="M273.986 139.926H139.926V273.986H101.006V164.88L164.881 101.006H273.986V139.926Z" fill="url(#fwdi_favicon_grad_0)"/>
+  <path d="M139.926 273.986H273.986V139.926H312.906L312.906 249.032L249.031 312.906L139.926 312.906V273.986Z" fill="url(#fwdi_favicon_grad_1)"/>
+  <defs>
+    <linearGradient id="fwdi_favicon_grad_0" x1="101.006" y1="206.956" x2="312.906" y2="206.956" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A7EFF"/>
+      <stop offset="1" stop-color="#F9FAFB"/>
+    </linearGradient>
+    <linearGradient id="fwdi_favicon_grad_1" x1="101.006" y1="206.956" x2="312.906" y2="206.956" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A7EFF"/>
+      <stop offset="1" stop-color="#F9FAFB"/>
+    </linearGradient>
+  </defs>
+</svg>

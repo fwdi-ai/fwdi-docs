@@ -1,0 +1,256 @@
+---
+title: "fwdi sandbox"
+description: "Manage Forward Sandboxes within your workspace's runtime limits"
+---
+
+**Runtime support:** `Python` (`15` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi sandbox` / `forward sandbox`  
+**Leaf commands:** 15
+
+Manage Forward Sandboxes within your workspace's runtime limits
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi sandbox list` | `Python` `Rust` | List sandboxes |
+| `fwdi sandbox create` | `Python` `Rust` | Create a sandbox |
+| `fwdi sandbox exec` | `Python` `Rust` | Execute a command inside a sandbox |
+| `fwdi sandbox ssh` | `Python` | Retrieve SSH connection details or run a remote command on a sandbox |
+| `fwdi sandbox pause` | `Python` | Pause a sandbox |
+| `fwdi sandbox resume` | `Python` | Resume a sandbox |
+| `fwdi sandbox checkpoint` | `Python` | Checkpoint a sandbox |
+| `fwdi sandbox terminate` | `Python` `Rust` | Terminate a sandbox |
+| `fwdi sandbox snapshot` | `Python` `Rust` | Snapshot a sandbox on a supported runtime |
+| `fwdi sandbox fork` | `Python` `Rust` | Fork a sandbox (live memory requires a compatible runtime) |
+| `fwdi sandbox upgrade-openshell` | `Python` | Upgrade sandbox to Dedicated OpenShell |
+| `fwdi sandbox network list` | `Python` | List Private Sandbox Networks |
+| `fwdi sandbox network create` | `Python` | Create a Private Sandbox Network |
+| `fwdi sandbox network-create` | `Python` | Create a Private Sandbox Network (.sandbox.internal) |
+| `fwdi sandbox tunnel-create` | `Python` | Expose a sandbox port over Forward Tunnel |
+
+## Commands
+
+### `fwdi sandbox list`
+
+**Runtime:** `Python` `Rust`
+
+List sandboxes
+
+```text
+fwdi sandbox list [-h]
+```
+
+### `fwdi sandbox create`
+
+**Runtime:** `Python` `Rust`
+
+Create a sandbox
+
+```text
+fwdi sandbox create [-h] [--name NAME] [--image IMAGE_OPT] [--vcpus VCPUS] [--memory-gib MEMORY_GIB] [--disk-gib DISK_GIB] [--tag TAGS] [--gpu-type GPU_TYPE] [--gpu-count GPU_COUNT] [image_pos]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `image_pos` | No | - | Optional positional OCI image reference |
+| `--name` | No | - | - |
+| `--image` | No | - | - |
+| `--vcpus, --cpu` | No | `2` | - |
+| `--memory-gib, --mem` | No | `4` | - |
+| `--disk-gib, --disk` | No | `20` | - |
+| `--tag` | No | `[]` | - |
+| `--gpu-type` | No | - | - |
+| `--gpu-count` | No | `0` | - |
+
+### `fwdi sandbox exec`
+
+**Runtime:** `Python` `Rust`
+
+Execute a command inside a sandbox
+
+```text
+fwdi sandbox exec [-h] [--workdir WORKDIR] sandbox_id cmd [cmd ...]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `cmd` | Yes | - | Command to execute (optionally after --) |
+| `--workdir` | No | `/workspace` | - |
+
+### `fwdi sandbox ssh`
+
+**Runtime:** `Python`
+
+Retrieve SSH connection details or run a remote command on a sandbox
+
+```text
+fwdi sandbox ssh [-h] [--cmd CMD] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--cmd` | No | - | Optional command to execute over the sandbox control channel |
+
+### `fwdi sandbox pause`
+
+**Runtime:** `Python`
+
+Pause a sandbox
+
+```text
+fwdi sandbox pause [-h] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+
+### `fwdi sandbox resume`
+
+**Runtime:** `Python`
+
+Resume a sandbox
+
+```text
+fwdi sandbox resume [-h] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+
+### `fwdi sandbox checkpoint`
+
+**Runtime:** `Python`
+
+Checkpoint a sandbox
+
+```text
+fwdi sandbox checkpoint [-h] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+
+### `fwdi sandbox terminate`
+
+**Runtime:** `Python` `Rust`
+
+Terminate a sandbox
+
+```text
+fwdi sandbox terminate [-h] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+
+### `fwdi sandbox snapshot`
+
+**Runtime:** `Python` `Rust`
+
+Snapshot a sandbox on a supported runtime
+
+```text
+fwdi sandbox snapshot [-h] [--name NAME] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--name` | No | - | Optional snapshot label |
+
+### `fwdi sandbox fork`
+
+**Runtime:** `Python` `Rust`
+
+Fork a sandbox (live memory requires a compatible runtime)
+
+```text
+fwdi sandbox fork [-h] [--count COUNT] [--with-memory] [--no-memory] [--name NAME] [--prefix PREFIX] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--count` | No | `1` | - |
+| `--with-memory` | No | `true` | - |
+| `--no-memory` | No | `false` | - |
+| `--name` | No | - | - |
+| `--prefix` | No | - | Prefix for forked sandbox names |
+
+### `fwdi sandbox upgrade-openshell`
+
+**Runtime:** `Python`
+
+Upgrade sandbox to Dedicated OpenShell
+
+```text
+fwdi sandbox upgrade-openshell [-h] [--tier {dedicated_openshell_c4,dedicated_openshell_c4a,dedicated_openshell_n4a}] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--tier` | No | `dedicated_openshell_c4a` | Choices: `dedicated_openshell_c4`, `dedicated_openshell_c4a`, `dedicated_openshell_n4a`. |
+
+### `fwdi sandbox network list`
+
+**Runtime:** `Python`
+
+List Private Sandbox Networks
+
+```text
+fwdi sandbox network list [-h]
+```
+
+### `fwdi sandbox network create`
+
+**Runtime:** `Python`
+
+Create a Private Sandbox Network
+
+```text
+fwdi sandbox network create [-h] [--name NAME_OPT] [--rule RULES] [name_pos]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name_pos` | No | - | - |
+| `--name` | No | - | - |
+| `--rule` | No | `[]` | - |
+
+### `fwdi sandbox network-create`
+
+**Runtime:** `Python`
+
+Create a Private Sandbox Network (.sandbox.internal)
+
+```text
+fwdi sandbox network-create [-h] --name NAME [--rule RULES]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--rule` | No | `[]` | - |
+
+### `fwdi sandbox tunnel-create`
+
+**Runtime:** `Python`
+
+Expose a sandbox port over Forward Tunnel
+
+```text
+fwdi sandbox tunnel-create [-h] --port PORT sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--port` | Yes | - | - |

@@ -1,0 +1,30 @@
+---
+title: "fwdi login"
+description: "Save Forward API key and base URLs to ~/.forward/config.json"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi login ...` if using the Rust binary)  
+**Aliases:** `fwdi login` / `forward login`  
+**Leaf commands:** 1
+
+Save Forward API key and base URLs to ~/.forward/config.json
+
+## Commands
+
+### `fwdi login`
+
+**Runtime:** `Python`
+
+Save Forward API key and base URLs to ~/.forward/config.json
+
+```text
+fwdi login [-h] [--key KEY] [--url URL] [--grid-url LOGIN_GRID_URL] [--grid-token LOGIN_GRID_TOKEN] [--org-id LOGIN_ORG_ID]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--key` | No | - | Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--url` | No | - | Forward Inference API base URL |
+| `--grid-url` | No | - | Control Plane URL |
+| `--grid-token` | No | - | Optional Console session token for organization admin mutations |
+| `--org-id` | No | - | Optional organization ID |

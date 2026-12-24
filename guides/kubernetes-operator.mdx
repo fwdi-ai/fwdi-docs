@@ -1,0 +1,23 @@
+---
+title: "Kubernetes Operator"
+description: "Declarative model deployment management with fwdi-deployments-operator and Helm."
+---
+
+The open-source Forward Kubernetes Operator (`fwdi-ai/fwdi-operator`) reconciles `ForwardDeployment` custom resources against the Forward Control Plane (`https://bff.fwdi.ai`) using keyless Kubernetes ServiceAccount OIDC federation (`https://auth.fwdi.ai`).
+
+## Key Capabilities
+
+- Declarative `ForwardDeployment` CRDs with drift detection and `If-Match` / `ETag` optimistic concurrency.
+- Keyless Kubernetes OIDC token exchange (zero static API keys in Kubernetes Secrets).
+- Built-in preflight checks and Helm post-renderer compatibility via [`fwdi clusters`](/cli/clusters).
+
+## Preflight Helm Manifests with the CLI
+
+Before applying charts onto a Dedicated AI Cluster, validate manifests against cluster admission policies:
+
+```bash
+forward clusters helm check rendered.yaml --cluster "$CLUSTER_ID" --suggest-values --namespace workloads
+forward clusters doctor "$CLUSTER_ID" --local-only
+```
+
+Source repository and Helm chart: [github.com/fwdi-ai/fwdi-operator](https://github.com/fwdi-ai/fwdi-operator).

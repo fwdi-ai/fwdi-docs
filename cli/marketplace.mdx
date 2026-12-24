@@ -1,0 +1,91 @@
+---
+title: "fwdi marketplace"
+description: "Discover authorized marketplace listings, access requests, and server leases"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi marketplace ...` if using the Rust binary)  
+**Aliases:** `fwdi marketplace` / `forward marketplace`  
+**Leaf commands:** 5
+
+Discover authorized marketplace listings, access requests, and server leases
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi marketplace listings` | `Python` | List public Forward Exchange listings |
+| `fwdi marketplace access-requests list` | `Python` | List organization Exchange access requests |
+| `fwdi marketplace access-requests create` | `Python` | Request access to an Exchange listing |
+| `fwdi marketplace servers` | `Python` | List Mode 3 Server Marketplace inventory (requires entitlement envelope) |
+| `fwdi marketplace lease` | `Python` | Preview or execute an authorized Server Marketplace lease |
+
+## Commands
+
+### `fwdi marketplace listings`
+
+**Runtime:** `Python`
+
+List public Forward Exchange listings
+
+```text
+fwdi marketplace listings [-h]
+```
+
+### `fwdi marketplace access-requests list`
+
+**Runtime:** `Python`
+
+List organization Exchange access requests
+
+```text
+fwdi marketplace access-requests list [-h]
+```
+
+### `fwdi marketplace access-requests create`
+
+**Runtime:** `Python`
+
+Request access to an Exchange listing
+
+```text
+fwdi marketplace access-requests create [-h] listing_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `listing_id` | Yes | - | - |
+
+### `fwdi marketplace servers`
+
+**Runtime:** `Python`
+
+List Mode 3 Server Marketplace inventory (requires entitlement envelope)
+
+```text
+fwdi marketplace servers [-h] [--grant-envelope GRANT_ENVELOPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--grant-envelope` | No | - | - |
+
+### `fwdi marketplace lease`
+
+**Runtime:** `Python`
+
+Preview or execute an authorized Server Marketplace lease
+
+```text
+fwdi marketplace lease [-h] [--isolation-driver ISOLATION_DRIVER] [--gpu-slices GPU_SLICES] [--gpu-index-mask GPU_INDEX_MASK] [--whole-host] [--grant-envelope GRANT_ENVELOPE] [--preview] [--confirm] server_unit_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `server_unit_id` | Yes | - | - |
+| `--isolation-driver` | No | `container_rootless_pquota` | - |
+| `--gpu-slices` | No | `1` | - |
+| `--gpu-index-mask` | No | `1` | - |
+| `--whole-host` | No | `false` | - |
+| `--grant-envelope` | No | - | - |
+| `--preview` | No | `false` | Preview lease payload without paid execution |
+| `--confirm` | No | `false` | Explicitly confirm paid server lease execution |

@@ -1,0 +1,696 @@
+---
+title: "ForwardClient (Rust)"
+description: "Auto-generated method reference for fwdi_client::ForwardClient (v0.2.2)."
+---
+
+Generated directly from `crates/fwdi-client/src` (`v0.2.2`). Every method honors canonical host separation (`api.fwdi.ai` vs `bff.fwdi.ai` vs `auth.fwdi.ai`), `X-Request-Id` correlation, and bounded `Retry-After` retries.
+
+## Core, Inference & Deployments
+
+### `new`
+
+```rust
+pub fn new(cfg: ForwardClientConfig) -> Result<Self, ClientError>
+```
+
+### `api_base_url`
+
+```rust
+pub fn api_base_url(&self) -> &str
+```
+
+### `grid_base_url`
+
+```rust
+pub fn grid_base_url(&self) -> &str
+```
+
+### `auth_url`
+
+```rust
+pub fn auth_url(&self) -> &str
+```
+
+### `org_id`
+
+```rust
+pub fn org_id(&self) -> Option<&str>
+```
+
+### `http_client`
+
+```rust
+pub fn http_client(&self) -> &Client
+```
+
+### `execute_text`
+
+```rust
+pub async fn execute_text(&self, base_url: &str, audience: &str, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(String, HeaderMap), ClientError>
+```
+
+Execute an HTTP request against a specific host/audience returning raw response text, obeying canonical retry (`Retry-After`), `Idempotency-Key` preservation, and `ForwardApiError`.
+
+### `execute_bytes`
+
+```rust
+pub async fn execute_bytes(&self, base_url: &str, audience: &str, method: Method, path: &str, query: &[(String, String)], opts: &RequestOptions,) -> Result<(Vec<u8>, HeaderMap), ClientError>
+```
+
+Execute an HTTP request against a specific host/audience returning raw response bytes.
+
+### `execute_json`
+
+```rust
+pub async fn execute_json<T: DeserializeOwned>(&self, base_url: &str, audience: &str, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(T, HeaderMap), ClientError>
+```
+
+Execute an HTTP request against a specific host/audience with canonical retry (`Retry-After`), `Idempotency-Key` preservation, and `ForwardApiError` parsing.
+
+### `grid_request`
+
+```rust
+pub async fn grid_request<T: DeserializeOwned>(&self, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(T, HeaderMap), ClientError>
+```
+
+### `grid_request_text`
+
+```rust
+pub async fn grid_request_text(&self, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(String, HeaderMap), ClientError>
+```
+
+### `grid_request_bytes`
+
+```rust
+pub async fn grid_request_bytes(&self, method: Method, path: &str, query: &[(String, String)], opts: &RequestOptions,) -> Result<(Vec<u8>, HeaderMap), ClientError>
+```
+
+### `api_request`
+
+```rust
+pub async fn api_request<T: DeserializeOwned>(&self, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(T, HeaderMap), ClientError>
+```
+
+### `auth_request`
+
+```rust
+pub async fn auth_request<T: DeserializeOwned>(&self, method: Method, path: &str, query: &[(String, String)], body: Option<&serde_json::Value>, opts: &RequestOptions,) -> Result<(T, HeaderMap), ClientError>
+```
+
+## Deployments (Control Plane: bff.fwdi.ai)
+
+### `list_deployments`
+
+```rust
+pub async fn list_deployments(&self, external_id: Option<&str>, labels: &BTreeMap<String, String>, limit: Option<u32>, after: Option<&str>,) -> Result<DeploymentListResponse, ClientError>
+```
+
+### `paginate_deployments`
+
+```rust
+pub async fn paginate_deployments(&self, external_id: Option<&str>, labels: &BTreeMap<String, String>, page_size: u32,) -> Result<(Vec<DeploymentRecord>, usize), ClientError>
+```
+
+### `get_deployment`
+
+```rust
+pub async fn get_deployment(&self, id: &str) -> Result<DeploymentRecord, ClientError>
+```
+
+### `create_deployment`
+
+```rust
+pub async fn create_deployment(&self, req: &CreateDeploymentRequest, idempotency_key: Option<String>,) -> Result<DeploymentRecord, ClientError>
+```
+
+### `update_deployment`
+
+```rust
+pub async fn update_deployment(&self, id: &str, req: &UpdateDeploymentRequest, if_match: Option<String>,) -> Result<DeploymentRecord, ClientError>
+```
+
+### `delete_deployment`
+
+```rust
+pub async fn delete_deployment(&self, id: &str, if_match: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `reconcile_deployment`
+
+```rust
+pub async fn reconcile_deployment(&self, id: &str) -> Result<DeploymentRecord, ClientError>
+```
+
+### `wait_for_deployment`
+
+```rust
+pub async fn wait_for_deployment(&self, id: &str, terminal_states: &[&str], max_polls: usize,) -> Result<(DeploymentRecord, usize), ClientError>
+```
+
+## Inference (Data Plane: api.fwdi.ai)
+
+### `list_models`
+
+```rust
+pub async fn list_models(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_models_with_hosting`
+
+```rust
+pub async fn list_models_with_hosting(&self, hosting_provider: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `chat_completions`
+
+```rust
+pub async fn chat_completions(&self, body: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `chat_completions_stream`
+
+```rust
+pub async fn chat_completions_stream(&self, body: &serde_json::Value,) -> Result<ChatCompletionStream, ClientError>
+```
+
+Stream chat completion chunks via SSE (`POST /v1/chat/completions` with `"stream": true`).
+
+## Service Accounts (Identity Host: auth.fwdi.ai)
+
+### `list_service_accounts`
+
+```rust
+pub async fn list_service_accounts(&self, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_service_account`
+
+```rust
+pub async fn get_service_account(&self, service_account_id: &str, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_service_account`
+
+```rust
+pub async fn create_service_account(&self, req: &CreateServiceAccountRequest, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `update_service_account`
+
+```rust
+pub async fn update_service_account(&self, service_account_id: &str, req: &UpdateServiceAccountRequest, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `set_service_account_status`
+
+```rust
+pub async fn set_service_account_status(&self, service_account_id: &str, enabled: bool, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `delete_service_account`
+
+```rust
+pub async fn delete_service_account(&self, service_account_id: &str, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_service_account_credential`
+
+```rust
+pub async fn create_service_account_credential(&self, service_account_id: &str, req: &CreateServiceAccountCredentialRequest, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `revoke_service_account_credential`
+
+```rust
+pub async fn revoke_service_account_credential(&self, service_account_id: &str, credential_id: &str, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_federation_rules`
+
+```rust
+pub async fn list_federation_rules(&self, service_account_id: &str, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_federation_rule`
+
+```rust
+pub async fn create_federation_rule(&self, service_account_id: &str, req: &CreateFederationRuleRequest, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `delete_federation_rule`
+
+```rust
+pub async fn delete_federation_rule(&self, service_account_id: &str, rule_id: &str, org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+## Usage & Entitlements (Control Plane: bff.fwdi.ai)
+
+### `get_entitlements_summary`
+
+```rust
+pub async fn get_entitlements_summary(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_usage_summary`
+
+```rust
+pub async fn get_usage_summary(&self, from_ts: Option<&str>, to_ts: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_usage_alerts`
+
+```rust
+pub async fn get_usage_alerts(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_usage_quota`
+
+```rust
+pub async fn get_usage_quota(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `check_usage_authorization`
+
+```rust
+pub async fn check_usage_authorization(&self, estimated_acu: f64, estimated_credits: Option<i64>,) -> Result<serde_json::Value, ClientError>
+```
+
+## Scoped Workspace API Keys (Control Plane: bff.fwdi.ai)
+
+### `list_keys`
+
+```rust
+pub async fn list_keys(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_key`
+
+```rust
+pub async fn create_key(&self, req: &CreateKeyRequest, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `revoke_key`
+
+```rust
+pub async fn revoke_key(&self, key_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `rotate_key`
+
+```rust
+pub async fn rotate_key(&self, old_key_id: &str, req: &CreateKeyRequest, idempotency_key: Option<String>,) -> Result<RotateKeyResult, ClientError>
+```
+
+Safely rotate an API key: create replacement -&gt; verify replacement against `/health` -&gt; revoke old key.
+
+## Audit Export (Control Plane: bff.fwdi.ai)
+
+### `export_audit`
+
+```rust
+pub async fn export_audit(&self, fmt: &str) -> Result<String, ClientError>
+```
+
+## Health & Endpoint Probes
+
+### `health`
+
+```rust
+pub async fn health(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `probe_endpoints`
+
+```rust
+pub async fn probe_endpoints(&self) -> EndpointProbeReport
+```
+
+Probe reachability and round-trip latency across `auth`, `grid`, and `api` hosts in parallel.
+
+## Files (Control Plane: bff.fwdi.ai)
+
+### `list_files`
+
+```rust
+pub async fn list_files(&self, purpose: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_file`
+
+```rust
+pub async fn get_file(&self, file_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `upload_file`
+
+```rust
+pub async fn upload_file(&self, filename: &str, content: Vec<u8>, purpose: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `download_file`
+
+```rust
+pub async fn download_file(&self, file_id: &str) -> Result<Vec<u8>, ClientError>
+```
+
+### `delete_file`
+
+```rust
+pub async fn delete_file(&self, file_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+## Batches (Control Plane: bff.fwdi.ai)
+
+### `list_batches`
+
+```rust
+pub async fn list_batches(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_batch`
+
+```rust
+pub async fn get_batch(&self, batch_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_batch`
+
+```rust
+pub async fn create_batch(&self, req: &CreateBatchRequest, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `cancel_batch`
+
+```rust
+pub async fn cancel_batch(&self, batch_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `wait_for_batch`
+
+```rust
+pub async fn wait_for_batch(&self, batch_id: &str, terminal_states: &[&str], max_polls: usize,) -> Result<(serde_json::Value, usize), ClientError>
+```
+
+## Agents (api.fwdi.ai `/v1/agent/*` with bff.fwdi.ai `/v1/agents/*` fallback on 404)
+
+### `get_agent_catalog`
+
+```rust
+pub async fn get_agent_catalog(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `estimate_agent_run`
+
+```rust
+pub async fn estimate_agent_run(&self, req: &EstimateAgentRunRequest,) -> Result<serde_json::Value, ClientError>
+```
+
+### `delegate_agent_run`
+
+```rust
+pub async fn delegate_agent_run(&self, req: &DelegateAgentRunRequest, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_agent_runs`
+
+```rust
+pub async fn list_agent_runs(&self, limit: Option<u32>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_agent_run`
+
+```rust
+pub async fn get_agent_run(&self, run_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_agent_receipt`
+
+```rust
+pub async fn get_agent_receipt(&self, run_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `resume_agent_run`
+
+```rust
+pub async fn resume_agent_run(&self, run_id: &str, decision: &str, note: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `cancel_agent_run`
+
+```rust
+pub async fn cancel_agent_run(&self, run_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+## Training (Control Plane: bff.fwdi.ai)
+
+### `list_training_jobs`
+
+```rust
+pub async fn list_training_jobs(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_training_job`
+
+```rust
+pub async fn get_training_job(&self, job_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `submit_training_job`
+
+```rust
+pub async fn submit_training_job(&self, spec: &serde_json::Value, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `pause_training_job`
+
+```rust
+pub async fn pause_training_job(&self, job_id: &str, reason: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `resume_training_job`
+
+```rust
+pub async fn resume_training_job(&self, job_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `cancel_training_job`
+
+```rust
+pub async fn cancel_training_job(&self, job_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_training_checkpoints`
+
+```rust
+pub async fn list_training_checkpoints(&self, job_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_datasets`
+
+```rust
+pub async fn list_datasets(&self) -> Result<serde_json::Value, ClientError>
+```
+
+## Evaluations (Control Plane: bff.fwdi.ai)
+
+### `list_evals`
+
+```rust
+pub async fn list_evals(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `run_eval`
+
+```rust
+pub async fn run_eval(&self, spec: &serde_json::Value, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `score_eval`
+
+```rust
+pub async fn score_eval(&self, spec: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_eval_leaderboard`
+
+```rust
+pub async fn get_eval_leaderboard(&self, environment_slug: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+## Templates (Control Plane: bff.fwdi.ai)
+
+### `list_templates`
+
+```rust
+pub async fn list_templates(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `dry_run_template`
+
+```rust
+pub async fn dry_run_template(&self, template_id: &str, spec: Option<&serde_json::Value>,) -> Result<serde_json::Value, ClientError>
+```
+
+## Hosted Apps (Control Plane: bff.fwdi.ai)
+
+### `list_apps`
+
+```rust
+pub async fn list_apps(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_app`
+
+```rust
+pub async fn get_app(&self, slug: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_app_approvals`
+
+```rust
+pub async fn list_app_approvals(&self, slug: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `decide_app_approval`
+
+```rust
+pub async fn decide_app_approval(&self, slug: &str, approval_id: &str, decision: &str, note: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+## Dedicated AI Clusters (Control Plane: bff.fwdi.ai)
+
+### `list_clusters`
+
+```rust
+pub async fn list_clusters(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster`
+
+```rust
+pub async fn get_cluster(&self, cluster_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_kubeconfig`
+
+```rust
+pub async fn get_cluster_kubeconfig(&self, cluster_id: &str, auth_mode: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_health`
+
+```rust
+pub async fn get_cluster_health(&self, cluster_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+Inspect cluster observability and provisioning status in parallel.
+
+### `list_cluster_events`
+
+```rust
+pub async fn list_cluster_events(&self, cluster_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_sla`
+
+```rust
+pub async fn get_cluster_sla(&self, cluster_id: &str, environment: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+Inspect cluster contract-delivery snapshot and SLA reconciliation.
+
+### `get_cluster_audit_logs`
+
+```rust
+pub async fn get_cluster_audit_logs(&self, cluster_id: &str, filter: &ClusterAuditLogsQuery,) -> Result<serde_json::Value, ClientError>
+```
+
+## Sandboxes (Control Plane: bff.fwdi.ai)
+
+### `list_sandboxes`
+
+```rust
+pub async fn list_sandboxes(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_sandbox`
+
+```rust
+pub async fn create_sandbox(&self, spec: &serde_json::Value, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_sandbox`
+
+```rust
+pub async fn get_sandbox(&self, sandbox_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+### `exec_sandbox`
+
+```rust
+pub async fn exec_sandbox(&self, sandbox_id: &str, command: &str, workdir: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `snapshot_sandbox`
+
+```rust
+pub async fn snapshot_sandbox(&self, sandbox_id: &str, name: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `fork_sandbox`
+
+```rust
+pub async fn fork_sandbox(&self, sandbox_id: &str, req: &ForkSandboxRequest,) -> Result<serde_json::Value, ClientError>
+```
+
+### `delete_sandbox`
+
+```rust
+pub async fn delete_sandbox(&self, sandbox_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+## Volumes (Control Plane: bff.fwdi.ai)
+
+### `list_volumes`
+
+```rust
+pub async fn list_volumes(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_volume`
+
+```rust
+pub async fn create_volume(&self, spec: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `delete_volume`
+
+```rust
+pub async fn delete_volume(&self, volume_id: &str) -> Result<serde_json::Value, ClientError>
+```
+
+## On-Demand Compute (Control Plane: bff.fwdi.ai)
+
+### `list_compute_skus`
+
+```rust
+pub async fn list_compute_skus(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_compute_instances`
+
+```rust
+pub async fn list_compute_instances(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `launch_compute_instance`
+
+```rust
+pub async fn launch_compute_instance(&self, spec: &serde_json::Value, idempotency_key: Option<String>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `terminate_compute_instance`
+
+```rust
+pub async fn terminate_compute_instance(&self, allocation_id: &str,) -> Result<serde_json::Value, ClientError>
+```

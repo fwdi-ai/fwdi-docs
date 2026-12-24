@@ -1,0 +1,77 @@
+---
+title: "fwdi auth"
+description: "Manage local authentication profiles and inspect active identity"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi auth` / `forward auth`  
+**Leaf commands:** 4
+
+Manage local authentication profiles and inspect active identity
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi auth login` | `Python` `Rust` | Authenticate and store credentials under a named profile |
+| `fwdi auth logout` | `Python` `Rust` | Remove stored credentials for the active or named profile |
+| `fwdi auth status` | `Python` `Rust` | Show masked credential status and active profile without secrets |
+| `fwdi auth whoami` | `Python` `Rust` | Verify active credentials and inspect granted workspace organization |
+
+## Commands
+
+### `fwdi auth login`
+
+**Runtime:** `Python` `Rust`
+
+Authenticate and store credentials under a named profile
+
+```text
+fwdi auth login [-h] [--key KEY] [--url URL] [--grid-url LOGIN_GRID_URL] [--grid-token LOGIN_GRID_TOKEN] [--org-id LOGIN_ORG_ID] [--client-id LOGIN_CLIENT_ID] [--client-secret LOGIN_CLIENT_SECRET] [--oidc-provider {github_actions,kubernetes}] [--auth-url LOGIN_AUTH_URL]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--key` | No | - | Forward API key (or FWDI_API_KEY / FORWARD_API_KEY / FORLEX_API_KEY) |
+| `--url` | No | - | Forward Inference API base URL |
+| `--grid-url` | No | - | - |
+| `--grid-token` | No | - | - |
+| `--org-id` | No | - | - |
+| `--client-id` | No | - | Service account ID (svc_...) |
+| `--client-secret` | No | - | Service account secret (fwsa_..., or FWDI_CLIENT_SECRET) |
+| `--oidc-provider` | No | - | Keyless workload OIDC federation provider Choices: `github_actions`, `kubernetes`. |
+| `--auth-url` | No | - | Forward auth/OAuth host URL |
+
+### `fwdi auth logout`
+
+**Runtime:** `Python` `Rust`
+
+Remove stored credentials for the active or named profile
+
+```text
+fwdi auth logout [-h] [--profile LOGOUT_PROFILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--profile` | No | - | - |
+
+### `fwdi auth status`
+
+**Runtime:** `Python` `Rust`
+
+Show masked credential status and active profile without secrets
+
+```text
+fwdi auth status [-h]
+```
+
+### `fwdi auth whoami`
+
+**Runtime:** `Python` `Rust`
+
+Verify active credentials and inspect granted workspace organization
+
+```text
+fwdi auth whoami [-h]
+```

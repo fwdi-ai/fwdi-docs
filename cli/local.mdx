@@ -1,0 +1,323 @@
+---
+title: "fwdi local"
+description: "Run $0-burn local small tests & remote-parity emulators across all Forward products"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi local ...` if using the Rust binary)  
+**Aliases:** `fwdi local` / `forward local`  
+**Leaf commands:** 17
+
+Run $0-burn local small tests & remote-parity emulators across all Forward products
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi local server` | `Python` | Start local in-process Forward API contract emulator (127.0.0.1) |
+| `fwdi local dataset validate` | `Python` | Validate SFT/DPO/RL JSONL schema, token budgets & secret hygiene |
+| `fwdi local env verify` | `Python` | Run local verifier episodes and check determinism & reward bounds |
+| `fwdi local train` | `Python` | Run a tiny local training smoke loop emitting a promotable receipt |
+| `fwdi local eval` | `Python` | Score a local eval JSONL dataset with a stub or local model endpoint |
+| `fwdi local flow run` | `Python` | Run a SuperFlow DAG locally with guardrails & HITL simulation |
+| `fwdi local guardrails test` | `Python` | Test text/tool action against local guardrail policy |
+| `fwdi local roe-check` | `Python` | Validate Rules-of-Engagement scope, SoD & target containment offline |
+| `fwdi local reimaginer shadow` | `Python` | Compare candidate outputs against baseline traces |
+| `fwdi local sandbox create` | `Python` | Create a local emulated sandbox |
+| `fwdi local sandbox list` | `Python` | List local emulated sandboxes |
+| `fwdi local sandbox exec` | `Python` | Execute a command inside a local emulated sandbox |
+| `fwdi local sandbox snapshot` | `Python` | Capture a local workspace snapshot |
+| `fwdi local sandbox delete` | `Python` | Delete a local emulated sandbox |
+| `fwdi local runs list` | `Python` | List local emulator run receipts |
+| `fwdi local runs get` | `Python` | Inspect a local emulator run receipt by ID |
+| `fwdi local promote` | `Python` | Generate remote TEST/PROD promotion command from a passing local run |
+
+## Commands
+
+### `fwdi local server`
+
+**Runtime:** `Python`
+
+Start local in-process Forward API contract emulator (127.0.0.1)
+
+```text
+fwdi local server [-h] [--host HOST] [--port PORT] [--record RECORD_PATH] [--replay REPLAY_PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--host` | No | `127.0.0.1` | - |
+| `--port` | No | `8787` | - |
+| `--record` | No | - | Record JSONL transcript |
+| `--replay` | No | - | Replay JSONL transcript offline |
+
+### `fwdi local dataset validate`
+
+**Runtime:** `Python`
+
+Validate SFT/DPO/RL JSONL schema, token budgets & secret hygiene
+
+```text
+fwdi local dataset validate [-h] [--task {sft,dpo,rl}] [--max-tokens MAX_TOKENS] [--state-dir STATE_DIR] dataset_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_path` | Yes | - | - |
+| `--task` | No | `sft` | Choices: `sft`, `dpo`, `rl`. |
+| `--max-tokens` | No | `8192` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local env verify`
+
+**Runtime:** `Python`
+
+Run local verifier episodes and check determinism & reward bounds
+
+```text
+fwdi local env verify [-h] [--episodes EPISODES] [--backend {stub,openai-compat}] [--endpoint ENDPOINT] [--model MODEL] [--seed SEED] [--state-dir STATE_DIR] target_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `target_path` | Yes | - | - |
+| `--episodes` | No | `3` | - |
+| `--backend` | No | `stub` | Choices: `stub`, `openai-compat`. |
+| `--endpoint` | No | - | - |
+| `--model` | No | `local-stub` | - |
+| `--seed` | No | `42` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local train`
+
+**Runtime:** `Python`
+
+Run a tiny local training smoke loop emitting a promotable receipt
+
+```text
+fwdi local train [-h] [--spec SPEC_PATH] [--model MODEL] [--method METHOD] [--dataset DATASET_PATH] [--steps STEPS] [--seed SEED] [--state-dir STATE_DIR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec` | No | - | JSON/YAML training spec |
+| `--model` | No | - | - |
+| `--method` | No | `lora` | - |
+| `--dataset` | No | - | - |
+| `--steps` | No | `3` | - |
+| `--seed` | No | `42` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local eval`
+
+**Runtime:** `Python`
+
+Score a local eval JSONL dataset with a stub or local model endpoint
+
+```text
+fwdi local eval [-h] [--backend {stub,openai-compat}] [--endpoint ENDPOINT] [--model MODEL] [--min-score MIN_SCORE] [--state-dir STATE_DIR] dataset_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_path` | Yes | - | - |
+| `--backend` | No | `stub` | Choices: `stub`, `openai-compat`. |
+| `--endpoint` | No | - | - |
+| `--model` | No | `local-stub` | - |
+| `--min-score` | No | `0.0` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local flow run`
+
+**Runtime:** `Python`
+
+Run a SuperFlow DAG locally with guardrails & HITL simulation
+
+```text
+fwdi local flow run [-h] --prompt PROMPT [--mock-mcp MOCK_MCP_PATH] [--hitl {auto-approve,deny,interrupt}] [--policy POLICY_PATH] [--state-dir STATE_DIR] flow_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `flow_path` | Yes | - | - |
+| `--prompt` | Yes | - | - |
+| `--mock-mcp` | No | - | - |
+| `--hitl` | No | `auto-approve` | Choices: `auto-approve`, `deny`, `interrupt`. |
+| `--policy` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local guardrails test`
+
+**Runtime:** `Python`
+
+Test text/tool action against local guardrail policy
+
+```text
+fwdi local guardrails test [-h] --text TEXT [--policy POLICY_PATH] [--tool TOOL] [--external-write]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--text` | Yes | - | - |
+| `--policy` | No | - | - |
+| `--tool` | No | - | - |
+| `--external-write` | No | `false` | - |
+
+### `fwdi local roe-check`
+
+**Runtime:** `Python`
+
+Validate Rules-of-Engagement scope, SoD & target containment offline
+
+```text
+fwdi local roe-check [-h] [--target-host TARGET_HOST] [--target-cidr TARGET_CIDR] [--action ROE_CHECK_ACTION] roe_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `roe_path` | Yes | - | - |
+| `--target-host` | No | - | - |
+| `--target-cidr` | No | - | - |
+| `--action` | No | `read` | - |
+
+### `fwdi local reimaginer shadow`
+
+**Runtime:** `Python`
+
+Compare candidate outputs against baseline traces
+
+```text
+fwdi local reimaginer shadow [-h] --baseline BASELINE --candidate CANDIDATE [--min-agreement MIN_AGREEMENT] [--state-dir STATE_DIR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--baseline` | Yes | - | - |
+| `--candidate` | Yes | - | - |
+| `--min-agreement` | No | `0.9` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local sandbox create`
+
+**Runtime:** `Python`
+
+Create a local emulated sandbox
+
+```text
+fwdi local sandbox create [-h] --name NAME [--image IMAGE] [--runtime {auto,docker,podman,subprocess}] [--state-dir STATE_DIR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--image` | No | `python:3.13-slim` | - |
+| `--runtime` | No | `auto` | Choices: `auto`, `docker`, `podman`, `subprocess`. |
+| `--state-dir` | No | - | - |
+
+### `fwdi local sandbox list`
+
+**Runtime:** `Python`
+
+List local emulated sandboxes
+
+```text
+fwdi local sandbox list [-h] [--state-dir STATE_DIR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--state-dir` | No | - | - |
+
+### `fwdi local sandbox exec`
+
+**Runtime:** `Python`
+
+Execute a command inside a local emulated sandbox
+
+```text
+fwdi local sandbox exec [-h] [--workdir WORKDIR] [--timeout TIMEOUT] [--state-dir STATE_DIR] sandbox_id cmd [cmd ...]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--workdir` | No | - | - |
+| `--timeout` | No | `60.0` | - |
+| `--state-dir` | No | - | - |
+| `cmd` | Yes | - | - |
+
+### `fwdi local sandbox snapshot`
+
+**Runtime:** `Python`
+
+Capture a local workspace snapshot
+
+```text
+fwdi local sandbox snapshot [-h] [--name NAME] [--state-dir STATE_DIR] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--name` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local sandbox delete`
+
+**Runtime:** `Python`
+
+Delete a local emulated sandbox
+
+```text
+fwdi local sandbox delete [-h] [--state-dir STATE_DIR] sandbox_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox_id` | Yes | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local runs list`
+
+**Runtime:** `Python`
+
+List local emulator run receipts
+
+```text
+fwdi local runs list [-h] [--kind KIND] [--state-dir STATE_DIR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--kind` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local runs get`
+
+**Runtime:** `Python`
+
+Inspect a local emulator run receipt by ID
+
+```text
+fwdi local runs get [-h] [--state-dir STATE_DIR] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi local promote`
+
+**Runtime:** `Python`
+
+Generate remote TEST/PROD promotion command from a passing local run
+
+```text
+fwdi local promote [-h] [--target {test,prod}] [--state-dir STATE_DIR] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+| `--target` | No | `test` | Choices: `test`, `prod`. |
+| `--state-dir` | No | - | - |

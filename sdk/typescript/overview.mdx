@@ -1,0 +1,67 @@
+---
+title: "TypeScript SDK Overview"
+description: "Zero-dependency TypeScript SDK (@fwdi/sdk v0.2.0) for Node 20+, Bun, Deno, Cloudflare Workers, and browsers."
+---
+
+`@fwdi/sdk` (`v0.2.0`) is a zero-runtime-dependency TypeScript client targeting Forward Public API v1 across `api.fwdi.ai`, `bff.fwdi.ai`, and `auth.fwdi.ai`.
+
+## Install
+
+```bash
+npm install --save-exact @fwdi/sdk@0.2.0
+```
+
+## Quickstart
+
+```ts
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  clientSecret: process.env.FWDI_CLIENT_SECRET,
+});
+
+const models = await client.inference.models.list();
+const deployments = await client.deployments.list({ limit: 10 });
+console.log(models.data.length, deployments.deployments.length);
+```
+
+## Namespaces (21 namespaces, 116 operations)
+
+| Namespace | Operations |
+| :--- | :--- |
+| [`client.inference`](/sdk/typescript/client#inference) | `models.list`, `chat.completions.create`, `chat.completions.stream` |
+| [`client.deployments`](/sdk/typescript/client#deployments) | `list`, `iterate`, `get`, `create`, `update`, `delete`, `reconcile`, `wait` |
+| [`client.batches`](/sdk/typescript/client#batches) | `list`, `iterate`, `get`, `create`, `cancel`, `wait` |
+| [`client.agents`](/sdk/typescript/client#agents) | `catalog`, `estimate`, `delegate`, `listRuns`, `getRun`, `getRunByIdempotencyKey`, `getReceipt`, `resume`, `cancel`, `wait` |
+| [`client.serviceAccounts`](/sdk/typescript/client#serviceaccounts) | `list`, `get`, `create`, `update`, `disable`, `enable`, `delete`, `listCredentials`, `createCredential`, `revokeCredential`, `listFederationRules`, `addFederationRule`, `deleteFederationRule` |
+| [`client.files`](/sdk/typescript/client#files) | `list`, `get`, `upload`, `download`, `delete` |
+| [`client.usage`](/sdk/typescript/client#usage) | `summary`, `alerts`, `quota`, `check`, `exportCsv` |
+| [`client.keys`](/sdk/typescript/client#keys) | `list`, `create`, `rotate`, `revoke` |
+| [`client.clusters`](/sdk/typescript/client#clusters) | `list`, `get`, `kubeconfig`, `addons`, `health`, `events`, `sla`, `auditLogs`, `maintenance`, `hardwareFaults` |
+| [`client.sandboxes`](/sdk/typescript/client#sandboxes) | `list`, `create`, `get`, `exec`, `snapshot`, `fork`, `delete` |
+| [`client.training`](/sdk/typescript/client#training) | `list`, `get`, `submit`, `pause`, `resume`, `cancel`, `events`, `checkpoints`, `datasets.list`, `datasets.get`, `plans.list`, `plans.get`, `plans.approve`, `plans.submit` |
+| [`client.evals`](/sdk/typescript/client#evals) | `list`, `run`, `score`, `leaderboard` |
+| [`client.traces`](/sdk/typescript/client#traces) | `list`, `ingest`, `promote` |
+| [`client.volumes`](/sdk/typescript/client#volumes) | `list`, `create`, `delete` |
+| [`client.templates`](/sdk/typescript/client#templates) | `list`, `get`, `dryRun` |
+| [`client.apps`](/sdk/typescript/client#apps) | `list`, `get`, `approvals`, `decide` |
+| [`client.compute`](/sdk/typescript/client#compute) | `skus`, `list`, `launch`, `exec`, `terminate` |
+| [`client.webhooks`](/sdk/typescript/client#webhooks) | `status`, `set`, `test` |
+| [`client.audit`](/sdk/typescript/client#audit) | `export` |
+| [`client.policy`](/sdk/typescript/client#policy) | `get`, `diff`, `set` |
+| [`client.health`](/sdk/typescript/client#health) | `check`, `publicStatus` |
+
+## Reference Pages
+
+<CardGroup cols={3}>
+  <Card title="ForwardClient" icon="code" href="/sdk/typescript/client">
+    All 21 namespaces and 116 typed methods.
+  </Card>
+  <Card title="Auth, Transport & Errors" icon="shield-halved" href="/sdk/typescript/auth-and-errors">
+    ServiceAccountTokenProvider, OIDC exchange, retries, and ForwardApiError.
+  </Card>
+  <Card title="Exported Types" icon="brackets-curly" href="/sdk/typescript/types">
+    Complete request and response interfaces exported from @fwdi/sdk.
+  </Card>
+</CardGroup>

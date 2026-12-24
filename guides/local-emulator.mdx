@@ -1,0 +1,59 @@
+---
+title: "Local $0-Burn Emulator"
+description: "Validate datasets, verifiers, training specs, flows, guardrails, RoE rules, and multi-tenant API contracts offline."
+---
+
+The Python SDK (`fwdi`) ships two zero-dependency local validation tools so engineers and CI suites catch defects before burning remote cloud tokens or GPUs:
+
+1. **`fwdi local` CLI:** offline validators and deterministic local runs with signed promotion receipts.
+2. **`fwdi.testing.LocalForwardServer`:** an in-process multi-tenant HTTP server built on Python's stdlib that enforces real `401` auth, `403` RBAC, `404` cross-org isolation, and `409` `Idempotency-Key` conflicts.
+
+## Local CLI Workflow
+
+```bash
+# Start a local multi-tenant Forward emulator
+fwdi local server --port 8787
+
+# Validate training datasets (SFT/DPO/RFT + fail-closed secret-leak checks)
+fwdi local dataset validate train.jsonl --task sft
+
+# Run deterministic verifier episodes and micro-training smoke tests
+fwdi local env verify my_verifier.py --episodes 3
+fwdi local train --model open/qwen3.8-flash --method lora --steps 3
+fwdi local eval eval.jsonl --min-score 0.8
+
+# Test Agent Studio flows, guardrails, Rules of Engagement, and Reimaginer shadow diffs
+fwdi local flow run flow.json --prompt "Post invoice 101" --hitl auto-approve
+fwdi local guardrails test --text "Contact alice@example.com"
+fwdi local roe-check roe.json --target-host api.staging.example --target-cidr 198.51.100.0/26
+fwdi local reimaginer shadow --baseline baseline.jsonl --candidate candidate.jsonl
+
+# Run a local subprocess sandbox and inspect run receipts
+fwdi local sandbox create --name dev-sbx --runtime subprocess
+fwdi local sandbox exec "$LOCAL_SBX_ID" -- echo ready
+fwdi local runs list
+
+# Fail-closed promotion check before targeting remote TEST or PROD
+fwdi local promote "$LOCAL_RUN_ID" --target test
+```
+
+## Multi-Tenant Unit & Integration Tests (`LocalForwardServer`)
+
+`LocalForwardServer` seeds two isolated organizations (`org_local_a` Owner/Member and `org_local_b` Owner) so your test suite verifies RBAC and cross-tenant boundaries with zero network calls:
+
+```python
+from fwdi import ForwardClient, LocalForwardServer
+
+with LocalForwardServer() as srv:
+    with ForwardClient(
+        base_url=srv.base_url,
+        api_key=srv.org_a_owner_key,
+        grid_base_url=srv.base_url,
+        grid_token=srv.org_a_owner_key,
+        org_id=srv.org_a_id,
+    ) as client:
+        catalog = client.list_models()
+        assert catalog
+```
+
+See the full auto-generated references in [`fwdi local`](/cli/local) and [Local Emulator & Testing (Python SDK)](/sdk/python/local-and-testing).

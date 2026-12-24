@@ -1,0 +1,66 @@
+---
+title: "SDK Reference Overview"
+description: "Official typed Forward Intelligence SDKs for Python, TypeScript, and Rust sharing one Public API v1 contract."
+---
+
+Every official Forward SDK implements the shared Public API v1 contract (`fwdi-ai/fwdi-openapi` conformance suite): audience-separated auth (`api.fwdi.ai`, `bff.fwdi.ai`, `auth.fwdi.ai`), canonical `ForwardApiError`, `X-Request-Id` correlation, automatic `Retry-After` backoff, `Idempotency-Key` preservation, optimistic concurrency (`If-Match` / `ETag`), and cursor pagination.
+
+## Multi-Language Quickstart
+
+<CodeGroup>
+```python Python (pip install fwdi)
+import os
+from fwdi import ForwardClient
+
+with ForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
+    models = client.list_models()
+    print(models)
+```
+
+```ts TypeScript (npm install @fwdi/sdk)
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  clientSecret: process.env.FWDI_CLIENT_SECRET,
+});
+const models = await client.inference.models.list();
+console.log(models.data.length);
+```
+
+```rust Rust (cargo add fwdi fwdi-client)
+use fwdi::{AuthMode, ForwardClient, ForwardClientConfig, list_models};
+
+let client = ForwardClient::new(ForwardClientConfig {
+    auth: AuthMode::ApiKey(std::env::var("FWDI_API_KEY")?),
+    ..Default::default()
+})?;
+let models = list_models(&client).await?;
+println!("{}", models.len());
+```
+</CodeGroup>
+
+## SDK Feature Matrix
+
+| Capability | Python (`fwdi`) | TypeScript (`@fwdi/sdk`) | Rust (`fwdi` / `fwdi-client`) |
+| :--- | :--- | :--- | :--- |
+| **Runtime** | Python 3.11+ (`httpx`, `pydantic`) | Node 20+, Bun, Deno, Workers, Browser (0 deps) | Rust 1.85+ (`reqwest` + `rustls-tls`, 0 OpenSSL) |
+| **Sync & Async** | Both (`ForwardClient` + `AsyncForwardClient`) | Async (`Promise` + `AsyncIterable`) | Async (`tokio`) |
+| **Service Accounts & Keyless OIDC** | Yes (GitHub Actions, Kubernetes) | Yes (GitHub Actions, Kubernetes) | Yes (GitHub Actions, Kubernetes, PKCE) |
+| **SSE Streaming** | Yes | Native Web Streams | `ChatCompletionStream` |
+| **Offline `$0`-Burn Emulator** | Yes (`LocalForwardServer` + `fwdi local`) | Point `baseUrl` at `fwdi local server` | Point `api_base_url` at `fwdi local server` |
+| **Bundled CLI** | Yes (`fwdi` / `forward`, 400+ commands) | No (use Python or Rust CLI) | Yes (`fwdi-cli` single native binary) |
+
+## Browse SDK Reference
+
+<CardGroup cols={3}>
+  <Card title="Python SDK" icon="python" href="/sdk/python/overview">
+    ForwardClient, AsyncForwardClient, TrainingClient, SecOpsClient, and LocalForwardServer.
+  </Card>
+  <Card title="TypeScript SDK" icon="js" href="/sdk/typescript/overview">
+    21 typed namespaces, 116 operations, 153 exported interfaces, zero runtime dependencies.
+  </Card>
+  <Card title="Rust SDK" icon="rust" href="/sdk/rust/overview">
+    Async ForwardClient, OAuth 2.1 PKCE, keyless OIDC, SSE streaming, and typed errors.
+  </Card>
+</CardGroup>

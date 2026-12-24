@@ -1,0 +1,49 @@
+---
+title: "Rust SDK Overview"
+description: "Async Rust client libraries (fwdi and fwdi-client v0.2.2) built on reqwest and rustls."
+---
+
+`fwdi` and `fwdi-client` (`v0.2.2`) provide an async Rust SDK with zero C/OpenSSL dependencies (`reqwest` + `rustls-tls`), audience-separated authentication, canonical `ForwardApiError` parsing, automatic `Retry-After` backoff, `Idempotency-Key` preservation, and native SSE streaming.
+
+## Install
+
+```bash
+cargo add fwdi fwdi-client tokio --features tokio/rt-multi-thread,tokio/macros
+```
+
+## Quickstart
+
+```rust
+use fwdi::{AuthMode, ForwardClient, ForwardClientConfig, list_models};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = ForwardClient::new(ForwardClientConfig {
+        auth: AuthMode::ApiKey(std::env::var("FWDI_API_KEY")?),
+        ..Default::default()
+    })?;
+
+    let models = list_models(&client).await?;
+    println!("Visible models: {}", models.len());
+    Ok(())
+}
+```
+
+## Crates & Coverage
+
+| Crate | Role | Key Exports |
+| :--- | :--- | :--- |
+| `fwdi` | Top-level ergonomic facade | Re-exports `fwdi-client` plus typed `Model` and `list_models(&client)` |
+| `fwdi-client` | Core async HTTP client | `ForwardClient` (106 public methods), `AuthMode`, `ForwardApiError`, `ChatCompletionStream` |
+| `fwdi-cli` | Single-binary native CLI | `fwdi` binary (`brew install fwdi-ai/tap/fwdi`) |
+
+## Reference Pages
+
+<CardGroup cols={2}>
+  <Card title="ForwardClient Reference" icon="code" href="/sdk/rust/client">
+    All 106 public methods across inference, deployments, clusters, sandboxes, training, evals, and identity.
+  </Card>
+  <Card title="Auth, Streaming & Errors" icon="shield-halved" href="/sdk/rust/auth-and-errors">
+    AuthMode variants, OAuth 2.1 PKCE, keyless OIDC, SSE streaming types, and ForwardApiError.
+  </Card>
+</CardGroup>

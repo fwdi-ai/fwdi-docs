@@ -1,0 +1,924 @@
+---
+title: "fwdi train"
+description: "Manage Hosted Training lifecycle"
+---
+
+**Runtime support:** `Python` (`59` commands) · `Rust` (`7` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi train` / `forward train`  
+**Leaf commands:** 59
+
+Manage Hosted Training lifecycle
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi train submit` | `Python` `Rust` | Submit a Hosted Training TOML config |
+| `fwdi train status` | `Python` `Rust` | Inspect training job status |
+| `fwdi train pause` | `Python` `Rust` | Pause a training job cleanly ($0 GPU billing) |
+| `fwdi train resume` | `Python` `Rust` | Resume a paused training job |
+| `fwdi train deploy` | `Python` | 1-click deploy checkpoint (Multi-LoRA or Dedicated) |
+| `fwdi train list` | `Python` `Rust` | List hosted training jobs |
+| `fwdi train cancel` | `Python` `Rust` | Cancel a running hosted training job |
+| `fwdi train report` | `Python` | Fetch structured training evaluation report |
+| `fwdi train events` | `Python` | Fetch training job lifecycle events |
+| `fwdi train checkpoints` | `Python` `Rust` | List checkpoints emitted by a training job |
+| `fwdi train datasets list` | `Python` | List authorized datasets |
+| `fwdi train datasets get` | `Python` | Inspect dataset metadata and policy hash |
+| `fwdi train datasets policy-get` | `Python` | Fetch dataset usage policy and consent grants |
+| `fwdi train datasets policy-set` | `Python` | Set or update dataset usage policy grants |
+| `fwdi train datasets card` | `Python` | Fetch governed dataset provenance card |
+| `fwdi train datasets upload-endpoint` | `Python` | Request signed self-serve dataset upload URL |
+| `fwdi train datasets complete-upload` | `Python` | Validate uploaded bytes and register dataset |
+| `fwdi train datasets render-samples` | `Python` | Render formatted training dataset sample rows |
+| `fwdi train plans list` | `Python` | List Auto-Training plans |
+| `fwdi train plans get` | `Python` | Inspect an Auto-Training plan |
+| `fwdi train plans approve` | `Python` | Approve an Auto-Training plan for execution |
+| `fwdi train plans submit` | `Python` | Submit an approved Auto-Training plan |
+| `fwdi train sessions capabilities` | `Python` | Inspect native training primitive capabilities |
+| `fwdi train sessions list` | `Python` | List native training primitive sessions |
+| `fwdi train sessions get` | `Python` | Get a native training primitive session |
+| `fwdi train sessions futures` | `Python` | Futures a native training primitive session |
+| `fwdi train sessions checkpoints` | `Python` | Checkpoints a native training primitive session |
+| `fwdi train sessions park` | `Python` | Park a native training primitive session |
+| `fwdi train sessions resume` | `Python` | Resume a native training primitive session |
+| `fwdi train sessions close` | `Python` | Close a native training primitive session |
+| `fwdi train dataset-imports upload-endpoint` | `Python` | Request signed upload URL for dataset import |
+| `fwdi train dataset-imports preview` | `Python` | Preview a dataset import and extraction diagnostics |
+| `fwdi train dataset-imports create` | `Python` | Register a dataset import |
+| `fwdi train dataset-imports preview-get` | `Python` | Fetch an existing dataset import preview |
+| `fwdi train dataset-imports evidence` | `Python` | Fetch paginated dataset import preview evidence rows |
+| `fwdi train dataset-imports review` | `Python` | Approve reviewed extraction rows for a dataset import preview |
+| `fwdi train dataset-imports get` | `Python` | Fetch a registered dataset import |
+| `fwdi train dataset-generations create` | `Python` | Create a synthetic dataset generation draft |
+| `fwdi train dataset-generations get` | `Python` | Inspect a synthetic dataset generation draft |
+| `fwdi train dataset-generations decide` | `Python` | Submit human review decisions on a dataset generation draft |
+| `fwdi train generation-runs create` | `Python` | Start a durable synthetic dataset generation run |
+| `fwdi train generation-runs get` | `Python` | Inspect a generation run |
+| `fwdi train generation-runs control` | `Python` | Control a generation run (approve/pause/resume/cancel/skip_uncertain) |
+| `fwdi train generation-runs publish` | `Python` | Publish an approved generation run as a dataset |
+| `fwdi train auto preview` | `Python` | Preview Auto-Training recipe admission for a dataset & intent |
+| `fwdi train auto plans-create` | `Python` | Create an Auto-Training plan |
+| `fwdi train auto plans-get` | `Python` | Inspect an Auto-Training plan |
+| `fwdi train auto plans-approve` | `Python` | Approve an Auto-Training plan |
+| `fwdi train auto plans-submit` | `Python` | Submit an approved Auto-Training plan |
+| `fwdi train auto trials-list` | `Python` | List trials for an Auto-Training plan |
+| `fwdi train auto trials-control` | `Python` | Control an Auto-Training trial (pause/resume/cancel) |
+| `fwdi train artifacts list` | `Python` | List trained artifacts |
+| `fwdi train artifacts get` | `Python` | Inspect a trained artifact |
+| `fwdi train artifacts promote` | `Python` | Promote an artifact to a serving profile |
+| `fwdi train promote-adapter` | `Python` | Promote a LoRA adapter checkpoint directly |
+| `fwdi train activation-requests get` | `Python` | Fetch an activation request receipt |
+| `fwdi train scoreboard` | `Python` | Fetch training job evaluation scoreboard |
+| `fwdi train reward-curve` | `Python` | Fetch RL training job reward curve |
+| `fwdi train async-rl step` | `Python` | Execute a 4-Plane Async RL verifier-scored step |
+
+## Commands
+
+### `fwdi train submit`
+
+**Runtime:** `Python` `Rust`
+
+Submit a Hosted Training TOML config
+
+```text
+fwdi train submit [-h] config
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `config` | Yes | - | Path to TOML training configuration file |
+
+### `fwdi train status`
+
+**Runtime:** `Python` `Rust`
+
+Inspect training job status
+
+```text
+fwdi train status [-h] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+| `--follow` | No | `false` | Poll until terminal status |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `3600.0` | - |
+
+### `fwdi train pause`
+
+**Runtime:** `Python` `Rust`
+
+Pause a training job cleanly ($0 GPU billing)
+
+```text
+fwdi train pause [-h] [--reason REASON] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+| `--reason` | No | - | - |
+
+### `fwdi train resume`
+
+**Runtime:** `Python` `Rust`
+
+Resume a paused training job
+
+```text
+fwdi train resume [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train deploy`
+
+**Runtime:** `Python`
+
+1-click deploy checkpoint (Multi-LoRA or Dedicated)
+
+```text
+fwdi train deploy [-h] --step STEP [--mode {multi_lora,dedicated}] [--adapter-name ADAPTER_NAME] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+| `--step` | Yes | - | - |
+| `--mode` | No | `multi_lora` | Choices: `multi_lora`, `dedicated`. |
+| `--adapter-name` | No | - | - |
+
+### `fwdi train list`
+
+**Runtime:** `Python` `Rust`
+
+List hosted training jobs
+
+```text
+fwdi train list [-h]
+```
+
+### `fwdi train cancel`
+
+**Runtime:** `Python` `Rust`
+
+Cancel a running hosted training job
+
+```text
+fwdi train cancel [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train report`
+
+**Runtime:** `Python`
+
+Fetch structured training evaluation report
+
+```text
+fwdi train report [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train events`
+
+**Runtime:** `Python`
+
+Fetch training job lifecycle events
+
+```text
+fwdi train events [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train checkpoints`
+
+**Runtime:** `Python` `Rust`
+
+List checkpoints emitted by a training job
+
+```text
+fwdi train checkpoints [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train datasets list`
+
+**Runtime:** `Python`
+
+List authorized datasets
+
+```text
+fwdi train datasets list [-h]
+```
+
+### `fwdi train datasets get`
+
+**Runtime:** `Python`
+
+Inspect dataset metadata and policy hash
+
+```text
+fwdi train datasets get [-h] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+
+### `fwdi train datasets policy-get`
+
+**Runtime:** `Python`
+
+Fetch dataset usage policy and consent grants
+
+```text
+fwdi train datasets policy-get [-h] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+
+### `fwdi train datasets policy-set`
+
+**Runtime:** `Python`
+
+Set or update dataset usage policy grants
+
+```text
+fwdi train datasets policy-set [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train datasets card`
+
+**Runtime:** `Python`
+
+Fetch governed dataset provenance card
+
+```text
+fwdi train datasets card [-h] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+
+### `fwdi train datasets upload-endpoint`
+
+**Runtime:** `Python`
+
+Request signed self-serve dataset upload URL
+
+```text
+fwdi train datasets upload-endpoint [-h] --filename FILENAME [--kind {sft,corpus,dpo,rft}] [--content-type CONTENT_TYPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--filename` | Yes | - | - |
+| `--kind` | No | `sft` | Choices: `sft`, `corpus`, `dpo`, `rft`. |
+| `--content-type` | No | `application/jsonl` | - |
+
+### `fwdi train datasets complete-upload`
+
+**Runtime:** `Python`
+
+Validate uploaded bytes and register dataset
+
+```text
+fwdi train datasets complete-upload [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train datasets render-samples`
+
+**Runtime:** `Python`
+
+Render formatted training dataset sample rows
+
+```text
+fwdi train datasets render-samples [-h] [--limit LIMIT] [--base-model BASE_MODEL] dataset_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dataset_id` | Yes | - | - |
+| `--limit` | No | `5` | - |
+| `--base-model` | No | - | - |
+
+### `fwdi train plans list`
+
+**Runtime:** `Python`
+
+List Auto-Training plans
+
+```text
+fwdi train plans list [-h]
+```
+
+### `fwdi train plans get`
+
+**Runtime:** `Python`
+
+Inspect an Auto-Training plan
+
+```text
+fwdi train plans get [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train plans approve`
+
+**Runtime:** `Python`
+
+Approve an Auto-Training plan for execution
+
+```text
+fwdi train plans approve [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train plans submit`
+
+**Runtime:** `Python`
+
+Submit an approved Auto-Training plan
+
+```text
+fwdi train plans submit [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train sessions capabilities`
+
+**Runtime:** `Python`
+
+Inspect native training primitive capabilities
+
+```text
+fwdi train sessions capabilities [-h]
+```
+
+### `fwdi train sessions list`
+
+**Runtime:** `Python`
+
+List native training primitive sessions
+
+```text
+fwdi train sessions list [-h]
+```
+
+### `fwdi train sessions get`
+
+**Runtime:** `Python`
+
+Get a native training primitive session
+
+```text
+fwdi train sessions get [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train sessions futures`
+
+**Runtime:** `Python`
+
+Futures a native training primitive session
+
+```text
+fwdi train sessions futures [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train sessions checkpoints`
+
+**Runtime:** `Python`
+
+Checkpoints a native training primitive session
+
+```text
+fwdi train sessions checkpoints [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train sessions park`
+
+**Runtime:** `Python`
+
+Park a native training primitive session
+
+```text
+fwdi train sessions park [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train sessions resume`
+
+**Runtime:** `Python`
+
+Resume a native training primitive session
+
+```text
+fwdi train sessions resume [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train sessions close`
+
+**Runtime:** `Python`
+
+Close a native training primitive session
+
+```text
+fwdi train sessions close [-h] session_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `session_id` | Yes | - | - |
+
+### `fwdi train dataset-imports upload-endpoint`
+
+**Runtime:** `Python`
+
+Request signed upload URL for dataset import
+
+```text
+fwdi train dataset-imports upload-endpoint [-h] --filename FILENAME [--kind {sft,corpus,dpo,rft}] [--content-type CONTENT_TYPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--filename` | Yes | - | - |
+| `--kind` | No | `sft` | Choices: `sft`, `corpus`, `dpo`, `rft`. |
+| `--content-type` | No | `application/octet-stream` | - |
+
+### `fwdi train dataset-imports preview`
+
+**Runtime:** `Python`
+
+Preview a dataset import and extraction diagnostics
+
+```text
+fwdi train dataset-imports preview [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train dataset-imports create`
+
+**Runtime:** `Python`
+
+Register a dataset import
+
+```text
+fwdi train dataset-imports create [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train dataset-imports preview-get`
+
+**Runtime:** `Python`
+
+Fetch an existing dataset import preview
+
+```text
+fwdi train dataset-imports preview-get [-h] import_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `import_id` | Yes | - | - |
+
+### `fwdi train dataset-imports evidence`
+
+**Runtime:** `Python`
+
+Fetch paginated dataset import preview evidence rows
+
+```text
+fwdi train dataset-imports evidence [-h] [--name {train.jsonl,dev.jsonl,test.jsonl,rejected.jsonl,extraction.jsonl}] [--offset OFFSET] [--limit LIMIT] [--uncertain-only] import_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `import_id` | Yes | - | - |
+| `--name` | No | `train.jsonl` | Choices: `train.jsonl`, `dev.jsonl`, `test.jsonl`, `rejected.jsonl`, `extraction.jsonl`. |
+| `--offset` | No | `0` | - |
+| `--limit` | No | `25` | - |
+| `--uncertain-only` | No | `false` | - |
+
+### `fwdi train dataset-imports review`
+
+**Runtime:** `Python`
+
+Approve reviewed extraction rows for a dataset import preview
+
+```text
+fwdi train dataset-imports review [-h] --row-id ROW_IDS --note NOTE [--accept-rejections] import_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `import_id` | Yes | - | - |
+| `--row-id` | Yes | - | - |
+| `--note` | Yes | - | - |
+| `--accept-rejections` | No | `false` | - |
+
+### `fwdi train dataset-imports get`
+
+**Runtime:** `Python`
+
+Fetch a registered dataset import
+
+```text
+fwdi train dataset-imports get [-h] import_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `import_id` | Yes | - | - |
+
+### `fwdi train dataset-generations create`
+
+**Runtime:** `Python`
+
+Create a synthetic dataset generation draft
+
+```text
+fwdi train dataset-generations create [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train dataset-generations get`
+
+**Runtime:** `Python`
+
+Inspect a synthetic dataset generation draft
+
+```text
+fwdi train dataset-generations get [-h] generation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `generation_id` | Yes | - | - |
+
+### `fwdi train dataset-generations decide`
+
+**Runtime:** `Python`
+
+Submit human review decisions on a dataset generation draft
+
+```text
+fwdi train dataset-generations decide [-h] --draft-sha256 DRAFT_SHA256 [--decisions-file DECISIONS_FILE] [--decisions-json DECISIONS_JSON] generation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `generation_id` | Yes | - | - |
+| `--draft-sha256` | Yes | - | - |
+| `--decisions-file` | No | - | - |
+| `--decisions-json` | No | - | - |
+
+### `fwdi train generation-runs create`
+
+**Runtime:** `Python`
+
+Start a durable synthetic dataset generation run
+
+```text
+fwdi train generation-runs create [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train generation-runs get`
+
+**Runtime:** `Python`
+
+Inspect a generation run
+
+```text
+fwdi train generation-runs get [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi train generation-runs control`
+
+**Runtime:** `Python`
+
+Control a generation run (approve/pause/resume/cancel/skip_uncertain)
+
+```text
+fwdi train generation-runs control [-h] --expected-revision EXPECTED_REVISION --action {approve,pause,resume,cancel,skip_uncertain} [--preview-sha256 PREVIEW_SHA256] [--reason REASON] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+| `--expected-revision` | Yes | - | - |
+| `--action` | Yes | - | Choices: `approve`, `pause`, `resume`, `cancel`, `skip_uncertain`. |
+| `--preview-sha256` | No | - | - |
+| `--reason` | No | - | - |
+
+### `fwdi train generation-runs publish`
+
+**Runtime:** `Python`
+
+Publish an approved generation run as a dataset
+
+```text
+fwdi train generation-runs publish [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi train auto preview`
+
+**Runtime:** `Python`
+
+Preview Auto-Training recipe admission for a dataset & intent
+
+```text
+fwdi train auto preview [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train auto plans-create`
+
+**Runtime:** `Python`
+
+Create an Auto-Training plan
+
+```text
+fwdi train auto plans-create [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train auto plans-get`
+
+**Runtime:** `Python`
+
+Inspect an Auto-Training plan
+
+```text
+fwdi train auto plans-get [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train auto plans-approve`
+
+**Runtime:** `Python`
+
+Approve an Auto-Training plan
+
+```text
+fwdi train auto plans-approve [-h] [--notes NOTES] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+| `--notes` | No | - | - |
+
+### `fwdi train auto plans-submit`
+
+**Runtime:** `Python`
+
+Submit an approved Auto-Training plan
+
+```text
+fwdi train auto plans-submit [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train auto trials-list`
+
+**Runtime:** `Python`
+
+List trials for an Auto-Training plan
+
+```text
+fwdi train auto trials-list [-h] plan_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+
+### `fwdi train auto trials-control`
+
+**Runtime:** `Python`
+
+Control an Auto-Training trial (pause/resume/cancel)
+
+```text
+fwdi train auto trials-control [-h] --action {pause,resume,cancel} --expected-version EXPECTED_VERSION plan_id job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `plan_id` | Yes | - | - |
+| `job_id` | Yes | - | - |
+| `--action` | Yes | - | Choices: `pause`, `resume`, `cancel`. |
+| `--expected-version` | Yes | - | - |
+
+### `fwdi train artifacts list`
+
+**Runtime:** `Python`
+
+List trained artifacts
+
+```text
+fwdi train artifacts list [-h]
+```
+
+### `fwdi train artifacts get`
+
+**Runtime:** `Python`
+
+Inspect a trained artifact
+
+```text
+fwdi train artifacts get [-h] artifact_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `artifact_id` | Yes | - | - |
+
+### `fwdi train artifacts promote`
+
+**Runtime:** `Python`
+
+Promote an artifact to a serving profile
+
+```text
+fwdi train artifacts promote [-h] --target-profile TARGET_PROFILE [--mode MODE] [--adapter-name ADAPTER_NAME] artifact_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `artifact_id` | Yes | - | - |
+| `--target-profile` | Yes | - | - |
+| `--mode` | No | `lora_adapter` | - |
+| `--adapter-name` | No | - | - |
+
+### `fwdi train promote-adapter`
+
+**Runtime:** `Python`
+
+Promote a LoRA adapter checkpoint directly
+
+```text
+fwdi train promote-adapter [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |
+
+### `fwdi train activation-requests get`
+
+**Runtime:** `Python`
+
+Fetch an activation request receipt
+
+```text
+fwdi train activation-requests get [-h] request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `request_id` | Yes | - | - |
+
+### `fwdi train scoreboard`
+
+**Runtime:** `Python`
+
+Fetch training job evaluation scoreboard
+
+```text
+fwdi train scoreboard [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train reward-curve`
+
+**Runtime:** `Python`
+
+Fetch RL training job reward curve
+
+```text
+fwdi train reward-curve [-h] job_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `job_id` | Yes | - | - |
+
+### `fwdi train async-rl step`
+
+**Runtime:** `Python`
+
+Execute a 4-Plane Async RL verifier-scored step
+
+```text
+fwdi train async-rl step [-h] [--spec-file SPEC_FILE] [--spec-json SPEC_JSON]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec-file` | No | - | - |
+| `--spec-json` | No | - | - |

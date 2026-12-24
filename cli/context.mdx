@@ -1,0 +1,71 @@
+---
+title: "fwdi context"
+description: "Manage named Forward workspace contexts and active organization"
+---
+
+**Runtime support:** `Python` (`4` commands) · `Rust` (`3` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi context` / `forward context`  
+**Leaf commands:** 4
+
+Manage named Forward workspace contexts and active organization
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi context list` | `Python` `Rust` | List configured local profiles |
+| `fwdi context current` | `Python` `Rust` | Show the currently active profile and endpoints |
+| `fwdi context use` | `Python` `Rust` | Switch the active local profile |
+| `fwdi context set` | `Python` | Update org-id or base URLs on the active profile |
+
+## Commands
+
+### `fwdi context list`
+
+**Runtime:** `Python` `Rust`
+
+List configured local profiles
+
+```text
+fwdi context list [-h]
+```
+
+### `fwdi context current`
+
+**Runtime:** `Python` `Rust`
+
+Show the currently active profile and endpoints
+
+```text
+fwdi context current [-h]
+```
+
+### `fwdi context use`
+
+**Runtime:** `Python` `Rust`
+
+Switch the active local profile
+
+```text
+fwdi context use [-h] profile_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `profile_name` | Yes | - | - |
+
+### `fwdi context set`
+
+**Runtime:** `Python`
+
+Update org-id or base URLs on the active profile
+
+```text
+fwdi context set [-h] [--org-id CTX_ORG_ID] [--base-url CTX_BASE_URL] [--grid-url CTX_GRID_URL]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--org-id` | No | - | - |
+| `--base-url` | No | - | - |
+| `--grid-url` | No | - | - |

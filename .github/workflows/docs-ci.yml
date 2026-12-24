@@ -1,0 +1,68 @@
+name: Docs Quality, Parity & Mintlify Validation
+
+on:
+  pull_request:
+    branches: [test, main]
+  push:
+    branches: [test, main]
+  repository_dispatch:
+    types: [sdk-release, openapi-release]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fwdi-docs
+        uses: actions/checkout@v4
+        with:
+          path: fwdi-docs
+
+      - name: Checkout fwdi-python (CLI parity & leak scanner)
+        uses: actions/checkout@v4
+        with:
+          repository: fwdi-ai/fwdi-python
+          ref: test
+          path: fwdi-python
+
+      - name: Set up Python & uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify executable CLI docs parity across all MDX files
+        working-directory: fwdi-python
+        run: |
+          uv sync --all-packages --frozen
+          uv run python scripts/check_docs_parity.py --docs-dir ../fwdi-docs
+
+      - name: Verify zero customer or internal infrastructure leakage
+        working-directory: fwdi-python
+        run: |
+          uv run python -c '
+          import pathlib, runpy, sys
+          scan = runpy.run_path("scripts/scan_dist_artifacts.py")["scan_text"]
+          root = pathlib.Path("../fwdi-docs").resolve()
+          hits = []
+          for p in sorted(root.rglob("*")):
+              if p.is_file() and ".git" not in p.parts and p.suffix in {".mdx", ".md", ".json", ".py", ".yml", ".yaml"}:
+                  hits.extend(scan(p.relative_to(root).as_posix(), p.read_text(encoding="utf-8", errors="ignore"), is_python=p.suffix == ".py"))
+          if hits:
+              print("\n".join(hits), file=sys.stderr)
+              sys.exit(1)
+          print("Leak scan clean across fwdi-docs.")
+          '
+
+      - name: Validate Mintlify docs, OpenAPI 3.1 specs & strict build
+        working-directory: fwdi-docs
+        run: |
+          npx --yes mint@latest validate
+          npx --yes mint@latest broken-links

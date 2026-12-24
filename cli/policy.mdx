@@ -1,0 +1,101 @@
+---
+title: "fwdi policy"
+description: "Inspect, diff, and update permitted governance and routing policies"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi policy ...` if using the Rust binary)  
+**Aliases:** `fwdi policy` / `forward policy`  
+**Leaf commands:** 6
+
+Inspect, diff, and update permitted governance and routing policies
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi policy governance get` | `Python` | Fetch active governance policy |
+| `fwdi policy governance diff` | `Python` | Preview versioned diff against active governance policy |
+| `fwdi policy governance set` | `Python` | Update active governance policy from a reviewed JSON or YAML file |
+| `fwdi policy routing get` | `Python` | Fetch active routing policy |
+| `fwdi policy routing diff` | `Python` | Preview versioned diff against active routing policy |
+| `fwdi policy routing set` | `Python` | Update active routing policy from a reviewed JSON or YAML file |
+
+## Commands
+
+### `fwdi policy governance get`
+
+**Runtime:** `Python`
+
+Fetch active governance policy
+
+```text
+fwdi policy governance get [-h]
+```
+
+### `fwdi policy governance diff`
+
+**Runtime:** `Python`
+
+Preview versioned diff against active governance policy
+
+```text
+fwdi policy governance diff [-h] --file POLICY_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | Candidate JSON or YAML policy file |
+
+### `fwdi policy governance set`
+
+**Runtime:** `Python`
+
+Update active governance policy from a reviewed JSON or YAML file
+
+```text
+fwdi policy governance set [-h] --file POLICY_FILE [--dry-run]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | - |
+| `--dry-run` | No | `false` | - |
+
+### `fwdi policy routing get`
+
+**Runtime:** `Python`
+
+Fetch active routing policy
+
+```text
+fwdi policy routing get [-h]
+```
+
+### `fwdi policy routing diff`
+
+**Runtime:** `Python`
+
+Preview versioned diff against active routing policy
+
+```text
+fwdi policy routing diff [-h] --file POLICY_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | Candidate JSON or YAML policy file |
+
+### `fwdi policy routing set`
+
+**Runtime:** `Python`
+
+Update active routing policy from a reviewed JSON or YAML file
+
+```text
+fwdi policy routing set [-h] --file POLICY_FILE [--dry-run]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--file` | Yes | - | - |
+| `--dry-run` | No | `false` | - |

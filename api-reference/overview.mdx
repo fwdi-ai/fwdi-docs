@@ -1,0 +1,31 @@
+---
+title: "API Reference Overview"
+description: "Interactive OpenAPI 3.1 reference across Inference (api.fwdi.ai), Agents (api.fwdi.ai), and Control Plane (bff.fwdi.ai)."
+---
+
+The interactive API Reference is generated directly from the sanitized, Sigstore-attested OpenAPI 3.1 specifications published in [`fwdi-ai/fwdi-openapi`](https://github.com/fwdi-ai/fwdi-openapi), with internal routes and unprovisioned HTTP `501` routes filtered out.
+
+## Canonical API Surfaces
+
+| Surface | Production Base URL | TEST Base URL | OpenAPI 3.1 Spec |
+| :--- | :--- | :--- | :--- |
+| **Inference API** | `https://api.fwdi.ai` | `https://api.test.fwdi.ai` | `openapi/inference.openapi.json` |
+| **Agent API** | `https://api.fwdi.ai` | `https://api.test.fwdi.ai` | `openapi/agent.openapi.json` |
+| **Control Plane API** | `https://bff.fwdi.ai` | `https://bff.test.fwdi.ai` | `openapi/grid.openapi.json` |
+
+## Authentication Header
+
+Send your API key or audience-scoped OAuth 2.1 service account bearer token in the `Authorization` header:
+
+```bash
+curl https://api.fwdi.ai/v1/models \
+  -H "Authorization: Bearer ${FWDI_API_KEY:?Set FWDI_API_KEY first}"
+```
+
+For organization-scoped control plane requests (`bff.fwdi.ai`), include `X-Organization-Id` when operating across multiple organizations.
+
+## Stability & Versioning
+
+- `/v1` is strictly additive. Operations carry `x-fwdi-stability: stable` or `preview`.
+- Removing or breaking a `stable` operation requires a minimum 90-day deprecation window with `Deprecation` and `Sunset` headers.
+- Use the **Download API spec** menu item (or `/.well-known/api-catalog`) to fetch the OpenAPI 3.1 specs for code generation or coding agents.

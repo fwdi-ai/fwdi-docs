@@ -1,0 +1,27 @@
+---
+title: "fwdi audit"
+description: "Export organization audit evidence"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi audit` / `forward audit`  
+**Leaf commands:** 1
+
+Export organization audit evidence
+
+## Commands
+
+### `fwdi audit export`
+
+**Runtime:** `Python` `Rust`
+
+Export organization audit log in CSV or JSONL format
+
+```text
+fwdi audit export [-h] [--export-format {csv,jsonl}] [--out OUTPUT_PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--export-format` | No | `jsonl` | Choices: `csv`, `jsonl`. |
+| `--out` | No | - | - |

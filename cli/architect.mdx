@@ -1,0 +1,85 @@
+---
+title: "fwdi architect"
+description: "Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights)"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi architect ...` if using the Rust binary)  
+**Aliases:** `fwdi architect` / `forward architect`  
+**Leaf commands:** 4
+
+Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights)
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi architect workspace` | `Python` | Inspect Architect personas, prompt library, and built apps |
+| `fwdi architect plan` | `Python` | Generate Stage-01 Plan Mode clarifying questions and editable PRD |
+| `fwdi architect build` | `Python` | Run all 3 Architect stages and register the generated Studio SuperFlow |
+| `fwdi architect insights` | `Python` | Fetch Enterprise Admin Insights & Opportunity Map |
+
+## Commands
+
+### `fwdi architect workspace`
+
+**Runtime:** `Python`
+
+Inspect Architect personas, prompt library, and built apps
+
+```text
+fwdi architect workspace [-h] [--persona-id PERSONA_ID] [--demo]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--persona-id` | No | - | - |
+| `--demo` | No | `false` | - |
+
+### `fwdi architect plan`
+
+**Runtime:** `Python`
+
+Generate Stage-01 Plan Mode clarifying questions and editable PRD
+
+```text
+fwdi architect plan [-h] [--prompt PROMPT] [--persona-id PERSONA_ID] [--build-mode BUILD_MODE] [--language LANGUAGE] [--file SPEC_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--prompt` | No | - | - |
+| `--persona-id` | No | - | - |
+| `--build-mode` | No | `guided` | - |
+| `--language` | No | `en` | - |
+| `--file` | No | - | - |
+
+### `fwdi architect build`
+
+**Runtime:** `Python`
+
+Run all 3 Architect stages and register the generated Studio SuperFlow
+
+```text
+fwdi architect build [-h] [--prompt PROMPT] [--persona-id PERSONA_ID] [--build-mode BUILD_MODE] [--file SPEC_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--prompt` | No | - | - |
+| `--persona-id` | No | - | - |
+| `--build-mode` | No | `guided` | - |
+| `--file` | No | - | - |
+
+### `fwdi architect insights`
+
+**Runtime:** `Python`
+
+Fetch Enterprise Admin Insights & Opportunity Map
+
+```text
+fwdi architect insights [-h] [--demo]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--demo` | No | `false` | - |

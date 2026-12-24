@@ -1,0 +1,43 @@
+---
+title: "fwdi settings"
+description: "Inspect or update permitted organization workspace settings"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi settings ...` if using the Rust binary)  
+**Aliases:** `fwdi settings` / `forward settings`  
+**Leaf commands:** 2
+
+Inspect or update permitted organization workspace settings
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi settings get` | `Python` | Show organization settings and regional copy profile |
+| `fwdi settings set` | `Python` | Update organization display name |
+
+## Commands
+
+### `fwdi settings get`
+
+**Runtime:** `Python`
+
+Show organization settings and regional copy profile
+
+```text
+fwdi settings get [-h]
+```
+
+### `fwdi settings set`
+
+**Runtime:** `Python`
+
+Update organization display name
+
+```text
+fwdi settings set [-h] --name NAME
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |

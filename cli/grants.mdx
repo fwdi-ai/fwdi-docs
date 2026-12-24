@@ -1,0 +1,79 @@
+---
+title: "fwdi grants"
+description: "Manage external cloud grant packages without surrendering account control"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi grants ...` if using the Rust binary)  
+**Aliases:** `fwdi grants` / `forward grants`  
+**Leaf commands:** 4
+
+Manage external cloud grant packages without surrendering account control
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi grants aws request` | `Python` | Request a scoped AWS grant package from a JSON spec |
+| `fwdi grants aws get` | `Python` | Inspect grant manifest summary for a connection ID |
+| `fwdi grants aws template` | `Python` | Download CloudFormation grant template JSON + SHA-256 |
+| `fwdi grants aws register` | `Python` | Register customer-applied IAM role ARN for an AWS grant |
+
+## Commands
+
+### `fwdi grants aws request`
+
+**Runtime:** `Python`
+
+Request a scoped AWS grant package from a JSON spec
+
+```text
+fwdi grants aws request [-h] --input INPUT_PATH
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--input` | Yes | - | JSON file matching GrantPackageRequest |
+
+### `fwdi grants aws get`
+
+**Runtime:** `Python`
+
+Inspect grant manifest summary for a connection ID
+
+```text
+fwdi grants aws get [-h] connection_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `connection_id` | Yes | - | - |
+
+### `fwdi grants aws template`
+
+**Runtime:** `Python`
+
+Download CloudFormation grant template JSON + SHA-256
+
+```text
+fwdi grants aws template [-h] [--out OUTPUT_PATH] connection_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `connection_id` | Yes | - | - |
+| `--out` | No | - | - |
+
+### `fwdi grants aws register`
+
+**Runtime:** `Python`
+
+Register customer-applied IAM role ARN for an AWS grant
+
+```text
+fwdi grants aws register [-h] --role-arn ROLE_ARN connection_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `connection_id` | Yes | - | - |
+| `--role-arn` | Yes | - | - |

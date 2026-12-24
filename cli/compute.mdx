@@ -1,0 +1,96 @@
+---
+title: "fwdi compute"
+description: "Self-serve Multi-XPU On-Demand Compute"
+---
+
+**Runtime support:** `Python` (`5` commands) · `Rust` (`4` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi compute` / `forward compute`  
+**Leaf commands:** 5
+
+Self-serve Multi-XPU On-Demand Compute
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi compute skus` | `Python` `Rust` | List available On-Demand GPU/TPU SKUs |
+| `fwdi compute list` | `Python` `Rust` | List active On-Demand allocations |
+| `fwdi compute launch` | `Python` `Rust` | Launch On-Demand GPUs or TPU slices |
+| `fwdi compute exec` | `Python` | Execute an authenticated command on a ready On-Demand allocation |
+| `fwdi compute terminate` | `Python` `Rust` | Terminate an On-Demand allocation and release its GPUs/TPUs |
+
+## Commands
+
+### `fwdi compute skus`
+
+**Runtime:** `Python` `Rust`
+
+List available On-Demand GPU/TPU SKUs
+
+```text
+fwdi compute skus [-h]
+```
+
+### `fwdi compute list`
+
+**Runtime:** `Python` `Rust`
+
+List active On-Demand allocations
+
+```text
+fwdi compute list [-h] [--gpu GPU_FILTER]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--gpu` | No | - | Filter allocations by SKU / GPU family |
+
+### `fwdi compute launch`
+
+**Runtime:** `Python` `Rust`
+
+Launch On-Demand GPUs or TPU slices
+
+```text
+fwdi compute launch [-h] [--name NAME] --sku SKU --gpus GPUS [--region REGION] [--ssh] [--ssh-public-key SSH_PUBLIC_KEY]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | No | - | - |
+| `--sku, --gpu` | Yes | - | - |
+| `--gpus, --count` | Yes | - | - |
+| `--region` | No | `us-central1` | - |
+| `--ssh` | No | `false` | Attach default local SSH public key |
+| `--ssh-public-key` | No | - | - |
+
+### `fwdi compute exec`
+
+**Runtime:** `Python`
+
+Execute an authenticated command on a ready On-Demand allocation
+
+```text
+fwdi compute exec [-h] [--node-index NODE_INDEX] [--timeout TIMEOUT] allocation_id cmd [cmd ...]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `allocation_id` | Yes | - | - |
+| `--node-index` | No | `0` | - |
+| `--timeout` | No | `120` | - |
+| `cmd` | Yes | - | Command to execute (separate flags with --) |
+
+### `fwdi compute terminate`
+
+**Runtime:** `Python` `Rust`
+
+Terminate an On-Demand allocation and release its GPUs/TPUs
+
+```text
+fwdi compute terminate [-h] allocation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `allocation_id` | Yes | - | - |

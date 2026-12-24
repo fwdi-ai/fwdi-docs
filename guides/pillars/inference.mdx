@@ -1,0 +1,46 @@
+---
+title: "Inference"
+description: "One OpenAI-compatible API at api.fwdi.ai/v1 for hosted open models, Smart Router, Serverless Multi-LoRA, and Batch Inference."
+---
+
+**Forward Inference** exposes a single OpenAI-compatible endpoint at `https://api.fwdi.ai/v1` covering Forward Hosted open models, Forward Gateway pass-through models, Dedicated and Checkpoint Deployments, Serverless Multi-LoRA, and Batch Inference (50% off standard rates).
+
+## Drop-In OpenAI SDK Compatibility
+
+Point any OpenAI Python or TypeScript SDK at `https://api.fwdi.ai/v1`. Discover enabled model IDs for your key first using `fwdi models list`.
+
+<CodeGroup>
+```python OpenAI Python SDK
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.fwdi.ai/v1",
+    api_key=os.environ["FWDI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model=os.environ["GRID_MODEL_ID"],
+    messages=[{"role": "user", "content": "Summarize clause 4.2 with citations."}],
+)
+print(response.choices[0].message.content)
+```
+
+```bash CLI
+fwdi models list
+fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2."
+```
+</CodeGroup>
+
+## Batch Inference & Files
+
+Upload JSONL input files and submit asynchronous batches via [`fwdi files`](/cli/files) and [`fwdi batch`](/cli/batch), or call the interactive [Inference API Reference](/api-reference/overview).
+
+## Specialist Detection Catalog
+
+OpenDetector-AI and OpenDetector-Injection follow a separate detection evaluation catalog and customer scoping path outside the chat-completion catalog. Confirm detector-specific serving and commercial terms before integration.
+
+## Related Reference
+
+- [`fwdi models`](/cli/models) · [`fwdi inference`](/cli/inference) · [`fwdi deployments`](/cli/deployments) · [`fwdi files`](/cli/files) · [`fwdi batch`](/cli/batch)
+- [Connect Your Coding Agent](/guides/coding-agents)

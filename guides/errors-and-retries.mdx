@@ -1,0 +1,43 @@
+---
+title: "Errors, Retries & Exit Codes"
+description: "Canonical Public API v1 error envelope, X-Request-Id correlation, Idempotency-Key retries, pagination, and CLI exit codes."
+---
+
+Every Forward Public API v1 endpoint and official SDK shares one deterministic error, retry, and pagination contract.
+
+## Canonical Error Envelope
+
+All non-2xx JSON responses preserve `detail` while emitting structured machine-readable fields:
+
+```json
+{
+  "detail": "Missing required scope: deployments:write",
+  "code": "MISSING_SCOPE",
+  "message": "Missing required scope: deployments:write",
+  "requestId": "req_01j8example...",
+  "retryable": false,
+  "missingScope": "deployments:write"
+}
+```
+
+- **Correlation:** Every response emits `X-Request-Id` (echoing a valid caller header or minting `req_<uuid>`). Include this ID in `fwdi support bundle --request-id "$REQUEST_ID"`.
+- **Retries:** `429` and `503` responses return an integer `Retry-After` header and `retryable: true`. All official SDKs honor `Retry-After` automatically and preserve the same `Idempotency-Key` across retries.
+- **Optimistic Concurrency:** Update and delete mutations accept `If-Match` / `ETag` headers and return `412 PRECONDITION_FAILED` on stale writes.
+- **Cursor Pagination:** Control-plane list routes accept `limit` (default `50`, max `200`) and `after` (HMAC-signed, tenant-bound cursor) and return `nextCursor` and `hasMore`.
+
+## CLI Exit Codes (`0` to `9`)
+
+Both Python `fwdi` and native Rust `fwdi-cli` return identical exit codes:
+
+| Exit Code | Constant | HTTP Mapping / Meaning |
+| :--- | :--- | :--- |
+| `0` | `OK` | Success |
+| `1` | `ERROR` | General CLI or unexpected API error |
+| `2` | `USAGE` | Argument error, `422 VALIDATION_ERROR`, or unsupported Rust command handoff |
+| `3` | `AUTH` | `401` missing, invalid, expired, or revoked credentials |
+| `4` | `ENTITLEMENT` | `403` missing scope, insufficient role, quota, or entitlement |
+| `5` | `NOT_FOUND` | `404` resource not found or outside tenant scope |
+| `6` | `CONFLICT` | `409` conflict / idempotency mismatch or `412` precondition failed |
+| `7` | `RATE_LIMITED` | `429` rate limit exceeded (honor `Retry-After`) |
+| `8` | `TRANSIENT` | `5xx` upstream failure or network transport error |
+| `9` | `TIMEOUT` | Polling or client request timeout |

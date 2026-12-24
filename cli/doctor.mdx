@@ -1,0 +1,26 @@
+---
+title: "fwdi doctor"
+description: "Run local credential, config permission, binary, and API health checks"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi doctor` / `forward doctor`  
+**Leaf commands:** 1
+
+Run local credential, config permission, binary, and API health checks
+
+## Commands
+
+### `fwdi doctor`
+
+**Runtime:** `Python` `Rust`
+
+Run local credential, config permission, binary, and API health checks
+
+```text
+fwdi doctor [-h] [--offline]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--offline` | No | `false` | Skip remote API /health probes |

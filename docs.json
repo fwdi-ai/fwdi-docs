@@ -1,0 +1,235 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Forward Intelligence Docs",
+  "description": "Developer documentation, CLI reference, Python/TypeScript/Rust SDKs, and OpenAPI 3.1 playground for Forward Intelligence.",
+  "colors": {
+    "primary": "#0C6DFF",
+    "light": "#2A7EFF",
+    "dark": "#1862DC"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://fwdi.ai"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Console",
+        "href": "https://console.fwdi.ai"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/fwdi-ai"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Console",
+      "href": "https://console.fwdi.ai"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "mcp",
+      "download-spec"
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "index",
+              "guides/quickstart",
+              "guides/authentication",
+              "guides/local-emulator",
+              "guides/coding-agents"
+            ]
+          },
+          {
+            "group": "Platform Pillars",
+            "pages": [
+              "guides/pillars/model-factory",
+              "guides/pillars/agents",
+              "guides/pillars/inference",
+              "guides/pillars/compute"
+            ]
+          },
+          {
+            "group": "Contracts & Operations",
+            "pages": [
+              "guides/errors-and-retries",
+              "guides/kubernetes-operator"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "cli/overview"
+            ]
+          },
+          {
+            "group": "Core & Authentication",
+            "pages": [
+              "cli/auth",
+              "cli/login",
+              "cli/context",
+              "cli/doctor",
+              "cli/capabilities",
+              "cli/status",
+              "cli/service-accounts",
+              "cli/keys",
+              "cli/version"
+            ]
+          },
+          {
+            "group": "Inference, Files & Deployments",
+            "pages": [
+              "cli/models",
+              "cli/inference",
+              "cli/deployments",
+              "cli/files",
+              "cli/batch",
+              "cli/mcp"
+            ]
+          },
+          {
+            "group": "Model Factory, Training & Evals",
+            "pages": [
+              "cli/train",
+              "cli/env",
+              "cli/eval",
+              "cli/traces",
+              "cli/volumes"
+            ]
+          },
+          {
+            "group": "Agents, Studio & Reimaginer",
+            "pages": [
+              "cli/agent",
+              "cli/architect",
+              "cli/studio",
+              "cli/reimaginer",
+              "cli/templates",
+              "cli/apps",
+              "cli/vault",
+              "cli/vector-maps"
+            ]
+          },
+          {
+            "group": "Compute, Sandboxes & Dedicated Clusters",
+            "pages": [
+              "cli/clusters",
+              "cli/compute",
+              "cli/sandbox",
+              "cli/tunnel",
+              "cli/yield",
+              "cli/marketplace",
+              "cli/grants",
+              "cli/reseller"
+            ]
+          },
+          {
+            "group": "Local Emulator, Governance & Operations",
+            "pages": [
+              "cli/local",
+              "cli/policy",
+              "cli/audit",
+              "cli/secops",
+              "cli/usage",
+              "cli/settings",
+              "cli/webhooks",
+              "cli/onboarding",
+              "cli/support",
+              "cli/qualify"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SDK Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "sdk/overview"
+            ]
+          },
+          {
+            "group": "Python SDK (fwdi)",
+            "pages": [
+              "sdk/python/overview",
+              "sdk/python/client",
+              "sdk/python/service-accounts",
+              "sdk/python/training",
+              "sdk/python/local-and-testing",
+              "sdk/python/cluster-and-workspace"
+            ]
+          },
+          {
+            "group": "TypeScript SDK (@fwdi/sdk)",
+            "pages": [
+              "sdk/typescript/overview",
+              "sdk/typescript/client",
+              "sdk/typescript/auth-and-errors",
+              "sdk/typescript/types"
+            ]
+          },
+          {
+            "group": "Rust SDK (fwdi / fwdi-client)",
+            "pages": [
+              "sdk/rust/overview",
+              "sdk/rust/client",
+              "sdk/rust/auth-and-errors"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "Inference API (api.fwdi.ai)",
+            "openapi": "openapi/inference.openapi.json"
+          },
+          {
+            "group": "Agent API (api.fwdi.ai)",
+            "openapi": "openapi/agent.openapi.json"
+          },
+          {
+            "group": "Control Plane API (bff.fwdi.ai)",
+            "openapi": "openapi/grid.openapi.json"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/fwdi-ai",
+      "x": "https://x.com/forlexai",
+      "linkedin": "https://www.linkedin.com/company/forlex-ai"
+    }
+  }
+}

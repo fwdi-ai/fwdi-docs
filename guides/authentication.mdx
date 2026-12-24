@@ -1,0 +1,98 @@
+---
+title: "Authentication & Service Accounts"
+description: "Canonical hosts, API keys, OAuth 2.1 browser login, scoped service accounts, and keyless OIDC."
+---
+
+Forward Intelligence enforces audience-separated authentication across three canonical hosts:
+
+| Host | Environment Variable | Canonical Surface |
+| :--- | :--- | :--- |
+| `https://api.fwdi.ai` | `FWDI_BASE_URL` | OpenAI-compatible inference, files, batches, and Agent execution (`/v1/agent/*`) |
+| `https://bff.fwdi.ai` | `FWDI_GRID_URL` | Control plane: deployments, clusters, sandboxes, training, evals, governance, usage, keys, audit |
+| `https://auth.fwdi.ai` | `FWDI_AUTH_URL` | OAuth 2.1 token issuance, service accounts, and OIDC federation exchange |
+
+## Interactive CLI Login
+
+```bash
+# Authenticate with a workspace API key
+fwdi auth login --key "$FWDI_API_KEY"
+
+# Inspect active profile and organization binding
+fwdi auth status
+fwdi context list
+```
+
+If you use the native Rust CLI (`brew install fwdi-ai/tap/fwdi`), you can also authenticate interactively via OAuth 2.1 PKCE S256 in your browser (`fwdi auth login --browser`).
+
+## Scoped Service Accounts (Recommended for Production)
+
+Create least-privilege machine identities with explicit scopes instead of sharing personal tokens:
+
+```bash
+fwdi service-accounts create \
+  --name ci-deployer \
+  --owner-contact ops@example.com \
+  --scope deployments:read \
+  --scope models:read \
+  --issue-secret \
+  --secret-out ~/.forward/ci-deployer.json
+```
+
+<CodeGroup>
+```python Python SDK
+import os
+from fwdi import AsyncForwardClient
+
+async with AsyncForwardClient(
+    client_id=os.environ["FWDI_CLIENT_ID"],
+    client_secret=os.environ["FWDI_CLIENT_SECRET"],
+) as client:
+    print(await client.list_models())
+```
+
+```ts TypeScript SDK
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  clientSecret: process.env.FWDI_CLIENT_SECRET,
+});
+const page = await client.deployments.list({ limit: 10 });
+console.log(page.deployments.length);
+```
+
+```rust Rust SDK
+use fwdi::{AuthMode, DEFAULT_AUTH_URL, ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig {
+    auth: AuthMode::ClientCredentials {
+        client_id: std::env::var("FWDI_CLIENT_ID")?,
+        client_secret: std::env::var("FWDI_CLIENT_SECRET")?,
+        auth_url: DEFAULT_AUTH_URL.to_string(),
+        scopes: vec!["deployments:read".into(), "models:read".into()],
+    },
+    ..Default::default()
+})?;
+```
+</CodeGroup>
+
+## Keyless OIDC Federation (GitHub Actions & Kubernetes)
+
+Bind a service account to an OIDC issuer (`github_actions` or `kubernetes`) so CI pipelines never store long-lived secrets:
+
+```ts
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  oidcProvider: "github_actions",
+});
+const models = await client.inference.models.list();
+console.log(models.data.length);
+```
+
+## Credential Hygiene
+
+- Profiles are stored locally under `~/.forward/config.json` with mode `0600`.
+- CLI structured errors and diagnostic bundles automatically redact `fwk_*`, `axk_*`, `fwsa_*`, `sk_*`, and `Bearer` tokens.
+- Keep `FWDI_CLIENT_SECRET` and API keys strictly on server-side runtimes, never in browser bundles.

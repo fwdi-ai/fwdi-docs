@@ -1,0 +1,89 @@
+---
+title: "Auth, Streaming & Errors (Rust)"
+description: "Authentication modes, SSE streaming primitives, request structs, and error contracts in fwdi-client v0.2.2."
+---
+
+Generated directly from `crates/fwdi-client/src` and `crates/fwdi/src` (`v0.2.2`).
+
+## Top-Level Facade (`fwdi`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `struct` | `Model` | `pub struct Model` |
+| `fn` | `list_models` | `pub async fn list_models(client: &ForwardClient) -> Result<Vec<Model>, ClientError>` |
+
+## Configuration & Core Types (`fwdi_client`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `const` | `DEFAULT_API_BASE_URL` | `pub const DEFAULT_API_BASE_URL: &str = "https://api.fwdi.ai"` |
+| `const` | `DEFAULT_GRID_BASE_URL` | `pub const DEFAULT_GRID_BASE_URL: &str = "https://bff.fwdi.ai"` |
+| `type` | `SleepHook` | `pub type SleepHook = Arc<dyn Fn(Duration) + Send + Sync>` |
+| `struct` | `RequestOptions` | `pub struct RequestOptions` |
+| `struct` | `ForwardClientConfig` | `pub struct ForwardClientConfig` |
+| `struct` | `ForwardClient` | `pub struct ForwardClient` |
+
+## Authentication & OAuth 2.1 PKCE (`fwdi_client::auth`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `const` | `DEFAULT_AUTH_URL` | `pub const DEFAULT_AUTH_URL: &str = "https://auth.fwdi.ai"` |
+| `const` | `OAUTH_TOKEN_EXCHANGE_GRANT` | `pub const OAUTH_TOKEN_EXCHANGE_GRANT: &str = "urn:ietf:params:oauth:grant-type:token-exchange"` |
+| `const` | `JWT_TOKEN_TYPE_URI` | `pub const JWT_TOKEN_TYPE_URI: &str = "urn:ietf:params:oauth:token-type:jwt"` |
+| `const` | `DEFAULT_K8S_SA_TOKEN_PATH` | `pub const DEFAULT_K8S_SA_TOKEN_PATH: &str = "/var/run/secrets/kubernetes.io/serviceaccount/token"` |
+| `enum` | `AuthMode` | `pub enum AuthMode` |
+| `enum` | `OidcProvider` | `pub enum OidcProvider` |
+| `struct` | `PkcePair` | `pub struct PkcePair` |
+| `struct` | `DynamicClientRegistrationResponse` | `pub struct DynamicClientRegistrationResponse` |
+| `struct` | `OAuthTokenResponse` | `pub struct OAuthTokenResponse` |
+| `fn` | `compute_pkce_s256_challenge` | `pub fn compute_pkce_s256_challenge(verifier: &str) -> String` |
+| `fn` | `generate_pkce_s256` | `pub fn generate_pkce_s256() -> Result<PkcePair, ClientError>` |
+| `fn` | `generate_oauth_state` | `pub fn generate_oauth_state() -> Result<String, ClientError>` |
+| `fn` | `build_localhost_redirect_uri` | `pub fn build_localhost_redirect_uri(port: u16) -> String` |
+| `fn` | `register_oauth_client` | `pub async fn register_oauth_client(http: &Client, auth_url: &str, client_name: &str, redirect_uri: &str, scope: Option<&str>,) -> Result<DynamicClientRegistrationResponse, ClientError>` |
+| `fn` | `build_oauth_authorize_url` | `pub fn build_oauth_authorize_url(auth_url: &str, client_id: &str, redirect_uri: &str, pkce: &PkcePair, state: &str, scope: Option<&str>, resource: Option<&str>,) -> Result<String, ClientError>` |
+| `fn` | `exchange_oauth_authorization_code` | `pub async fn exchange_oauth_authorization_code(http: &Client, auth_url: &str, client_id: &str, code: &str, redirect_uri: &str, code_verifier: &str, resource: Option<&str>,) -> Result<OAuthTokenResponse, ClientError>` |
+| `struct` | `TokenManager` | `pub struct TokenManager` |
+
+## Errors & Exit Codes (`fwdi_client::error`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `enum` | `CliExitCode` | `pub enum CliExitCode` |
+| `fn` | `mask_secret` | `pub fn mask_secret(secret: &str) -> String` |
+| `fn` | `redact_secrets` | `pub fn redact_secrets(input: &str) -> String` |
+| `struct` | `ForwardApiError` | `pub struct ForwardApiError` |
+| `enum` | `ClientError` | `pub enum ClientError` |
+| `struct` | `DeploymentRecord` | `pub struct DeploymentRecord` |
+| `struct` | `CreateDeploymentRequest` | `pub struct CreateDeploymentRequest` |
+| `struct` | `UpdateDeploymentRequest` | `pub struct UpdateDeploymentRequest` |
+| `struct` | `DeploymentListResponse` | `pub struct DeploymentListResponse` |
+
+## SSE Streaming (`fwdi_client::streaming`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `struct` | `ChatDeltaMessage` | `pub struct ChatDeltaMessage` |
+| `struct` | `ChatCompletionChoiceDelta` | `pub struct ChatCompletionChoiceDelta` |
+| `struct` | `ChatCompletionChunk` | `pub struct ChatCompletionChunk` |
+| `enum` | `SseEvent` | `pub enum SseEvent` |
+| `struct` | `SseParser` | `pub struct SseParser` |
+| `struct` | `ChatCompletionStream` | `pub struct ChatCompletionStream` |
+
+## Typed Request Structs (`fwdi_client::resources::types`)
+
+| Kind | Symbol | Signature |
+| :--- | :--- | :--- |
+| `struct` | `CreateServiceAccountRequest` | `pub struct CreateServiceAccountRequest` |
+| `struct` | `UpdateServiceAccountRequest` | `pub struct UpdateServiceAccountRequest` |
+| `struct` | `CreateServiceAccountCredentialRequest` | `pub struct CreateServiceAccountCredentialRequest` |
+| `struct` | `CreateFederationRuleRequest` | `pub struct CreateFederationRuleRequest` |
+| `struct` | `CreateBatchRequest` | `pub struct CreateBatchRequest` |
+| `struct` | `EstimateAgentRunRequest` | `pub struct EstimateAgentRunRequest` |
+| `struct` | `DelegateAgentRunRequest` | `pub struct DelegateAgentRunRequest` |
+| `struct` | `CreateKeyRequest` | `pub struct CreateKeyRequest` |
+| `struct` | `RotateKeyResult` | `pub struct RotateKeyResult` |
+| `struct` | `ClusterAuditLogsQuery` | `pub struct ClusterAuditLogsQuery` |
+| `struct` | `ForkSandboxRequest` | `pub struct ForkSandboxRequest` |
+| `struct` | `EndpointProbeResult` | `pub struct EndpointProbeResult` |
+| `struct` | `EndpointProbeReport` | `pub struct EndpointProbeReport` |

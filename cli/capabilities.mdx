@@ -1,0 +1,27 @@
+---
+title: "fwdi capabilities"
+description: "Inspect enabled entitlements and the 30-workflow automation catalog"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi capabilities ...` if using the Rust binary)  
+**Aliases:** `fwdi capabilities` / `forward capabilities`  
+**Leaf commands:** 1
+
+Inspect enabled entitlements and the 30-workflow automation catalog
+
+## Commands
+
+### `fwdi capabilities`
+
+**Runtime:** `Python`
+
+Inspect enabled entitlements and the 30-workflow automation catalog
+
+```text
+fwdi capabilities [-h] [--scorecard] [--offline]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--scorecard` | No | `false` | Include 30-workflow coverage scorecard |
+| `--offline` | No | `false` | Skip remote entitlement lookup |

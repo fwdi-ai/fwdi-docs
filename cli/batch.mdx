@@ -1,0 +1,95 @@
+---
+title: "fwdi batch"
+description: "Submit, monitor, cancel, and retrieve file-backed batch inference jobs"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi batch` / `forward batch`  
+**Leaf commands:** 5
+
+Submit, monitor, cancel, and retrieve file-backed batch inference jobs
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi batch submit` | `Python` `Rust` | Submit a file-backed batch inference job |
+| `fwdi batch list` | `Python` `Rust` | List batch inference jobs |
+| `fwdi batch get` | `Python` `Rust` | Inspect a batch inference job |
+| `fwdi batch wait` | `Python` `Rust` | Poll a batch inference job until terminal completion |
+| `fwdi batch cancel` | `Python` `Rust` | Cancel a running batch inference job |
+
+## Commands
+
+### `fwdi batch submit`
+
+**Runtime:** `Python` `Rust`
+
+Submit a file-backed batch inference job
+
+```text
+fwdi batch submit [-h] --input-file INPUT_FILE [--endpoint ENDPOINT] [--completion-window COMPLETION_WINDOW] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--input-file` | Yes | - | - |
+| `--endpoint` | No | `/v1/chat/completions` | - |
+| `--completion-window` | No | `24h` | - |
+| `--follow` | No | `false` | - |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `600.0` | - |
+
+### `fwdi batch list`
+
+**Runtime:** `Python` `Rust`
+
+List batch inference jobs
+
+```text
+fwdi batch list [-h]
+```
+
+### `fwdi batch get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect a batch inference job
+
+```text
+fwdi batch get [-h] batch_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `batch_id` | Yes | - | - |
+
+### `fwdi batch wait`
+
+**Runtime:** `Python` `Rust`
+
+Poll a batch inference job until terminal completion
+
+```text
+fwdi batch wait [-h] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] batch_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `batch_id` | Yes | - | - |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `600.0` | - |
+
+### `fwdi batch cancel`
+
+**Runtime:** `Python` `Rust`
+
+Cancel a running batch inference job
+
+```text
+fwdi batch cancel [-h] batch_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `batch_id` | Yes | - | - |

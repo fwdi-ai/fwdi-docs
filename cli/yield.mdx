@@ -1,0 +1,203 @@
+---
+title: "fwdi yield"
+description: "Forward Elastic Yield (Mode 1 P0a lending & Mode 2 Partner Supply)"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi yield ...` if using the Rust binary)  
+**Aliases:** `fwdi yield` / `forward yield`  
+**Leaf commands:** 11
+
+Forward Elastic Yield (Mode 1 P0a lending & Mode 2 Partner Supply)
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi yield status` | `Python` | Get Elastic Yield policy for a cluster |
+| `fwdi yield enable` | `Python` | Enable Mode 1 P0a Elastic Yield lending |
+| `fwdi yield disable` | `Python` | Disable Elastic Yield lending |
+| `fwdi yield reclaim` | `Python` | Trigger &lt;5s P0 priority reclaim |
+| `fwdi yield enroll-partner` | `Python` | Enroll Mode 2 partner cluster for 4-Gate certification |
+| `fwdi yield cert-report` | `Python` | Inspect Mode 2 Forward Verified 4-Gate certification report |
+| `fwdi yield diff` | `Python` | Diff proposed Elastic Yield policy and check sovereign/root-access eligibility |
+| `fwdi yield partner list` | `Python` | List enrolled partner supply nodes and certification status |
+| `fwdi yield partner heartbeat` | `Python` | Submit partner supply heartbeat telemetry |
+| `fwdi yield partner certify` | `Python` | Submit 4-Gate certification inputs (provider attestation remains externally verified) |
+| `fwdi yield partner withdraw` | `Python` | Withdraw and deregister an enrolled Mode 2 partner supply node |
+
+## Commands
+
+### `fwdi yield status`
+
+**Runtime:** `Python`
+
+Get Elastic Yield policy for a cluster
+
+```text
+fwdi yield status [-h] [--cluster CLUSTER_ID_OPT] [cluster_id_pos]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id_pos` | No | - | - |
+| `--cluster` | No | - | - |
+
+### `fwdi yield enable`
+
+**Runtime:** `Python`
+
+Enable Mode 1 P0a Elastic Yield lending
+
+```text
+fwdi yield enable [-h] --lending-limit LENDING_LIMIT [--floor-rate FLOOR_RATE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--lending-limit` | Yes | - | - |
+| `--floor-rate` | No | `1.95` | - |
+
+### `fwdi yield disable`
+
+**Runtime:** `Python`
+
+Disable Elastic Yield lending
+
+```text
+fwdi yield disable [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi yield reclaim`
+
+**Runtime:** `Python`
+
+Trigger &lt;5s P0 priority reclaim
+
+```text
+fwdi yield reclaim [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi yield enroll-partner`
+
+**Runtime:** `Python`
+
+Enroll Mode 2 partner cluster for 4-Gate certification
+
+```text
+fwdi yield enroll-partner [-h] --provider PROVIDER --region REGION --gpu-type GPU_TYPE --gpus GPUS --floor-price FLOOR_PRICE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--provider` | Yes | - | - |
+| `--region` | Yes | - | - |
+| `--gpu-type` | Yes | - | - |
+| `--gpus` | Yes | - | - |
+| `--floor-price` | Yes | - | - |
+
+### `fwdi yield cert-report`
+
+**Runtime:** `Python`
+
+Inspect Mode 2 Forward Verified 4-Gate certification report
+
+```text
+fwdi yield cert-report [-h] [--pool POOL_OPT] [pool_pos]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pool_pos` | No | - | - |
+| `--pool` | No | - | - |
+
+### `fwdi yield diff`
+
+**Runtime:** `Python`
+
+Diff proposed Elastic Yield policy and check sovereign/root-access eligibility
+
+```text
+fwdi yield diff [-h] [--enable] [--disable] [--lending-limit LENDING_LIMIT] [--floor-rate FLOOR_RATE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--enable` | No | `false` | - |
+| `--disable` | No | `false` | - |
+| `--lending-limit` | No | `0` | - |
+| `--floor-rate` | No | `1.95` | - |
+
+### `fwdi yield partner list`
+
+**Runtime:** `Python`
+
+List enrolled partner supply nodes and certification status
+
+```text
+fwdi yield partner list [-h]
+```
+
+### `fwdi yield partner heartbeat`
+
+**Runtime:** `Python`
+
+Submit partner supply heartbeat telemetry
+
+```text
+fwdi yield partner heartbeat [-h] [--healthy] [--gpu-utilization GPU_UTILIZATION] [--available-gpus AVAILABLE_GPUS] [--nccl-bus-bw-gbps NCCL_BUS_BW_GBPS] [--uncorrectable-ecc-errors UNCORRECTABLE_ECC_ERRORS] [--xid-fatal-errors XID_FATAL_ERRORS] node_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `node_id` | Yes | - | - |
+| `--healthy` | No | `true` | - |
+| `--gpu-utilization` | No | `0.0` | - |
+| `--available-gpus` | No | - | - |
+| `--nccl-bus-bw-gbps` | No | `400.0` | Measured NCCL bus bandwidth in GB/s (required by Grid API PartnerNodeHeartbeatRequest) |
+| `--uncorrectable-ecc-errors` | No | `0` | - |
+| `--xid-fatal-errors` | No | `0` | - |
+
+### `fwdi yield partner certify`
+
+**Runtime:** `Python`
+
+Submit 4-Gate certification inputs (provider attestation remains externally verified)
+
+```text
+fwdi yield partner certify [-h] --input INPUT_PATH node_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `node_id` | Yes | - | - |
+| `--input` | Yes | - | JSON file with 4-Gate certification inputs |
+
+### `fwdi yield partner withdraw`
+
+**Runtime:** `Python`
+
+Withdraw and deregister an enrolled Mode 2 partner supply node
+
+```text
+fwdi yield partner withdraw [-h] [--profile PROFILE] [--base-url BASE_URL] [--grid-url GRID_URL] [--api-key API_KEY] [--grid-token GRID_TOKEN] [--org-id ORG_ID] node_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `node_id` | Yes | - | Partner supply node ID to withdraw |
+| `--profile` | No | - | Named local workspace profile from ~/.forward/config.json (env: FORWARD_PROFILE) |
+| `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
+| `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
+| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--grid-token` | No | - | Optional Console session token for organization admin mutations |
+| `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |

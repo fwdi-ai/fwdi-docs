@@ -1,0 +1,227 @@
+---
+title: "fwdi agent"
+description: "Estimate, delegate, inspect receipts, cancel, and resume Forward Agent runs"
+---
+
+**Runtime support:** `Python` (`13` commands) · `Rust` (`5` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi agent` / `forward agent`  
+**Leaf commands:** 13
+
+Estimate, delegate, inspect receipts, cancel, and resume Forward Agent runs
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi agent catalog` | `Python` `Rust` | List available Forward Managed Agents and signed tool packs |
+| `fwdi agent estimate` | `Python` `Rust` | Estimate ACU cost for an agent run before delegating |
+| `fwdi agent run` | `Python` `Rust` | Delegate an autonomous agent run with explicit budget guardrails |
+| `fwdi agent runs list` | `Python` `Rust` | List recent delegated agent runs for this workspace |
+| `fwdi agent runs get` | `Python` `Rust` | Inspect an agent run by ID |
+| `fwdi agent runs lookup` | `Python` | Look up an agent run by Idempotency-Key |
+| `fwdi agent status` | `Python` | Inspect agent run status |
+| `fwdi agent receipt` | `Python` | Inspect verifiable receipt for an agent run |
+| `fwdi agent resume` | `Python` | Approve or reject a paused HITL agent run |
+| `fwdi agent cancel` | `Python` | Cancel an active or paused agent run |
+| `fwdi agent traces list` | `Python` | List persisted agent traces |
+| `fwdi agent traces correct` | `Python` | Propose a trace-to-diff correction |
+| `fwdi agent corrections promote` | `Python` | Evaluate against golden evals and promote an attested version |
+
+## Commands
+
+### `fwdi agent catalog`
+
+**Runtime:** `Python` `Rust`
+
+List available Forward Managed Agents and signed tool packs
+
+```text
+fwdi agent catalog [-h]
+```
+
+### `fwdi agent estimate`
+
+**Runtime:** `Python` `Rust`
+
+Estimate ACU cost for an agent run before delegating
+
+```text
+fwdi agent estimate [-h] --goal GOAL [--tool TOOLS] [--tier-policy TIER_POLICY]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--goal` | Yes | - | - |
+| `--tool` | No | `[]` | - |
+| `--tier-policy` | No | `flash-first` | - |
+
+### `fwdi agent run`
+
+**Runtime:** `Python` `Rust`
+
+Delegate an autonomous agent run with explicit budget guardrails
+
+```text
+fwdi agent run [-h] [--goal GOAL] [--input INPUT_PATH] [--agent-id AGENT_ID] [--tool TOOLS] [--max-acu MAX_ACU] [--deadline-seconds DEADLINE_SECONDS] [--grounding GROUNDING] [--latency-class LATENCY_CLASS] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--goal` | No | - | Goal prompt (or supply via --input JSON file/stdin) |
+| `--input` | No | - | Structured JSON input file or '-' for stdin |
+| `--agent-id` | No | - | - |
+| `--tool` | No | `[]` | - |
+| `--max-acu` | No | - | - |
+| `--deadline-seconds` | No | - | - |
+| `--grounding` | No | - | - |
+| `--latency-class` | No | - | - |
+| `--follow` | No | `false` | - |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `600.0` | - |
+
+### `fwdi agent runs list`
+
+**Runtime:** `Python` `Rust`
+
+List recent delegated agent runs for this workspace
+
+```text
+fwdi agent runs list [-h] [--limit LIMIT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--limit` | No | `20` | - |
+
+### `fwdi agent runs get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect an agent run by ID
+
+```text
+fwdi agent runs get [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi agent runs lookup`
+
+**Runtime:** `Python`
+
+Look up an agent run by Idempotency-Key
+
+```text
+fwdi agent runs lookup [-h] key
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `key` | Yes | - | - |
+
+### `fwdi agent status`
+
+**Runtime:** `Python`
+
+Inspect agent run status
+
+```text
+fwdi agent status [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi agent receipt`
+
+**Runtime:** `Python`
+
+Inspect verifiable receipt for an agent run
+
+```text
+fwdi agent receipt [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi agent resume`
+
+**Runtime:** `Python`
+
+Approve or reject a paused HITL agent run
+
+```text
+fwdi agent resume [-h] --decision {approve,reject} [--note NOTE] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+| `--decision` | Yes | - | Choices: `approve`, `reject`. |
+| `--note` | No | - | - |
+
+### `fwdi agent cancel`
+
+**Runtime:** `Python`
+
+Cancel an active or paused agent run
+
+```text
+fwdi agent cancel [-h] run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | - |
+
+### `fwdi agent traces list`
+
+**Runtime:** `Python`
+
+List persisted agent traces
+
+```text
+fwdi agent traces list [-h] [--artifact-id ARTIFACT_ID] [--artifact-kind ARTIFACT_KIND]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--artifact-id` | No | - | - |
+| `--artifact-kind` | No | - | - |
+
+### `fwdi agent traces correct`
+
+**Runtime:** `Python`
+
+Propose a trace-to-diff correction
+
+```text
+fwdi agent traces correct [-h] --critique CRITIQUE --expected EXPECTED [--expect-blocked] trace_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `trace_id` | Yes | - | - |
+| `--critique` | Yes | - | - |
+| `--expected` | Yes | - | - |
+| `--expect-blocked` | No | `false` | - |
+
+### `fwdi agent corrections promote`
+
+**Runtime:** `Python`
+
+Evaluate against golden evals and promote an attested version
+
+```text
+fwdi agent corrections promote [-h] [--file OVERRIDE_FILE] correction_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `correction_id` | Yes | - | - |
+| `--file` | No | - | - |

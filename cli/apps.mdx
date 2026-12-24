@@ -1,0 +1,318 @@
+---
+title: "fwdi apps"
+description: "Operate hosted Agent applications and HITL approval queues"
+---
+
+**Runtime support:** `Python` (`18` commands) · `Rust` (`4` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi apps` / `forward apps`  
+**Leaf commands:** 18
+
+Operate hosted Agent applications and HITL approval queues
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi apps list` | `Python` `Rust` | List hosted Agent applications |
+| `fwdi apps get` | `Python` `Rust` | Inspect a hosted Agent application |
+| `fwdi apps approvals` | `Python` `Rust` | List pending HITL approvals for a hosted app |
+| `fwdi apps decide` | `Python` `Rust` | Approve or reject a hosted app HITL approval |
+| `fwdi apps create` | `Python` | Create a tenant-scoped Stage-03 hosted Agent application |
+| `fwdi apps run` | `Python` | Execute a live Stage-03 hosted Agent application run |
+| `fwdi apps guest-hitl mint` | `Python` | Mint a time-limited guest HITL link for a pending approval |
+| `fwdi apps guest-hitl decide` | `Python` | Approve or reject a guest HITL link token |
+| `fwdi apps channels list` | `Python` | List configured channel bindings for a hosted app |
+| `fwdi apps channels set` | `Python` | Create or update a channel publisher binding |
+| `fwdi apps channels cron-toggle` | `Python` | Pause or resume a cron schedule channel |
+| `fwdi apps channels delete` | `Python` | Delete a channel binding from a hosted app |
+| `fwdi apps embed get` | `Python` | Fetch embed metadata |
+| `fwdi apps embed run` | `Python` | Invoke an embed run |
+| `fwdi apps embed status` | `Python` | Poll an embed run by ID |
+| `fwdi apps mcp` | `Python` | Invoke a hosted app's inbound MCP JSON-RPC 2.0 endpoint |
+| `fwdi apps versions` | `Python` | List immutable attested version history for a flow/app |
+| `fwdi apps rollback` | `Python` | Roll back a flow/app atomically to a target version number |
+
+## Commands
+
+### `fwdi apps list`
+
+**Runtime:** `Python` `Rust`
+
+List hosted Agent applications
+
+```text
+fwdi apps list [-h]
+```
+
+### `fwdi apps get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect a hosted Agent application
+
+```text
+fwdi apps get [-h] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+
+### `fwdi apps approvals`
+
+**Runtime:** `Python` `Rust`
+
+List pending HITL approvals for a hosted app
+
+```text
+fwdi apps approvals [-h] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+
+### `fwdi apps decide`
+
+**Runtime:** `Python` `Rust`
+
+Approve or reject a hosted app HITL approval
+
+```text
+fwdi apps decide [-h] --decision {approve,reject} [--note NOTE] slug approval_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `approval_id` | Yes | - | - |
+| `--decision` | Yes | - | Choices: `approve`, `reject`. |
+| `--note` | No | - | - |
+
+### `fwdi apps create`
+
+**Runtime:** `Python`
+
+Create a tenant-scoped Stage-03 hosted Agent application
+
+```text
+fwdi apps create [-h] --slug SLUG --name NAME [--description DESCRIPTION] [--flow-id FLOW_ID] [--file APP_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--slug` | Yes | - | - |
+| `--name` | Yes | - | - |
+| `--description` | No | - | - |
+| `--flow-id` | No | - | - |
+| `--file` | No | - | Optional full JSON/YAML app spec |
+
+### `fwdi apps run`
+
+**Runtime:** `Python`
+
+Execute a live Stage-03 hosted Agent application run
+
+```text
+fwdi apps run [-h] --prompt PROMPT [--thread-id THREAD_ID] [--requested-tool REQUESTED_TOOL] [--require-approval] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--prompt` | Yes | - | - |
+| `--thread-id` | No | - | - |
+| `--requested-tool` | No | - | - |
+| `--require-approval` | No | `false` | - |
+
+### `fwdi apps guest-hitl mint`
+
+**Runtime:** `Python`
+
+Mint a time-limited guest HITL link for a pending approval
+
+```text
+fwdi apps guest-hitl mint [-h] --approval-id APPROVAL_ID [--ttl-seconds TTL_SECONDS] [--reviewer-email REVIEWER_EMAIL] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--approval-id` | Yes | - | - |
+| `--ttl-seconds` | No | `3600` | - |
+| `--reviewer-email` | No | - | - |
+
+### `fwdi apps guest-hitl decide`
+
+**Runtime:** `Python`
+
+Approve or reject a guest HITL link token
+
+```text
+fwdi apps guest-hitl decide [-h] --decision {approve,reject} [--note NOTE] token
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `token` | Yes | - | - |
+| `--decision` | Yes | - | Choices: `approve`, `reject`. |
+| `--note` | No | - | - |
+
+### `fwdi apps channels list`
+
+**Runtime:** `Python`
+
+List configured channel bindings for a hosted app
+
+```text
+fwdi apps channels list [-h] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+
+### `fwdi apps channels set`
+
+**Runtime:** `Python`
+
+Create or update a channel publisher binding
+
+```text
+fwdi apps channels set [-h] --type CHANNEL_TYPE [--config CONFIG_FILE] [--disabled] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--type` | Yes | - | - |
+| `--config` | No | - | JSON/YAML channel config |
+| `--disabled` | No | `false` | - |
+
+### `fwdi apps channels cron-toggle`
+
+**Runtime:** `Python`
+
+Pause or resume a cron schedule channel
+
+```text
+fwdi apps channels cron-toggle [-h] [--pause] [--resume] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--pause` | No | `false` | - |
+| `--resume` | No | `false` | - |
+
+### `fwdi apps channels delete`
+
+**Runtime:** `Python`
+
+Delete a channel binding from a hosted app
+
+```text
+fwdi apps channels delete [-h] slug channel_type
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `channel_type` | Yes | - | - |
+
+### `fwdi apps embed get`
+
+**Runtime:** `Python`
+
+Fetch embed metadata
+
+```text
+fwdi apps embed get [-h] [--embed-token EMBED_TOKEN] [--origin ORIGIN] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--embed-token` | No | - | - |
+| `--origin` | No | - | - |
+
+### `fwdi apps embed run`
+
+**Runtime:** `Python`
+
+Invoke an embed run
+
+```text
+fwdi apps embed run [-h] --prompt PROMPT [--embed-token EMBED_TOKEN] [--origin ORIGIN] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--prompt` | Yes | - | - |
+| `--embed-token` | No | - | - |
+| `--origin` | No | - | - |
+
+### `fwdi apps embed status`
+
+**Runtime:** `Python`
+
+Poll an embed run by ID
+
+```text
+fwdi apps embed status [-h] [--embed-token EMBED_TOKEN] [--origin ORIGIN] slug run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `run_id` | Yes | - | - |
+| `--embed-token` | No | - | - |
+| `--origin` | No | - | - |
+
+### `fwdi apps mcp`
+
+**Runtime:** `Python`
+
+Invoke a hosted app's inbound MCP JSON-RPC 2.0 endpoint
+
+```text
+fwdi apps mcp [-h] [--method RPC_METHOD] [--params RPC_PARAMS] slug
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `slug` | Yes | - | - |
+| `--method` | No | `tools/list` | - |
+| `--params` | No | - | - |
+
+### `fwdi apps versions`
+
+**Runtime:** `Python`
+
+List immutable attested version history for a flow/app
+
+```text
+fwdi apps versions [-h] [--artifact-kind ARTIFACT_KIND] flow_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `flow_id` | Yes | - | - |
+| `--artifact-kind` | No | - | - |
+
+### `fwdi apps rollback`
+
+**Runtime:** `Python`
+
+Roll back a flow/app atomically to a target version number
+
+```text
+fwdi apps rollback [-h] --target-version TARGET_VERSION [--artifact-kind ARTIFACT_KIND] flow_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `flow_id` | Yes | - | - |
+| `--target-version` | Yes | - | - |
+| `--artifact-kind` | No | - | - |

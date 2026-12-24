@@ -1,0 +1,94 @@
+---
+title: "fwdi files"
+description: "Manage scoped files for batch inference and training inputs"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi files` / `forward files`  
+**Leaf commands:** 5
+
+Manage scoped files for batch inference and training inputs
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi files upload` | `Python` `Rust` | Upload a local file (e.g. JSONL batch input) |
+| `fwdi files list` | `Python` `Rust` | List uploaded files |
+| `fwdi files get` | `Python` `Rust` | Inspect file metadata |
+| `fwdi files download` | `Python` `Rust` | Download file bytes to a deterministic local path |
+| `fwdi files delete` | `Python` `Rust` | Delete an uploaded file |
+
+## Commands
+
+### `fwdi files upload`
+
+**Runtime:** `Python` `Rust`
+
+Upload a local file (e.g. JSONL batch input)
+
+```text
+fwdi files upload [-h] [--purpose PURPOSE] path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `path` | Yes | - | - |
+| `--purpose` | No | `batch` | - |
+
+### `fwdi files list`
+
+**Runtime:** `Python` `Rust`
+
+List uploaded files
+
+```text
+fwdi files list [-h] [--purpose PURPOSE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--purpose` | No | - | - |
+
+### `fwdi files get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect file metadata
+
+```text
+fwdi files get [-h] file_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `file_id` | Yes | - | - |
+
+### `fwdi files download`
+
+**Runtime:** `Python` `Rust`
+
+Download file bytes to a deterministic local path
+
+```text
+fwdi files download [-h] --out OUT file_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `file_id` | Yes | - | - |
+| `--out` | Yes | - | - |
+
+### `fwdi files delete`
+
+**Runtime:** `Python` `Rust`
+
+Delete an uploaded file
+
+```text
+fwdi files delete [-h] file_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `file_id` | Yes | - | - |

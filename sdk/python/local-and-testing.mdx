@@ -1,0 +1,59 @@
+---
+title: "Local Emulator & Testing"
+description: "Zero-dependency $0-burn LocalForwardServer and local validators (fwdi v0.9.0)."
+---
+
+Auto-generated from `fwdi.testing` and `fwdi.local_emulator` (`v0.9.0`). Use these APIs in pytest suites and offline CI pipelines before spending cloud compute.
+
+## `LocalForwardServer`
+
+In-process multi-tenant Forward Intelligence API contract emulator for local tests and CI.
+
+### `LocalForwardServer.__init__`
+
+```python
+def __init__(self, *, host: 'str' = '127.0.0.1', port: 'int' = 0, record_path: 'str | Path | None' = None, replay_path: 'str | Path | None' = None) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `LocalForwardServer.serve_forever`
+
+```python
+def serve_forever(self) -> 'None'
+```
+
+Start and block until KeyboardInterrupt (used by `fwdi local server`).
+
+### `LocalForwardServer.start`
+
+```python
+def start(self) -> 'LocalForwardServer'
+```
+
+### `LocalForwardServer.stop`
+
+```python
+def stop(self) -> 'None'
+```
+
+## Local Workflow Functions
+
+| Symbol | Signature | Summary |
+| :--- | :--- | :--- |
+| `validate_local_dataset` | `def validate_local_dataset(dataset_path: 'str \| Path', *, task: 'str' = 'sft', max_tokens: 'int' = 8192, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Validate an SFT, DPO, or RL JSONL dataset locally for schema, token budgets, and secret hygiene. |
+| `run_local_env_verify` | `def run_local_env_verify(target_path: 'str \| Path', *, episodes: 'int' = 3, backend: 'str' = 'stub', endpoint: 'str \| None' = None, model: 'str' = 'local-stub', seed: 'int' = 42, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Run a user verifier/environment script locally to confirm determinism, reward bounds, and schema. |
+| `run_local_train_smoke` | `def run_local_train_smoke(spec_source: 'str \| Path \| Mapping[str, Any]', *, steps: 'int' = 3, dataset_path: 'str \| Path \| None' = None, seed: 'int' = 42, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Validate a Forward training spec and run a fast deterministic local micro-training smoke loop. |
+| `run_local_eval` | `def run_local_eval(dataset_path: 'str \| Path', *, backend: 'str' = 'stub', endpoint: 'str \| None' = None, model: 'str' = 'local-stub', min_score: 'float' = 0.0, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Score a JSONL eval dataset locally and emit a Forward-compatible evaluation receipt. |
+| `run_local_flow` | `def run_local_flow(flow_source: 'str \| Path \| Mapping[str, Any]', *, prompt: 'str', mock_mcp_path: 'str \| Path \| None' = None, hitl: 'str' = 'auto-approve', policy_path: 'str \| Path \| None' = None, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Validate and execute a Studio SuperFlow graph locally with mocked MCP tools, guardrails, and HITL. |
+| `evaluate_local_guardrails` | `def evaluate_local_guardrails(sample_text: 'str', *, policy: 'Mapping[str, Any] \| None' = None, tool_action: 'Mapping[str, Any] \| None' = None) -> 'dict[str, Any]'` | Deterministic offline guardrail evaluator matching Forward Studio's Responsible AI rules. |
+| `evaluate_local_roe` | `def evaluate_local_roe(scope_source: 'str \| Path \| Mapping[str, Any]', *, target_host: 'str \| None' = None, target_cidr: 'str \| None' = None, action: 'str' = 'read') -> 'dict[str, Any]'` | Validate Rules-of-Engagement (RoE) scope, SoD dual-approval, time window, and target containment offline. |
+| `run_local_reimaginer_shadow` | `def run_local_reimaginer_shadow(baseline_path: 'str \| Path', candidate_path: 'str \| Path', *, min_agreement: 'float' = 0.9, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Compare Reimaginer candidate outputs against baseline traces to verify shadow-mode agreement. |
+| `local_sandbox_create` | `def local_sandbox_create(*, name: 'str', image: 'str' = 'python:3.13-slim', runtime: 'str' = 'auto', state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Create a local sandbox workspace emulating Forward Sandboxes (`/workspace` contract). |
+| `local_sandbox_exec` | `def local_sandbox_exec(sandbox_id: 'str', command: 'str', *, workdir: 'str \| None' = None, timeout: 'float' = 60.0, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Execute a command inside a local emulated sandbox (`/workspace` parity). |
+| `local_sandbox_snapshot` | `def local_sandbox_snapshot(sandbox_id: 'str', *, name: 'str \| None' = None, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Capture a local point-in-time filesystem snapshot of a sandbox workspace. |
+| `local_sandbox_list` | `def local_sandbox_list(*, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | - |
+| `local_sandbox_delete` | `def local_sandbox_delete(sandbox_id: 'str', *, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Delete a local emulated sandbox and its workspace directory. |
+| `list_local_run_receipts` | `def list_local_run_receipts(*, kind: 'str \| None' = None, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | List persisted `.fwdi/runs/*.json` receipts ordered newest first. |
+| `load_local_run_receipt` | `def load_local_run_receipt(run_id: 'str', *, state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Load a previously saved local emulator receipt by ID. |
+| `build_remote_promotion_plan` | `def build_remote_promotion_plan(run_id: 'str', *, target_env: 'str' = 'test', state_dir: 'str \| Path \| None' = None) -> 'dict[str, Any]'` | Translate a passing local `.fwdi/runs/<run_id>.json` receipt into a concrete remote `fwdi` command. |

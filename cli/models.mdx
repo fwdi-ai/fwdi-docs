@@ -1,0 +1,26 @@
+---
+title: "fwdi models"
+description: "Inspect Forward Hosted and Gateway models"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi models` / `forward models`  
+**Leaf commands:** 1
+
+Inspect Forward Hosted and Gateway models
+
+## Commands
+
+### `fwdi models list`
+
+**Runtime:** `Python` `Rust`
+
+List available models
+
+```text
+fwdi models list [-h] [--hosting {forward_hosted,forward_gateway}]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--hosting` | No | - | Choices: `forward_hosted`, `forward_gateway`. |

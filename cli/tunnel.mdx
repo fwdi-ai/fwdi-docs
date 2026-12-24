@@ -1,0 +1,50 @@
+---
+title: "fwdi tunnel"
+description: "Manage authenticated Forward Tunnels"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi tunnel ...` if using the Rust binary)  
+**Aliases:** `fwdi tunnel` / `forward tunnel`  
+**Leaf commands:** 2
+
+Manage authenticated Forward Tunnels
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi tunnel start` | `Python` | Expose a sandbox port over Forward Tunnel |
+| `fwdi tunnel list` | `Python` | List active tunnels for a sandbox |
+
+## Commands
+
+### `fwdi tunnel start`
+
+**Runtime:** `Python`
+
+Expose a sandbox port over Forward Tunnel
+
+```text
+fwdi tunnel start [-h] --sandbox SANDBOX_ID --port PORT [--auth {org,bearer,none}] [--no-auth]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--sandbox` | Yes | - | - |
+| `--port` | Yes | - | - |
+| `--auth` | No | `org` | Choices: `org`, `bearer`, `none`. |
+| `--no-auth` | No | `false` | - |
+
+### `fwdi tunnel list`
+
+**Runtime:** `Python`
+
+List active tunnels for a sandbox
+
+```text
+fwdi tunnel list [-h] --sandbox SANDBOX_ID
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--sandbox` | Yes | - | - |

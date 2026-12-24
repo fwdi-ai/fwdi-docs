@@ -1,0 +1,60 @@
+---
+title: "fwdi volumes"
+description: "Manage Persistent Training Volumes"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi volumes` / `forward volumes`  
+**Leaf commands:** 3
+
+Manage Persistent Training Volumes
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi volumes list` | `Python` `Rust` | List persistent volumes |
+| `fwdi volumes create` | `Python` `Rust` | Create a persistent volume |
+| `fwdi volumes delete` | `Python` `Rust` | Delete a persistent volume |
+
+## Commands
+
+### `fwdi volumes list`
+
+**Runtime:** `Python` `Rust`
+
+List persistent volumes
+
+```text
+fwdi volumes list [-h]
+```
+
+### `fwdi volumes create`
+
+**Runtime:** `Python` `Rust`
+
+Create a persistent volume
+
+```text
+fwdi volumes create [-h] --name NAME [--size-gib SIZE_GIB] [--tier {zonal_rapid,regional_hns_lake}]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--size-gib` | No | `200` | - |
+| `--tier` | No | `zonal_rapid` | Choices: `zonal_rapid`, `regional_hns_lake`. |
+
+### `fwdi volumes delete`
+
+**Runtime:** `Python` `Rust`
+
+Delete a persistent volume
+
+```text
+fwdi volumes delete [-h] volume_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `volume_id` | Yes | - | - |

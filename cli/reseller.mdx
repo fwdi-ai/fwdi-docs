@@ -1,0 +1,87 @@
+---
+title: "fwdi reseller"
+description: "Operate authorized Mode 2B reseller child organizations and bounded allocations"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi reseller ...` if using the Rust binary)  
+**Aliases:** `fwdi reseller` / `forward reseller`  
+**Leaf commands:** 4
+
+Operate authorized Mode 2B reseller child organizations and bounded allocations
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi reseller sub-orgs create` | `Python` | Bootstrap an isolated reseller child organization |
+| `fwdi reseller allocations list` | `Python` | List delegated child allocations for this reseller org |
+| `fwdi reseller allocations create` | `Python` | Delegate bounded capacity to a child org (enforces org_isolated storage) |
+| `fwdi reseller suspend` | `Python` | Suspend a reseller child organization and cordon workloads |
+
+## Commands
+
+### `fwdi reseller sub-orgs create`
+
+**Runtime:** `Python`
+
+Bootstrap an isolated reseller child organization
+
+```text
+fwdi reseller sub-orgs create [-h] --child-org-id CHILD_ORG_ID [--display-name DISPLAY_NAME] [--grant-envelope GRANT_ENVELOPE] [--child-delegation-envelope CHILD_DELEGATION_ENVELOPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--child-org-id` | Yes | - | - |
+| `--display-name` | No | - | - |
+| `--grant-envelope` | No | - | - |
+| `--child-delegation-envelope` | No | - | - |
+
+### `fwdi reseller allocations list`
+
+**Runtime:** `Python`
+
+List delegated child allocations for this reseller org
+
+```text
+fwdi reseller allocations list [-h] [--grant-envelope GRANT_ENVELOPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--grant-envelope` | No | - | - |
+
+### `fwdi reseller allocations create`
+
+**Runtime:** `Python`
+
+Delegate bounded capacity to a child org (enforces org_isolated storage)
+
+```text
+fwdi reseller allocations create [-h] --entitlement-key ENTITLEMENT_KEY --quota-file QUOTA_FILE [--grant-envelope GRANT_ENVELOPE] [--child-delegation-envelope CHILD_DELEGATION_ENVELOPE] child_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `child_org_id` | Yes | - | - |
+| `--entitlement-key` | Yes | - | - |
+| `--quota-file` | Yes | - | JSON file defining quotaEnvelope (storage_bucket_scope=org_isolated) |
+| `--grant-envelope` | No | - | - |
+| `--child-delegation-envelope` | No | - | - |
+
+### `fwdi reseller suspend`
+
+**Runtime:** `Python`
+
+Suspend a reseller child organization and cordon workloads
+
+```text
+fwdi reseller suspend [-h] [--reason REASON] [--grant-envelope GRANT_ENVELOPE] [--confirm] child_org_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `child_org_id` | Yes | - | - |
+| `--reason` | No | `reseller_initiated_suspension` | - |
+| `--grant-envelope` | No | - | - |
+| `--confirm` | No | `false` | - |

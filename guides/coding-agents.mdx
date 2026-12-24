@@ -1,0 +1,72 @@
+---
+title: "Connect Your Coding Agent"
+description: "Wire Cursor, Claude Code, Codex, and OpenCode to Forward Inference, skill.md, and our hosted Docs MCP server."
+---
+
+Forward documentation and inference APIs are built for coding agents out of the box.
+
+## 1. Connect the Hosted Docs MCP Server
+
+Point your coding agent to the Forward Docs MCP server so it always searches current CLI flags, SDK methods, and OpenAPI schemas instead of guessing from training data:
+
+- **MCP Endpoint:** `https://docs.fwdi.ai/mcp`
+- **Operational Skill File:** `https://fwdi.ai/skill.md`
+- **Full Documentation Index:** `https://docs.fwdi.ai/llms.txt` (`https://docs.fwdi.ai/llms-full.txt`)
+- **Raw Markdown Pages:** append `.md` to any page URL (for example, `https://docs.fwdi.ai/cli/clusters.md`)
+
+<CodeGroup>
+```json Cursor / Windsurf (.cursor/mcp.json)
+{
+  "mcpServers": {
+    "forward-docs": {
+      "url": "https://docs.fwdi.ai/mcp"
+    }
+  }
+}
+```
+
+```json OpenCode (opencode.json)
+{
+  "mcp": {
+    "forward-docs": {
+      "type": "remote",
+      "url": "https://docs.fwdi.ai/mcp"
+    }
+  }
+}
+```
+
+```bash Claude Code CLI
+claude mcp add --transport http forward-docs https://docs.fwdi.ai/mcp
+```
+</CodeGroup>
+
+## 2. Connect Forward Inference (Connect)
+
+Configure any OpenAI-compatible coding harness (Cursor, Claude Code, Codex, OpenCode, Cline) with Forward Connect:
+
+- **Base URL:** `https://api.fwdi.ai/v1`
+- **API Key:** `$FWDI_API_KEY` (or `$FORLEX_API_KEY`)
+- **Model ID:** Discover enabled models with `fwdi models list`. Pin a concrete enabled model ID for reproducible engineering benchmarks, or opt into Smart Router by setting `model` to `grid-auto`.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.fwdi.ai/v1",
+    api_key=os.environ["FWDI_API_KEY"],
+)
+
+response = client.chat.completions.create(
+    model="grid-auto",
+    messages=[{"role": "user", "content": "Review this migration for lock safety."}],
+)
+print(response.choices[0].message.content)
+```
+
+## 3. Agent Safety Guidance
+
+- Run `fwdi local` validators before launching remote training jobs, clusters, or sandboxes.
+- Never hardcode API keys, service account secrets, or unverified model IDs in generated scripts.
+- Verify any generated CLI documentation or recipes locally with `fwdi qualify docs-parity`.

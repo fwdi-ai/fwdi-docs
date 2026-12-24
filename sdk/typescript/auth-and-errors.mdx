@@ -1,0 +1,48 @@
+---
+title: "Auth, Transport & Errors (TypeScript)"
+description: "Authentication providers, HTTP transport, error classes, and CLI exit codes in @fwdi/sdk v0.2.0."
+---
+
+Generated directly from `src/auth.ts`, `src/transport.ts`, and `src/errors.ts` (`@fwdi/sdk@0.2.0`).
+
+## Exported Runtime Symbols & Options
+
+| Symbol | Kind | Module | Notes |
+| :--- | :--- | :--- | :--- |
+| `DEFAULT_AUTH_URL` | `const` | `auth.ts` | Public SDK export |
+| `JWT_TOKEN_TYPE_URI` | `const` | `auth.ts` | Public SDK export |
+| `OAUTH_TOKEN_EXCHANGE_GRANT` | `const` | `auth.ts` | Public SDK export |
+| `ServiceAccountTokenProvider` | `class` | `auth.ts` | Public SDK export |
+| `StaticBearerTokenProvider` | `class` | `auth.ts` | Public SDK export |
+| `FetchLike` | `type` | `auth.ts` | Public SDK export |
+| `ServiceAccountAuthOptions` | `interface` | `auth.ts` | Public SDK export |
+| `TokenProvider` | `interface` | `auth.ts` | Public SDK export |
+| `DEFAULT_API_BASE_URL` | `const` | `client.ts` | Public SDK export |
+| `DEFAULT_GRID_BASE_URL` | `const` | `client.ts` | Public SDK export |
+| `ForwardClient` | `class` | `client.ts` | Public SDK export |
+| `ForwardClientOptions` | `interface` | `client.ts` | Public SDK export |
+| `CliExitCode` | `enum` | `errors.ts` | Public SDK export |
+| `ForwardApiError` | `class` | `errors.ts` | Public SDK export |
+| `maskSecret` | `function` | `errors.ts` | Public SDK export |
+| `parseApiError` | `function` | `errors.ts` | Public SDK export |
+| `redactSecrets` | `function` | `errors.ts` | Public SDK export |
+| `ForwardApiErrorOptions` | `interface` | `errors.ts` | Public SDK export |
+| `ForwardHttpTransport` | `class` | `transport.ts` | Public SDK export |
+| `HttpRequestParams` | `interface` | `transport.ts` | Public SDK export |
+| `SleepFn` | `type` | `transport.ts` | Public SDK export |
+| `TransportConfig` | `interface` | `transport.ts` | Public SDK export |
+
+## Error Handling Example
+
+```ts
+import { ForwardApiError, ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({ apiKey: process.env.FWDI_API_KEY });
+try {
+  await client.deployments.list({ limit: 5 });
+} catch (err) {
+  if (err instanceof ForwardApiError) {
+    console.error(err.statusCode, err.code, err.requestId, err.missingScope);
+  }
+}
+```

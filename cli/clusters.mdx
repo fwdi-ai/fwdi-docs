@@ -1,0 +1,1787 @@
+---
+title: "fwdi clusters"
+description: "Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig"
+---
+
+**Runtime support:** `Python` (`93` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi clusters` / `forward clusters`  
+**Leaf commands:** 93
+
+Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig
+
+<Warning>
+Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production until live-provisioned (TEST-gated): `fwdi clusters storage lustre-resize`, `fwdi clusters swap-generation`, `fwdi clusters self-heal`, `fwdi clusters s3-mounts create` / `verify`, `fwdi clusters private-links create` / `verify`.
+</Warning>
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi clusters list` | `Python` `Rust` | List dedicated clusters for the active organization |
+| `fwdi clusters get` | `Python` `Rust` | Inspect a dedicated cluster record and contract metadata |
+| `fwdi clusters kubeconfig` | `Python` `Rust` | Fetch a cluster kubeconfig (defaults to WorkOS SSO) |
+| `fwdi clusters connect` | `Python` | Configure local kubectl/Helm access via Forward OIDC, WorkOS SSO, or Google Workspace OIDC |
+| `fwdi clusters exec-credential` | `Python` | Kubernetes client-go ExecCredential plugin (auto-refreshes OIDC tokens & warns on &lt;48h expiry) |
+| `fwdi clusters auth-oidc` | `Python` | Sign in via OIDC PKCE loopback or import an existing token into the 0600 credential cache |
+| `fwdi clusters tunnel start` | `Python` | Start local SSH port-forward to private API VIP |
+| `fwdi clusters tunnel status` | `Python` | Check local SSH bastion tunnel status |
+| `fwdi clusters tunnel stop` | `Python` | Stop local SSH bastion tunnel |
+| `fwdi clusters disconnect` | `Python` | Remove ONLY FWDI-managed local kubeconfig entry for a cluster (preserves unrelated contexts) |
+| `fwdi clusters doctor` | `Python` | Diagnose cluster readiness, OIDC auth state, and live local kubeconfig health (secrets redacted) |
+| `fwdi clusters explain` | `Python` | Translate a Kubernetes/Helm `forward-private-node-*` policy denial into plain-English remediation |
+| `fwdi clusters ssh` | `Python` | Inspect Private Node SSH connection metadata for a cluster |
+| `fwdi clusters quote` | `Python` | Request a Dedicated AI Cluster pricing quote |
+| `fwdi clusters validation list` | `Python` | List validation runs for a cluster |
+| `fwdi clusters validation create` | `Python` | Create a cluster validation run |
+| `fwdi clusters validation get` | `Python` | Inspect a cluster validation run |
+| `fwdi clusters validation export` | `Python` | Export a cluster validation evidence package |
+| `fwdi clusters validation artifact-download` | `Python` | Download a customer-visible validation artifact |
+| `fwdi clusters validation handoff` | `Python` | Execute reviewer/customer validation handoff action |
+| `fwdi clusters validation customer-acceptance` | `Python` | Import a customer acceptance report (GCAT) |
+| `fwdi clusters validation cancel` | `Python` | Cancel a running cluster validation run |
+| `fwdi clusters logs` | `Python` | Inspect cluster control-plane provisioning logs |
+| `fwdi clusters helm preflight` | `Python` | Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries |
+| `fwdi clusters helm check` | `Python` | Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries |
+| `fwdi clusters helm post-renderer` | `Python` | Deterministic, audited Plane 2B Helm --post-renderer (reads rendered YAML from stdin, outputs YAML) |
+| `fwdi clusters helm install` | `Python` | Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm |
+| `fwdi clusters helm upgrade` | `Python` | Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm |
+| `fwdi clusters addons list` | `Python` | List digest-pinned platform-managed add-ons and installed state |
+| `fwdi clusters addons preview` | `Python` | Preview a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters addons enable` | `Python` | Enable a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters addons upgrade` | `Python` | Upgrade a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters addons rollback` | `Python` | Rollback a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters addons disable` | `Python` | Disable a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters health` | `Python` `Rust` | Inspect cluster control-plane observability, provisioning, and live health |
+| `fwdi clusters events` | `Python` `Rust` | Inspect redacted cluster provisioning logs and live Warning/admission events |
+| `fwdi clusters sla` | `Python` `Rust` | Inspect cluster contract-delivery snapshot and SLA drift reconciliation (DAC-08) |
+| `fwdi clusters maintenance list` | `Python` | List available Kubernetes/vCluster upgrade paths for a cluster |
+| `fwdi clusters maintenance show` | `Python` | Inspect status of a cluster upgrade/maintenance operation |
+| `fwdi clusters maintenance approve` | `Python` | Approve and trigger an eligible cluster control-plane upgrade |
+| `fwdi clusters maintenance reschedule` | `Python` | Update recurring UTC maintenance window or GPU upgrade freeze |
+| `fwdi clusters maintenance rollback` | `Python` | Roll back a cluster vCluster upgrade to its pre-upgrade snapshot |
+| `fwdi clusters access invite` | `Python` | Delegate namespace-scoped OIDC access without org-admin or static kubeconfigs |
+| `fwdi clusters access list` | `Python` | List authoritative namespace-scoped cluster delegations |
+| `fwdi clusters access revoke` | `Python` | Revoke an authoritative namespace-scoped cluster delegation |
+| `fwdi clusters access viewers list` | `Python` | List authorized Grafana viewers for a cluster |
+| `fwdi clusters access viewers members` | `Python` | List eligible organization members for Grafana viewer access |
+| `fwdi clusters access viewers grant` | `Python` | Grant Grafana viewer access to a user ID |
+| `fwdi clusters access viewers revoke` | `Python` | Revoke Grafana viewer access from a user ID |
+| `fwdi clusters hardware-faults` | `Python` | List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23) |
+| `fwdi clusters approve-drain` | `Python` | Record Level-2 customer drain approval for a GPU hardware fault incident (DAC-23/25) |
+| `fwdi clusters remediation-policy` | `Python` | Inspect (GET) or update (PUT with --mode) cluster automated remediation policy (DAC-23/25) |
+| `fwdi clusters create` | `Python` | Provision a Dedicated AI Cluster with Oikos contract sync |
+| `fwdi clusters storage update` | `Python` | Update cluster 4-tier AI storage configuration |
+| `fwdi clusters storage availability` | `Python` | Inspect live 4-tier AI storage availability and network physics |
+| `fwdi clusters storage lustre-resize` | `Python` | Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters firewall update` | `Python` | Update authorized CIDRs or explicit public access policy |
+| `fwdi clusters upgrade paths` | `Python` | List available Kubernetes & vCluster upgrade paths |
+| `fwdi clusters upgrade trigger` | `Python` | Trigger an ordered, skew-safe cluster control-plane upgrade |
+| `fwdi clusters upgrade status` | `Python` | Inspect upgrade operation status |
+| `fwdi clusters upgrade rollback` | `Python` | Roll back a dedicated vCluster upgrade to its snapshot |
+| `fwdi clusters upgrade converge-gpu-nodes` | `Python` | Converge deferred physical GPU node pools up to the host Kubernetes version |
+| `fwdi clusters ssh-keys set` | `Python` | Replace the authorized SSH public key set (or --disable) |
+| `fwdi clusters ssh-keys add` | `Python` | Append one SSH public key to a cluster's authorized key set |
+| `fwdi clusters node-access update` | `Python` | Update cluster Node Remote Access / Node Admin policy |
+| `fwdi clusters node-access reimage-complete` | `Python` | Submit hardware scrub & reimage evidence to complete a Level-2 downgrade |
+| `fwdi clusters private-links list` | `Python` | List PrivateLink / PSC endpoints attached to a cluster |
+| `fwdi clusters private-links create` | `Python` | Create a PrivateLink / PSC / cross-cloud VPN endpoint (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters private-links verify` | `Python` | Verify connectivity for a PrivateLink / PSC endpoint (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters private-links delete` | `Python` | Delete a PrivateLink / PSC endpoint from a cluster |
+| `fwdi clusters s3-mounts list` | `Python` | List external object-storage mounts for a cluster |
+| `fwdi clusters s3-mounts create` | `Python` | Mount an external object-storage bucket into a cluster (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters s3-mounts verify` | `Python` | Verify access and connectivity for an external bucket mount (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters s3-mounts delete` | `Python` | Remove an external object-storage bucket mount |
+| `fwdi clusters compute-nodes update` | `Python` | Update cluster compute node pool assignments |
+| `fwdi clusters self-heal` | `Python` | Trigger an automated hot-spare self-healing drill (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters sla-reconcile` | `Python` | Run a dry-run SLA / contract-delivery drift reconciliation for a cluster |
+| `fwdi clusters remittance submit` | `Python` | Submit bank wire remittance advice to unlock staging |
+| `fwdi clusters grafana get` | `Python` | Inspect Grafana exposure status and URL |
+| `fwdi clusters grafana set` | `Python` | Enable or disable public Grafana dashboard exposure |
+| `fwdi clusters swap-generation` | `Python` | Swap cluster accelerator generation with Oikos contract amendment (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters manifests` | `Python` | Fetch rendered supercluster infrastructure manifests |
+| `fwdi clusters delete` | `Python` | Deallocate and decommission a Dedicated AI Cluster |
+| `fwdi clusters audit-logs status` | `Python` | Inspect Kubernetes audit log streaming configuration and policy |
+| `fwdi clusters audit-logs enable` | `Python` | Enable non-blocking sidecar Kubernetes audit log streaming |
+| `fwdi clusters audit-logs disable` | `Python` | Disable customer audit log streaming sinks for a cluster |
+| `fwdi clusters audit-logs policy set` | `Python` | Set the Kubernetes audit policy profile |
+| `fwdi clusters audit-logs oidc-identity` | `Python` | Inspect cluster ServiceAccount OIDC issuer, public JWKS (/openid/v1/jwks), writer GSA, and WIF guide |
+| `fwdi clusters audit-logs sinks list` | `Python` | List configured audit log streaming sinks |
+| `fwdi clusters audit-logs sinks create` | `Python` | Create a GCS, S3, or HTTPS webhook audit log sink |
+| `fwdi clusters audit-logs sinks verify` | `Python` | Verify IAM, TLS, and SSRF checks for an audit log sink |
+| `fwdi clusters audit-logs sinks delete` | `Python` | Delete a configured audit log sink |
+| `fwdi clusters audit-logs events` | `Python` | Query or export recent Kubernetes audit.k8s.io/v1 events |
+
+## Commands
+
+### `fwdi clusters list`
+
+**Runtime:** `Python` `Rust`
+
+List dedicated clusters for the active organization
+
+```text
+fwdi clusters list [-h]
+```
+
+### `fwdi clusters get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect a dedicated cluster record and contract metadata
+
+```text
+fwdi clusters get [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters kubeconfig`
+
+**Runtime:** `Python` `Rust`
+
+Fetch a cluster kubeconfig (defaults to WorkOS SSO)
+
+```text
+fwdi clusters kubeconfig [-h] [--auth-mode {workos_oidc,forward_oidc,bearer}] [--out OUT] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--auth-mode` | No | `workos_oidc` | Choices: `workos_oidc`, `oikos_oidc`, `bearer`. |
+| `--out` | No | - | Optional file path to write kubeconfig (0600) |
+
+### `fwdi clusters connect`
+
+**Runtime:** `Python`
+
+Configure local kubectl/Helm access via Forward OIDC, WorkOS SSO, or Google Workspace OIDC
+
+```text
+fwdi clusters connect [-h] [--auth-mode {workos_oidc,forward_oidc,bearer,google_oidc}] [--out OUT] [--state-dir STATE_DIR] [--api-server API_SERVER] [--ca-file CA_FILE] [--ca-data CA_DATA] [--tls-server-name TLS_SERVER_NAME] [--oidc-issuer OIDC_ISSUER] [--oidc-client-id OIDC_CLIENT_ID] [--oidc-resource OIDC_RESOURCE] [--oidc-client-secret-env OIDC_CLIENT_SECRET_ENV] [--impersonate-user IMPERSONATE_USER] [--impersonate-group IMPERSONATE_GROUPS] [--namespace NAMESPACE] [--bastion BASTION] [--bastion-user BASTION_USER] [--api-vip API_VIP] [--local-port LOCAL_PORT] [--merge-kubeconfig [MERGE_KUBECONFIG]] [--use-context] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--auth-mode` | No | `workos_oidc` | Choices: `workos_oidc`, `oikos_oidc`, `bearer`, `google_oidc`. |
+| `--out` | No | - | Kubeconfig output path (default: ~/.forward/kubeconfigs/&lt;cluster_id&gt;.yaml) |
+| `--state-dir` | No | - | Override ~/.forward state directory |
+| `--api-server` | No | - | Direct Kubernetes API URL (required for google_oidc / direct forward_oidc) |
+| `--ca-file` | No | - | Path to cluster CA PEM file |
+| `--ca-data` | No | - | Base64-encoded cluster CA PEM data |
+| `--tls-server-name` | No | - | Optional TLS SNI override (e.g. for local tunnel) |
+| `--oidc-issuer` | No | - | OIDC issuer URL (defaults to the issuer for the selected authentication mode) |
+| `--oidc-client-id` | No | - | OIDC client ID (defaults to fwdi-cli for Forward OIDC) |
+| `--oidc-resource` | No | - | RFC 8707 resource for direct OIDC with --api-server (defaults to the selected Forward cluster) |
+| `--oidc-client-secret-env` | No | - | Environment variable holding optional OIDC client secret (never written to kubeconfig) |
+| `--impersonate-user` | No | - | Embed Kubernetes impersonation (`as: <user>`, e.g. `infra-admin`) so stock kubectl/helm need no flags |
+| `--impersonate-group` | No | `[]` | Optional Kubernetes impersonation group (`as-groups:`, repeatable) |
+| `--namespace` | No | - | Default Kubernetes namespace for the generated context |
+| `--bastion` | No | - | Optional SSH bastion host for private API tunneling |
+| `--bastion-user` | No | - | Optional SSH bastion username |
+| `--api-vip` | No | - | Private cluster API VIP behind bastion (e.g. 10.0.0.10) |
+| `--local-port` | No | `16443` | Local port for SSH bastion tunnel |
+| `--merge-kubeconfig` | No | - | Atomically merge the fwdi-&lt;cluster&gt; context into a kubeconfig (default: ~/.kube/config) |
+| `--use-context` | No | `false` | Switch current-context when using --merge-kubeconfig (never switches silently by default) |
+
+### `fwdi clusters exec-credential`
+
+**Runtime:** `Python`
+
+Kubernetes client-go ExecCredential plugin (auto-refreshes OIDC tokens & warns on &lt;48h expiry)
+
+```text
+fwdi clusters exec-credential [-h] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--state-dir` | No | - | Override ~/.forward state directory |
+
+### `fwdi clusters auth-oidc`
+
+**Runtime:** `Python`
+
+Sign in via OIDC PKCE loopback or import an existing token into the 0600 credential cache
+
+```text
+fwdi clusters auth-oidc [-h] [--state-dir STATE_DIR] [--issuer ISSUER] [--client-id CLIENT_ID] [--resource RESOURCE] [--client-secret-env CLIENT_SECRET_ENV] [--no-browser] [--timeout TIMEOUT] [--import-token-file IMPORT_TOKEN_FILE] [--import-kubeconfig IMPORT_KUBECONFIG] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--state-dir` | No | - | Override ~/.forward state directory |
+| `--issuer` | No | - | OIDC issuer URL (defaults to saved cluster metadata) |
+| `--client-id` | No | - | OIDC client ID (defaults to fwdi-cli for Forward OIDC) |
+| `--resource` | No | - | Optional RFC 8707 resource URI (urn:forlex:cluster:&lt;id&gt;) |
+| `--client-secret-env` | No | - | Env var holding optional OIDC client secret |
+| `--no-browser` | No | `false` | Print login URL without opening browser |
+| `--timeout` | No | `180.0` | OIDC callback wait timeout in seconds |
+| `--import-token-file` | No | - | Import an existing JWT token from file |
+| `--import-kubeconfig` | No | - | Import an existing user token from kubeconfig YAML |
+
+### `fwdi clusters tunnel start`
+
+**Runtime:** `Python`
+
+Start local SSH port-forward to private API VIP
+
+```text
+fwdi clusters tunnel start [-h] [--bastion BASTION] [--bastion-user BASTION_USER] [--target-host TARGET_HOST] [--target-port TARGET_PORT] [--local-port LOCAL_PORT] [--identity-file IDENTITY_FILE] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--bastion` | No | - | - |
+| `--bastion-user` | No | - | - |
+| `--target-host` | No | - | - |
+| `--target-port` | No | `443` | - |
+| `--local-port` | No | `16443` | - |
+| `--identity-file` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters tunnel status`
+
+**Runtime:** `Python`
+
+Check local SSH bastion tunnel status
+
+```text
+fwdi clusters tunnel status [-h] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters tunnel stop`
+
+**Runtime:** `Python`
+
+Stop local SSH bastion tunnel
+
+```text
+fwdi clusters tunnel stop [-h] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters disconnect`
+
+**Runtime:** `Python`
+
+Remove ONLY FWDI-managed local kubeconfig entry for a cluster (preserves unrelated contexts)
+
+```text
+fwdi clusters disconnect [-h] [--kubeconfig-dir KUBECONFIG_DIR] [--state-dir STATE_DIR] [--merged-kubeconfig MERGED_KUBECONFIG] [--purge-credentials] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--kubeconfig-dir` | No | - | Override FWDI managed kubeconfigs directory |
+| `--state-dir` | No | - | Override ~/.forward state directory |
+| `--merged-kubeconfig` | No | - | Also prune only the fwdi-&lt;cluster&gt; context from a merged kubeconfig (e.g. ~/.kube/config) |
+| `--purge-credentials` | No | `false` | Also remove cached local OIDC/token credentials and cluster metadata |
+
+### `fwdi clusters doctor`
+
+**Runtime:** `Python`
+
+Diagnose cluster readiness, OIDC auth state, and live local kubeconfig health (secrets redacted)
+
+```text
+fwdi clusters doctor [-h] [--kubeconfig-dir KUBECONFIG_DIR] [--kubeconfig KUBECONFIG] [--state-dir STATE_DIR] [--live] [--local-only] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--kubeconfig-dir` | No | - | - |
+| `--kubeconfig` | No | - | Explicit kubeconfig path to probe in --live mode |
+| `--state-dir` | No | - | Override ~/.forward state directory |
+| `--live` | No | `false` | Run live client-side DNS, TCP, TLS, JWT expiry, API discovery, RBAC can-i, and identity checks |
+| `--local-only` | No | `false` | Skip Grid API calls and run live local/kubeconfig diagnostics only (ideal for private/bespoke clusters) |
+
+### `fwdi clusters explain`
+
+**Runtime:** `Python`
+
+Translate a Kubernetes/Helm `forward-private-node-*` policy denial into plain-English remediation
+
+```text
+fwdi clusters explain [-h] [error_text]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `error_text` | No | `-` | Error string from kubectl/helm, or '-' (default) to read from stdin |
+
+### `fwdi clusters ssh`
+
+**Runtime:** `Python`
+
+Inspect Private Node SSH connection metadata for a cluster
+
+```text
+fwdi clusters ssh [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters quote`
+
+**Runtime:** `Python`
+
+Request a Dedicated AI Cluster pricing quote
+
+```text
+fwdi clusters quote [-h] --gpu ACCELERATOR_TYPE --gpus XPU_COUNT [--term-months TERM_MONTHS] [--region REGION] [--isolation-tier {shared_kueue,dedicated_cluster,isolated_sovereign_psc_cmek}]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--gpu` | Yes | - | - |
+| `--gpus` | Yes | - | - |
+| `--term-months` | No | `12` | - |
+| `--region` | No | `us-central1` | - |
+| `--isolation-tier` | No | `dedicated_cluster` | Choices: `shared_kueue`, `dedicated_cluster`, `isolated_sovereign_psc_cmek`. |
+
+### `fwdi clusters validation list`
+
+**Runtime:** `Python`
+
+List validation runs for a cluster
+
+```text
+fwdi clusters validation list [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters validation create`
+
+**Runtime:** `Python`
+
+Create a cluster validation run
+
+```text
+fwdi clusters validation create [-h] --customer-reference CUSTOMER_REFERENCE [--contract-reference CONTRACT_REFERENCE] [--supersedes-run-id SUPERSEDES_RUN_ID] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--customer-reference` | Yes | - | - |
+| `--contract-reference` | No | - | - |
+| `--supersedes-run-id` | No | - | - |
+
+### `fwdi clusters validation get`
+
+**Runtime:** `Python`
+
+Inspect a cluster validation run
+
+```text
+fwdi clusters validation get [-h] cluster_id run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+
+### `fwdi clusters validation export`
+
+**Runtime:** `Python`
+
+Export a cluster validation evidence package
+
+```text
+fwdi clusters validation export [-h] [--format {json,csv,html,zip}] [--out OUT] cluster_id run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+| `--format` | No | `json` | Choices: `json`, `csv`, `html`, `zip`. |
+| `--out` | No | - | Optional output file path |
+
+### `fwdi clusters validation artifact-download`
+
+**Runtime:** `Python`
+
+Download a customer-visible validation artifact
+
+```text
+fwdi clusters validation artifact-download [-h] --out OUT cluster_id run_id artifact_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+| `artifact_id` | Yes | - | - |
+| `--out` | Yes | - | Destination file path |
+
+### `fwdi clusters validation handoff`
+
+**Runtime:** `Python`
+
+Execute reviewer/customer validation handoff action
+
+```text
+fwdi clusters validation handoff [-h] --action {release,deliver,acknowledge} --package-sha256 PACKAGE_SHA256 cluster_id run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+| `--action` | Yes | - | Choices: `release`, `deliver`, `acknowledge`. |
+| `--package-sha256` | Yes | - | - |
+
+### `fwdi clusters validation customer-acceptance`
+
+**Runtime:** `Python`
+
+Import a customer acceptance report (GCAT)
+
+```text
+fwdi clusters validation customer-acceptance [-h] --metadata-file METADATA_FILE --artifact ARTIFACT_FILES cluster_id run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+| `--metadata-file` | Yes | - | - |
+| `--artifact` | Yes | - | Repeatable name=path pair to base64-encode and import |
+
+### `fwdi clusters validation cancel`
+
+**Runtime:** `Python`
+
+Cancel a running cluster validation run
+
+```text
+fwdi clusters validation cancel [-h] cluster_id run_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `run_id` | Yes | - | - |
+
+### `fwdi clusters logs`
+
+**Runtime:** `Python`
+
+Inspect cluster control-plane provisioning logs
+
+```text
+fwdi clusters logs [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters helm preflight`
+
+**Runtime:** `Python`
+
+Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries
+
+```text
+fwdi clusters helm preflight [-h] [--cluster CLUSTER_ID] [--kubeconfig KUBECONFIG] [--suggest-values] [--namespace NAMESPACE] [--node-access-level {managed_no_ssh,unprivileged_ssh,node_admin_root}] [--require-approved-shape] [--strict] manifest_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `manifest_path` | Yes | - | Path to rendered manifests file, or '-' for stdin |
+| `--cluster` | No | - | Optional cluster ID for live CRD discovery |
+| `--kubeconfig` | No | - | Optional kubeconfig path for live CRD check |
+| `--suggest-values` | No | `false` | Synthesize a safe Plane 2B values YAML override diff for any detected findings |
+| `--namespace` | No | `workloads` | Target tenant namespace for values suggestions |
+| `--node-access-level` | No | `managed_no_ssh` | Choices: `managed_no_ssh`, `unprivileged_ssh`, `node_admin_root`. |
+| `--require-approved-shape` | No | `false` | Require explicit node-restriction.kubernetes.io/approved-shape selector (when MAP is disabled) |
+| `--strict` | No | `false` | Return non-zero exit status if verdict is not 'compatible' |
+
+### `fwdi clusters helm check`
+
+**Runtime:** `Python`
+
+Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries
+
+```text
+fwdi clusters helm check [-h] [--cluster CLUSTER_ID] [--kubeconfig KUBECONFIG] [--suggest-values] [--namespace NAMESPACE] [--node-access-level {managed_no_ssh,unprivileged_ssh,node_admin_root}] [--require-approved-shape] [--strict] manifest_path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `manifest_path` | Yes | - | Path to rendered manifests file, or '-' for stdin |
+| `--cluster` | No | - | Optional cluster ID for live CRD discovery |
+| `--kubeconfig` | No | - | Optional kubeconfig path for live CRD check |
+| `--suggest-values` | No | `false` | Synthesize a safe Plane 2B values YAML override diff for any detected findings |
+| `--namespace` | No | `workloads` | Target tenant namespace for values suggestions |
+| `--node-access-level` | No | `managed_no_ssh` | Choices: `managed_no_ssh`, `unprivileged_ssh`, `node_admin_root`. |
+| `--require-approved-shape` | No | `false` | Require explicit node-restriction.kubernetes.io/approved-shape selector (when MAP is disabled) |
+| `--strict` | No | `false` | Return non-zero exit status if verdict is not 'compatible' |
+
+### `fwdi clusters helm post-renderer`
+
+**Runtime:** `Python`
+
+Deterministic, audited Plane 2B Helm --post-renderer (reads rendered YAML from stdin, outputs YAML)
+
+```text
+fwdi clusters helm post-renderer [-h] --profile {tailscale-operator,kuberay-single-namespace,strip-crds} [--input INPUT_PATH] [--dry-run-diff] [--audit-file AUDIT_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--profile` | Yes | - | Choices: `tailscale-operator`, `kuberay-single-namespace`, `strip-crds`. |
+| `--input` | No | `-` | Input YAML file or '-' for stdin |
+| `--dry-run-diff` | No | `false` | Emit structured JSON summary of stripped/narrowed rules instead of raw adapted YAML |
+| `--audit-file` | No | - | Optional path to write JSON audit receipt |
+
+### `fwdi clusters helm install`
+
+**Runtime:** `Python`
+
+Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm
+
+```text
+fwdi clusters helm install [-h] [-n NAMESPACE] [--create-namespace] [--version CHART_VERSION] [-f VALUES_FILES] [--set SET_VALUES] [--kubeconfig KUBECONFIG] [--kube-context KUBE_CONTEXT] [--kube-as-user KUBE_AS_USER] [--node-access-level {managed_no_ssh,unprivileged_ssh,node_admin_root}] [--adapt {auto,tailscale-operator,kuberay-single-namespace,strip-crds}] [--dry-run] [--skip-server-dry-run] [--wait] [--timeout TIMEOUT] release chart
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `release` | Yes | - | Helm release name |
+| `chart` | Yes | - | Chart reference (e.g. tailscale/tailscale-operator or oci://...) |
+| `-n, --namespace` | No | - | - |
+| `--create-namespace` | No | `false` | - |
+| `--version` | No | - | - |
+| `-f, --values` | No | `[]` | - |
+| `--set` | No | `[]` | - |
+| `--kubeconfig` | No | - | - |
+| `--kube-context` | No | - | - |
+| `--kube-as-user` | No | - | - |
+| `--node-access-level` | No | `managed_no_ssh` | Choices: `managed_no_ssh`, `unprivileged_ssh`, `node_admin_root`. |
+| `--adapt` | No | - | Explicitly opt into a built-in audited Plane 2B post-renderer profile (never applied silently) Choices: `auto`, `tailscale-operator`, `kuberay-single-namespace`, `strip-crds`. |
+| `--dry-run` | No | `false` | - |
+| `--skip-server-dry-run` | No | `false` | - |
+| `--wait` | No | `false` | - |
+| `--timeout` | No | - | - |
+
+### `fwdi clusters helm upgrade`
+
+**Runtime:** `Python`
+
+Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm
+
+```text
+fwdi clusters helm upgrade [-h] [-n NAMESPACE] [--create-namespace] [--version CHART_VERSION] [-f VALUES_FILES] [--set SET_VALUES] [--kubeconfig KUBECONFIG] [--kube-context KUBE_CONTEXT] [--kube-as-user KUBE_AS_USER] [--node-access-level {managed_no_ssh,unprivileged_ssh,node_admin_root}] [--adapt {auto,tailscale-operator,kuberay-single-namespace,strip-crds}] [--dry-run] [--skip-server-dry-run] [--wait] [--timeout TIMEOUT] release chart
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `release` | Yes | - | Helm release name |
+| `chart` | Yes | - | Chart reference (e.g. tailscale/tailscale-operator or oci://...) |
+| `-n, --namespace` | No | - | - |
+| `--create-namespace` | No | `false` | - |
+| `--version` | No | - | - |
+| `-f, --values` | No | `[]` | - |
+| `--set` | No | `[]` | - |
+| `--kubeconfig` | No | - | - |
+| `--kube-context` | No | - | - |
+| `--kube-as-user` | No | - | - |
+| `--node-access-level` | No | `managed_no_ssh` | Choices: `managed_no_ssh`, `unprivileged_ssh`, `node_admin_root`. |
+| `--adapt` | No | - | Explicitly opt into a built-in audited Plane 2B post-renderer profile (never applied silently) Choices: `auto`, `tailscale-operator`, `kuberay-single-namespace`, `strip-crds`. |
+| `--dry-run` | No | `false` | - |
+| `--skip-server-dry-run` | No | `false` | - |
+| `--wait` | No | `false` | - |
+| `--timeout` | No | - | - |
+
+### `fwdi clusters addons list`
+
+**Runtime:** `Python`
+
+List digest-pinned platform-managed add-ons and installed state
+
+```text
+fwdi clusters addons list [-h] [--cluster CLUSTER_ID]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--cluster` | No | - | Optional cluster ID to query authoritative catalog digests and installed state from Grid API |
+
+### `fwdi clusters addons preview`
+
+**Runtime:** `Python`
+
+Preview a digest-pinned Plane 2B managed add-on (DAC-22)
+
+```text
+fwdi clusters addons preview [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSION] [--values ADDON_VALUES] [--set ADDON_SET] [--active-dependent-cr-count ACTIVE_DEPENDENT_CR_COUNT] [--allow-compatible-rollback] [--dry-run] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--kubeconfig KUBECONFIG] addon_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_name` | Yes | - | Managed add-on name (kuberay-crds\|kuberay, jobset, kueue, external-secrets\|eso, tailscale-operator) |
+| `--cluster` | No | - | Target Dedicated AI Cluster ID |
+| `--version, --target-version` | No | - | - |
+| `--values` | No | - | Optional constrained values file path or inline JSON/YAML mapping |
+| `--set` | No | `[]` | Optional constrained key=value override (hostile keys fail closed) |
+| `--active-dependent-cr-count` | No | `0` | Observed active tenant custom resource count for rollback/disable safety checks |
+| `--allow-compatible-rollback` | No | `false` | Attest schema compatibility when rolling back with active dependent CRs |
+| `--dry-run` | No | `false` | Force local non-mutating preview without contacting Grid API (preview only) |
+| `--follow` | No | `false` | Poll the control-plane operation until it reaches a terminal state |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `300.0` | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters addons enable`
+
+**Runtime:** `Python`
+
+Enable a digest-pinned Plane 2B managed add-on (DAC-22)
+
+```text
+fwdi clusters addons enable [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSION] [--values ADDON_VALUES] [--set ADDON_SET] [--active-dependent-cr-count ACTIVE_DEPENDENT_CR_COUNT] [--allow-compatible-rollback] [--dry-run] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--kubeconfig KUBECONFIG] addon_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_name` | Yes | - | Managed add-on name (kuberay-crds\|kuberay, jobset, kueue, external-secrets\|eso, tailscale-operator) |
+| `--cluster` | No | - | Target Dedicated AI Cluster ID |
+| `--version, --target-version` | No | - | - |
+| `--values` | No | - | Optional constrained values file path or inline JSON/YAML mapping |
+| `--set` | No | `[]` | Optional constrained key=value override (hostile keys fail closed) |
+| `--active-dependent-cr-count` | No | `0` | Observed active tenant custom resource count for rollback/disable safety checks |
+| `--allow-compatible-rollback` | No | `false` | Attest schema compatibility when rolling back with active dependent CRs |
+| `--dry-run` | No | `false` | Force local non-mutating preview without contacting Grid API (preview only) |
+| `--follow` | No | `false` | Poll the control-plane operation until it reaches a terminal state |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `300.0` | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters addons upgrade`
+
+**Runtime:** `Python`
+
+Upgrade a digest-pinned Plane 2B managed add-on (DAC-22)
+
+```text
+fwdi clusters addons upgrade [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSION] [--values ADDON_VALUES] [--set ADDON_SET] [--active-dependent-cr-count ACTIVE_DEPENDENT_CR_COUNT] [--allow-compatible-rollback] [--dry-run] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--kubeconfig KUBECONFIG] addon_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_name` | Yes | - | Managed add-on name (kuberay-crds\|kuberay, jobset, kueue, external-secrets\|eso, tailscale-operator) |
+| `--cluster` | No | - | Target Dedicated AI Cluster ID |
+| `--version, --target-version` | No | - | - |
+| `--values` | No | - | Optional constrained values file path or inline JSON/YAML mapping |
+| `--set` | No | `[]` | Optional constrained key=value override (hostile keys fail closed) |
+| `--active-dependent-cr-count` | No | `0` | Observed active tenant custom resource count for rollback/disable safety checks |
+| `--allow-compatible-rollback` | No | `false` | Attest schema compatibility when rolling back with active dependent CRs |
+| `--dry-run` | No | `false` | Force local non-mutating preview without contacting Grid API (preview only) |
+| `--follow` | No | `false` | Poll the control-plane operation until it reaches a terminal state |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `300.0` | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters addons rollback`
+
+**Runtime:** `Python`
+
+Rollback a digest-pinned Plane 2B managed add-on (DAC-22)
+
+```text
+fwdi clusters addons rollback [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSION] [--values ADDON_VALUES] [--set ADDON_SET] [--active-dependent-cr-count ACTIVE_DEPENDENT_CR_COUNT] [--allow-compatible-rollback] [--dry-run] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--kubeconfig KUBECONFIG] addon_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_name` | Yes | - | Managed add-on name (kuberay-crds\|kuberay, jobset, kueue, external-secrets\|eso, tailscale-operator) |
+| `--cluster` | No | - | Target Dedicated AI Cluster ID |
+| `--version, --target-version` | No | - | - |
+| `--values` | No | - | Optional constrained values file path or inline JSON/YAML mapping |
+| `--set` | No | `[]` | Optional constrained key=value override (hostile keys fail closed) |
+| `--active-dependent-cr-count` | No | `0` | Observed active tenant custom resource count for rollback/disable safety checks |
+| `--allow-compatible-rollback` | No | `false` | Attest schema compatibility when rolling back with active dependent CRs |
+| `--dry-run` | No | `false` | Force local non-mutating preview without contacting Grid API (preview only) |
+| `--follow` | No | `false` | Poll the control-plane operation until it reaches a terminal state |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `300.0` | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters addons disable`
+
+**Runtime:** `Python`
+
+Disable a digest-pinned Plane 2B managed add-on (DAC-22)
+
+```text
+fwdi clusters addons disable [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSION] [--values ADDON_VALUES] [--set ADDON_SET] [--active-dependent-cr-count ACTIVE_DEPENDENT_CR_COUNT] [--allow-compatible-rollback] [--dry-run] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--kubeconfig KUBECONFIG] addon_name
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `addon_name` | Yes | - | Managed add-on name (kuberay-crds\|kuberay, jobset, kueue, external-secrets\|eso, tailscale-operator) |
+| `--cluster` | No | - | Target Dedicated AI Cluster ID |
+| `--version, --target-version` | No | - | - |
+| `--values` | No | - | Optional constrained values file path or inline JSON/YAML mapping |
+| `--set` | No | `[]` | Optional constrained key=value override (hostile keys fail closed) |
+| `--active-dependent-cr-count` | No | `0` | Observed active tenant custom resource count for rollback/disable safety checks |
+| `--allow-compatible-rollback` | No | `false` | Attest schema compatibility when rolling back with active dependent CRs |
+| `--dry-run` | No | `false` | Force local non-mutating preview without contacting Grid API (preview only) |
+| `--follow` | No | `false` | Poll the control-plane operation until it reaches a terminal state |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `300.0` | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters health`
+
+**Runtime:** `Python` `Rust`
+
+Inspect cluster control-plane observability, provisioning, and live health
+
+```text
+fwdi clusters health [-h] [--live] [--kubeconfig KUBECONFIG] [--state-dir STATE_DIR] [--kubeconfig-dir KUBECONFIG_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--live` | No | `false` | - |
+| `--kubeconfig` | No | - | - |
+| `--state-dir` | No | - | - |
+| `--kubeconfig-dir` | No | - | - |
+
+### `fwdi clusters events`
+
+**Runtime:** `Python` `Rust`
+
+Inspect redacted cluster provisioning logs and live Warning/admission events
+
+```text
+fwdi clusters events [-h] [--live] [--namespace NAMESPACE] [--kubeconfig KUBECONFIG] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--live` | No | `false` | - |
+| `--namespace` | No | - | - |
+| `--kubeconfig` | No | - | - |
+
+### `fwdi clusters sla`
+
+**Runtime:** `Python` `Rust`
+
+Inspect cluster contract-delivery snapshot and SLA drift reconciliation (DAC-08)
+
+```text
+fwdi clusters sla [-h] [--environment ENVIRONMENT] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--environment` | No | - | - |
+
+### `fwdi clusters maintenance list`
+
+**Runtime:** `Python`
+
+List available Kubernetes/vCluster upgrade paths for a cluster
+
+```text
+fwdi clusters maintenance list [-h] [--track {lts,latest}] [--disruption-mode DISRUPTION_MODE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--track` | No | - | Choices: `lts`, `latest`. |
+| `--disruption-mode` | No | - | - |
+
+### `fwdi clusters maintenance show`
+
+**Runtime:** `Python`
+
+Inspect status of a cluster upgrade/maintenance operation
+
+```text
+fwdi clusters maintenance show [-h] cluster_id operation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `operation_id` | Yes | - | - |
+
+### `fwdi clusters maintenance approve`
+
+**Runtime:** `Python`
+
+Approve and trigger an eligible cluster control-plane upgrade
+
+```text
+fwdi clusters maintenance approve [-h] [--track {lts,latest}] [--target-k8s-version TARGET_K8S_VERSION] [--target-vcluster-version TARGET_VCLUSTER_VERSION] [--disruption-mode DISRUPTION_MODE] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--track` | No | - | Choices: `lts`, `latest`. |
+| `--target-k8s-version` | No | - | - |
+| `--target-vcluster-version` | No | - | - |
+| `--disruption-mode` | No | - | - |
+| `--confirm` | No | `false` | Confirm human approval before dispatching upgrade |
+
+### `fwdi clusters maintenance reschedule`
+
+**Runtime:** `Python`
+
+Update recurring UTC maintenance window or GPU upgrade freeze
+
+```text
+fwdi clusters maintenance reschedule [-h] [--freeze-days FREEZE_DAYS] [--exclusion-scope {NO_MINOR_OR_NODE_UPGRADES,NO_MINOR_UPGRADES,NO_UPGRADES}] [--window-start WINDOW_START] [--window-end WINDOW_END] [--recurrence RECURRENCE] [--reason REASON] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--freeze-days` | No | - | - |
+| `--exclusion-scope` | No | - | Choices: `NO_MINOR_OR_NODE_UPGRADES`, `NO_MINOR_UPGRADES`, `NO_UPGRADES`. |
+| `--window-start` | No | - | UTC recurring window start (e.g. 02:00Z) |
+| `--window-end` | No | - | UTC recurring window end (e.g. 06:00Z) |
+| `--recurrence` | No | - | - |
+| `--reason` | No | - | - |
+
+### `fwdi clusters maintenance rollback`
+
+**Runtime:** `Python`
+
+Roll back a cluster vCluster upgrade to its pre-upgrade snapshot
+
+```text
+fwdi clusters maintenance rollback [-h] [--confirm] cluster_id upgrade_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `upgrade_id` | Yes | - | - |
+| `--confirm` | No | `false` | - |
+
+### `fwdi clusters access invite`
+
+**Runtime:** `Python`
+
+Delegate namespace-scoped OIDC access without org-admin or static kubeconfigs
+
+```text
+fwdi clusters access invite [-h] --subject SUBJECT [--subject-kind {User,Group}] -n NAMESPACE [--role ROLE] [--tier {direct_customer,reseller_managed,end_customer_scoped}] [--child-org-id CHILD_ORG_ID] [--child-delegation-envelope CHILD_DELEGATION_ENVELOPE] [--dry-run] [--offline-break-glass] [--apply] [--kubeconfig KUBECONFIG] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--subject` | Yes | - | OIDC user email or group claim |
+| `--subject-kind` | No | `User` | Choices: `User`, `Group`. |
+| `-n, --namespace` | Yes | - | Non-system tenant namespace |
+| `--role` | No | `developer` | Namespace role (developer, operator, viewer) |
+| `--tier` | No | `direct_customer` | Choices: `direct_customer`, `reseller_managed`, `end_customer_scoped`. |
+| `--child-org-id` | No | - | - |
+| `--child-delegation-envelope` | No | - | Optional signed Mode 2B child delegation envelope for reseller verification |
+| `--dry-run` | No | `false` | Preview namespace-scoped Role/RoleBinding manifests locally without mutating control-plane or disk state |
+| `--offline-break-glass` | No | `false` | Explicit opt-in for offline break-glass local ledger/kubectl diagnostics (never used by default) |
+| `--apply` | No | `false` | - |
+| `--kubeconfig` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters access list`
+
+**Runtime:** `Python`
+
+List authoritative namespace-scoped cluster delegations
+
+```text
+fwdi clusters access list [-h] [--child-org-id CHILD_ORG_ID] [-n NAMESPACE] [--include-revoked] [--offline-break-glass] [--state-dir STATE_DIR] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--child-org-id` | No | - | - |
+| `-n, --namespace` | No | - | - |
+| `--include-revoked` | No | `false` | - |
+| `--offline-break-glass` | No | `false` | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters access revoke`
+
+**Runtime:** `Python`
+
+Revoke an authoritative namespace-scoped cluster delegation
+
+```text
+fwdi clusters access revoke [-h] [--child-org-id CHILD_ORG_ID] [--offline-break-glass] [--apply] [--kubeconfig KUBECONFIG] [--state-dir STATE_DIR] cluster_id delegation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `delegation_id` | Yes | - | - |
+| `--child-org-id` | No | - | - |
+| `--offline-break-glass` | No | `false` | - |
+| `--apply` | No | `false` | - |
+| `--kubeconfig` | No | - | - |
+| `--state-dir` | No | - | - |
+
+### `fwdi clusters access viewers list`
+
+**Runtime:** `Python`
+
+List authorized Grafana viewers for a cluster
+
+```text
+fwdi clusters access viewers list [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters access viewers members`
+
+**Runtime:** `Python`
+
+List eligible organization members for Grafana viewer access
+
+```text
+fwdi clusters access viewers members [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters access viewers grant`
+
+**Runtime:** `Python`
+
+Grant Grafana viewer access to a user ID
+
+```text
+fwdi clusters access viewers grant [-h] cluster_id viewer_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `viewer_id` | Yes | - | - |
+
+### `fwdi clusters access viewers revoke`
+
+**Runtime:** `Python`
+
+Revoke Grafana viewer access from a user ID
+
+```text
+fwdi clusters access viewers revoke [-h] cluster_id viewer_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `viewer_id` | Yes | - | - |
+
+### `fwdi clusters hardware-faults`
+
+**Runtime:** `Python`
+
+List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23)
+
+```text
+fwdi clusters hardware-faults [-h] [--status STATUS] [--limit LIMIT] [--profile PROFILE] [--base-url BASE_URL] [--grid-url GRID_URL] [--api-key API_KEY] [--grid-token GRID_TOKEN] [--org-id ORG_ID] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | Dedicated AI Cluster ID |
+| `--status` | No | - | Optional incident status filter (e.g. open, quarantined, awaiting_drain_approval, resolved) |
+| `--limit` | No | `50` | Maximum number of incidents to return (default: 50) |
+| `--profile` | No | - | Named local workspace profile from ~/.forward/config.json (env: FORWARD_PROFILE) |
+| `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
+| `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
+| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--grid-token` | No | - | Optional Console session token for organization admin mutations |
+| `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
+
+### `fwdi clusters approve-drain`
+
+**Runtime:** `Python`
+
+Record Level-2 customer drain approval for a GPU hardware fault incident (DAC-23/25)
+
+```text
+fwdi clusters approve-drain [-h] --boot-id BOOT_ID [--reason REASON] [--profile PROFILE] [--base-url BASE_URL] [--grid-url GRID_URL] [--api-key API_KEY] [--grid-token GRID_TOKEN] [--org-id ORG_ID] cluster_id incident_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | Dedicated AI Cluster ID |
+| `incident_id` | Yes | - | Hardware fault incident ID |
+| `--boot-id` | Yes | - | Observed node boot ID binding drain approval to the current boot epoch |
+| `--reason` | No | - | Optional audit reason for approving node drain |
+| `--profile` | No | - | Named local workspace profile from ~/.forward/config.json (env: FORWARD_PROFILE) |
+| `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
+| `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
+| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--grid-token` | No | - | Optional Console session token for organization admin mutations |
+| `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
+
+### `fwdi clusters remediation-policy`
+
+**Runtime:** `Python`
+
+Inspect (GET) or update (PUT with --mode) cluster automated remediation policy (DAC-23/25)
+
+```text
+fwdi clusters remediation-policy [-h] [--mode {notify_only,quarantine_and_idle_reboot}] [--opt-in-receipt CUSTOMER_OPT_IN_RECEIPT_ID] [--fleet-circuit-breaker-pct FLEET_CIRCUIT_BREAKER_PCT] [--repeat-fault-window-hours REPEAT_FAULT_WINDOW_HOURS] [--repeat-fault-max-count REPEAT_FAULT_MAX_COUNT] [--idle-grace-seconds IDLE_GRACE_SECONDS] [--profile PROFILE] [--base-url BASE_URL] [--grid-url GRID_URL] [--api-key API_KEY] [--grid-token GRID_TOKEN] [--org-id ORG_ID] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | Dedicated AI Cluster ID |
+| `--mode` | No | - | Target remediation mode; omit to inspect current policy (GET), supply to update (PUT) Choices: `notify_only`, `quarantine_and_idle_reboot`. |
+| `--opt-in-receipt` | No | - | Customer opt-in receipt ID required when leaving notify_only on protected clusters |
+| `--fleet-circuit-breaker-pct` | No | - | Maximum affected fleet percentage before pausing automated remediation (default: 20.0) |
+| `--repeat-fault-window-hours` | No | - | Lookback window in hours for repeat hardware fault escalation (default: 72) |
+| `--repeat-fault-max-count` | No | - | Maximum faults within the repeat window before human RMA escalation (default: 2) |
+| `--idle-grace-seconds` | No | - | Seconds a quarantined node must remain idle before rebooting (default: 60) |
+| `--profile` | No | - | Named local workspace profile from ~/.forward/config.json (env: FORWARD_PROFILE) |
+| `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
+| `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
+| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--grid-token` | No | - | Optional Console session token for organization admin mutations |
+| `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
+
+### `fwdi clusters create`
+
+**Runtime:** `Python`
+
+Provision a Dedicated AI Cluster with Oikos contract sync
+
+```text
+fwdi clusters create [-h] --name NAME --gpu ACCELERATOR_TYPE --gpus XPU_COUNT [--term-months TERM_MONTHS] [--region REGION] [--isolation-tier {shared_kueue,dedicated_cluster,isolated_sovereign_psc_cmek}] [--storage-tier {rapid_zonal_elastic,s3_posix_low_cost,shared_zonal_lustre,dedicated_spine_lustre}] [--lustre-enabled] [--lustre-capacity-gib LUSTRE_CAPACITY_GIB] [--spec-file SPEC_FILE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--gpu, --accelerator-type` | Yes | - | - |
+| `--gpus, --xpu-count` | Yes | - | - |
+| `--term-months` | No | `12` | - |
+| `--region` | No | `us-central1` | - |
+| `--isolation-tier` | No | `dedicated_cluster` | Choices: `shared_kueue`, `dedicated_cluster`, `isolated_sovereign_psc_cmek`. |
+| `--storage-tier` | No | - | Choices: `rapid_zonal_elastic`, `s3_posix_low_cost`, `shared_zonal_lustre`, `dedicated_spine_lustre`. |
+| `--lustre-enabled` | No | `false` | - |
+| `--lustre-capacity-gib` | No | - | - |
+| `--spec-file` | No | - | Optional full JSON create spec (merged with flags) |
+
+### `fwdi clusters storage update`
+
+**Runtime:** `Python`
+
+Update cluster 4-tier AI storage configuration
+
+```text
+fwdi clusters storage update [-h] [--storage-tier {rapid_zonal_elastic,s3_posix_low_cost,shared_zonal_lustre,dedicated_spine_lustre}] [--lustre-enabled {true,false}] [--lustre-capacity-gib LUSTRE_CAPACITY_GIB] [--lustre-tier-mbps LUSTRE_TIER_MBPS] [--rapid-cache-enabled {true,false}] [--object-storage-capacity-gib OBJECT_STORAGE_CAPACITY_GIB] [--spec-file SPEC_FILE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--storage-tier` | No | - | Choices: `rapid_zonal_elastic`, `s3_posix_low_cost`, `shared_zonal_lustre`, `dedicated_spine_lustre`. |
+| `--lustre-enabled` | No | - | Choices: `true`, `false`. |
+| `--lustre-capacity-gib` | No | - | - |
+| `--lustre-tier-mbps` | No | - | - |
+| `--rapid-cache-enabled` | No | - | Choices: `true`, `false`. |
+| `--object-storage-capacity-gib` | No | - | - |
+| `--spec-file` | No | - | - |
+
+### `fwdi clusters storage availability`
+
+**Runtime:** `Python`
+
+Inspect live 4-tier AI storage availability and network physics
+
+```text
+fwdi clusters storage availability [-h] [--region REGION] [--gpu ACCELERATOR_TYPE] [--tier1-networking]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--region` | No | `us-central1` | - |
+| `--gpu, --accelerator-type` | No | `b200` | - |
+| `--tier1-networking` | No | `false` | - |
+
+### `fwdi clusters storage lustre-resize`
+
+**Runtime:** `Python`
+
+Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters storage lustre-resize [-h] --capacity-gib CAPACITY_GIB [--tier-mbps TIER_MBPS] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--capacity-gib` | Yes | - | Target Lustre capacity in GiB (&gt;= 250) |
+| `--tier-mbps` | No | - | Optional throughput tier in MB/s per TiB |
+
+### `fwdi clusters firewall update`
+
+**Runtime:** `Python`
+
+Update authorized CIDRs or explicit public access policy
+
+```text
+fwdi clusters firewall update [-h] [--cidr CIDRS] [--public-access] [--acknowledge-risk] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--cidr` | No | - | - |
+| `--public-access` | No | `false` | - |
+| `--acknowledge-risk` | No | `false` | - |
+
+### `fwdi clusters upgrade paths`
+
+**Runtime:** `Python`
+
+List available Kubernetes & vCluster upgrade paths
+
+```text
+fwdi clusters upgrade paths [-h] [--track {lts,latest}] [--disruption-mode DISRUPTION_MODE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--track` | No | - | Choices: `lts`, `latest`. |
+| `--disruption-mode` | No | - | - |
+
+### `fwdi clusters upgrade trigger`
+
+**Runtime:** `Python`
+
+Trigger an ordered, skew-safe cluster control-plane upgrade
+
+```text
+fwdi clusters upgrade trigger [-h] [--track {lts,latest}] [--target-k8s-version TARGET_K8S_VERSION] [--target-vcluster-version TARGET_VCLUSTER_VERSION] [--disruption-mode DISRUPTION_MODE] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--track` | No | - | Choices: `lts`, `latest`. |
+| `--target-k8s-version` | No | - | - |
+| `--target-vcluster-version` | No | - | - |
+| `--disruption-mode` | No | - | - |
+| `--confirm` | No | `false` | - |
+
+### `fwdi clusters upgrade status`
+
+**Runtime:** `Python`
+
+Inspect upgrade operation status
+
+```text
+fwdi clusters upgrade status [-h] cluster_id operation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `operation_id` | Yes | - | - |
+
+### `fwdi clusters upgrade rollback`
+
+**Runtime:** `Python`
+
+Roll back a dedicated vCluster upgrade to its snapshot
+
+```text
+fwdi clusters upgrade rollback [-h] cluster_id upgrade_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `upgrade_id` | Yes | - | - |
+
+### `fwdi clusters upgrade converge-gpu-nodes`
+
+**Runtime:** `Python`
+
+Converge deferred physical GPU node pools up to the host Kubernetes version
+
+```text
+fwdi clusters upgrade converge-gpu-nodes [-h] [--disruption-mode {checkpoint_gated_maintenance_window,hitless_inference_blue_green}] [--soak-seconds SOAK_SECONDS] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--disruption-mode` | No | `checkpoint_gated_maintenance_window` | Choices: `checkpoint_gated_maintenance_window`, `hitless_inference_blue_green`. |
+| `--soak-seconds` | No | `3600` | - |
+| `--confirm` | No | `false` | Confirm human approval before converging GPU node pools |
+
+### `fwdi clusters ssh-keys set`
+
+**Runtime:** `Python`
+
+Replace the authorized SSH public key set (or --disable)
+
+```text
+fwdi clusters ssh-keys set [-h] [--key PUBLIC_KEYS] [--keys-file KEYS_FILE] [--disable] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--key` | No | `[]` | SSH public key (repeatable) |
+| `--keys-file` | No | - | File containing one SSH public key per line |
+| `--disable` | No | `false` | Clear all authorized keys and disable SSH login |
+
+### `fwdi clusters ssh-keys add`
+
+**Runtime:** `Python`
+
+Append one SSH public key to a cluster's authorized key set
+
+```text
+fwdi clusters ssh-keys add [-h] [--key PUBLIC_KEY] [--key-file KEY_FILE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--key` | No | - | SSH public key string |
+| `--key-file` | No | - | Path to a .pub SSH public key file |
+
+### `fwdi clusters node-access update`
+
+**Runtime:** `Python`
+
+Update cluster Node Remote Access / Node Admin policy
+
+```text
+fwdi clusters node-access update [-h] --remote-access {true,false} [--node-admin {true,false}] [--acknowledge-risk] [--cidr CIDRS] [--request-reimage] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--remote-access` | Yes | - | Required explicit full-replacement toggle for Node Remote Access (true\|false) Choices: `true`, `false`. |
+| `--node-admin` | No | `false` | Choices: `true`, `false`. |
+| `--acknowledge-risk` | No | `false` | Required explicit acknowledgement when enabling Level-2 Node Admin (root/sudo) |
+| `--cidr` | No | - | Authorized CIDR (repeatable) |
+| `--request-reimage` | No | `false` | - |
+
+### `fwdi clusters node-access reimage-complete`
+
+**Runtime:** `Python`
+
+Submit hardware scrub & reimage evidence to complete a Level-2 downgrade
+
+```text
+fwdi clusters node-access reimage-complete [-h] --workflow-id WORKFLOW_ID --hardware-erase-file HARDWARE_ERASE_FILE [--provider-reimage-file PROVIDER_REIMAGE_FILE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--workflow-id` | Yes | - | - |
+| `--hardware-erase-file` | Yes | - | JSON file with hardware erase evidence |
+| `--provider-reimage-file` | No | - | Optional JSON file with provider reimage proof |
+
+### `fwdi clusters private-links list`
+
+**Runtime:** `Python`
+
+List PrivateLink / PSC endpoints attached to a cluster
+
+```text
+fwdi clusters private-links list [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters private-links create`
+
+**Runtime:** `Python`
+
+Create a PrivateLink / PSC / cross-cloud VPN endpoint (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters private-links create [-h] [--type {aws_privatelink,gcp_psc,aws_gcp_cross_cloud_vpn}] --account-id ACCOUNT_ID --vpc VPC [--region REGION] [--principal PRINCIPALS] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--type` | No | `aws_privatelink` | Choices: `aws_privatelink`, `gcp_psc`, `aws_gcp_cross_cloud_vpn`. |
+| `--account-id` | Yes | - | Customer AWS account ID or GCP project ID |
+| `--vpc` | Yes | - | Customer VPC ID or GCP network name |
+| `--region` | No | `us-east-1` | - |
+| `--principal` | No | `[]` | Allowed principal ARN/ID |
+
+### `fwdi clusters private-links verify`
+
+**Runtime:** `Python`
+
+Verify connectivity for a PrivateLink / PSC endpoint (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters private-links verify [-h] cluster_id link_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `link_id` | Yes | - | - |
+
+### `fwdi clusters private-links delete`
+
+**Runtime:** `Python`
+
+Delete a PrivateLink / PSC endpoint from a cluster
+
+```text
+fwdi clusters private-links delete [-h] cluster_id link_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `link_id` | Yes | - | - |
+
+### `fwdi clusters s3-mounts list`
+
+**Runtime:** `Python`
+
+List external object-storage mounts for a cluster
+
+```text
+fwdi clusters s3-mounts list [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters s3-mounts create`
+
+**Runtime:** `Python`
+
+Mount an external object-storage bucket into a cluster (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters s3-mounts create [-h] --name MOUNT_NAME --bucket BUCKET_NAME [--provider {aws_s3,cloudflare_r2,gcs_s3_hmac,minio_s3,wasabi_s3}] [--region REGION] [--endpoint-url ENDPOINT_URL] [--prefix PREFIX] [--read-write] [--auth-mode {aws_iam_role_sts,kms_secret_ref}] [--iam-role-arn IAM_ROLE_ARN] [--kms-secret-ref KMS_SECRET_REF] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--name` | Yes | - | - |
+| `--bucket` | Yes | - | - |
+| `--provider` | No | `aws_s3` | Choices: `aws_s3`, `cloudflare_r2`, `gcs_s3_hmac`, `minio_s3`, `wasabi_s3`. |
+| `--region` | No | `us-east-1` | - |
+| `--endpoint-url` | No | - | - |
+| `--prefix` | No | - | - |
+| `--read-write` | No | `false` | Mount read-write (default read-only) |
+| `--auth-mode` | No | `aws_iam_role_sts` | Choices: `aws_iam_role_sts`, `kms_secret_ref`. |
+| `--iam-role-arn` | No | - | - |
+| `--kms-secret-ref` | No | - | - |
+
+### `fwdi clusters s3-mounts verify`
+
+**Runtime:** `Python`
+
+Verify access and connectivity for an external bucket mount (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters s3-mounts verify [-h] cluster_id mount_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `mount_id` | Yes | - | - |
+
+### `fwdi clusters s3-mounts delete`
+
+**Runtime:** `Python`
+
+Remove an external object-storage bucket mount
+
+```text
+fwdi clusters s3-mounts delete [-h] cluster_id mount_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `mount_id` | Yes | - | - |
+
+### `fwdi clusters compute-nodes update`
+
+**Runtime:** `Python`
+
+Update cluster compute node pool assignments
+
+```text
+fwdi clusters compute-nodes update [-h] [--cpu-nodes CPU_NODES] [--cpu-arch CPU_ARCH] [--cpu-machine-type CPU_MACHINE_TYPE] [--capacity-type {spot,on_demand}] [--simulated-gpus-per-cpu-node SIMULATED_GPUS_PER_CPU_NODE] [--kwok-nodes KWOK_NODES] [--simulated-gpus-per-kwok-node SIMULATED_GPUS_PER_KWOK_NODE] [--simulated-accelerator SIMULATED_ACCELERATOR] [--physical-gpu-spot-nodes PHYSICAL_GPU_SPOT_NODES] [--spec-file SPEC_FILE] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--cpu-nodes` | No | - | - |
+| `--cpu-arch` | No | - | - |
+| `--cpu-machine-type` | No | - | - |
+| `--capacity-type` | No | - | Choices: `spot`, `on_demand`. |
+| `--simulated-gpus-per-cpu-node` | No | - | - |
+| `--kwok-nodes` | No | - | - |
+| `--simulated-gpus-per-kwok-node` | No | - | - |
+| `--simulated-accelerator` | No | - | - |
+| `--physical-gpu-spot-nodes` | No | - | - |
+| `--spec-file` | No | - | - |
+| `--confirm` | No | `false` | Confirm billable compute node pool update (omitting --kwok-nodes uses backend default of 125 nodes) |
+
+### `fwdi clusters self-heal`
+
+**Runtime:** `Python`
+
+Trigger an automated hot-spare self-healing drill (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters self-heal [-h] [--faulted-unit-id FAULTED_UNIT_ID] [--fault-trigger FAULT_TRIGGER] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--faulted-unit-id` | No | - | - |
+| `--fault-trigger` | No | `DCGM_FI_DEV_XID_ERRORS=79` | - |
+| `--confirm` | No | `false` | Confirm self-healing dispatch |
+
+### `fwdi clusters sla-reconcile`
+
+**Runtime:** `Python`
+
+Run a dry-run SLA / contract-delivery drift reconciliation for a cluster
+
+```text
+fwdi clusters sla-reconcile [-h] [--environment {prod,test}] [--escalation-threshold-seconds ESCALATION_THRESHOLD_SECONDS] [--emit-telemetry] [--no-canonical-presets] [--spec-file SPEC_FILE] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--environment` | No | - | Choices: `prod`, `test`. |
+| `--escalation-threshold-seconds` | No | - | - |
+| `--emit-telemetry` | No | `false` | - |
+| `--no-canonical-presets` | No | `false` | - |
+| `--spec-file` | No | - | Optional JSON reconciliation request body |
+
+### `fwdi clusters remittance submit`
+
+**Runtime:** `Python`
+
+Submit bank wire remittance advice to unlock staging
+
+```text
+fwdi clusters remittance submit [-h] --wire-ref WIRE_REF [--invoice-id INVOICE_ID] [--bank-name BANK_NAME] [--amount-usd AMOUNT_USD] [--submitted-by SUBMITTED_BY] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--wire-ref` | Yes | - | Bank wire reference / Fedwire IMAD / SWIFT UETR |
+| `--invoice-id` | No | - | - |
+| `--bank-name` | No | - | - |
+| `--amount-usd` | No | - | - |
+| `--submitted-by` | No | - | - |
+
+### `fwdi clusters grafana get`
+
+**Runtime:** `Python`
+
+Inspect Grafana exposure status and URL
+
+```text
+fwdi clusters grafana get [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters grafana set`
+
+**Runtime:** `Python`
+
+Enable or disable public Grafana dashboard exposure
+
+```text
+fwdi clusters grafana set [-h] --public {true,false} cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--public` | Yes | - | Choices: `true`, `false`. |
+
+### `fwdi clusters swap-generation`
+
+**Runtime:** `Python`
+
+Swap cluster accelerator generation with Oikos contract amendment (TEST-gated; HTTP 501 in prod)
+
+```text
+fwdi clusters swap-generation [-h] --target-accelerator TARGET_ACCELERATOR [--target-xpus TARGET_XPUS] [--elapsed-hours ELAPSED_HOURS] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--target-accelerator` | Yes | - | - |
+| `--target-xpus` | No | - | - |
+| `--elapsed-hours` | No | - | - |
+| `--confirm` | No | `false` | Confirm generation swap |
+
+### `fwdi clusters manifests`
+
+**Runtime:** `Python`
+
+Fetch rendered supercluster infrastructure manifests
+
+```text
+fwdi clusters manifests [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters delete`
+
+**Runtime:** `Python`
+
+Deallocate and decommission a Dedicated AI Cluster
+
+```text
+fwdi clusters delete [-h] [--confirm] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--confirm` | No | `false` | Confirm cluster decommission |
+
+### `fwdi clusters audit-logs status`
+
+**Runtime:** `Python`
+
+Inspect Kubernetes audit log streaming configuration and policy
+
+```text
+fwdi clusters audit-logs status [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters audit-logs enable`
+
+**Runtime:** `Python`
+
+Enable non-blocking sidecar Kubernetes audit log streaming
+
+```text
+fwdi clusters audit-logs enable [-h] [--profile {cis_default,metadata_all,request_all}] [--flush-interval-seconds FLUSH_INTERVAL_SECONDS] [--max-batch-bytes MAX_BATCH_BYTES] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--profile` | No | - | CIS-safe Kubernetes audit policy profile Choices: `cis_default`, `metadata_all`, `request_all`. |
+| `--flush-interval-seconds` | No | - | - |
+| `--max-batch-bytes` | No | - | - |
+
+### `fwdi clusters audit-logs disable`
+
+**Runtime:** `Python`
+
+Disable customer audit log streaming sinks for a cluster
+
+```text
+fwdi clusters audit-logs disable [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters audit-logs policy set`
+
+**Runtime:** `Python`
+
+Set the Kubernetes audit policy profile
+
+```text
+fwdi clusters audit-logs policy set [-h] --profile {cis_default,metadata_all,request_all} cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--profile` | Yes | - | Choices: `cis_default`, `metadata_all`, `request_all`. |
+
+### `fwdi clusters audit-logs oidc-identity`
+
+**Runtime:** `Python`
+
+Inspect cluster ServiceAccount OIDC issuer, public JWKS (/openid/v1/jwks), writer GSA, and WIF guide
+
+```text
+fwdi clusters audit-logs oidc-identity [-h] [--jwks-out JWKS_OUT] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--jwks-out` | No | - | Optional file path to write the public JWKS JSON for GCP/AWS WIF provider creation |
+
+### `fwdi clusters audit-logs sinks list`
+
+**Runtime:** `Python`
+
+List configured audit log streaming sinks
+
+```text
+fwdi clusters audit-logs sinks list [-h] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+
+### `fwdi clusters audit-logs sinks create`
+
+**Runtime:** `Python`
+
+Create a GCS, S3, or HTTPS webhook audit log sink
+
+```text
+fwdi clusters audit-logs sinks create [-h] --name NAME --type {gcs,s3,webhook} [--bucket BUCKET] [--prefix PREFIX] [--auth-mode {per_cluster_gsa,customer_wif}] [--wif-audience WIF_AUDIENCE] [--wif-service-account WIF_SERVICE_ACCOUNT] [--region REGION] [--role-arn ROLE_ARN] [--url URL] [--secret-ref SECRET_REF] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--name` | Yes | - | RFC-1123 sink name (3-63 lowercase chars) |
+| `--type` | Yes | - | Choices: `gcs`, `s3`, `webhook`. |
+| `--bucket` | No | - | Target GCS or S3 bucket name |
+| `--prefix` | No | `k8s-audit-logs` | Object key prefix for GCS/S3 batches |
+| `--auth-mode` | No | - | GCS auth mode: per-cluster GSA or customer GCP Workload Identity Federation Choices: `per_cluster_gsa`, `customer_wif`. |
+| `--wif-audience` | No | - | GCP WIF OIDC provider audience URI |
+| `--wif-service-account` | No | - | Optional GCP SA email to impersonate via WIF |
+| `--region` | No | - | AWS region for S3 sinks |
+| `--role-arn` | No | - | AWS IAM role ARN for S3 sinks |
+| `--url` | No | - | Public HTTPS URL for webhook sinks |
+| `--secret-ref` | No | - | Optional mounted bearer-token secret reference |
+
+### `fwdi clusters audit-logs sinks verify`
+
+**Runtime:** `Python`
+
+Verify IAM, TLS, and SSRF checks for an audit log sink
+
+```text
+fwdi clusters audit-logs sinks verify [-h] cluster_id sink_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `sink_id` | Yes | - | - |
+
+### `fwdi clusters audit-logs sinks delete`
+
+**Runtime:** `Python`
+
+Delete a configured audit log sink
+
+```text
+fwdi clusters audit-logs sinks delete [-h] cluster_id sink_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `sink_id` | Yes | - | - |
+
+### `fwdi clusters audit-logs events`
+
+**Runtime:** `Python`
+
+Query or export recent Kubernetes audit.k8s.io/v1 events
+
+```text
+fwdi clusters audit-logs events [-h] [--verb VERB] [--namespace NAMESPACE] [--resource RESOURCE] [--user USER] [--min-status-code MIN_STATUS_CODE] [--since SINCE] [--until UNTIL] [--limit LIMIT] [--out OUT] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--verb` | No | - | - |
+| `--namespace` | No | - | - |
+| `--resource` | No | - | - |
+| `--user` | No | - | - |
+| `--min-status-code` | No | - | - |
+| `--since` | No | - | - |
+| `--until` | No | - | - |
+| `--limit` | No | `50` | - |
+| `--out` | No | - | Optional file path to export NDJSON audit events |

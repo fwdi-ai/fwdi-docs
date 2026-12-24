@@ -1,0 +1,52 @@
+---
+title: "fwdi qualify"
+description: "Evaluate 30-workflow release qualification scorecard and executable docs parity"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi qualify ...` if using the Rust binary)  
+**Aliases:** `fwdi qualify` / `forward qualify`  
+**Leaf commands:** 2
+
+Evaluate 30-workflow release qualification scorecard and executable docs parity
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi qualify scorecard` | `Python` | Evaluate workflow results JSON against FCLI-17 GA thresholds |
+| `fwdi qualify docs-parity` | `Python` | Verify 100% parser parity across Markdown docs and shell recipes |
+
+## Commands
+
+### `fwdi qualify scorecard`
+
+**Runtime:** `Python`
+
+Evaluate workflow results JSON against FCLI-17 GA thresholds
+
+```text
+fwdi qualify scorecard [-h] --results RESULTS [--wheel WHEEL_PATH] [--environment ENVIRONMENT] [--server-version SERVER_VERSION] [--docs-version DOCS_VERSION] [--markdown-out MARKDOWN_OUT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--results` | Yes | - | JSON file with workflow results & negativeControls |
+| `--wheel` | No | - | Optional built wheel path to hash for provenance |
+| `--environment` | No | `test` | - |
+| `--server-version` | No | - | - |
+| `--docs-version` | No | - | - |
+| `--markdown-out` | No | - | Optional path to write Markdown release scorecard |
+
+### `fwdi qualify docs-parity`
+
+**Runtime:** `Python`
+
+Verify 100% parser parity across Markdown docs and shell recipes
+
+```text
+fwdi qualify docs-parity [-h] [--docs DOCS_PATHS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--docs` | No | `[]` | Markdown or .sh path (repeatable) |

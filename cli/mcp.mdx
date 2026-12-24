@@ -1,0 +1,58 @@
+---
+title: "fwdi mcp"
+description: "Inspect, verify, and disconnect scoped MCP tool connections"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi mcp ...` if using the Rust binary)  
+**Aliases:** `fwdi mcp` / `forward mcp`  
+**Leaf commands:** 3
+
+Inspect, verify, and disconnect scoped MCP tool connections
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi mcp list` | `Python` | List authorized MCP connections (credentials redacted) |
+| `fwdi mcp verify` | `Python` | Verify an MCP connection via SSRF-safe initialize/tools probe |
+| `fwdi mcp disconnect` | `Python` | Disconnect and detach an MCP server from agent deployments |
+
+## Commands
+
+### `fwdi mcp list`
+
+**Runtime:** `Python`
+
+List authorized MCP connections (credentials redacted)
+
+```text
+fwdi mcp list [-h]
+```
+
+### `fwdi mcp verify`
+
+**Runtime:** `Python`
+
+Verify an MCP connection via SSRF-safe initialize/tools probe
+
+```text
+fwdi mcp verify [-h] server_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `server_id` | Yes | - | - |
+
+### `fwdi mcp disconnect`
+
+**Runtime:** `Python`
+
+Disconnect and detach an MCP server from agent deployments
+
+```text
+fwdi mcp disconnect [-h] server_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `server_id` | Yes | - | - |

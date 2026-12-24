@@ -1,0 +1,303 @@
+---
+title: "fwdi templates"
+description: "Discover and dry-run versioned Agent templates"
+---
+
+**Runtime support:** `Python` (`18` commands) · `Rust` (`2` commands in `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi templates` / `forward templates`  
+**Leaf commands:** 18
+
+Discover and dry-run versioned Agent templates
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi templates list` | `Python` `Rust` | List available Agent templates |
+| `fwdi templates dry-run` | `Python` `Rust` | Dry-run an Agent template before installation |
+| `fwdi templates get` | `Python` | Inspect a versioned Agent template |
+| `fwdi templates publish` | `Python` | Validate, gate, sign, and publish a tenant Agent template |
+| `fwdi templates instantiate` | `Python` | Instantiate a template into Studio, Hosted App, or Reimaginer |
+| `fwdi templates revoke` | `Python` | Revoke a tenant template version so future installs fail closed |
+| `fwdi templates installations list` | `Python` | List tenant template installations |
+| `fwdi templates installations get` | `Python` | Inspect a template installation |
+| `fwdi templates installations upgrade` | `Python` | Upgrade a template installation to a target version |
+| `fwdi templates installations rollback` | `Python` | Roll back a template installation atomically |
+| `fwdi templates installations secops-feedback` | `Python` | Record analyst shadow-mode feedback on a SecOps install |
+| `fwdi templates roe get` | `Python` | Get signed RoE attestation bound to an installation |
+| `fwdi templates roe request` | `Python` | Submit Step-1 Dual-Approval SoD RoE request |
+| `fwdi templates roe attest` | `Python` | Submit Step-2 Dual-Approval SoD RoE attestation |
+| `fwdi templates roe revoke` | `Python` | Immediately revoke an installation or standalone RoE attestation |
+| `fwdi templates roe request-get` | `Python` | Inspect a pending RoE approval request |
+| `fwdi templates roe attestation-get` | `Python` | Inspect a signed RoE attestation by ID |
+| `fwdi templates roe audit-receipts` | `Python` | List immutable RoE execution & HITL audit receipts |
+
+## Commands
+
+### `fwdi templates list`
+
+**Runtime:** `Python` `Rust`
+
+List available Agent templates
+
+```text
+fwdi templates list [-h]
+```
+
+### `fwdi templates dry-run`
+
+**Runtime:** `Python` `Rust`
+
+Dry-run an Agent template before installation
+
+```text
+fwdi templates dry-run [-h] template_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template_id` | Yes | - | - |
+
+### `fwdi templates get`
+
+**Runtime:** `Python`
+
+Inspect a versioned Agent template
+
+```text
+fwdi templates get [-h] [--version VERSION] template_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template_id` | Yes | - | - |
+| `--version` | No | - | - |
+
+### `fwdi templates publish`
+
+**Runtime:** `Python`
+
+Validate, gate, sign, and publish a tenant Agent template
+
+```text
+fwdi templates publish [-h] --spec SPEC [--visibility VISIBILITY] [--skip-eval-gate]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--spec` | Yes | - | JSON/YAML template spec file or inline JSON |
+| `--visibility` | No | `tenant_private` | - |
+| `--skip-eval-gate` | No | `false` | - |
+
+### `fwdi templates instantiate`
+
+**Runtime:** `Python`
+
+Instantiate a template into Studio, Hosted App, or Reimaginer
+
+```text
+fwdi templates instantiate [-h] [--file SPEC_FILE] [--version VERSION] [--delivery-mode DELIVERY_MODE] [--slug SLUG] [--roe-attestation-id ROE_ATTESTATION_ID] template_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template_id` | Yes | - | - |
+| `--file` | No | - | JSON/YAML instantiation payload |
+| `--version` | No | - | - |
+| `--delivery-mode` | No | `self_serve_studio` | - |
+| `--slug` | No | - | Optional Hosted App slug |
+| `--roe-attestation-id` | No | - | - |
+
+### `fwdi templates revoke`
+
+**Runtime:** `Python`
+
+Revoke a tenant template version so future installs fail closed
+
+```text
+fwdi templates revoke [-h] --version VERSION --reason REASON template_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `template_id` | Yes | - | - |
+| `--version` | Yes | - | - |
+| `--reason` | Yes | - | - |
+
+### `fwdi templates installations list`
+
+**Runtime:** `Python`
+
+List tenant template installations
+
+```text
+fwdi templates installations list [-h]
+```
+
+### `fwdi templates installations get`
+
+**Runtime:** `Python`
+
+Inspect a template installation
+
+```text
+fwdi templates installations get [-h] installation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `installation_id` | Yes | - | - |
+
+### `fwdi templates installations upgrade`
+
+**Runtime:** `Python`
+
+Upgrade a template installation to a target version
+
+```text
+fwdi templates installations upgrade [-h] --target-version TARGET_VERSION [--params PARAMS_FILE] [--roe-attestation-id ROE_ATTESTATION_ID] [--skip-eval-gate] installation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `installation_id` | Yes | - | - |
+| `--target-version` | Yes | - | - |
+| `--params` | No | - | - |
+| `--roe-attestation-id` | No | - | - |
+| `--skip-eval-gate` | No | `false` | - |
+
+### `fwdi templates installations rollback`
+
+**Runtime:** `Python`
+
+Roll back a template installation atomically
+
+```text
+fwdi templates installations rollback [-h] [--reason REASON] installation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `installation_id` | Yes | - | - |
+| `--reason` | No | `operator_requested_rollback` | - |
+
+### `fwdi templates installations secops-feedback`
+
+**Runtime:** `Python`
+
+Record analyst shadow-mode feedback on a SecOps install
+
+```text
+fwdi templates installations secops-feedback [-h] --file FEEDBACK_FILE installation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `installation_id` | Yes | - | - |
+| `--file` | Yes | - | JSON/YAML shadow feedback payload |
+
+### `fwdi templates roe get`
+
+**Runtime:** `Python`
+
+Get signed RoE attestation bound to an installation
+
+```text
+fwdi templates roe get [-h] installation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `installation_id` | Yes | - | - |
+
+### `fwdi templates roe request`
+
+**Runtime:** `Python`
+
+Submit Step-1 Dual-Approval SoD RoE request
+
+```text
+fwdi templates roe request [-h] [--installation-id INSTALLATION_ID] [--template-id TEMPLATE_ID] --file ROE_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--installation-id` | No | - | - |
+| `--template-id` | No | - | - |
+| `--file` | Yes | - | JSON/YAML RoE scope payload |
+
+### `fwdi templates roe attest`
+
+**Runtime:** `Python`
+
+Submit Step-2 Dual-Approval SoD RoE attestation
+
+```text
+fwdi templates roe attest [-h] [--installation-id INSTALLATION_ID] [--template-id TEMPLATE_ID] --file ROE_FILE
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--installation-id` | No | - | - |
+| `--template-id` | No | - | - |
+| `--file` | Yes | - | JSON/YAML RoE attestation payload |
+
+### `fwdi templates roe revoke`
+
+**Runtime:** `Python`
+
+Immediately revoke an installation or standalone RoE attestation
+
+```text
+fwdi templates roe revoke [-h] [--installation-id INSTALLATION_ID] [--attestation-id ATTESTATION_ID] --reason REASON
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--installation-id` | No | - | - |
+| `--attestation-id` | No | - | - |
+| `--reason` | Yes | - | - |
+
+### `fwdi templates roe request-get`
+
+**Runtime:** `Python`
+
+Inspect a pending RoE approval request
+
+```text
+fwdi templates roe request-get [-h] request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `request_id` | Yes | - | - |
+
+### `fwdi templates roe attestation-get`
+
+**Runtime:** `Python`
+
+Inspect a signed RoE attestation by ID
+
+```text
+fwdi templates roe attestation-get [-h] attestation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `attestation_id` | Yes | - | - |
+
+### `fwdi templates roe audit-receipts`
+
+**Runtime:** `Python`
+
+List immutable RoE execution & HITL audit receipts
+
+```text
+fwdi templates roe audit-receipts [-h] [--run-id RUN_ID] [--limit LIMIT] attestation_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `attestation_id` | Yes | - | - |
+| `--run-id` | No | - | - |
+| `--limit` | No | `200` | - |

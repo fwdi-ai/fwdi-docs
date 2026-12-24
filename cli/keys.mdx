@@ -1,0 +1,78 @@
+---
+title: "fwdi keys"
+description: "Manage scoped workspace API keys (list, create, rotate, revoke)"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi keys` / `forward keys`  
+**Leaf commands:** 4
+
+Manage scoped workspace API keys (list, create, rotate, revoke)
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi keys list` | `Python` `Rust` | List workspace API key metadata (secrets redacted) |
+| `fwdi keys create` | `Python` `Rust` | Create a least-privilege workspace API key |
+| `fwdi keys rotate` | `Python` `Rust` | Rotate an API key safely (create -&gt; verify -&gt; revoke old) |
+| `fwdi keys revoke` | `Python` `Rust` | Revoke a workspace API key by ID |
+
+## Commands
+
+### `fwdi keys list`
+
+**Runtime:** `Python` `Rust`
+
+List workspace API key metadata (secrets redacted)
+
+```text
+fwdi keys list [-h]
+```
+
+### `fwdi keys create`
+
+**Runtime:** `Python` `Rust`
+
+Create a least-privilege workspace API key
+
+```text
+fwdi keys create [-h] --name NAME [--purpose {inference,agent,agent_run,agent_read,reimaginer_approve}] [--secret-out SECRET_OUT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--purpose` | No | `inference` | Choices: `inference`, `agent`, `agent_run`, `agent_read`, `reimaginer_approve`. |
+| `--secret-out` | No | - | Write the one-time API secret to a 0600 file instead of masking it |
+
+### `fwdi keys rotate`
+
+**Runtime:** `Python` `Rust`
+
+Rotate an API key safely (create -&gt; verify -&gt; revoke old)
+
+```text
+fwdi keys rotate [-h] --name NAME [--purpose {inference,agent,agent_run,agent_read,reimaginer_approve}] [--secret-out SECRET_OUT] old_key_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `old_key_id` | Yes | - | Existing API key ID to revoke only after new key verification passes |
+| `--name` | Yes | - | Display name for the replacement key |
+| `--purpose` | No | `inference` | Choices: `inference`, `agent`, `agent_run`, `agent_read`, `reimaginer_approve`. |
+| `--secret-out` | No | - | Write replacement secret to a protected 0600 file |
+
+### `fwdi keys revoke`
+
+**Runtime:** `Python` `Rust`
+
+Revoke a workspace API key by ID
+
+```text
+fwdi keys revoke [-h] key_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `key_id` | Yes | - | - |

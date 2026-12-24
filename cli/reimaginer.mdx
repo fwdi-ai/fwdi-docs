@@ -1,0 +1,145 @@
+---
+title: "fwdi reimaginer"
+description: "Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs)"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi reimaginer ...` if using the Rust binary)  
+**Aliases:** `fwdi reimaginer` / `forward reimaginer`  
+**Leaf commands:** 7
+
+Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs)
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi reimaginer workspace` | `Python` | Inspect RADAR methodology catalog, FDE pod roles, and engagements |
+| `fwdi reimaginer engagements create` | `Python` | Create a tenant-scoped Forward Reimaginer RADAR engagement |
+| `fwdi reimaginer engagements sign-off` | `Python` | Record explicit business-owner sign-off for a RADAR stage |
+| `fwdi reimaginer workbench` | `Python` | Inspect Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement |
+| `fwdi reimaginer dual-sod-sign-off` | `Python` | Record named Business Owner + Security Approver Dual-SoD RADAR sign-off |
+| `fwdi reimaginer shadow-calibration` | `Python` | Update live Shadow-Mode agreement curve, disagreement clusters & Cost per Accepted Outcome |
+| `fwdi reimaginer skill-patches approve` | `Python` | Approve a SKILL.md patch for a disagreement cluster |
+
+## Commands
+
+### `fwdi reimaginer workspace`
+
+**Runtime:** `Python`
+
+Inspect RADAR methodology catalog, FDE pod roles, and engagements
+
+```text
+fwdi reimaginer workspace [-h]
+```
+
+### `fwdi reimaginer engagements create`
+
+**Runtime:** `Python`
+
+Create a tenant-scoped Forward Reimaginer RADAR engagement
+
+```text
+fwdi reimaginer engagements create [-h] --process-name PROCESS_NAME [--department DEPARTMENT] [--business-owner BUSINESS_OWNER] [--entry-ramp ENTRY_RAMP] [--system SYSTEMS] [--baseline-hours BASELINE_HOURS] [--target-hours TARGET_HOURS]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--process-name` | Yes | - | - |
+| `--department` | No | `Operations` | - |
+| `--business-owner` | No | `Operations Owner` | - |
+| `--entry-ramp` | No | `prototype_72h` | - |
+| `--system` | No | `[]` | - |
+| `--baseline-hours` | No | `40.0` | - |
+| `--target-hours` | No | `0.5` | - |
+
+### `fwdi reimaginer engagements sign-off`
+
+**Runtime:** `Python`
+
+Record explicit business-owner sign-off for a RADAR stage
+
+```text
+fwdi reimaginer engagements sign-off [-h] --stage STAGE --signer SIGNER [--notes NOTES] engagement_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `engagement_id` | Yes | - | - |
+| `--stage` | Yes | - | - |
+| `--signer` | Yes | - | - |
+| `--notes` | No | - | - |
+
+### `fwdi reimaginer workbench`
+
+**Runtime:** `Python`
+
+Inspect Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement
+
+```text
+fwdi reimaginer workbench [-h] engagement_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `engagement_id` | Yes | - | - |
+
+### `fwdi reimaginer dual-sod-sign-off`
+
+**Runtime:** `Python`
+
+Record named Business Owner + Security Approver Dual-SoD RADAR sign-off
+
+```text
+fwdi reimaginer dual-sod-sign-off [-h] --stage {reimagine,align,deploy,adopt,realize} --business-owner BUSINESS_OWNER --security-approver SECURITY_APPROVER [--callback-channel {console,slack,linear}] [--callback-ref CALLBACK_REF] [--notes NOTES] engagement_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `engagement_id` | Yes | - | - |
+| `--stage` | Yes | - | Choices: `reimagine`, `align`, `deploy`, `adopt`, `realize`. |
+| `--business-owner` | Yes | - | Named business owner principal |
+| `--security-approver` | Yes | - | Distinct security approver principal |
+| `--callback-channel` | No | `console` | Choices: `console`, `slack`, `linear`. |
+| `--callback-ref` | No | - | Optional Slack/Linear callback message reference |
+| `--notes` | No | - | - |
+
+### `fwdi reimaginer shadow-calibration`
+
+**Runtime:** `Python`
+
+Update live Shadow-Mode agreement curve, disagreement clusters & Cost per Accepted Outcome
+
+```text
+fwdi reimaginer shadow-calibration [-h] [--spec-file SPEC_FILE] [--shadow-days SHADOW_DAYS] [--replayed-cases REPLAYED_CASES] [--agreement-rate AGREEMENT_RATE] [--min-agreement-rate MIN_AGREEMENT_RATE] [--p95-latency-regression-pct P95_LATENCY_REGRESSION_PCT] [--ungrounded-schema-refs UNGROUNDED_SCHEMA_REFS] [--accepted-outcomes ACCEPTED_OUTCOMES] [--total-cost-usd TOTAL_COST_USD] [--clusters-file CLUSTERS_FILE] engagement_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `engagement_id` | Yes | - | - |
+| `--spec-file` | No | - | Optional JSON/YAML calibration payload (merged with flags) |
+| `--shadow-days` | No | - | Shadow days observed (&gt;= 0) |
+| `--replayed-cases` | No | - | Replayed cases count (&gt;= 0) |
+| `--agreement-rate` | No | - | Human agreement rate in [0, 1] (decimal) |
+| `--min-agreement-rate` | No | - | Minimum agreement threshold in [0.80, 1.00] |
+| `--p95-latency-regression-pct` | No | - | P95 latency regression percentage (&gt;= 0) |
+| `--ungrounded-schema-refs` | No | - | Ungrounded schema reference count |
+| `--accepted-outcomes` | No | - | Accepted outcome count (&gt;= 0) |
+| `--total-cost-usd` | No | - | Total cost in USD (&gt;= 0, decimal) |
+| `--clusters-file` | No | - | JSON/YAML file listing disagreement_clusters |
+
+### `fwdi reimaginer skill-patches approve`
+
+**Runtime:** `Python`
+
+Approve a SKILL.md patch for a disagreement cluster
+
+```text
+fwdi reimaginer skill-patches approve [-h] [--confirm] engagement_id cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `engagement_id` | Yes | - | - |
+| `cluster_id` | Yes | - | - |
+| `--confirm` | No | `false` | Confirm SKILL.md patch approval |

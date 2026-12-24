@@ -1,0 +1,92 @@
+---
+title: "fwdi vault"
+description: "Inspect scoped Agent Vault metadata and manage bounded file uploads"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi vault ...` if using the Rust binary)  
+**Aliases:** `fwdi vault` / `forward vault`  
+**Leaf commands:** 5
+
+Inspect scoped Agent Vault metadata and manage bounded file uploads
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi vault list` | `Python` | List authorized Agent Vaults (credentials redacted) |
+| `fwdi vault get` | `Python` | Inspect Agent Vault metadata (credentials redacted) |
+| `fwdi vault files` | `Python` | List file references inside an Agent Vault |
+| `fwdi vault upload` | `Python` | Upload a bounded local file into a writable Agent Vault |
+| `fwdi vault delete-file` | `Python` | Delete a file reference from an Agent Vault |
+
+## Commands
+
+### `fwdi vault list`
+
+**Runtime:** `Python`
+
+List authorized Agent Vaults (credentials redacted)
+
+```text
+fwdi vault list [-h]
+```
+
+### `fwdi vault get`
+
+**Runtime:** `Python`
+
+Inspect Agent Vault metadata (credentials redacted)
+
+```text
+fwdi vault get [-h] vault_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `vault_id` | Yes | - | - |
+
+### `fwdi vault files`
+
+**Runtime:** `Python`
+
+List file references inside an Agent Vault
+
+```text
+fwdi vault files [-h] vault_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `vault_id` | Yes | - | - |
+
+### `fwdi vault upload`
+
+**Runtime:** `Python`
+
+Upload a bounded local file into a writable Agent Vault
+
+```text
+fwdi vault upload [-h] [--content-type CONTENT_TYPE] [--max-mb MAX_MB] vault_id path
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `vault_id` | Yes | - | - |
+| `path` | Yes | - | - |
+| `--content-type` | No | `application/octet-stream` | - |
+| `--max-mb` | No | `50` | - |
+
+### `fwdi vault delete-file`
+
+**Runtime:** `Python`
+
+Delete a file reference from an Agent Vault
+
+```text
+fwdi vault delete-file [-h] vault_id file_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `vault_id` | Yes | - | - |
+| `file_id` | Yes | - | - |

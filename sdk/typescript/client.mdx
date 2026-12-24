@@ -1,0 +1,748 @@
+---
+title: "ForwardClient (TypeScript)"
+description: "Auto-generated namespace and method reference for @fwdi/sdk ForwardClient (v0.2.0)."
+---
+
+Generated directly from `src/client.ts` (`@fwdi/sdk@0.2.0`) via the TypeScript Compiler API.
+
+## Constructor Options (`ForwardClientOptions`)
+
+Pass `apiKey`, or `clientId` + `clientSecret`, or `clientId` + `oidcProvider` (`"github_actions"` or `"kubernetes"`). Unspecified values fall back to `FWDI_*` environment variables when running on Node/Bun/Deno.
+
+## `client.inference`
+
+### `client.inference.models.list`
+
+```ts
+client.inference.models.list(opts?: RequestOptions | undefined): Promise<{ data: ModelRecord[]; }>
+```
+
+### `client.inference.chat.completions.create`
+
+```ts
+client.inference.chat.completions.create(req: ChatCompletionRequest, opts?: RequestOptions | undefined): Promise<ChatCompletionResponse>
+```
+
+### `client.inference.chat.completions.stream`
+
+```ts
+client.inference.chat.completions.stream(req: ChatCompletionRequest, opts?: RequestOptions | undefined): AsyncGenerator<ChatCompletionChunk, any, any>
+```
+
+## `client.deployments`
+
+### `client.deployments.list`
+
+```ts
+client.deployments.list(params?: { externalId?: string | undefined; labels?: Record<string, string> | undefined; limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<DeploymentListResponse>
+```
+
+### `client.deployments.iterate`
+
+```ts
+client.deployments.iterate(params?: { externalId?: string | undefined; labels?: Record<string, string> | undefined; limit?: number | undefined; } | undefined, opts?: RequestOptions | undefined): AsyncGenerator<DeploymentRecord, void, void>
+```
+
+### `client.deployments.get`
+
+```ts
+client.deployments.get(deploymentId: string, opts?: RequestOptions | undefined): Promise<DeploymentRecord>
+```
+
+### `client.deployments.create`
+
+```ts
+client.deployments.create(req: CreateDeploymentRequest, opts?: RequestOptions | undefined): Promise<DeploymentRecord>
+```
+
+### `client.deployments.update`
+
+```ts
+client.deployments.update(deploymentId: string, req: UpdateDeploymentRequest, opts?: RequestOptions | undefined): Promise<DeploymentRecord>
+```
+
+### `client.deployments.delete`
+
+```ts
+client.deployments.delete(deploymentId: string, opts?: RequestOptions | undefined): Promise<{ status: string; }>
+```
+
+### `client.deployments.reconcile`
+
+```ts
+client.deployments.reconcile(deploymentId: string, opts?: RequestOptions | undefined): Promise<DeploymentRecord>
+```
+
+### `client.deployments.wait`
+
+```ts
+client.deployments.wait(deploymentId: string, opts?: LifecycleWaitOptions | undefined): Promise<DeploymentRecord>
+```
+
+## `client.batches`
+
+### `client.batches.list`
+
+```ts
+client.batches.list(params?: { limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<BatchJobListResponse>
+```
+
+### `client.batches.iterate`
+
+```ts
+client.batches.iterate(params?: { limit?: number | undefined; } | undefined, opts?: RequestOptions | undefined): AsyncGenerator<BatchJobRecord, void, void>
+```
+
+### `client.batches.get`
+
+```ts
+client.batches.get(jobId: string, opts?: RequestOptions | undefined): Promise<BatchJobRecord>
+```
+
+### `client.batches.create`
+
+```ts
+client.batches.create(req: CreateBatchJobRequest, opts?: RequestOptions | undefined): Promise<BatchJobRecord>
+```
+
+### `client.batches.cancel`
+
+```ts
+client.batches.cancel(jobId: string, opts?: RequestOptions | undefined): Promise<BatchJobRecord>
+```
+
+### `client.batches.wait`
+
+```ts
+client.batches.wait(jobId: string, opts?: LifecycleWaitOptions | undefined): Promise<BatchJobRecord>
+```
+
+## `client.agents`
+
+### `client.agents.catalog`
+
+```ts
+client.agents.catalog(opts?: RequestOptions | undefined): Promise<AgentCatalogResponse>
+```
+
+### `client.agents.estimate`
+
+```ts
+client.agents.estimate(req: AgentEstimateRequest, opts?: RequestOptions | undefined): Promise<AgentEstimateResponse>
+```
+
+### `client.agents.delegate`
+
+```ts
+client.agents.delegate(req: AgentDelegateRequest, opts?: RequestOptions | undefined): Promise<AgentRunRecord>
+```
+
+### `client.agents.listRuns`
+
+```ts
+client.agents.listRuns(params?: { limit?: number | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<AgentRunListResponse>
+```
+
+### `client.agents.getRun`
+
+```ts
+client.agents.getRun(runId: string, opts?: RequestOptions | undefined): Promise<AgentRunRecord>
+```
+
+### `client.agents.getRunByIdempotencyKey`
+
+```ts
+client.agents.getRunByIdempotencyKey(idempotencyKey: string, opts?: RequestOptions | undefined): Promise<AgentRunRecord>
+```
+
+### `client.agents.getReceipt`
+
+```ts
+client.agents.getReceipt(runId: string, opts?: RequestOptions | undefined): Promise<AgentReceiptRecord>
+```
+
+### `client.agents.resume`
+
+```ts
+client.agents.resume(runId: string, req: AgentResumeRequest, opts?: RequestOptions | undefined): Promise<AgentRunRecord>
+```
+
+### `client.agents.cancel`
+
+```ts
+client.agents.cancel(runId: string, opts?: RequestOptions | undefined): Promise<AgentRunRecord>
+```
+
+### `client.agents.wait`
+
+```ts
+client.agents.wait(runId: string, opts?: LifecycleWaitOptions | undefined): Promise<AgentRunRecord>
+```
+
+## `client.serviceAccounts`
+
+### `client.serviceAccounts.list`
+
+```ts
+client.serviceAccounts.list(orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountListResponse>
+```
+
+### `client.serviceAccounts.get`
+
+```ts
+client.serviceAccounts.get(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountRecord>
+```
+
+### `client.serviceAccounts.create`
+
+```ts
+client.serviceAccounts.create(req: CreateServiceAccountRequest, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<CreateServiceAccountResponse>
+```
+
+### `client.serviceAccounts.update`
+
+```ts
+client.serviceAccounts.update(serviceAccountId: string, req: UpdateServiceAccountRequest, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountRecord>
+```
+
+### `client.serviceAccounts.disable`
+
+```ts
+client.serviceAccounts.disable(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountRecord>
+```
+
+### `client.serviceAccounts.enable`
+
+```ts
+client.serviceAccounts.enable(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountRecord>
+```
+
+### `client.serviceAccounts.delete`
+
+```ts
+client.serviceAccounts.delete(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountDeleteResponse>
+```
+
+### `client.serviceAccounts.listCredentials`
+
+```ts
+client.serviceAccounts.listCredentials(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountCredentialListResponse>
+```
+
+### `client.serviceAccounts.createCredential`
+
+```ts
+client.serviceAccounts.createCredential(serviceAccountId: string, req?: CreateServiceAccountCredentialRequest | undefined, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<CreateServiceAccountCredentialResponse>
+```
+
+### `client.serviceAccounts.revokeCredential`
+
+```ts
+client.serviceAccounts.revokeCredential(serviceAccountId: string, credentialId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<ServiceAccountCredentialRevokeResponse>
+```
+
+### `client.serviceAccounts.listFederationRules`
+
+```ts
+client.serviceAccounts.listFederationRules(serviceAccountId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<FederationRuleListResponse>
+```
+
+### `client.serviceAccounts.addFederationRule`
+
+```ts
+client.serviceAccounts.addFederationRule(serviceAccountId: string, req: AddFederationRuleRequest, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<{ rule: FederationRuleRecord; }>
+```
+
+### `client.serviceAccounts.deleteFederationRule`
+
+```ts
+client.serviceAccounts.deleteFederationRule(serviceAccountId: string, ruleId: string, orgId?: string | undefined, opts?: RequestOptions | undefined): Promise<FederationRuleDeleteResponse>
+```
+
+## `client.files`
+
+### `client.files.list`
+
+```ts
+client.files.list(params?: { purpose?: string | undefined; limit?: number | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<FileListResponse>
+```
+
+### `client.files.get`
+
+```ts
+client.files.get(fileId: string, opts?: RequestOptions | undefined): Promise<FileRecord>
+```
+
+### `client.files.upload`
+
+```ts
+client.files.upload(req: UploadFileRequest, opts?: RequestOptions | undefined): Promise<FileRecord>
+```
+
+### `client.files.download`
+
+```ts
+client.files.download(fileId: string, opts?: RequestOptions | undefined): Promise<Uint8Array<ArrayBufferLike>>
+```
+
+### `client.files.delete`
+
+```ts
+client.files.delete(fileId: string, opts?: RequestOptions | undefined): Promise<FileDeleteResponse>
+```
+
+## `client.usage`
+
+### `client.usage.summary`
+
+```ts
+client.usage.summary(params?: UsageQueryParams | undefined, opts?: RequestOptions | undefined): Promise<UsageSummaryResponse>
+```
+
+### `client.usage.alerts`
+
+```ts
+client.usage.alerts(opts?: RequestOptions | undefined): Promise<UsageAlertsResponse>
+```
+
+### `client.usage.quota`
+
+```ts
+client.usage.quota(opts?: RequestOptions | undefined): Promise<UsageQuotaResponse>
+```
+
+### `client.usage.check`
+
+```ts
+client.usage.check(req?: UsageAuthorizationCheckRequest | undefined, opts?: RequestOptions | undefined): Promise<UsageAuthorizationCheckResponse>
+```
+
+### `client.usage.exportCsv`
+
+```ts
+client.usage.exportCsv(params?: UsageQueryParams | undefined, opts?: RequestOptions | undefined): Promise<string>
+```
+
+## `client.keys`
+
+### `client.keys.list`
+
+```ts
+client.keys.list(params?: { limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<ApiKeyListResponse>
+```
+
+### `client.keys.create`
+
+```ts
+client.keys.create(req: CreateApiKeyRequest, opts?: RequestOptions | undefined): Promise<ApiKeyCreateResponse>
+```
+
+### `client.keys.rotate`
+
+```ts
+client.keys.rotate(oldKeyId: string, req: RotateApiKeyRequest, opts?: RequestOptions | undefined): Promise<ApiKeyRotateResponse>
+```
+
+### `client.keys.revoke`
+
+```ts
+client.keys.revoke(keyId: string, opts?: RequestOptions | undefined): Promise<ApiKeyRevokeResponse>
+```
+
+## `client.clusters`
+
+### `client.clusters.list`
+
+```ts
+client.clusters.list(opts?: RequestOptions | undefined): Promise<ClusterListResponse>
+```
+
+### `client.clusters.get`
+
+```ts
+client.clusters.get(clusterId: string, opts?: RequestOptions | undefined): Promise<ClusterRecord>
+```
+
+### `client.clusters.kubeconfig`
+
+```ts
+client.clusters.kubeconfig(clusterId: string, params?: ClusterKubeconfigQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterKubeconfigResponse>
+```
+
+### `client.clusters.addons`
+
+```ts
+client.clusters.addons(clusterId: string, opts?: RequestOptions | undefined): Promise<ClusterAddonsResponse>
+```
+
+### `client.clusters.health`
+
+```ts
+client.clusters.health(clusterId: string, opts?: RequestOptions | undefined): Promise<ClusterHealthResponse>
+```
+
+### `client.clusters.events`
+
+```ts
+client.clusters.events(clusterId: string, opts?: RequestOptions | undefined): Promise<ClusterEventsResponse>
+```
+
+### `client.clusters.sla`
+
+```ts
+client.clusters.sla(clusterId: string, params?: ClusterSlaQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterSlaResponse>
+```
+
+### `client.clusters.auditLogs`
+
+```ts
+client.clusters.auditLogs(clusterId: string, params?: ClusterAuditLogsQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterAuditLogsResponse>
+```
+
+### `client.clusters.maintenance`
+
+```ts
+client.clusters.maintenance(clusterId: string, params?: ClusterMaintenanceQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterMaintenanceResponse>
+```
+
+### `client.clusters.hardwareFaults`
+
+```ts
+client.clusters.hardwareFaults(clusterId: string, params?: ClusterHardwareFaultsQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterHardwareFaultsResponse>
+```
+
+## `client.sandboxes`
+
+### `client.sandboxes.list`
+
+```ts
+client.sandboxes.list(opts?: RequestOptions | undefined): Promise<SandboxListResponse>
+```
+
+### `client.sandboxes.create`
+
+```ts
+client.sandboxes.create(req: CreateSandboxRequest, opts?: RequestOptions | undefined): Promise<SandboxRecord>
+```
+
+### `client.sandboxes.get`
+
+```ts
+client.sandboxes.get(sandboxId: string, opts?: RequestOptions | undefined): Promise<SandboxRecord>
+```
+
+### `client.sandboxes.exec`
+
+```ts
+client.sandboxes.exec(sandboxId: string, req: SandboxExecRequest, opts?: RequestOptions | undefined): Promise<SandboxExecResponse>
+```
+
+### `client.sandboxes.snapshot`
+
+```ts
+client.sandboxes.snapshot(sandboxId: string, req?: SandboxSnapshotRequest | undefined, opts?: RequestOptions | undefined): Promise<SandboxSnapshotResponse>
+```
+
+### `client.sandboxes.fork`
+
+```ts
+client.sandboxes.fork(sandboxId: string, req?: SandboxForkRequest | undefined, opts?: RequestOptions | undefined): Promise<SandboxForkResponse>
+```
+
+### `client.sandboxes.delete`
+
+```ts
+client.sandboxes.delete(sandboxId: string, opts?: RequestOptions | undefined): Promise<SandboxDeleteResponse>
+```
+
+## `client.training`
+
+### `client.training.list`
+
+```ts
+client.training.list(opts?: RequestOptions | undefined): Promise<TrainingJobListResponse>
+```
+
+### `client.training.get`
+
+```ts
+client.training.get(jobId: string, opts?: RequestOptions | undefined): Promise<TrainingJobRecord>
+```
+
+### `client.training.submit`
+
+```ts
+client.training.submit(req: SubmitTrainingJobRequest, opts?: RequestOptions | undefined): Promise<TrainingJobRecord>
+```
+
+### `client.training.pause`
+
+```ts
+client.training.pause(jobId: string, req?: PauseTrainingJobRequest | undefined, opts?: RequestOptions | undefined): Promise<TrainingJobRecord>
+```
+
+### `client.training.resume`
+
+```ts
+client.training.resume(jobId: string, opts?: RequestOptions | undefined): Promise<TrainingJobRecord>
+```
+
+### `client.training.cancel`
+
+```ts
+client.training.cancel(jobId: string, opts?: RequestOptions | undefined): Promise<TrainingJobRecord>
+```
+
+### `client.training.events`
+
+```ts
+client.training.events(jobId: string, opts?: RequestOptions | undefined): Promise<TrainingEventsResponse>
+```
+
+### `client.training.checkpoints`
+
+```ts
+client.training.checkpoints(jobId: string, opts?: RequestOptions | undefined): Promise<TrainingCheckpointsResponse>
+```
+
+### `client.training.datasets.list`
+
+```ts
+client.training.datasets.list(opts?: RequestOptions | undefined): Promise<TrainingDatasetListResponse>
+```
+
+### `client.training.datasets.get`
+
+```ts
+client.training.datasets.get(datasetId: string, opts?: RequestOptions | undefined): Promise<TrainingDatasetRecord>
+```
+
+### `client.training.plans.list`
+
+```ts
+client.training.plans.list(opts?: RequestOptions | undefined): Promise<TrainingPlanListResponse>
+```
+
+### `client.training.plans.get`
+
+```ts
+client.training.plans.get(planId: string, opts?: RequestOptions | undefined): Promise<TrainingPlanRecord>
+```
+
+### `client.training.plans.approve`
+
+```ts
+client.training.plans.approve(planId: string, req?: ApproveTrainingPlanRequest | undefined, opts?: RequestOptions | undefined): Promise<TrainingPlanRecord>
+```
+
+### `client.training.plans.submit`
+
+```ts
+client.training.plans.submit(planId: string, opts?: RequestOptions | undefined): Promise<TrainingPlanRecord>
+```
+
+## `client.evals`
+
+### `client.evals.list`
+
+```ts
+client.evals.list(opts?: RequestOptions | undefined): Promise<HostedEvalListResponse>
+```
+
+### `client.evals.run`
+
+```ts
+client.evals.run(req: HostedEvalRunRequest, opts?: RequestOptions | undefined): Promise<HostedEvalRunRecord>
+```
+
+### `client.evals.score`
+
+```ts
+client.evals.score(req: NonGenerativeEvalRequest, opts?: RequestOptions | undefined): Promise<NonGenerativeEvalResponse>
+```
+
+### `client.evals.leaderboard`
+
+```ts
+client.evals.leaderboard(params?: EvalLeaderboardQuery | undefined, opts?: RequestOptions | undefined): Promise<EvalLeaderboardResponse>
+```
+
+## `client.traces`
+
+### `client.traces.list`
+
+```ts
+client.traces.list(params?: TraceListQuery | undefined, opts?: RequestOptions | undefined): Promise<TraceListResponse>
+```
+
+### `client.traces.ingest`
+
+```ts
+client.traces.ingest(req: IngestTraceRequest, opts?: RequestOptions | undefined): Promise<TraceRecord>
+```
+
+### `client.traces.promote`
+
+```ts
+client.traces.promote(traceId: string, req: PromoteTraceRequest, opts?: RequestOptions | undefined): Promise<PromoteTraceResponse>
+```
+
+## `client.volumes`
+
+### `client.volumes.list`
+
+```ts
+client.volumes.list(params?: VolumeListQuery | undefined, opts?: RequestOptions | undefined): Promise<VolumeListResponse>
+```
+
+### `client.volumes.create`
+
+```ts
+client.volumes.create(req: CreateVolumeRequest, opts?: RequestOptions | undefined): Promise<VolumeRecord>
+```
+
+### `client.volumes.delete`
+
+```ts
+client.volumes.delete(volumeId: string, opts?: RequestOptions | undefined): Promise<VolumeDeleteResponse>
+```
+
+## `client.templates`
+
+### `client.templates.list`
+
+```ts
+client.templates.list(opts?: RequestOptions | undefined): Promise<TemplateListResponse>
+```
+
+### `client.templates.get`
+
+```ts
+client.templates.get(templateId: string, params?: TemplateGetQuery | undefined, opts?: RequestOptions | undefined): Promise<TemplateRecord>
+```
+
+### `client.templates.dryRun`
+
+```ts
+client.templates.dryRun(templateId: string, spec?: TemplateDryRunRequest | undefined, opts?: RequestOptions | undefined): Promise<TemplateDryRunResponse>
+```
+
+## `client.apps`
+
+### `client.apps.list`
+
+```ts
+client.apps.list(opts?: RequestOptions | undefined): Promise<HostedAppListResponse>
+```
+
+### `client.apps.get`
+
+```ts
+client.apps.get(slug: string, opts?: RequestOptions | undefined): Promise<HostedAppRecord>
+```
+
+### `client.apps.approvals`
+
+```ts
+client.apps.approvals(slug: string, opts?: RequestOptions | undefined): Promise<HostedAppApprovalsResponse>
+```
+
+### `client.apps.decide`
+
+```ts
+client.apps.decide(slug: string, approvalId: string, req: HostedAppApprovalDecisionRequest, opts?: RequestOptions | undefined): Promise<HostedAppApprovalDecisionResponse>
+```
+
+## `client.compute`
+
+### `client.compute.skus`
+
+```ts
+client.compute.skus(params?: ComputeSkuQuery | undefined, opts?: RequestOptions | undefined): Promise<ComputeSkuListResponse>
+```
+
+### `client.compute.list`
+
+```ts
+client.compute.list(opts?: RequestOptions | undefined): Promise<ComputeAllocationListResponse>
+```
+
+### `client.compute.launch`
+
+```ts
+client.compute.launch(req: ComputeLaunchRequest, opts?: RequestOptions | undefined): Promise<ComputeAllocationRecord>
+```
+
+### `client.compute.exec`
+
+```ts
+client.compute.exec(allocationId: string, req: ComputeExecRequest, opts?: RequestOptions | undefined): Promise<ComputeExecResponse>
+```
+
+### `client.compute.terminate`
+
+```ts
+client.compute.terminate(allocationId: string, opts?: RequestOptions | undefined): Promise<ComputeTerminateResponse>
+```
+
+## `client.webhooks`
+
+### `client.webhooks.status`
+
+```ts
+client.webhooks.status(opts?: RequestOptions | undefined): Promise<WebhookStatusResponse>
+```
+
+### `client.webhooks.set`
+
+```ts
+client.webhooks.set(url: string, opts?: RequestOptions | undefined): Promise<WebhookRegisterResponse>
+```
+
+### `client.webhooks.test`
+
+```ts
+client.webhooks.test(opts?: RequestOptions | undefined): Promise<WebhookTestResponse>
+```
+
+## `client.audit`
+
+### `client.audit.export`
+
+```ts
+client.audit.export(params?: AuditExportQuery | undefined, opts?: RequestOptions | undefined): Promise<string>
+```
+
+## `client.policy`
+
+### `client.policy.get`
+
+```ts
+client.policy.get(domain: PolicyDomain, opts?: RequestOptions | undefined): Promise<PolicyDocument>
+```
+
+### `client.policy.diff`
+
+```ts
+client.policy.diff(proposed: PolicyDocument, domain: PolicyDomain, opts?: RequestOptions | undefined): Promise<PolicyDiffResult>
+```
+
+### `client.policy.set`
+
+```ts
+client.policy.set(policy: PolicyDocument, domain: PolicyDomain, opts?: RequestOptions | undefined): Promise<PolicyDocument>
+```
+
+## `client.health`
+
+### `client.health.check`
+
+```ts
+client.health.check(opts?: RequestOptions | undefined): Promise<HealthCheckResult>
+```
+
+### `client.health.publicStatus`
+
+```ts
+client.health.publicStatus(opts?: RequestOptions | undefined): Promise<PublicStatusResponse>
+```

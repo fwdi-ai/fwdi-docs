@@ -1,0 +1,90 @@
+---
+title: "fwdi support"
+description: "Preview redacted diagnostic bundles and manage org-scoped Forward Support requests"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi support ...` if using the Rust binary)  
+**Aliases:** `fwdi support` / `forward support`  
+**Leaf commands:** 4
+
+Preview redacted diagnostic bundles and manage org-scoped Forward Support requests
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi support bundle` | `Python` | Preview or save a redacted diagnostic bundle for a request ID |
+| `fwdi support create` | `Python` | Preview (default) or submit (--confirm) an org-scoped Forward Support request backed by Oikos/Pylon |
+| `fwdi support list` | `Python` | List support requests scoped to your organization |
+| `fwdi support get` | `Python` | Inspect a single organization-scoped support request by receipt ID |
+
+## Commands
+
+### `fwdi support bundle`
+
+**Runtime:** `Python`
+
+Preview or save a redacted diagnostic bundle for a request ID
+
+```text
+fwdi support bundle [-h] --request-id REQUEST_ID [--route-class ROUTE_CLASS] [--reason REASON] [--offline] [--out OUTPUT_PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--request-id` | Yes | - | Request or tracking ID to diagnose |
+| `--route-class` | No | `control_plane` | - |
+| `--reason` | No | - | Optional redacted failure symptom note |
+| `--offline` | No | `false` | - |
+| `--out` | No | - | Write 0600 bundle JSON after preview |
+
+### `fwdi support create`
+
+**Runtime:** `Python`
+
+Preview (default) or submit (--confirm) an org-scoped Forward Support request backed by Oikos/Pylon
+
+```text
+fwdi support create [-h] --subject SUBJECT --message MESSAGE [--severity {low,normal,high,urgent}] [--cluster CLUSTER_ID] [--request-id CORRELATED_REQUEST_ID] [--bundle-file BUNDLE_FILE] [--offline] [--preview] [--confirm]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--subject` | Yes | - | Short summary of the issue |
+| `--message` | Yes | - | Detailed issue description (auto-scrubbed) |
+| `--severity` | No | `normal` | Support severity tier (default: normal) Choices: `low`, `normal`, `high`, `urgent`. |
+| `--cluster` | No | - | Optional Dedicated Cluster ID |
+| `--request-id` | No | - | Optional correlated request ID (attaches an allowlisted redacted diagnostic bundle) |
+| `--bundle-file` | No | - | Optional path to a saved redacted bundle JSON produced by `forward support bundle --out` |
+| `--offline` | No | `false` | - |
+| `--preview` | No | `false` | Preview payload without submitting |
+| `--confirm` | No | `false` | Confirm and submit the redacted support request to Forward Support |
+
+### `fwdi support list`
+
+**Runtime:** `Python`
+
+List support requests scoped to your organization
+
+```text
+fwdi support list [-h] [--limit LIMIT] [--offset OFFSET]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--limit` | No | `50` | - |
+| `--offset` | No | `0` | - |
+
+### `fwdi support get`
+
+**Runtime:** `Python`
+
+Inspect a single organization-scoped support request by receipt ID
+
+```text
+fwdi support get [-h] support_request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `support_request_id` | Yes | - | Durable support receipt ID (scr_...) |

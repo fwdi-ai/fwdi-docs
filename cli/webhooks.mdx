@@ -1,0 +1,43 @@
+---
+title: "fwdi webhooks"
+description: "Configure and test customer quota alert webhooks"
+---
+
+**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi webhooks ...` if using the Rust binary)  
+**Aliases:** `fwdi webhooks` / `forward webhooks`  
+**Leaf commands:** 2
+
+Configure and test customer quota alert webhooks
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi webhooks quota set` | `Python` | Register an SSRF-validated customer HTTPS quota webhook URL |
+| `fwdi webhooks quota test` | `Python` | Send a test alert event to the registered customer quota webhook |
+
+## Commands
+
+### `fwdi webhooks quota set`
+
+**Runtime:** `Python`
+
+Register an SSRF-validated customer HTTPS quota webhook URL
+
+```text
+fwdi webhooks quota set [-h] url
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `url` | Yes | - | - |
+
+### `fwdi webhooks quota test`
+
+**Runtime:** `Python`
+
+Send a test alert event to the registered customer quota webhook
+
+```text
+fwdi webhooks quota test [-h]
+```

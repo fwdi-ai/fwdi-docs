@@ -1,0 +1,462 @@
+---
+title: "Training & Sampling Clients"
+description: "Low-level Model Factory Training API clients and futures in fwdi v0.9.0."
+---
+
+Auto-generated from `fwdi.training` (`v0.9.0`). Fine-tuning and the Training API are available by invitation.
+
+## `ServiceClient`
+
+Synchronous entry point for Forward Intelligence Training Primitives.
+
+### `ServiceClient.__init__`
+
+```python
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, *, org_id: 'str | None' = None, timeout: 'float' = 600.0, route_prefix: 'RoutePrefix' = '/v1/training', transport: 'httpx.BaseTransport | None' = None, client: 'httpx.Client | None' = None, poll_interval: 'float' = 0.05, wait_seconds: 'float' = 15.0) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `ServiceClient.close`
+
+```python
+def close(self) -> 'None'
+```
+
+### `ServiceClient.create_lora_training_client`
+
+```python
+def create_lora_training_client(self, base_model: 'str', *, rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, base_model_revision: 'str | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, placement_policy: 'PlacementPolicy | None' = None, verifier_boundary: 'VerifierBoundary' = 'caller_sdk', checkpoint_uri: 'str | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, idle_ttl_seconds: 'int' = 300, max_budget_usd: 'float' = 50.0, max_total_tokens: 'int | None' = None, max_steps: 'int | None' = None, gpu_type: 'str | None' = None, gpu_count: 'int | None' = None, operation_id: 'str | None' = None, metadata: 'Mapping[str, str] | None' = None) -> 'TrainingClient'
+```
+
+Create a LoRA ``TrainingClient`` session on the requested backend.
+
+### `ServiceClient.create_sampling_client`
+
+```python
+def create_sampling_client(self, *, base_model: 'str | None' = None, model_path: 'str | None' = None, adapter_name: 'str | None' = None, sampler_weights_uri: 'str | None' = None, session_id: 'str | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, max_budget_usd: 'float' = 50.0, metadata: 'Mapping[str, str] | None' = None) -> 'SamplingClient'
+```
+
+Create a ``SamplingClient`` bound to an existing session or a fresh sampling session.
+
+### `ServiceClient.create_training_client`
+
+```python
+def create_training_client(self, base_model: 'str', *, base_model_revision: 'str | None' = None, tuning_mode: 'TuningMode' = 'lora', rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, placement_policy: 'PlacementPolicy | None' = None, verifier_boundary: 'VerifierBoundary' = 'caller_sdk', checkpoint_uri: 'str | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, idle_ttl_seconds: 'int' = 300, max_budget_usd: 'float' = 50.0, max_total_tokens: 'int | None' = None, max_steps: 'int | None' = None, gpu_type: 'str | None' = None, gpu_count: 'int | None' = None, operation_id: 'str | None' = None, metadata: 'Mapping[str, str] | None' = None) -> 'TrainingClient'
+```
+
+### `ServiceClient.create_training_client_from_state`
+
+```python
+def create_training_client_from_state(self, checkpoint_uri: 'str', *, base_model: 'str', base_model_revision: 'str | None' = None, rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, max_budget_usd: 'float' = 50.0, metadata: 'Mapping[str, str] | None' = None) -> 'TrainingClient'
+```
+
+Restore a ``TrainingClient`` from a previously saved checkpoint URI.
+
+### `ServiceClient.get_server_capabilities`
+
+```python
+def get_server_capabilities(self) -> 'ServerCapabilities'
+```
+
+Query server backend capabilities, limits, and pricing metadata.
+
+### `ServiceClient.get_session`
+
+```python
+def get_session(self, session_id: 'str') -> 'TrainingSession'
+```
+
+### `ServiceClient.list_sessions`
+
+```python
+def list_sessions(self, *, status: 'SessionStatus | None' = None, limit: 'int' = 50) -> 'list[TrainingSession]'
+```
+
+## `AsyncServiceClient`
+
+Native asyncio entry point for Forward Intelligence Training Primitives.
+
+### `AsyncServiceClient.__init__`
+
+```python
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, *, org_id: 'str | None' = None, timeout: 'float' = 600.0, route_prefix: 'RoutePrefix' = '/v1/training', transport: 'httpx.AsyncBaseTransport | None' = None, client: 'httpx.AsyncClient | None' = None, poll_interval: 'float' = 0.05, wait_seconds: 'float' = 15.0) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncServiceClient.aclose`
+
+```python
+async def aclose(self) -> 'None'
+```
+
+### `AsyncServiceClient.close`
+
+```python
+async def close(self) -> 'None'
+```
+
+### `AsyncServiceClient.create_lora_training_client`
+
+```python
+async def create_lora_training_client(self, base_model: 'str', *, rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, base_model_revision: 'str | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, placement_policy: 'PlacementPolicy | None' = None, verifier_boundary: 'VerifierBoundary' = 'caller_sdk', checkpoint_uri: 'str | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, idle_ttl_seconds: 'int' = 300, max_budget_usd: 'float' = 50.0, max_total_tokens: 'int | None' = None, max_steps: 'int | None' = None, gpu_type: 'str | None' = None, gpu_count: 'int | None' = None, operation_id: 'str | None' = None, metadata: 'Mapping[str, str] | None' = None) -> 'AsyncTrainingClient'
+```
+
+### `AsyncServiceClient.create_sampling_client`
+
+```python
+async def create_sampling_client(self, *, base_model: 'str | None' = None, model_path: 'str | None' = None, adapter_name: 'str | None' = None, sampler_weights_uri: 'str | None' = None, session_id: 'str | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, max_budget_usd: 'float' = 50.0, metadata: 'Mapping[str, str] | None' = None) -> 'AsyncSamplingClient'
+```
+
+### `AsyncServiceClient.create_training_client`
+
+```python
+async def create_training_client(self, base_model: 'str', *, base_model_revision: 'str | None' = None, tuning_mode: 'TuningMode' = 'lora', rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, placement_policy: 'PlacementPolicy | None' = None, verifier_boundary: 'VerifierBoundary' = 'caller_sdk', checkpoint_uri: 'str | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, idle_ttl_seconds: 'int' = 300, max_budget_usd: 'float' = 50.0, max_total_tokens: 'int | None' = None, max_steps: 'int | None' = None, gpu_type: 'str | None' = None, gpu_count: 'int | None' = None, operation_id: 'str | None' = None, metadata: 'Mapping[str, str] | None' = None) -> 'AsyncTrainingClient'
+```
+
+### `AsyncServiceClient.create_training_client_from_state`
+
+```python
+async def create_training_client_from_state(self, checkpoint_uri: 'str', *, base_model: 'str', base_model_revision: 'str | None' = None, rank: 'int | None' = None, alpha: 'int | None' = None, lora_config: 'LoRAConfig | Mapping[str, Any] | None' = None, backend: 'PrimitiveBackendId | None' = None, sampler_backend: 'SamplerBackendId | None' = None, region: 'str' = 'us-central1', sovereign_only: 'bool' = False, max_budget_usd: 'float' = 50.0, metadata: 'Mapping[str, str] | None' = None) -> 'AsyncTrainingClient'
+```
+
+### `AsyncServiceClient.get_server_capabilities`
+
+```python
+async def get_server_capabilities(self) -> 'ServerCapabilities'
+```
+
+### `AsyncServiceClient.get_session`
+
+```python
+async def get_session(self, session_id: 'str') -> 'TrainingSession'
+```
+
+### `AsyncServiceClient.list_sessions`
+
+```python
+async def list_sessions(self, *, status: 'SessionStatus | None' = None, limit: 'int' = 50) -> 'list[TrainingSession]'
+```
+
+## `TrainingClient`
+
+Synchronous handle for a Forward Intelligence native training session.
+
+### `TrainingClient.__init__`
+
+```python
+def __init__(self, *, service: 'ServiceClient', session: 'TrainingSession') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `TrainingClient.close`
+
+```python
+def close(self) -> 'TrainingSession | None'
+```
+
+### `TrainingClient.forward_backward`
+
+```python
+def forward_backward(self, data: 'Sequence[Datum | Mapping[str, Any]] | None' = None, loss_fn: 'LossFunction' = 'cross_entropy', *, batch_ref: 'BatchRef | Mapping[str, Any] | None' = None, loss_fn_config: 'Mapping[str, float | int | bool | str] | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[ForwardBackwardResult]'
+```
+
+### `TrainingClient.get_session`
+
+```python
+def get_session(self) -> 'TrainingSession'
+```
+
+Refresh and return the latest durable ``TrainingSession`` metadata.
+
+### `TrainingClient.list_checkpoints`
+
+```python
+def list_checkpoints(self) -> 'list[CheckpointInfo]'
+```
+
+List durable state checkpoints and sampler weight snapshots for this session.
+
+### `TrainingClient.load_state`
+
+```python
+def load_state(self, checkpoint_uri: 'str', *, restore_optimizer: 'bool' = True, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[LoadStateResult]'
+```
+
+### `TrainingClient.optim_step`
+
+```python
+def optim_step(self, adam_params: 'AdamParams | Mapping[str, Any] | None' = None, *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[OptimStepResult]'
+```
+
+### `TrainingClient.park`
+
+```python
+def park(self, reason: 'str' = 'caller_requested', *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[ParkResult]'
+```
+
+### `TrainingClient.resume`
+
+```python
+def resume(self, checkpoint_uri: 'str | None' = None, *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[ResumeResult]'
+```
+
+### `TrainingClient.sample`
+
+```python
+def sample(self, prompt: 'Sequence[int] | ModelInput', *, num_samples: 'int' = 1, sampling_params: 'SamplingParams | Mapping[str, Any] | None' = None, compute_logprobs: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[SampleResult]'
+```
+
+### `TrainingClient.save_state`
+
+```python
+def save_state(self, name: 'str | None' = None, *, include_optimizer: 'bool' = True, dataset_policy_hash: 'str | None' = None, gc_ttl_seconds: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[SaveStateResult]'
+```
+
+### `TrainingClient.save_weights_and_get_sampling_client`
+
+```python
+def save_weights_and_get_sampling_client(self, name: 'str | None' = None, *, gc_ttl_seconds: 'int | None' = None, promote: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, timeout: 'float | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'SamplingClient'
+```
+
+Export current LoRA weights for sampling and return a pinned ``SamplingClient``.
+
+### `TrainingClient.save_weights_for_sampler`
+
+```python
+def save_weights_for_sampler(self, name: 'str | None' = None, *, gc_ttl_seconds: 'int | None' = None, promote: 'bool' = False, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[SaveWeightsForSamplerResult]'
+```
+
+## `AsyncTrainingClient`
+
+Native asyncio handle for a Forward Intelligence training primitive session.
+
+### `AsyncTrainingClient.__init__`
+
+```python
+def __init__(self, *, service: 'AsyncServiceClient', session: 'TrainingSession') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncTrainingClient.aclose`
+
+```python
+async def aclose(self) -> 'TrainingSession | None'
+```
+
+### `AsyncTrainingClient.close`
+
+```python
+async def close(self) -> 'TrainingSession | None'
+```
+
+### `AsyncTrainingClient.forward_backward`
+
+```python
+async def forward_backward(self, data: 'Sequence[Datum | Mapping[str, Any]] | None' = None, loss_fn: 'LossFunction' = 'cross_entropy', *, batch_ref: 'BatchRef | Mapping[str, Any] | None' = None, loss_fn_config: 'Mapping[str, float | int | bool | str] | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[ForwardBackwardResult]'
+```
+
+### `AsyncTrainingClient.get_session`
+
+```python
+async def get_session(self) -> 'TrainingSession'
+```
+
+### `AsyncTrainingClient.list_checkpoints`
+
+```python
+async def list_checkpoints(self) -> 'list[CheckpointInfo]'
+```
+
+### `AsyncTrainingClient.load_state`
+
+```python
+async def load_state(self, checkpoint_uri: 'str', *, restore_optimizer: 'bool' = True, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[LoadStateResult]'
+```
+
+### `AsyncTrainingClient.optim_step`
+
+```python
+async def optim_step(self, adam_params: 'AdamParams | Mapping[str, Any] | None' = None, *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[OptimStepResult]'
+```
+
+### `AsyncTrainingClient.park`
+
+```python
+async def park(self, reason: 'str' = 'caller_requested', *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[ParkResult]'
+```
+
+### `AsyncTrainingClient.resume`
+
+```python
+async def resume(self, checkpoint_uri: 'str | None' = None, *, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[ResumeResult]'
+```
+
+### `AsyncTrainingClient.sample`
+
+```python
+async def sample(self, prompt: 'Sequence[int] | ModelInput', *, num_samples: 'int' = 1, sampling_params: 'SamplingParams | Mapping[str, Any] | None' = None, compute_logprobs: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[SampleResult]'
+```
+
+### `AsyncTrainingClient.save_state`
+
+```python
+async def save_state(self, name: 'str | None' = None, *, include_optimizer: 'bool' = True, dataset_policy_hash: 'str | None' = None, gc_ttl_seconds: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[SaveStateResult]'
+```
+
+### `AsyncTrainingClient.save_weights_and_get_sampling_client`
+
+```python
+async def save_weights_and_get_sampling_client(self, name: 'str | None' = None, *, gc_ttl_seconds: 'int | None' = None, promote: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, timeout: 'float | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncSamplingClient'
+```
+
+### `AsyncTrainingClient.save_weights_for_sampler`
+
+```python
+async def save_weights_for_sampler(self, name: 'str | None' = None, *, gc_ttl_seconds: 'int | None' = None, promote: 'bool' = False, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[SaveWeightsForSamplerResult]'
+```
+
+## `SamplingClient`
+
+Synchronous client for policy/reference sampling and prompt logprob computation.
+
+### `SamplingClient.__init__`
+
+```python
+def __init__(self, *, service: 'ServiceClient', session: 'TrainingSession', adapter_name: 'str | None' = None, sampler_weights_uri: 'str | None' = None, model_path: 'str | None' = None, sampler_backend: 'SamplerBackendId | None' = None, owns_session: 'bool' = False) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `SamplingClient.close`
+
+```python
+def close(self) -> 'None'
+```
+
+### `SamplingClient.compute_logprobs`
+
+```python
+def compute_logprobs(self, prompt: 'Sequence[int] | ModelInput', *, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[list[float]]'
+```
+
+Compute per-token prompt logprobs using ``sample(..., compute_logprobs=True)``.
+
+### `SamplingClient.sample`
+
+```python
+def sample(self, prompt: 'Sequence[int] | ModelInput', *, num_samples: 'int' = 1, sampling_params: 'SamplingParams | Mapping[str, Any] | None' = None, compute_logprobs: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'APIFuture[SampleResult]'
+```
+
+## `AsyncSamplingClient`
+
+Native asyncio client for policy/reference sampling and prompt logprobs.
+
+### `AsyncSamplingClient.__init__`
+
+```python
+def __init__(self, *, service: 'AsyncServiceClient', session: 'TrainingSession', adapter_name: 'str | None' = None, sampler_weights_uri: 'str | None' = None, model_path: 'str | None' = None, sampler_backend: 'SamplerBackendId | None' = None, owns_session: 'bool' = False) -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncSamplingClient.aclose`
+
+```python
+async def aclose(self) -> 'None'
+```
+
+### `AsyncSamplingClient.close`
+
+```python
+async def close(self) -> 'None'
+```
+
+### `AsyncSamplingClient.compute_logprobs`
+
+```python
+async def compute_logprobs(self, prompt: 'Sequence[int] | ModelInput', *, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[list[float]]'
+```
+
+### `AsyncSamplingClient.sample`
+
+```python
+async def sample(self, prompt: 'Sequence[int] | ModelInput', *, num_samples: 'int' = 1, sampling_params: 'SamplingParams | Mapping[str, Any] | None' = None, compute_logprobs: 'bool' = False, sampler_backend: 'SamplerBackendId | None' = None, adapter_name: 'str | None' = None, model_path: 'str | None' = None, sampler_weights_uri: 'str | None' = None, after_seq_no: 'int | None' = None, idempotency_key: 'str | None' = None, operation_id: 'str | None' = None) -> 'AsyncAPIFuture[SampleResult]'
+```
+
+## `APIFuture`
+
+Handle for a durable asynchronous training primitive step (supports `.result()`, `.cancel()`, and `await`).
+
+### `APIFuture.__init__`
+
+```python
+def __init__(self, *, service: 'ServiceClient', snapshot: 'FutureSnapshot', parser: 'Callable[[FutureSnapshot], T]') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `APIFuture.cancel`
+
+```python
+def cancel(self) -> 'FutureSnapshot'
+```
+
+Request cooperative cancellation of this queued or running future.
+
+### `APIFuture.result`
+
+```python
+def result(self, timeout: 'float | None' = None) -> 'T'
+```
+
+Block until the future reaches a terminal status and return its typed result.
+
+### `APIFuture.result_async`
+
+```python
+async def result_async(self, timeout: 'float | None' = None) -> 'T'
+```
+
+Await this synchronous future from inside an asyncio event loop without blocking the loop.
+
+### `APIFuture.status`
+
+```python
+def status(self) -> 'FutureSnapshot'
+```
+
+Fetch the latest non-blocking snapshot of this future from the server.
+
+## `AsyncAPIFuture`
+
+Native asyncio future for a Forward Intelligence training primitive step.
+
+### `AsyncAPIFuture.__init__`
+
+```python
+def __init__(self, *, service: 'AsyncServiceClient', snapshot: 'FutureSnapshot', parser: 'Callable[[FutureSnapshot], T]') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncAPIFuture.cancel`
+
+```python
+async def cancel(self) -> 'FutureSnapshot'
+```
+
+### `AsyncAPIFuture.result`
+
+```python
+async def result(self, timeout: 'float | None' = None) -> 'T'
+```
+
+### `AsyncAPIFuture.status`
+
+```python
+async def status(self) -> 'FutureSnapshot'
+```

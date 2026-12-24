@@ -1,0 +1,89 @@
+---
+title: "fwdi eval"
+description: "Hosted Evaluations & Non-Generative Scorer"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi eval` / `forward eval`  
+**Leaf commands:** 4
+
+Hosted Evaluations & Non-Generative Scorer
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi eval list` | `Python` `Rust` | List hosted evaluation runs |
+| `fwdi eval leaderboard` | `Python` `Rust` | Show Forward-EnterpriseBench leaderboard |
+| `fwdi eval run` | `Python` `Rust` | Run a hosted evaluation ($0 sandbox on Forward Inference) |
+| `fwdi eval score` | `Python` `Rust` | Call non-generative POST /v1/evaluations |
+
+## Commands
+
+### `fwdi eval list`
+
+**Runtime:** `Python` `Rust`
+
+List hosted evaluation runs
+
+```text
+fwdi eval list [-h]
+```
+
+### `fwdi eval leaderboard`
+
+**Runtime:** `Python` `Rust`
+
+Show Forward-EnterpriseBench leaderboard
+
+```text
+fwdi eval leaderboard [-h] [--env ENV]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--env` | No | - | Filter leaderboard by environment slug |
+
+### `fwdi eval run`
+
+**Runtime:** `Python` `Rust`
+
+Run a hosted evaluation ($0 sandbox on Forward Inference)
+
+```text
+fwdi eval run [-h] [--env ENV_OPT] --model MODEL [--seeds SEEDS] [--max-tasks MAX_TASKS] [--concurrency CONCURRENCY] [--baseline BASELINE] [--hosted] [--follow] [--poll-interval POLL_INTERVAL] [--timeout TIMEOUT] [--min-score MIN_SCORE] [--provider {forward_hosted,external}] [--external-api-base-url EXTERNAL_API_BASE_URL] [env_pos]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `env_pos` | No | - | Optional positional environment slug |
+| `--env` | No | - | Environment slug |
+| `--model` | Yes | - | - |
+| `--seeds` | No | `3` | - |
+| `--max-tasks` | No | - | Maximum tasks per seed (1–2000; service default: 50) |
+| `--concurrency` | No | - | - |
+| `--baseline` | No | - | - |
+| `--hosted` | No | `true` | - |
+| `--follow` | No | `false` | - |
+| `--poll-interval` | No | `2.0` | - |
+| `--timeout` | No | `600.0` | - |
+| `--min-score` | No | - | Optional CI release gate threshold; fail closed if final score &lt; min-score |
+| `--provider` | No | `forward_hosted` | Choices: `forward_hosted`, `external`. |
+| `--external-api-base-url, --api-base-url` | No | - | OpenAI-compatible base URL required when --provider=external |
+
+### `fwdi eval score`
+
+**Runtime:** `Python` `Rust`
+
+Call non-generative POST /v1/evaluations
+
+```text
+fwdi eval score [-h] --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--mode {rubric,opendetector_ai_text,opendetector_injection}]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--prompt` | Yes | - | - |
+| `--candidate` | Yes | - | - |
+| `--rubric` | No | - | - |
+| `--mode` | No | `rubric` | Choices: `rubric`, `opendetector_ai_text`, `opendetector_injection`. |

@@ -1,0 +1,97 @@
+---
+title: "fwdi deployments"
+description: "Manage dedicated inference deployments"
+---
+
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.0` and `fwdi-cli v0.2.2`)  
+**Aliases:** `fwdi deployments` / `forward deployments`  
+**Leaf commands:** 5
+
+Manage dedicated inference deployments
+
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi deployments list` | `Python` `Rust` | List dedicated inference deployments |
+| `fwdi deployments get` | `Python` `Rust` | Inspect a dedicated inference deployment |
+| `fwdi deployments create` | `Python` `Rust` | Create a dedicated inference deployment |
+| `fwdi deployments reconcile` | `Python` `Rust` | Trigger reconciliation for a dedicated inference deployment |
+| `fwdi deployments delete` | `Python` `Rust` | Delete a dedicated inference deployment |
+
+## Commands
+
+### `fwdi deployments list`
+
+**Runtime:** `Python` `Rust`
+
+List dedicated inference deployments
+
+```text
+fwdi deployments list [-h]
+```
+
+### `fwdi deployments get`
+
+**Runtime:** `Python` `Rust`
+
+Inspect a dedicated inference deployment
+
+```text
+fwdi deployments get [-h] deployment_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `deployment_id` | Yes | - | - |
+
+### `fwdi deployments create`
+
+**Runtime:** `Python` `Rust`
+
+Create a dedicated inference deployment
+
+```text
+fwdi deployments create [-h] --name NAME --model MODEL [--tier {serverless,reserved,private}] [--gpu-count GPU_COUNT] [--replicas REPLICAS] [--min-replicas MIN_REPLICAS] [--max-replicas MAX_REPLICAS] [--node-pool NODE_POOL] [--cluster-id CLUSTER_ID] [--region REGION]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--name` | Yes | - | - |
+| `--model` | Yes | - | - |
+| `--tier` | No | `reserved` | Deployment tier required by Grid API (default: reserved) Choices: `serverless`, `reserved`, `private`. |
+| `--gpu-count` | No | `1` | - |
+| `--replicas` | No | - | Fixed replica count (sets minReplicas=maxReplicas) |
+| `--min-replicas` | No | - | - |
+| `--max-replicas` | No | - | - |
+| `--node-pool` | No | - | Required when --tier=private |
+| `--cluster-id` | No | - | - |
+| `--region` | No | `us-central1` | - |
+
+### `fwdi deployments reconcile`
+
+**Runtime:** `Python` `Rust`
+
+Trigger reconciliation for a dedicated inference deployment
+
+```text
+fwdi deployments reconcile [-h] deployment_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `deployment_id` | Yes | - | - |
+
+### `fwdi deployments delete`
+
+**Runtime:** `Python` `Rust`
+
+Delete a dedicated inference deployment
+
+```text
+fwdi deployments delete [-h] deployment_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `deployment_id` | Yes | - | - |

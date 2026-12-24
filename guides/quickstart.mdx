@@ -1,0 +1,101 @@
+---
+title: "Quickstart"
+description: "Install fwdi, authenticate, run inference, and validate workflows offline in 60 seconds."
+---
+
+Get from zero to a live Forward Intelligence API call and an offline `$0`-burn validation loop in four steps.
+
+<Steps>
+  <Step title="Install the CLI or SDK">
+    <CodeGroup>
+    ```bash Python CLI (400+ commands)
+    uv tool install fwdi
+    fwdi --version
+    ```
+
+    ```bash Rust Native CLI (Homebrew)
+    brew install fwdi-ai/tap/fwdi
+    fwdi --version
+    ```
+
+    ```bash Python SDK
+    pip install fwdi
+    ```
+
+    ```bash TypeScript SDK
+    npm install --save-exact @fwdi/sdk@0.2.0
+    ```
+
+    ```bash Rust SDK
+    cargo add fwdi fwdi-client
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Authenticate and discover enabled models">
+    Never hardcode model IDs. Query the models enabled for your active organization first:
+
+    ```bash
+    fwdi auth login --key "$FWDI_API_KEY"
+    forward doctor
+    fwdi models list
+    ```
+  </Step>
+
+  <Step title="Send your first inference request">
+    <CodeGroup>
+    ```bash CLI
+    fwdi inference test --model "$GRID_MODEL_ID" --prompt "Summarize clause 4.2."
+    ```
+
+    ```python Python SDK
+    import os
+    from fwdi import ForwardClient
+
+    with ForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
+        models = client.list_models()
+        print(models)
+    ```
+
+    ```ts TypeScript SDK
+    import { ForwardClient } from "@fwdi/sdk";
+
+    const client = new ForwardClient({ apiKey: process.env.FWDI_API_KEY });
+    const models = await client.inference.models.list();
+    console.log(models.data.length);
+    ```
+
+    ```rust Rust SDK
+    use fwdi::{AuthMode, ForwardClient, ForwardClientConfig, list_models};
+
+    let client = ForwardClient::new(ForwardClientConfig {
+        auth: AuthMode::ApiKey(std::env::var("FWDI_API_KEY")?),
+        ..Default::default()
+    })?;
+    let models = list_models(&client).await?;
+    println!("{}", models.len());
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Validate locally at $0 cloud burn">
+    Before spending remote tokens or GPU hours, verify datasets, evals, and sandboxes locally with `fwdi local`:
+
+    ```bash
+    fwdi local dataset validate train.jsonl --task sft
+    fwdi local eval eval.jsonl --min-score 0.8
+    fwdi local sandbox create --name dev-sbx --runtime subprocess
+    ```
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication & Service Accounts" icon="key" href="/guides/authentication">
+    Set up scoped OAuth 2.1 service accounts and keyless GitHub Actions or Kubernetes OIDC.
+  </Card>
+  <Card title="Local $0-Burn Emulator" icon="flask" href="/guides/local-emulator">
+    Run multi-tenant integration tests with LocalForwardServer and fail-closed promotion.
+  </Card>
+</CardGroup>
