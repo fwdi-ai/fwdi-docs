@@ -107,7 +107,7 @@ curl https://bff.fwdi.ai/v1/evaluations \
 ```
 </CodeGroup>
 
-Supported `outputKind` values are `boolean`, `choice`, and `score` (`0..1`), across `scorerMode` values `rubric`, `opendetector_ai_text`, and `opendetector_injection`. Default `rubric` mode currently uses deterministic heuristic scoring until the hosted decision-model scorer is rolled out.
+The scorer mode `rubric` returns a `boolean`, a `choice` or a `score` (`0..1`), and `opendetector_injection` returns a `boolean` or a `score`. Set them with `scorerMode` and `outputKind`. Default `rubric` mode currently uses deterministic heuristic scoring until the hosted decision-model scorer is rolled out.
 
 ## Enterprise Workflow Evaluation Checklist
 

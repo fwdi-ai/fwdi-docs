@@ -45,4 +45,4 @@ Confirm API base, pinned model version, auth, text limits, timeouts, and fail-cl
 - **Evaluate Before Blocking:** Separate training, calibration, and untouched acceptance datasets. Start in observation mode, measure false positives, missed detections, abstentions, latency, and review cost, and enforce blocking only after acceptance criteria pass.
 - **Layered Defense:** Combine OpenDetector-Injection with bounded tool authorization, GKE gVisor + Envoy L7 zero-egress sandboxes, and human approvals for consequential writes.
 
-Accounts with an approved OpenDetector scope can also invoke `scorerMode` values `opendetector_ai_text` and `opendetector_injection` via `POST /v1/evaluations` (see [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)).
+Accounts with an approved OpenDetector scope can also score the risk of prompt injection with `scorerMode: opendetector_injection` in `POST /v1/evaluations` (see [Environments, Verifiers & Hosted Evaluations](/guides/model-factory/verifiers-and-evals)).

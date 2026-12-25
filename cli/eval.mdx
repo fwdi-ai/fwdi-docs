@@ -78,7 +78,7 @@ fwdi eval run [-h] [--env ENV_OPT] --model MODEL [--seeds SEEDS] [--max-tasks MA
 Call non-generative POST /v1/evaluations
 
 ```text
-fwdi eval score [-h] --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--mode {rubric,opendetector_ai_text,opendetector_injection}]
+fwdi eval score [-h] --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--mode {rubric,opendetector_injection}]
 ```
 
 | Argument / Flag | Required | Default | Description |
@@ -86,4 +86,4 @@ fwdi eval score [-h] --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--
 | `--prompt` | Yes | - | - |
 | `--candidate` | Yes | - | - |
 | `--rubric` | No | - | - |
-| `--mode` | No | `rubric` | Choices: `rubric`, `opendetector_ai_text`, `opendetector_injection`. |
+| `--mode` | No | `rubric` | Choices: `rubric`, `opendetector_injection`. |
