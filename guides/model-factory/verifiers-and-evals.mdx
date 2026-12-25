@@ -107,7 +107,7 @@ curl https://bff.fwdi.ai/v1/evaluations \
 ```
 </CodeGroup>
 
-The scorer mode `rubric` returns a `boolean`, a `choice` or a `score` (`0..1`), and `opendetector_injection` returns a `boolean` or a `score`. Set them with `scorerMode` and `outputKind`. Default `rubric` mode currently uses deterministic heuristic scoring until the hosted decision-model scorer is rolled out.
+The scorer mode `rubric` returns a `boolean`, a `choice` or a `score` (`0..1`), and `opendetector_injection` returns a `boolean` or a `score`. Set them with `scorerMode` and `outputKind`. `rubric` needs the hosted decision model, which isn't running in production yet. Until then it answers `503`, and nothing is charged.
 
 ## Enterprise Workflow Evaluation Checklist
 
