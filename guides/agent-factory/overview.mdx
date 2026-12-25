@@ -12,7 +12,7 @@ description: "Build, govern, simulate, deploy, and operate enterprise multi-agen
 | **Agentic OS (Forward HIVE)** | Two-lane execution runtime (**Fast Interactive** and **Durable Worker**) with checkpointed state, `__interrupt__` approvals, pre-flight USD cost estimates, and step-level receipts | `https://api.fwdi.ai/v1/agent/*`, [`fwdi agent`](/cli/agent) |
 | **Forward Architect** | Prompt-to-agentic-app builder for business and engineering teams (Plan Mode, Agentic Layer, Production App) | `console.fwdi.ai/architect`, [`fwdi architect`](/cli/architect) |
 | **Forward Agent Studio** | Visual SuperFlow workbench and governance control plane for MCP connectors, S3 Vaults, Cedar & Envoy L7 guardrails, and Simulation Engine hardening | `console.fwdi.ai/studio`, [`fwdi studio`](/cli/studio) |
-| **Templates & Managed Agents** | 76 signed templates across 18 verticals, vertical packs (`pack:fde`, `pack:secops`, `pack:finops`, `pack:backoffice`), shared GKE gVisor plans, and by-request Dedicated Agent Compute | `console.fwdi.ai/templates`, [`fwdi templates`](/cli/templates) |
+| **Templates & Managed Agents** | 80+ signed templates across 18 verticals, vertical packs (`pack:fde`, `pack:secops`, `pack:finops`, `pack:backoffice`), shared GKE gVisor plans, and by-request Dedicated Agent Compute | `console.fwdi.ai/templates`, [`fwdi templates`](/cli/templates) |
 | **Forward Reimaginer (FDE)** | Embedded Forward-Deployed Engineer RADAR delivery path (72h Prototype, 6-week Production Sprint, Annual FDE Pod) | `fwdi.ai/reimaginer`, [`fwdi reimaginer`](/cli/reimaginer) |
 
 ## Two-Lane Execution & Dual-IR Workflows
@@ -50,16 +50,98 @@ Agent API access is enabled per workspace. Confirm your enabled `agent_id`, auth
 }
 ```
 
-2. Estimate and delegate the run:
+2. Estimate and delegate the run (valid `grounding` values are `strict`, `assisted`, or `creative`; official SDKs automatically route between `api.fwdi.ai/v1/agent/*` and `bff.fwdi.ai/v1/agents/*`):
 
-```bash
+<CodeGroup>
+```bash CLI
+fwdi agent catalog
+fwdi agent estimate --goal "Review the synthetic supplier note and list unresolved questions."
+fwdi agent run \
+  --agent-id general-assistant \
+  --goal "Review the synthetic supplier note and return a short summary with unresolved questions. Do not contact the supplier." \
+  --grounding assisted \
+  --latency-class interactive
+```
+
+```python Python SDK
+import os
+from fwdi import ForwardClient
+
+with ForwardClient(
+    api_key=os.environ["FWDI_API_KEY"],
+    grid_token=os.environ["FWDI_GRID_TOKEN"],
+    org_id=os.environ["FWDI_ORG_ID"],
+) as client:
+    est = client.estimate_agent_run(goal="Review the synthetic supplier note.", tier_policy="flash_first")
+    print("Estimated p50 USD:", est.get("p50_usd"))
+    run = client.delegate_agent_run(
+        agent_id="general-assistant",
+        goal="Review the synthetic supplier note and return a short summary.",
+        grounding="assisted",
+        latency_class="interactive",
+    )
+    print("Run ID:", run.get("run_id") or run.get("id"))
+```
+
+```ts TypeScript SDK
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({
+  clientId: process.env.FWDI_CLIENT_ID,
+  clientSecret: process.env.FWDI_CLIENT_SECRET,
+});
+
+const est = await client.agents.estimate({
+  goal: "Review the synthetic supplier note.",
+  tier_policy: "flash_first",
+});
+const run = await client.agents.delegate(
+  {
+    agent_id: "general-assistant",
+    goal: "Review the synthetic supplier note and return a short summary.",
+    grounding: "assisted",
+    latency_class: "interactive",
+    budget: { max_acu: 2, max_wall_clock_s: 60 },
+  },
+  { idempotencyKey: "fwdi-agent-example-001" },
+);
+console.log(est, run.run_id);
+```
+
+```rust Rust SDK
+use fwdi::{DelegateAgentRunRequest, EstimateAgentRunRequest, ForwardClient};
+use serde_json::json;
+
+let est = client.estimate_agent_run(&EstimateAgentRunRequest {
+    goal: "Review the synthetic supplier note.".into(),
+    tools: vec![],
+    tier_policy: "flash_first".into(),
+    history_length: 0,
+}).await?;
+
+let run = client.delegate_agent_run(&DelegateAgentRunRequest {
+    agent_id: "general-assistant".into(),
+    goal: "Review the synthetic supplier note and return a short summary.".into(),
+    tools: vec![],
+    grounding: "assisted".into(), // "strict", "assisted", or "creative"
+    latency_class: "interactive".into(),
+    budget: Some(json!({"max_acu": 2, "max_wall_clock_s": 60})),
+    max_acu: None,
+    context: None,
+}, Some("fwdi-agent-example-001".into())).await?;
+println!("{:?} {:?}", est.get("p50_usd"), run.get("run_id"));
+```
+
+```bash cURL (BFF Control Plane)
 curl --fail-with-body --silent --show-error \
-  -X POST "https://api.fwdi.ai/v1/agent/delegate" \
-  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -X POST "https://bff.fwdi.ai/v1/agents/delegate" \
+  -H "Authorization: Bearer ${FWDI_GRID_TOKEN}" \
+  -H "X-Organization-Id: ${FWDI_ORG_ID}" \
   -H "Content-Type: application/json" \
   --data-binary @first-agent.json \
   --output run.json
 ```
+</CodeGroup>
 
 A successful delegation returns HTTP `202` with `run_id`, `thread_id`, `status`, and stream metadata. Keep `run.json` private.
 

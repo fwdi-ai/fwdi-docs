@@ -41,7 +41,7 @@ Effective rates and activation dates are confirmed in Console or in writing:
 | Product Surface | Billable Metric Code | Indicative Reference Band | Billing Boundary |
 | :--- | :--- | :--- | :--- |
 | **Forward Sandboxes** | `grid_sandbox_vcpu_hours`, `grid_sandbox_memory_gib_hours`, `grid_sandbox_disk_gib_hours` | `$0.018–$0.020/vCPU-hr` · `$0.011–$0.0125/GiB-hr` · `$0.0002/disk-GiB-hr` | `$0/mo` base (`0–1,024` concurrent); per-second `READY -> PAUSED/TERMINATED`; `$0` during queue/image pull |
-| **Hosted Evaluations** | Forward Inference target | **`$0.00` sandbox compute** | Inference tokens/GPU-seconds bill normally; external `--api-base-url` targets bill standard Sandbox PAYG rates |
+| **Hosted Evaluations** | Forward Inference target | **`$0.00` sandbox compute** | Inference tokens/GPU-seconds bill normally; external `--api-base-url` targets show a latency-based estimate in the run record today (measured Sandbox PAYG billing is planned) |
 | **Non-Generative Scoring** | `POST /v1/evaluations` | Prompt tokens only (`0` completion tokens) | Rubric scoring; OpenDetector retains separate scope |
 | **Forward Traces** | `grid_traces_ingest_gib`, `grid_traces_storage_gib_month` | `$0.80–$1.00/GiB` ingest · `$0.08–$0.10/GiB-mo` storage | Volume-only after synchronous PII redaction; **`$0.00` query, search, and export fees** |
 | **Forward Elastic Yield** | `grid_idle_lending_rebate_credit` | Illustrative 85% owner share offset | Opt-in Mode 1 dedicated idle lending (Preview/Waitlist); sovereign enclaves locked at `LendingLimit = 0` |

@@ -45,23 +45,29 @@ A token minted with `resource=https://api.fwdi.ai` is rejected by `https://bff.f
 
 ### Least-Privilege Scopes
 
-Grant each service account only the scopes needed for its job. Requesting an ungranted scope fails closed with HTTP `403` and `missingScope`.
+Grant each service account only the canonical scopes needed for its job. Requesting an ungranted scope fails closed with HTTP `403` (`MISSING_SCOPE` + `missingScope`), and unknown or human-only scopes are rejected at creation with HTTP `400`.
 
 | Scope | Target Plane | Permitted Operations |
 | :--- | :--- | :--- |
-| `models:read` | `api.fwdi.ai` | Discover enabled models via `GET /v1/models` |
-| `inference:write` | `api.fwdi.ai` | Invoke chat completions, streaming, embeddings, and batches |
-| `files:write` | `api.fwdi.ai` | Upload and manage batch or evaluation files |
+| `models:read` | `api.fwdi.ai` / `bff.fwdi.ai` | Discover enabled models via `GET /v1/models` |
+| `inference:invoke` | `api.fwdi.ai` | Invoke chat completions, streaming, completions, embeddings, and rerank |
+| `files:read` / `files:write` | `api.fwdi.ai` / `bff.fwdi.ai` | Upload, list, download, and delete batch or training files |
+| `batches:read` / `batches:write` | `api.fwdi.ai` / `bff.fwdi.ai` | Submit, list, inspect, and cancel file-backed batch inference jobs |
 | `deployments:read` / `deployments:write` | `bff.fwdi.ai` | List, create, update, reconcile, and delete model deployments |
-| `agents:run` | `bff.fwdi.ai` | Execute and inspect governed Agent Factory (Forward HIVE) runs |
-| `sandboxes:write` | `bff.fwdi.ai` | Create, execute commands in, and terminate sandboxes |
-| `training:write` | `bff.fwdi.ai` | Manage invited training submissions, datasets, and artifacts |
-| `evals:write` | `bff.fwdi.ai` | Launch and inspect Hosted Evaluations |
-| `traces:read` | `bff.fwdi.ai` | Query redacted traces and export eval or RL datasets |
-| `clusters:read` / `clusters:audit` | `bff.fwdi.ai` | Inspect Dedicated AI Clusters, health, SLA, and Kubernetes audit logs |
-| `usage:read` | `bff.fwdi.ai` | Read quota and export decimal-exact UTC usage |
-| `audit:read` | `bff.fwdi.ai` | Query, stream, and export organization audit trails |
-| `service_accounts:admin` | `bff.fwdi.ai` | Create, rotate, federate, disable, and enable service accounts |
+| `agent:read` / `agent:run` | `api.fwdi.ai` / `bff.fwdi.ai` | Estimate, delegate, inspect, resume, and cancel governed Agent Factory runs |
+| `sandboxes:read` / `sandboxes:write` | `bff.fwdi.ai` | Create, inspect, exec, snapshot, fork, and terminate sandboxes |
+| `volumes:read` / `volumes:write` | `bff.fwdi.ai` | List, create, and delete persistent training volumes |
+| `training:read` / `training:write` | `bff.fwdi.ai` | Manage invited training submissions, datasets, plans, and artifacts |
+| `evaluations:read` / `evaluations:write` | `bff.fwdi.ai` | Register environments/evaluators, launch Hosted Evaluations, and inspect leaderboards |
+| `traces:read` / `traces:write` | `bff.fwdi.ai` | Query redacted traces and promote eval or RL datasets (`traces:write` requires owner/admin grant) |
+| `clusters:read` / `clusters:write` / `clusters:kubectl` | `bff.fwdi.ai` / cluster | Inspect Dedicated AI Clusters, manage cluster config, or authenticate via OIDC kubectl |
+| `usage:read` | `bff.fwdi.ai` | Read quota, alerts, run receipts, and export decimal-exact UTC usage |
+| `policies:read` / `policies:write` | `bff.fwdi.ai` | Inspect and update governance and routing policies (`policies:write` requires owner/admin grant) |
+| `audit:read` | `bff.fwdi.ai` | Query, stream, and export organization audit trails (requires owner/admin grant) |
+
+<Note>
+**Human-only operations** (creating/revoking API keys, creating/managing service accounts, launching/terminating on-demand GPUs, deciding HITL approvals, Reimaginer sign-offs, billing/reseller mutations) cannot be granted to service accounts and fail closed with HTTP `403 HUMAN_ONLY_OPERATION`.
+</Note>
 
 ### Create & Authenticate with a Service Account
 
@@ -69,8 +75,10 @@ Grant each service account only the scopes needed for its job. Requesting an ung
 fwdi service-accounts create \
   --name ci-deployer \
   --owner-contact ops@example.com \
-  --scope deployments:read \
   --scope models:read \
+  --scope inference:invoke \
+  --scope deployments:read \
+  --scope deployments:write \
   --issue-secret \
   --secret-out ~/.forward/ci-deployer.json
 ```
@@ -83,7 +91,7 @@ curl -sS https://auth.fwdi.ai/v1/oauth/token \
   --data-urlencode "client_id=${FWDI_CLIENT_ID}" \
   --data-urlencode "client_secret=${FWDI_CLIENT_SECRET}" \
   --data-urlencode "resource=https://api.fwdi.ai" \
-  --data-urlencode "scope=models:read inference:write"
+  --data-urlencode "scope=models:read inference:invoke"
 ```
 
 ```python Python SDK
@@ -129,13 +137,15 @@ Eliminate static `fwsa_*` secrets by binding a service account to your external 
 
 ### GitHub Actions Federation
 
+GitHub Actions federation rules require both immutable numeric `repository_id` and `repository_owner_id` inside `--subject-match-json` (look them up via `gh api repos/your-org/your-repo --jq '{repository_id: (.id|tostring), repository_owner_id: (.owner.id|tostring)}'`):
+
 ```bash
 fwdi service-accounts federation add "$SA_ID" \
   --name gh-main-prod \
   --provider github_actions \
   --issuer "https://token.actions.githubusercontent.com" \
   --audience "https://auth.fwdi.ai" \
-  --subject-match-json '{"repository":"your-org/your-repo","ref":"refs/heads/main","environment":"production"}'
+  --subject-match-json '{"repository_id":"123456789","repository_owner_id":"987654321","repository":"your-org/your-repo","ref":"refs/heads/main","environment":"production"}'
 ```
 
 Grant `id-token: write` in your workflow and configure `FWDI_CLIENT_ID` without any static secret:
@@ -155,7 +165,7 @@ jobs:
       FWDI_AUTH_URL: https://auth.fwdi.ai
     steps:
       - uses: actions/checkout@v4
-      - run: docker run --rm -e FWDI_CLIENT_ID -e FWDI_OIDC_PROVIDER -e FWDI_AUTH_URL -e ACTIONS_ID_TOKEN_REQUEST_URL -e ACTIONS_ID_TOKEN_REQUEST_TOKEN ghcr.io/fwdi-ai/fwdi:latest doctor --live
+      - run: docker run --rm -e FWDI_CLIENT_ID -e FWDI_OIDC_PROVIDER -e FWDI_AUTH_URL -e ACTIONS_ID_TOKEN_REQUEST_URL -e ACTIONS_ID_TOKEN_REQUEST_TOKEN ghcr.io/fwdi-ai/fwdi:latest doctor
 ```
 
 In TypeScript, pass `oidcProvider: "github_actions"`:
@@ -173,13 +183,15 @@ console.log(models.data.length);
 
 ### Kubernetes ServiceAccount Federation
 
+Kubernetes federation rules match exact `namespace` and `service_account_name` DNS labels:
+
 ```bash
 fwdi service-accounts federation add "$SA_ID" \
   --name k8s-deployments-operator \
   --provider kubernetes \
   --issuer "https://oidc.cluster.example.com" \
   --audience "https://auth.fwdi.ai" \
-  --subject-match-json '{"sub":"system:serviceaccount:fwdi-system:fwdi-deployments-operator"}'
+  --subject-match-json '{"namespace":"fwdi-system","service_account_name":"fwdi-deployments-operator"}'
 ```
 
 Mount a projected ServiceAccount token volume with `audience: https://auth.fwdi.ai`:
@@ -230,6 +242,6 @@ Every revocation publishes to the signed feed at `https://auth.fwdi.ai/.well-kno
 
 ## Credential Hygiene
 
-- Profiles persist locally at `~/.forward/config.json` with mode `0600`.
+- Profiles persist locally with mode `0600` (`~/.forward/config.json` for Python CLI; `~/.config/fwdi/config.json` for Rust CLI with read-only fallback to `~/.forward/config.json`).
 - CLI structured errors and support bundles automatically redact `fwk_*`, `axk_*`, `fwsa_*`, `sk_*`, and `Bearer` tokens.
 - Keep `FWDI_CLIENT_SECRET` and API keys strictly on server-side runtimes, never in client-side browser bundles.

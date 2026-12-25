@@ -25,9 +25,12 @@ Scheduling runs across Forward's availability waterfall (**Unused Unlocked Reser
 - **Expansion regions & Elastic Yield:** EU (`europe-west4`), LATAM (`southamerica-east1`), and **Forward Elastic Yield (Modes 1 & 2)** are in **Preview / Waitlist** and scoped in writing.
 
 ```bash
-# List eligible GPUs and launch an on-demand allocation in us-central1
-fwdi compute list --gpu H100_80GB
-fwdi compute launch --name h100-run-01 --sku H100_80GB --gpus 8 --ssh
+# Discover live lowercase SKU IDs and regional availability for your organization first
+fwdi compute skus
+fwdi compute list
+
+# Launch an on-demand allocation using a discovered SKU ID (e.g. l4, rtx_pro_6000, h100_80gb)
+fwdi compute launch --name l4-run-01 --sku l4 --gpus 1 --region us-central1 --ssh
 ```
 
 ---

@@ -10353,7 +10353,6 @@
             "default": "rubric",
             "enum": [
               "rubric",
-              "opendetector_ai_text",
               "opendetector_injection"
             ],
             "title": "Scorermode",
