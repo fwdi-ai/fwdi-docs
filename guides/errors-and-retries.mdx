@@ -64,7 +64,8 @@ Some edge authentication failures (`401`) may return `content-type: text/plain` 
 | `404` | Route, resource, or model not found in tenant scope | Verify path and run `fwdi models list` |
 | `409` / `412` | Idempotency mismatch or stale `If-Match` / `ETag` | Re-fetch current resource state before retrying mutation |
 | `429` | Rate limit or quota exceeded | Honor `Retry-After` and back off; persistent `429` indicates a quota ceiling |
-| `503` / `5xx` | Cold start or transient upstream error | Honor `Retry-After` and retry with exponential backoff |
+| `503` | Cold start or service unavailable before execution | Honor `Retry-After` (if present) and retry with exponential backoff; on mutating calls, check state first if the error came from a proxy |
+| `500` / `502` / `504` | Upstream error or timeout | Safe to retry with backoff only for reads or idempotent mutations; for mutating calls such as `exec`, check whether the action took effect first |
 
 ### Reliability Headers & Pagination
 
@@ -89,7 +90,7 @@ Both Python `fwdi` and native Rust `fwdi-cli` return identical exit codes:
 | `5` | `NOT_FOUND` | `404` resource not found or outside tenant scope |
 | `6` | `CONFLICT` | `409` conflict / idempotency mismatch or `412` precondition failed |
 | `7` | `RATE_LIMITED` | `429` rate limit exceeded (honor `Retry-After`) |
-| `8` | `TRANSIENT` | `5xx` upstream failure or network transport error |
+| `8` | `TRANSIENT` | `5xx` upstream failure or network transport error (safe to retry reads; check state first for mutating calls such as `exec`) |
 | `9` | `TIMEOUT` | Polling or client request timeout |
 
 ## Live Service Status & Support
