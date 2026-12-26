@@ -33,6 +33,52 @@ fwdi compute list
 fwdi compute launch --name l4-run-01 --sku l4 --gpus 1 --region us-central1 --ssh
 ```
 
+### Run Commands in an Allocation
+
+```bash
+# Run a command once the allocation is ready
+fwdi compute list
+fwdi compute exec "$ALLOCATION_ID" -- nvidia-smi
+
+# Terminate it when you're done
+fwdi compute terminate "$ALLOCATION_ID"
+```
+
+| Endpoint | Purpose |
+| :--- | :--- |
+| `GET /v1/clusters/on-demand` | List allocations and check their status |
+| `POST /v1/clusters/on-demand/{id}/exec` | Execute a command in a ready allocation |
+| `DELETE /v1/clusters/on-demand/{id}` | Terminate an allocation |
+
+Only a signed-in owner or admin can launch and terminate. Any signed-in member can execute commands. An API key can only list allocations. Everything else gets `403`.
+
+### What the answer of `exec` tells you
+
+| Answer | Meaning | May you repeat the command? |
+| --- | --- | --- |
+| `200` | The command ran. `exitCode` is its own result, also when it isn't `0`. | As you like |
+| `409` | The command may have started, and nobody knows how it ended. For example, the allocation was terminated, its machine failed or the connection broke. | Only after you checked what it did |
+| `422` | The request isn't valid, the allocation isn't ready, or the command reached `timeoutSeconds`. After a timeout it may still be running. | Only after you checked what it did |
+| `429` | Too many of your commands are running. An organization can run at least 32 at once, in allocations and sandboxes together. This one didn't start. | Yes, when one of them has ended |
+| `503` | The command didn't start. | Yes, in a moment |
+
+`timeoutSeconds` is `120` unless you set it, and `900` at most. `stdout` and `stderr` hold up to 1 MiB each. Anything beyond that is cut off, and `outputTruncated` is `true`. Write large results to a file and read them in parts.
+
+### When a launch fails
+
+You don't have to clean up, and you don't pay. Sometimes a GPU still starts after you got the error. It's removed without your help.
+
+Until nothing can start anymore, usually about two minutes, the allocation stays in your list with `unconfirmedSince`:
+
+| `status` | `unconfirmedSince` | Meaning |
+| --- | --- | --- |
+| `provisioning` | A time | The launch is still running, or it failed. The allocation can't be used and costs nothing. |
+| `provisioning` | `null` | The launch succeeded. The allocation waits for its machines. |
+| `ready` | `null` | You can run commands. |
+| `terminated` | `null` | The allocation has ended. |
+
+You can launch again right away. If you pay with prepaid credit, the failed launch still counts toward your GPU limit and your balance during that time, so the new launch may get `402` or `403`. There's no need to terminate a failed launch. If you try during that time, you get `503`.
+
 ---
 
 ## Mode 1: Opt-In Dedicated Idle Lending (Preview / Waitlist)
