@@ -21,9 +21,9 @@ Run agent tools, code execution, and evaluation tasks in isolated workspaces. Sa
   - `{"airGapped": true}` blocks all traffic, including DNS.
 - **Secret Injection for Agent Tools:** When a Forward agent runs a tool in a sandbox, guest code uses opaque placeholders (`osh_cred_placeholder_*`) toward allowlisted HTTPS domains; the external Envoy proxy validates policy and TLS SNI, injects secrets outside the sandbox pod, emits SHA-256 audit fingerprints, and revokes all placeholders on teardown. Sandboxes that you create with `POST /v1/sandboxes` don't have this. Give them only secrets that the code inside may read.
 
-### Private Sandbox Networks (`.sandbox.internal`) & Tunnels
+### Private Sandbox Networks & Tunnels
 
-When Private Sandbox Networks are enabled for your workspace, each `SandboxNetwork` allocates an isolated overlay with internal DNS answering `<sandbox-name>.<network>.sandbox.internal`. With rules, only the listed tags and ports are open. Without rules, all sandboxes in the network can reach each other:
+When Private Sandbox Networks are enabled for your workspace, sandboxes in a `SandboxNetwork` can connect to each other. They use the name in the `internalDns` field of the other sandbox. With rules, only the listed tags and ports are open. Without rules, all sandboxes in the network can reach each other:
 
 ```json
 {
