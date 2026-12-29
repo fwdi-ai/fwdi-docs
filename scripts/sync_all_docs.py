@@ -257,10 +257,6 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
                             "openapi": "openapi/inference.openapi.json",
                         },
                         {
-                            "group": "Agent Factory API (api.fwdi.ai)",
-                            "openapi": "openapi/agent.openapi.json",
-                        },
-                        {
                             "group": "Control Plane API (bff.fwdi.ai)",
                             "openapi": "openapi/grid.openapi.json",
                         },
