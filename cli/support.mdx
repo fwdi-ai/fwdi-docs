@@ -3,7 +3,7 @@ title: "fwdi support"
 description: "Preview redacted diagnostic bundles and manage org-scoped Forward Support requests"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi support ...` if using the Rust binary)  
+**Runtime support:** `Python` (`4` commands) · `Rust` (`3` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi support` / `forward support`  
 **Leaf commands:** 4
 
@@ -14,9 +14,9 @@ Preview redacted diagnostic bundles and manage org-scoped Forward Support reques
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
 | `fwdi support bundle` | `Python` | Preview or save a redacted diagnostic bundle for a request ID |
-| `fwdi support create` | `Python` | Preview (default) or submit (--confirm) an org-scoped Forward Support request |
-| `fwdi support list` | `Python` | List support requests scoped to your organization |
-| `fwdi support get` | `Python` | Inspect a single organization-scoped support request by receipt ID |
+| `fwdi support create` | `Python` `Rust` | Preview (default) or submit (--confirm) an org-scoped Forward Support request |
+| `fwdi support list` | `Python` `Rust` | List support requests scoped to your organization |
+| `fwdi support get` | `Python` `Rust` | Inspect a single organization-scoped support request by receipt ID |
 
 ## Commands
 
@@ -40,7 +40,7 @@ fwdi support bundle [-h] --request-id REQUEST_ID [--route-class ROUTE_CLASS] [--
 
 ### `fwdi support create`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Preview (default) or submit (--confirm) an org-scoped Forward Support request
 
@@ -62,7 +62,7 @@ fwdi support create [-h] --subject SUBJECT --message MESSAGE [--severity {low,no
 
 ### `fwdi support list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List support requests scoped to your organization
 
@@ -77,7 +77,7 @@ fwdi support list [-h] [--limit LIMIT] [--offset OFFSET]
 
 ### `fwdi support get`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect a single organization-scoped support request by receipt ID
 

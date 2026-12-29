@@ -271,8 +271,6 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
         "footer": {
             "socials": {
                 "github": "https://github.com/fwdi-ai",
-                "x": "https://x.com/forlexai",
-                "linkedin": "https://www.linkedin.com/company/forlex-ai",
             }
         },
     }

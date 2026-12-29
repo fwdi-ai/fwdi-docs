@@ -3,7 +3,7 @@ title: "fwdi marketplace"
 description: "Discover authorized marketplace listings, access requests, and server leases"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi marketplace ...` if using the Rust binary)  
+**Runtime support:** `Python` (`5` commands) · `Rust` (`2` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi marketplace` / `forward marketplace`  
 **Leaf commands:** 5
 
@@ -16,8 +16,8 @@ Discover authorized marketplace listings, access requests, and server leases
 | `fwdi marketplace listings` | `Python` | List public Forward Exchange listings |
 | `fwdi marketplace access-requests list` | `Python` | List organization Exchange access requests |
 | `fwdi marketplace access-requests create` | `Python` | Request access to an Exchange listing |
-| `fwdi marketplace servers` | `Python` | List Mode 3 Server Marketplace inventory (requires entitlement envelope) |
-| `fwdi marketplace lease` | `Python` | Preview or execute an authorized Server Marketplace lease |
+| `fwdi marketplace servers` | `Python` `Rust` | List Mode 3 Server Marketplace inventory (requires entitlement envelope) |
+| `fwdi marketplace lease` | `Python` `Rust` | Preview or execute an authorized Server Marketplace lease |
 
 ## Commands
 
@@ -57,7 +57,7 @@ fwdi marketplace access-requests create [-h] listing_id
 
 ### `fwdi marketplace servers`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List Mode 3 Server Marketplace inventory (requires entitlement envelope)
 
@@ -71,7 +71,7 @@ fwdi marketplace servers [-h] [--grant-envelope GRANT_ENVELOPE]
 
 ### `fwdi marketplace lease`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Preview or execute an authorized Server Marketplace lease
 
@@ -82,7 +82,7 @@ fwdi marketplace lease [-h] [--isolation-driver ISOLATION_DRIVER] [--gpu-slices 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `server_unit_id` | Yes | - | - |
-| `--isolation-driver` | No | `container_rootless_pquota` | - |
+| `--isolation-driver` | No | `container_rootless` | Canonical isolation driver: container_rootless, kata_microvm, cluster_pure_node, or bare_metal_ssh (deprecated aliases openshell_container, container_rootless_pquota, kubevirt_vm, kata_vm, vcluster_private_node are normalized) |
 | `--gpu-slices` | No | `1` | - |
 | `--gpu-index-mask` | No | `1` | - |
 | `--whole-host` | No | `false` | - |

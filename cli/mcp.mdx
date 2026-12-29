@@ -3,7 +3,7 @@ title: "fwdi mcp"
 description: "Inspect, verify, and disconnect scoped MCP tool connections"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi mcp ...` if using the Rust binary)  
+**Runtime support:** `Python` (`3` commands) · `Rust` (`2` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi mcp` / `forward mcp`  
 **Leaf commands:** 3
 
@@ -13,15 +13,15 @@ Inspect, verify, and disconnect scoped MCP tool connections
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi mcp list` | `Python` | List authorized MCP connections (credentials redacted) |
-| `fwdi mcp verify` | `Python` | Verify an MCP connection via SSRF-safe initialize/tools probe |
+| `fwdi mcp list` | `Python` `Rust` | List authorized MCP connections (credentials redacted) |
+| `fwdi mcp verify` | `Python` `Rust` | Verify an MCP connection via SSRF-safe initialize/tools probe |
 | `fwdi mcp disconnect` | `Python` | Disconnect and detach an MCP server from agent deployments |
 
 ## Commands
 
 ### `fwdi mcp list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List authorized MCP connections (credentials redacted)
 
@@ -31,7 +31,7 @@ fwdi mcp list [-h]
 
 ### `fwdi mcp verify`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Verify an MCP connection via SSRF-safe initialize/tools probe
 

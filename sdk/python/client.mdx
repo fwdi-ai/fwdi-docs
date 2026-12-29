@@ -1,14 +1,14 @@
 ---
 title: "ForwardClient & AsyncForwardClient"
-description: "Method reference for ForwardClient and AsyncForwardClient (fwdi v0.9.0)."
+description: "Method reference for ForwardClient and AsyncForwardClient (fwdi v0.9.2)."
 ---
 
-Auto-generated from `fwdi.client` (`v0.9.0`). `AsyncForwardClient` mirrors `ForwardClient` with `async def` equivalents for every I/O method.
+Auto-generated from `fwdi.client` (`v0.9.2`). `AsyncForwardClient` mirrors `ForwardClient` with `async def` equivalents for every I/O method.
 
 ## Method Parity Summary
 
-- `ForwardClient`: **336** public methods
-- `AsyncForwardClient`: **336** public methods
+- `ForwardClient`: **380** public methods
+- `AsyncForwardClient`: **380** public methods
 
 ## `ForwardClient`
 
@@ -17,7 +17,7 @@ Synchronous client for Forward Inference (`api.fwdi.ai`) and Control Plane (`bff
 ### `ForwardClient.__init__`
 
 ```python
-def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.BaseTransport | None' = None, grid_transport: 'httpx.BaseTransport | None' = None, auth_transport: 'httpx.BaseTransport | None' = None) -> 'None'
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.BaseTransport | None' = None, grid_transport: 'httpx.BaseTransport | None' = None, auth_transport: 'httpx.BaseTransport | None' = None, act_for_org: 'str | None' = None, action_request_id: 'str | None' = None) -> 'None'
 ```
 
 Initialize self. See help(type(self)) for accurate signature.
@@ -56,6 +56,12 @@ Approve a Teach-by-Correcting SKILL.md patch from a Shadow-Mode disagreement clu
 
 ```python
 def approve_training_plan(self, plan_id: 'str', *, notes: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.assign_cluster_approval_member`
+
+```python
+def assign_cluster_approval_member(self, cluster_id: 'str', approval_id: 'str', *, user_id: 'str | None' = None, user_email: 'str | None' = None, display_name: 'str | None' = None, principal_type: 'str' = 'user') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.assign_cluster_compute_nodes`
@@ -100,6 +106,12 @@ def cancel_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
 
 ```python
 def cancel_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.cancel_cluster_health_check`
+
+```python
+def cancel_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.cancel_cluster_validation_run`
@@ -176,6 +188,14 @@ def complete_onboarding(self, *, invite_code: 'str | None' = None) -> 'dict[str,
 def complete_studio_connector(self, connection_id: 'str', *, state: 'str') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.compute_availability`
+
+```python
+def compute_availability(self, *, sku_id: 'str', zone: 'str' = 'global', regions: 'list[str] | tuple[str, ...] | None' = None, cloud: 'str' = 'any', objective: 'str' = 'lowest_cost_to_finish', workload_kind: 'str' = 'sandboxes', units_requested: 'int' = 1, gpus_per_unit: 'int | None' = None, vcpus_per_unit: 'int | None' = None, allow_spot: 'bool' = True, sovereign_p0b: 'bool' = False, max_rtt_ms: 'float | None' = None) -> 'dict[str, Any]'
+```
+
+Inspect multi-cloud compute availability (`GET /v1/compute/availability`) without reserving capacity.
+
 ### `ForwardClient.connect_studio_connector`
 
 ```python
@@ -220,6 +240,12 @@ def create_auto_training_plan(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any
 def create_batch(self, *, input_file_id: 'str', endpoint: 'str' = '/v1/chat/completions', completion_window: 'str' = '24h', metadata: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.create_benchmark_run`
+
+```python
+def create_benchmark_run(self, payload: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.create_cluster`
 
 ```python
@@ -234,6 +260,12 @@ def create_cluster_access_delegation(self, cluster_id: 'str', *, subject: 'str',
 
 Create and reconcile an authoritative namespace-scoped OIDC RBAC delegation.
 
+### `ForwardClient.create_cluster_action_request`
+
+```python
+def create_cluster_action_request(self, cluster_id: 'str', *, action: 'str', summary: 'str', reason: 'str', owner_org_id: 'str | None' = None, machine_ids: 'list[str] | None' = None, operation_id: 'str' = '', requested_window_start: 'str | None' = None, requested_window_end: 'str | None' = None, expires_at: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.create_cluster_audit_logs_sink`
 
 ```python
@@ -241,6 +273,18 @@ def create_cluster_audit_logs_sink(self, cluster_id: 'str', *, name: 'str', sink
 ```
 
 Register a GCS (GSA or customer WIF), S3, or HTTPS webhook audit log streaming sink.
+
+### `ForwardClient.create_cluster_health_check`
+
+```python
+def create_cluster_health_check(self, cluster_id: 'str', *, check_type: 'str', profile: 'str' = 'standard', node_aliases: 'Sequence[str] | None' = None, params: 'Mapping[str, Any] | None' = None, force: 'bool' = False, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.create_cluster_maintenance_window`
+
+```python
+def create_cluster_maintenance_window(self, cluster_id: 'str', *, approved_org_id: 'str', allowed_actions: 'list[str]', starts_at: 'str', ends_at: 'str', allowed_machine_ids: 'list[str] | None' = None, reason: 'str' = '') -> 'dict[str, Any]'
+```
 
 ### `ForwardClient.create_cluster_private_link`
 
@@ -261,7 +305,7 @@ Create an external object-storage bucket mount for a Dedicated AI Cluster.
 ### `ForwardClient.create_cluster_validation_run`
 
 ```python
-def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, profile: 'str' = 'standard', baseline_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.create_dataset_generation`
@@ -356,6 +400,14 @@ def create_sandbox(self, spec: 'dict[str, Any]', *, idempotency_key: 'str | None
 def create_sandbox_network(self, name: 'str', *, rules: 'Sequence[dict[str, Any]]' = ()) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.create_sandbox_ssh_token`
+
+```python
+def create_sandbox_ssh_token(self, sandbox_id: 'str', *, allowed_cidrs: 'Sequence[str] | None' = None, public_key: 'str | None' = None, ttl_seconds: 'int' = 300) -> 'dict[str, Any]'
+```
+
+Mint a short-lived SSH certificate and endpoint (`POST /v1/sandboxes/{sandbox_id}/ssh-token`).
+
 ### `ForwardClient.create_sandbox_tunnel`
 
 ```python
@@ -380,6 +432,12 @@ def create_vector_map_job(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 
 ```python
 def create_volume(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.decide_cluster_action_request`
+
+```python
+def decide_cluster_action_request(self, cluster_id: 'str', request_id: 'str', *, decision: 'str', decision_note: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.decide_dataset_generation`
@@ -548,6 +606,14 @@ def exec_sandbox(self, sandbox_id: 'str', command: 'str', *, workdir: 'str' = '/
 def execute_async_rl_step(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.execute_rl_rollouts`
+
+```python
+def execute_rl_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+Execute a policy-pinned RL rollout batch (`POST /v1/rl/rollouts`) for an external trainer.
+
 ### `ForwardClient.export_audit`
 
 ```python
@@ -561,6 +627,12 @@ def export_cluster_audit_logs_events_ndjson(self, cluster_id: 'str', *, verb: 's
 ```
 
 Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
+
+### `ForwardClient.export_cluster_health_check`
+
+```python
+def export_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
+```
 
 ### `ForwardClient.export_cluster_validation_run`
 
@@ -674,10 +746,34 @@ def get_aws_grant(self, connection_id: 'str') -> 'dict[str, Any]'
 def get_batch(self, batch_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.get_benchmark_run`
+
+```python
+def get_benchmark_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_benchmark_run_attestation`
+
+```python
+def get_benchmark_run_attestation(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.get_cluster`
 
 ```python
 def get_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_action_authority`
+
+```python
+def get_cluster_action_authority(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_action_request`
+
+```python
+def get_cluster_action_request(self, cluster_id: 'str', request_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.get_cluster_addon_operation`
@@ -687,6 +783,12 @@ def get_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'str') ->
 ```
 
 Poll a managed add-on lifecycle operation receipt.
+
+### `ForwardClient.get_cluster_attestation`
+
+```python
+def get_cluster_attestation(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
 
 ### `ForwardClient.get_cluster_audit_logs_config`
 
@@ -704,6 +806,12 @@ def get_cluster_audit_logs_oidc_identity(self, cluster_id: 'str') -> 'dict[str, 
 
 Fetch cluster OIDC issuer, public-only JWKS (`/openid/v1/jwks`), writer GSA, and WIF setup guide.
 
+### `ForwardClient.get_cluster_connection_info`
+
+```python
+def get_cluster_connection_info(self, cluster_id: 'str', *, owner_org_id: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.get_cluster_contract_delivery_reconciliation`
 
 ```python
@@ -720,6 +828,24 @@ def get_cluster_contract_delivery_snapshot(self, cluster_id: 'str', *, environme
 
 ```python
 def get_cluster_grafana_observability(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_health_check`
+
+```python
+def get_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_health_check_catalog`
+
+```python
+def get_cluster_health_check_catalog(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_health_check_node_output`
+
+```python
+def get_cluster_health_check_node_output(self, cluster_id: 'str', check_run_id: 'str', node_alias: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.get_cluster_kubeconfig`
@@ -778,6 +904,12 @@ def get_cluster_upgrade_operation(self, cluster_id: 'str', operation_id: 'str') 
 
 ```python
 def get_cluster_upgrade_paths(self, cluster_id: 'str', *, target_kubernetes_track: 'str | None' = None, target_kubernetes_version: 'str | None' = None, target_vcluster_version: 'str | None' = None, disruption_mode: 'str | None' = None, allow_multi_hop: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_cluster_validation_attestation`
+
+```python
+def get_cluster_validation_attestation(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.get_cluster_validation_run`
@@ -950,6 +1082,28 @@ def get_remediation_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
 
 Fetch the active automated hardware-fault remediation policy for a cluster.
 
+### `ForwardClient.get_reseller_commission_statement`
+
+```python
+def get_reseller_commission_statement(self, *, currency: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.get_rl_rollout_pool`
+
+```python
+def get_rl_rollout_pool(self, *, model: 'str | None' = None, pool_id: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Query the configured RL rollout pool status and active policy version (`GET /v1/rl/rollouts/pool`).
+
+### `ForwardClient.get_rl_rollout_receipt`
+
+```python
+def get_rl_rollout_receipt(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+Retrieve an immutable RL rollout batch receipt (`GET /v1/rl/rollouts/{batch_id}/receipt`).
+
 ### `ForwardClient.get_roe_attestation`
 
 ```python
@@ -1114,6 +1268,12 @@ def get_vector_map_job(self, job_id: 'str', *, source_backend: 'str | None' = No
 def get_vector_map_points(self, map_id: 'str', *, response_format: 'str' = 'json') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.grant_cluster_company_approval`
+
+```python
+def grant_cluster_company_approval(self, cluster_id: 'str', *, approved_org_id: 'str', access_level: 'str', scope_kind: 'str', expires_at: 'str', allowed_namespaces: 'list[str] | None' = None, shell_data_access_acknowledged: 'bool' = False, allow_service_accounts: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.grant_cluster_grafana_viewer`
 
 ```python
@@ -1204,6 +1364,18 @@ def list_auto_training_trials(self, plan_id: 'str') -> 'dict[str, Any]'
 def list_batches(self) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.list_benchmark_baselines`
+
+```python
+def list_benchmark_baselines(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_benchmark_runs`
+
+```python
+def list_benchmark_runs(self, *, cluster_id: 'str | None' = None, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.list_cluster_access_delegations`
 
 ```python
@@ -1211,6 +1383,12 @@ def list_cluster_access_delegations(self, cluster_id: 'str', *, child_org_id: 's
 ```
 
 List authoritative namespace-scoped OIDC RBAC delegations for a cluster.
+
+### `ForwardClient.list_cluster_action_requests`
+
+```python
+def list_cluster_action_requests(self, cluster_id: 'str', *, status: 'str | None' = None) -> 'dict[str, Any]'
+```
 
 ### `ForwardClient.list_cluster_addons`
 
@@ -1228,6 +1406,12 @@ def list_cluster_audit_logs_sinks(self, cluster_id: 'str') -> 'dict[str, Any]'
 
 List configured Kubernetes audit log streaming sinks for a Dedicated AI Cluster.
 
+### `ForwardClient.list_cluster_company_approvals`
+
+```python
+def list_cluster_company_approvals(self, cluster_id: 'str', *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.list_cluster_grafana_members`
 
 ```python
@@ -1238,6 +1422,18 @@ def list_cluster_grafana_members(self, cluster_id: 'str') -> 'dict[str, Any]'
 
 ```python
 def list_cluster_grafana_viewers(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_cluster_health_checks`
+
+```python
+def list_cluster_health_checks(self, cluster_id: 'str', *, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_cluster_maintenance_windows`
+
+```python
+def list_cluster_maintenance_windows(self, cluster_id: 'str', *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.list_cluster_private_links`
@@ -1392,6 +1588,12 @@ def list_partner_nodes(self) -> 'dict[str, Any]'
 def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.list_reseller_links`
+
+```python
+def list_reseller_links(self, *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.list_roe_audit_receipts`
 
 ```python
@@ -1414,6 +1616,12 @@ def list_sandbox_tunnels(self, sandbox_id: 'str') -> 'dict[str, Any]'
 
 ```python
 def list_sandboxes(self) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_shared_clusters`
+
+```python
+def list_shared_clusters(self, *, assigned_to_me: 'bool' = False) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.list_studio_connectors`
@@ -1640,6 +1848,12 @@ Run a dry-run SLA / contract-delivery drift reconciliation for a cluster.
 def reconcile_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.reconcile_reseller_allocations`
+
+```python
+def reconcile_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.record_reimaginer_dual_sod_sign_off`
 
 ```python
@@ -1664,6 +1878,12 @@ def register_environment(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
 
 ```python
 def register_quota_webhook(self, url: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.remove_cluster_approval_member`
+
+```python
+def remove_cluster_approval_member(self, cluster_id: 'str', approval_id: 'str', member_user_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.render_dataset_samples`
@@ -1736,10 +1956,22 @@ def revoke_cluster_access_delegation(self, cluster_id: 'str', delegation_id: 'st
 
 Revoke an authoritative namespace-scoped OIDC RBAC delegation idempotently.
 
+### `ForwardClient.revoke_cluster_company_approval`
+
+```python
+def revoke_cluster_company_approval(self, cluster_id: 'str', approval_id: 'str', *, reason: 'str' = '') -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.revoke_cluster_grafana_viewer`
 
 ```python
 def revoke_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.revoke_cluster_maintenance_window`
+
+```python
+def revoke_cluster_maintenance_window(self, cluster_id: 'str', window_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.revoke_installation_roe`
@@ -1822,11 +2054,27 @@ def run_studio_simulation(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 def save_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.scheduler_quote`
+
+```python
+def scheduler_quote(self, *, sku_id: 'str', workload_kind: 'str' = 'sandboxes', units_requested: 'int' = 1, gpus_per_unit: 'int | None' = None, vcpus_per_unit: 'int | None' = None, zone: 'str' = 'global', regions: 'list[str] | tuple[str, ...] | None' = None, zone_pin: 'str | None' = None, cloud: 'str' = 'any', objective: 'str' = 'lowest_cost_to_finish', estimated_runtime_hours: 'float' = 1.0, completion_deadline_hours: 'float | None' = None, max_attempts: 'int' = 3, max_hourly_price_usd: 'str | float | None' = None, max_rtt_ms: 'float | None' = None, allow_spot: 'bool' = True, sovereign_p0b: 'bool' = False, explain: 'bool' = True) -> 'dict[str, Any]'
+```
+
+Request a multi-cloud placement quote (`POST /v1/scheduler/quote`) without reserving capacity.
+
 ### `ForwardClient.score_non_generative`
 
 ```python
 def score_non_generative(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
 ```
+
+### `ForwardClient.set_acting_for`
+
+```python
+def set_acting_for(self, owner_org_id: 'str | None' = None, *, action_request_id: 'str | None' = None) -> 'None'
+```
+
+Bind or clear cross-organization acting-for headers (`X-Fwdi-Act-For-Org`, `X-Fwdi-Action-Request-Id`).
 
 ### `ForwardClient.set_cluster_ssh_keys`
 
@@ -1929,6 +2177,14 @@ def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator: 'str
 ```
 
 Swap cluster hardware generation with contract amendment.
+
+### `ForwardClient.sync_rl_policy_revision`
+
+```python
+def sync_rl_policy_revision(self, revision_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+Sync a trained policy revision to the rollout pool (`POST /v1/rl/policy-revisions/{revision_id}/sync`).
 
 ### `ForwardClient.terminate_on_demand`
 
@@ -2094,10 +2350,28 @@ def upload_vault_file(self, vault_id: 'str', file_path: 'str | Path', *, content
 def upsert_app_channel(self, slug: 'str', *, channel_type: 'str', enabled: 'bool' = True, config: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.upsert_reseller_link`
+
+```python
+def upsert_reseller_link(self, *, client_org_id: 'str', earning_model: 'str', operating_role: 'str', parent_contract_id: 'str | None' = None, starts_at: 'str | None' = None, ends_at: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.validate_studio_flow`
 
 ```python
 def validate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.verify_benchmark_report`
+
+```python
+def verify_benchmark_report(self, payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.verify_benchmark_run_attestation`
+
+```python
+def verify_benchmark_run_attestation(self, run_id: 'str', envelope: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.verify_cluster_audit_logs_sink`
@@ -2123,6 +2397,12 @@ def verify_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> 'dict[s
 ```
 
 Verify access and connectivity for an external cluster bucket mount.
+
+### `ForwardClient.verify_cluster_validation_attestation`
+
+```python
+def verify_cluster_validation_attestation(self, cluster_id: 'str', run_id: 'str', envelope: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
 
 ### `ForwardClient.verify_mcp_server`
 
@@ -2161,7 +2441,7 @@ Asynchronous client for Forward Intelligence (`https://api.fwdi.ai` and `https:/
 ### `AsyncForwardClient.__init__`
 
 ```python
-def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.AsyncBaseTransport | None' = None, grid_transport: 'httpx.AsyncBaseTransport | None' = None, auth_transport: 'httpx.AsyncBaseTransport | None' = None) -> 'None'
+def __init__(self, base_url: 'str | None' = None, api_key: 'str | None' = None, timeout: 'float' = 600.0, *, grid_base_url: 'str | None' = None, grid_token: 'str | None' = None, org_id: 'str | None' = None, client_id: 'str | None' = None, client_secret: 'str | None' = None, oidc_provider: 'str | None' = None, subject_token: 'str | None' = None, auth_url: 'str | None' = None, token_provider: 'Any' = None, transport: 'httpx.AsyncBaseTransport | None' = None, grid_transport: 'httpx.AsyncBaseTransport | None' = None, auth_transport: 'httpx.AsyncBaseTransport | None' = None, act_for_org: 'str | None' = None, action_request_id: 'str | None' = None) -> 'None'
 ```
 
 Initialize self. See help(type(self)) for accurate signature.
@@ -2208,6 +2488,12 @@ Approve a Teach-by-Correcting SKILL.md patch from a Shadow-Mode disagreement clu
 async def approve_training_plan(self, plan_id: 'str', *, notes: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.assign_cluster_approval_member`
+
+```python
+async def assign_cluster_approval_member(self, cluster_id: 'str', approval_id: 'str', *, user_id: 'str | None' = None, user_email: 'str | None' = None, display_name: 'str | None' = None, principal_type: 'str' = 'user') -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.assign_cluster_compute_nodes`
 
 ```python
@@ -2250,6 +2536,12 @@ async def cancel_agent_run(self, run_id: 'str') -> 'dict[str, Any]'
 
 ```python
 async def cancel_batch(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.cancel_cluster_health_check`
+
+```python
+async def cancel_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.cancel_cluster_validation_run`
@@ -2320,6 +2612,14 @@ async def complete_onboarding(self, *, invite_code: 'str | None' = None) -> 'dic
 async def complete_studio_connector(self, connection_id: 'str', *, state: 'str') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.compute_availability`
+
+```python
+async def compute_availability(self, *, sku_id: 'str', zone: 'str' = 'global', regions: 'list[str] | tuple[str, ...] | None' = None, cloud: 'str' = 'any', objective: 'str' = 'lowest_cost_to_finish', workload_kind: 'str' = 'sandboxes', units_requested: 'int' = 1, gpus_per_unit: 'int | None' = None, vcpus_per_unit: 'int | None' = None, allow_spot: 'bool' = True, sovereign_p0b: 'bool' = False, max_rtt_ms: 'float | None' = None) -> 'dict[str, Any]'
+```
+
+Inspect multi-cloud compute availability (`GET /v1/compute/availability`) without reserving capacity.
+
 ### `AsyncForwardClient.connect_studio_connector`
 
 ```python
@@ -2364,6 +2664,12 @@ async def create_auto_training_plan(self, spec: 'Mapping[str, Any]') -> 'dict[st
 async def create_batch(self, *, input_file_id: 'str', endpoint: 'str' = '/v1/chat/completions', completion_window: 'str' = '24h', metadata: 'dict[str, Any] | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.create_benchmark_run`
+
+```python
+async def create_benchmark_run(self, payload: 'Mapping[str, Any]', *, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.create_cluster`
 
 ```python
@@ -2378,6 +2684,12 @@ async def create_cluster_access_delegation(self, cluster_id: 'str', *, subject: 
 
 Create and reconcile an authoritative namespace-scoped OIDC RBAC delegation.
 
+### `AsyncForwardClient.create_cluster_action_request`
+
+```python
+async def create_cluster_action_request(self, cluster_id: 'str', *, action: 'str', summary: 'str', reason: 'str', owner_org_id: 'str | None' = None, machine_ids: 'list[str] | None' = None, operation_id: 'str' = '', requested_window_start: 'str | None' = None, requested_window_end: 'str | None' = None, expires_at: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.create_cluster_audit_logs_sink`
 
 ```python
@@ -2385,6 +2697,18 @@ async def create_cluster_audit_logs_sink(self, cluster_id: 'str', *, name: 'str'
 ```
 
 Register a GCS (GSA or customer WIF), S3, or HTTPS webhook audit log streaming sink.
+
+### `AsyncForwardClient.create_cluster_health_check`
+
+```python
+async def create_cluster_health_check(self, cluster_id: 'str', *, check_type: 'str', profile: 'str' = 'standard', node_aliases: 'Sequence[str] | None' = None, params: 'Mapping[str, Any] | None' = None, force: 'bool' = False, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.create_cluster_maintenance_window`
+
+```python
+async def create_cluster_maintenance_window(self, cluster_id: 'str', *, approved_org_id: 'str', allowed_actions: 'list[str]', starts_at: 'str', ends_at: 'str', allowed_machine_ids: 'list[str] | None' = None, reason: 'str' = '') -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.create_cluster_private_link`
 
@@ -2405,7 +2729,7 @@ Create an external object-storage bucket mount for a Dedicated AI Cluster.
 ### `AsyncForwardClient.create_cluster_validation_run`
 
 ```python
-async def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
+async def create_cluster_validation_run(self, cluster_id: 'str', *, customer_reference: 'str', contract_reference: 'str | None' = None, supersedes_run_id: 'str | None' = None, profile: 'str' = 'standard', baseline_id: 'str | None' = None, idempotency_key: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.create_dataset_generation`
@@ -2498,6 +2822,14 @@ async def create_sandbox(self, spec: 'dict[str, Any]', *, idempotency_key: 'str 
 async def create_sandbox_network(self, name: 'str', *, rules: 'Sequence[dict[str, Any]]' = ()) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.create_sandbox_ssh_token`
+
+```python
+async def create_sandbox_ssh_token(self, sandbox_id: 'str', *, allowed_cidrs: 'Sequence[str] | None' = None, public_key: 'str | None' = None, ttl_seconds: 'int' = 300) -> 'dict[str, Any]'
+```
+
+Mint a short-lived SSH certificate and endpoint (`POST /v1/sandboxes/{sandbox_id}/ssh-token`).
+
 ### `AsyncForwardClient.create_sandbox_tunnel`
 
 ```python
@@ -2522,6 +2854,12 @@ async def create_vector_map_job(self, spec: 'Mapping[str, Any]') -> 'dict[str, A
 
 ```python
 async def create_volume(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.decide_cluster_action_request`
+
+```python
+async def decide_cluster_action_request(self, cluster_id: 'str', request_id: 'str', *, decision: 'str', decision_note: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.decide_dataset_generation`
@@ -2688,6 +3026,14 @@ async def exec_sandbox(self, sandbox_id: 'str', command: 'str', *, workdir: 'str
 async def execute_async_rl_step(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.execute_rl_rollouts`
+
+```python
+async def execute_rl_rollouts(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+Execute a policy-pinned RL rollout batch (`POST /v1/rl/rollouts`) for an external trainer.
+
 ### `AsyncForwardClient.export_audit`
 
 ```python
@@ -2701,6 +3047,12 @@ async def export_cluster_audit_logs_events_ndjson(self, cluster_id: 'str', *, ve
 ```
 
 Export recent Kubernetes `audit.k8s.io/v1` events as NDJSON text.
+
+### `AsyncForwardClient.export_cluster_health_check`
+
+```python
+async def export_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str', *, export_format: 'str' = 'json') -> 'bytes'
+```
 
 ### `AsyncForwardClient.export_cluster_validation_run`
 
@@ -2810,10 +3162,34 @@ async def get_aws_grant(self, connection_id: 'str') -> 'dict[str, Any]'
 async def get_batch(self, batch_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.get_benchmark_run`
+
+```python
+async def get_benchmark_run(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_benchmark_run_attestation`
+
+```python
+async def get_benchmark_run_attestation(self, run_id: 'str') -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.get_cluster`
 
 ```python
 async def get_cluster(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_action_authority`
+
+```python
+async def get_cluster_action_authority(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_action_request`
+
+```python
+async def get_cluster_action_request(self, cluster_id: 'str', request_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.get_cluster_addon_operation`
@@ -2823,6 +3199,12 @@ async def get_cluster_addon_operation(self, cluster_id: 'str', operation_id: 'st
 ```
 
 Poll a managed add-on lifecycle operation receipt.
+
+### `AsyncForwardClient.get_cluster_attestation`
+
+```python
+async def get_cluster_attestation(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.get_cluster_audit_logs_config`
 
@@ -2839,6 +3221,12 @@ async def get_cluster_audit_logs_oidc_identity(self, cluster_id: 'str') -> 'dict
 ```
 
 Fetch cluster OIDC issuer, public-only JWKS (`/openid/v1/jwks`), writer GSA, and WIF setup guide.
+
+### `AsyncForwardClient.get_cluster_connection_info`
+
+```python
+async def get_cluster_connection_info(self, cluster_id: 'str', *, owner_org_id: 'str | None' = None) -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.get_cluster_contract_delivery_reconciliation`
 
@@ -2859,6 +3247,24 @@ async def get_cluster_grafana_observability(self, cluster_id: 'str') -> 'dict[st
 ```
 
 Fetch Grafana exposure configuration and status for a cluster.
+
+### `AsyncForwardClient.get_cluster_health_check`
+
+```python
+async def get_cluster_health_check(self, cluster_id: 'str', check_run_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_health_check_catalog`
+
+```python
+async def get_cluster_health_check_catalog(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_health_check_node_output`
+
+```python
+async def get_cluster_health_check_node_output(self, cluster_id: 'str', check_run_id: 'str', node_alias: 'str') -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.get_cluster_kubeconfig`
 
@@ -2916,6 +3322,12 @@ async def get_cluster_upgrade_operation(self, cluster_id: 'str', operation_id: '
 
 ```python
 async def get_cluster_upgrade_paths(self, cluster_id: 'str', *, target_kubernetes_track: 'str | None' = None, target_kubernetes_version: 'str | None' = None, target_vcluster_version: 'str | None' = None, disruption_mode: 'str | None' = None, allow_multi_hop: 'bool' = True) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_cluster_validation_attestation`
+
+```python
+async def get_cluster_validation_attestation(self, cluster_id: 'str', run_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.get_cluster_validation_run`
@@ -3084,6 +3496,28 @@ async def get_remediation_policy(self, cluster_id: 'str') -> 'dict[str, Any]'
 
 Fetch the active automated hardware-fault remediation policy for a cluster.
 
+### `AsyncForwardClient.get_reseller_commission_statement`
+
+```python
+async def get_reseller_commission_statement(self, *, currency: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.get_rl_rollout_pool`
+
+```python
+async def get_rl_rollout_pool(self, *, model: 'str | None' = None, pool_id: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+Query the configured RL rollout pool status and active policy version (`GET /v1/rl/rollouts/pool`).
+
+### `AsyncForwardClient.get_rl_rollout_receipt`
+
+```python
+async def get_rl_rollout_receipt(self, batch_id: 'str') -> 'dict[str, Any]'
+```
+
+Retrieve an immutable RL rollout batch receipt (`GET /v1/rl/rollouts/{batch_id}/receipt`).
+
 ### `AsyncForwardClient.get_roe_attestation`
 
 ```python
@@ -3248,6 +3682,12 @@ async def get_vector_map_job(self, job_id: 'str', *, source_backend: 'str | None
 async def get_vector_map_points(self, map_id: 'str', *, response_format: 'str' = 'json') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.grant_cluster_company_approval`
+
+```python
+async def grant_cluster_company_approval(self, cluster_id: 'str', *, approved_org_id: 'str', access_level: 'str', scope_kind: 'str', expires_at: 'str', allowed_namespaces: 'list[str] | None' = None, shell_data_access_acknowledged: 'bool' = False, allow_service_accounts: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.grant_cluster_grafana_viewer`
 
 ```python
@@ -3338,6 +3778,18 @@ async def list_auto_training_trials(self, plan_id: 'str') -> 'dict[str, Any]'
 async def list_batches(self) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.list_benchmark_baselines`
+
+```python
+async def list_benchmark_baselines(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_benchmark_runs`
+
+```python
+async def list_benchmark_runs(self, *, cluster_id: 'str | None' = None, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.list_cluster_access_delegations`
 
 ```python
@@ -3345,6 +3797,12 @@ async def list_cluster_access_delegations(self, cluster_id: 'str', *, child_org_
 ```
 
 List authoritative namespace-scoped OIDC RBAC delegations for a cluster.
+
+### `AsyncForwardClient.list_cluster_action_requests`
+
+```python
+async def list_cluster_action_requests(self, cluster_id: 'str', *, status: 'str | None' = None) -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.list_cluster_addons`
 
@@ -3362,6 +3820,12 @@ async def list_cluster_audit_logs_sinks(self, cluster_id: 'str') -> 'dict[str, A
 
 List configured Kubernetes audit log streaming sinks for a Dedicated AI Cluster.
 
+### `AsyncForwardClient.list_cluster_company_approvals`
+
+```python
+async def list_cluster_company_approvals(self, cluster_id: 'str', *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.list_cluster_grafana_members`
 
 ```python
@@ -3372,6 +3836,18 @@ async def list_cluster_grafana_members(self, cluster_id: 'str') -> 'dict[str, An
 
 ```python
 async def list_cluster_grafana_viewers(self, cluster_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_cluster_health_checks`
+
+```python
+async def list_cluster_health_checks(self, cluster_id: 'str', *, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_cluster_maintenance_windows`
+
+```python
+async def list_cluster_maintenance_windows(self, cluster_id: 'str', *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.list_cluster_private_links`
@@ -3524,6 +4000,12 @@ async def list_partner_nodes(self) -> 'dict[str, Any]'
 async def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.list_reseller_links`
+
+```python
+async def list_reseller_links(self, *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.list_roe_audit_receipts`
 
 ```python
@@ -3546,6 +4028,12 @@ async def list_sandbox_tunnels(self, sandbox_id: 'str') -> 'dict[str, Any]'
 
 ```python
 async def list_sandboxes(self) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_shared_clusters`
+
+```python
+async def list_shared_clusters(self, *, assigned_to_me: 'bool' = False) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.list_studio_connectors`
@@ -3770,6 +4258,12 @@ Run a dry-run SLA / contract-delivery drift reconciliation for a cluster.
 async def reconcile_deployment(self, deployment_id: 'str') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.reconcile_reseller_allocations`
+
+```python
+async def reconcile_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.record_reimaginer_dual_sod_sign_off`
 
 ```python
@@ -3794,6 +4288,12 @@ async def register_environment(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
 
 ```python
 async def register_quota_webhook(self, url: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.remove_cluster_approval_member`
+
+```python
+async def remove_cluster_approval_member(self, cluster_id: 'str', approval_id: 'str', member_user_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.render_dataset_samples`
@@ -3866,10 +4366,22 @@ async def revoke_cluster_access_delegation(self, cluster_id: 'str', delegation_i
 
 Revoke an authoritative namespace-scoped OIDC RBAC delegation idempotently.
 
+### `AsyncForwardClient.revoke_cluster_company_approval`
+
+```python
+async def revoke_cluster_company_approval(self, cluster_id: 'str', approval_id: 'str', *, reason: 'str' = '') -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.revoke_cluster_grafana_viewer`
 
 ```python
 async def revoke_cluster_grafana_viewer(self, cluster_id: 'str', viewer_id: 'str') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.revoke_cluster_maintenance_window`
+
+```python
+async def revoke_cluster_maintenance_window(self, cluster_id: 'str', window_id: 'str') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.revoke_installation_roe`
@@ -3952,11 +4464,27 @@ async def run_studio_simulation(self, spec: 'Mapping[str, Any]') -> 'dict[str, A
 async def save_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.scheduler_quote`
+
+```python
+async def scheduler_quote(self, *, sku_id: 'str', workload_kind: 'str' = 'sandboxes', units_requested: 'int' = 1, gpus_per_unit: 'int | None' = None, vcpus_per_unit: 'int | None' = None, zone: 'str' = 'global', regions: 'list[str] | tuple[str, ...] | None' = None, zone_pin: 'str | None' = None, cloud: 'str' = 'any', objective: 'str' = 'lowest_cost_to_finish', estimated_runtime_hours: 'float' = 1.0, completion_deadline_hours: 'float | None' = None, max_attempts: 'int' = 3, max_hourly_price_usd: 'str | float | None' = None, max_rtt_ms: 'float | None' = None, allow_spot: 'bool' = True, sovereign_p0b: 'bool' = False, explain: 'bool' = True) -> 'dict[str, Any]'
+```
+
+Request a multi-cloud placement quote (`POST /v1/scheduler/quote`) without reserving capacity.
+
 ### `AsyncForwardClient.score_non_generative`
 
 ```python
 async def score_non_generative(self, spec: 'dict[str, Any]') -> 'dict[str, Any]'
 ```
+
+### `AsyncForwardClient.set_acting_for`
+
+```python
+async def set_acting_for(self, owner_org_id: 'str | None' = None, *, action_request_id: 'str | None' = None) -> 'None'
+```
+
+Bind or clear cross-organization acting-for headers (`X-Fwdi-Act-For-Org`, `X-Fwdi-Action-Request-Id`).
 
 ### `AsyncForwardClient.set_cluster_ssh_keys`
 
@@ -4059,6 +4587,14 @@ async def swap_cluster_generation(self, cluster_id: 'str', *, target_accelerator
 ```
 
 Swap cluster hardware generation with contract amendment.
+
+### `AsyncForwardClient.sync_rl_policy_revision`
+
+```python
+async def sync_rl_policy_revision(self, revision_id: 'str', spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+Sync a trained policy revision to the rollout pool (`POST /v1/rl/policy-revisions/{revision_id}/sync`).
 
 ### `AsyncForwardClient.terminate_on_demand`
 
@@ -4222,10 +4758,28 @@ async def upload_vault_file(self, vault_id: 'str', file_path: 'str | Path', *, c
 async def upsert_app_channel(self, slug: 'str', *, channel_type: 'str', enabled: 'bool' = True, config: 'Mapping[str, Any] | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.upsert_reseller_link`
+
+```python
+async def upsert_reseller_link(self, *, client_org_id: 'str', earning_model: 'str', operating_role: 'str', parent_contract_id: 'str | None' = None, starts_at: 'str | None' = None, ends_at: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.validate_studio_flow`
 
 ```python
 async def validate_studio_flow(self, spec: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.verify_benchmark_report`
+
+```python
+async def verify_benchmark_report(self, payload: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.verify_benchmark_run_attestation`
+
+```python
+async def verify_benchmark_run_attestation(self, run_id: 'str', envelope: 'Mapping[str, Any]') -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.verify_cluster_audit_logs_sink`
@@ -4251,6 +4805,12 @@ async def verify_cluster_s3_mount(self, cluster_id: 'str', mount_id: 'str') -> '
 ```
 
 Verify access and connectivity for an external cluster bucket mount.
+
+### `AsyncForwardClient.verify_cluster_validation_attestation`
+
+```python
+async def verify_cluster_validation_attestation(self, cluster_id: 'str', run_id: 'str', envelope: 'Mapping[str, Any]') -> 'dict[str, Any]'
+```
 
 ### `AsyncForwardClient.verify_mcp_server`
 
@@ -4279,3 +4839,155 @@ async def withdraw_partner_node(self, node_id: 'str') -> 'dict[str, Any]'
 ```
 
 Withdraw and deregister an enrolled Mode 2 partner supply node.
+
+## `ComputePodsClient`
+
+Synchronous Forward Compute Pods (`POST /v1/compute/pods`, `GET /v1/compute/availability`) client.
+
+### `ComputePodsClient.__init__`
+
+```python
+def __init__(self, grid_client: 'httpx.Client') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `ComputePodsClient.availability`
+
+```python
+def availability(self, *, compute_kind: 'ComputeAvailabilityKind | None' = None, capacity_type: 'AvailabilityCapacityType | None' = None, cloud: 'ComputeCloud | None' = None, residency: 'ComputeResidency | None' = None, sku: 'str | None' = None, available_only: 'bool | None' = None) -> 'ComputePodAvailabilityResponse'
+```
+
+Query live worldwide GPU & CPU Spot and On-Demand availability (`GET /v1/compute/availability`).
+
+### `ComputePodsClient.create`
+
+```python
+def create(self, request: 'CreateComputePodRequest | Mapping[str, Any] | None' = None, *, name: 'str | None' = None, image: 'str | None' = None, image_pull_secret_ref: 'str | None' = None, compute_kind: 'ComputeKind' = 'gpu', sku_id: 'str | None' = None, gpu_count: 'int | None' = None, vcpus: 'int | None' = None, memory_gib: 'int | float | None' = None, arch: 'ComputeArch | None' = None, ephemeral_disk_gib: 'int | None' = None, capacity_type: 'CapacityType' = 'spot', interruption_policy: 'InterruptionPolicy' = 'terminate', max_hourly_price_usd: 'float | None' = None, price_quote_token: 'str | None' = None, allow_fallback_to_on_demand: 'bool' = False, cloud: 'ComputeCloud | None' = None, residency: 'ComputeResidency | None' = None, region: 'str | None' = None, command: 'Sequence[str] | None' = None, args: 'Sequence[str] | None' = None, env: 'Mapping[str, str] | None' = None, secret_refs: 'Sequence[ComputePodSecretRef | Mapping[str, Any]] | None' = None, ports: 'Sequence[ComputePodPort | Mapping[str, Any]] | None' = None, volume_mounts: 'Sequence[ComputePodVolumeMount | Mapping[str, Any]] | None' = None, ssh_enabled: 'bool' = False, ssh_public_key: 'str | None' = None, ssh_allowed_cidrs: 'Sequence[str] | None' = None, idempotency_key: 'str | None' = None) -> 'ComputePod'
+```
+
+Launch a GPU or CPU Compute Pod (`POST /v1/compute/pods`) with fail-closed allowlist validation.
+
+### `ComputePodsClient.delete`
+
+```python
+def delete(self, pod_id: 'str') -> 'ComputePod'
+```
+
+Terminate and delete a Compute Pod (`DELETE /v1/compute/pods/{pod_id}`).
+
+### `ComputePodsClient.exec`
+
+```python
+def exec(self, pod_id: 'str', command: 'str | Sequence[str]', *, workdir: 'str | None' = None, env: 'Mapping[str, str] | None' = None, timeout_seconds: 'int' = 120) -> 'ComputePodExecResult'
+```
+
+Execute a command inside a running Compute Pod (`POST /v1/compute/pods/{pod_id}/exec`).
+
+### `ComputePodsClient.get`
+
+```python
+def get(self, pod_id: 'str') -> 'ComputePod'
+```
+
+Fetch a single Compute Pod record (`GET /v1/compute/pods/{pod_id}`).
+
+### `ComputePodsClient.list`
+
+```python
+def list(self, *, status: 'str | None' = None, compute_kind: 'ComputeKind | None' = None, capacity_type: 'CapacityType | None' = None, cloud: 'ComputeCloud | None' = None, region: 'str | None' = None, limit: 'int | None' = None) -> 'ComputePodListResponse'
+```
+
+List Compute Pods scoped to the authenticated organization (`GET /v1/compute/pods`).
+
+### `ComputePodsClient.ports`
+
+```python
+def ports(self, pod_id: 'str') -> 'ComputePodPortsResponse'
+```
+
+Inspect exposed HTTP/TCP ports and SSH endpoint (`GET /v1/compute/pods/{pod_id}/ports`).
+
+### `ComputePodsClient.ssh_token`
+
+```python
+def ssh_token(self, pod_id: 'str', *, allowed_cidrs: 'Sequence[str] | None' = None, public_key: 'str | None' = None, ttl_seconds: 'int' = 300) -> 'ComputePodSshToken'
+```
+
+Mint a short-lived SSH certificate and endpoint (`POST /v1/compute/pods/{pod_id}/ssh-token`).
+
+## `AsyncComputePodsClient`
+
+Asynchronous Forward Compute Pods (`POST /v1/compute/pods`, `GET /v1/compute/availability`) client.
+
+### `AsyncComputePodsClient.__init__`
+
+```python
+def __init__(self, grid_client: 'httpx.AsyncClient') -> 'None'
+```
+
+Initialize self. See help(type(self)) for accurate signature.
+
+### `AsyncComputePodsClient.availability`
+
+```python
+async def availability(self, *, compute_kind: 'ComputeAvailabilityKind | None' = None, capacity_type: 'AvailabilityCapacityType | None' = None, cloud: 'ComputeCloud | None' = None, residency: 'ComputeResidency | None' = None, sku: 'str | None' = None, available_only: 'bool | None' = None) -> 'ComputePodAvailabilityResponse'
+```
+
+Query live worldwide GPU & CPU Spot and On-Demand availability (`GET /v1/compute/availability`).
+
+### `AsyncComputePodsClient.create`
+
+```python
+async def create(self, request: 'CreateComputePodRequest | Mapping[str, Any] | None' = None, *, name: 'str | None' = None, image: 'str | None' = None, image_pull_secret_ref: 'str | None' = None, compute_kind: 'ComputeKind' = 'gpu', sku_id: 'str | None' = None, gpu_count: 'int | None' = None, vcpus: 'int | None' = None, memory_gib: 'int | float | None' = None, arch: 'ComputeArch | None' = None, ephemeral_disk_gib: 'int | None' = None, capacity_type: 'CapacityType' = 'spot', interruption_policy: 'InterruptionPolicy' = 'terminate', max_hourly_price_usd: 'float | None' = None, price_quote_token: 'str | None' = None, allow_fallback_to_on_demand: 'bool' = False, cloud: 'ComputeCloud | None' = None, residency: 'ComputeResidency | None' = None, region: 'str | None' = None, command: 'Sequence[str] | None' = None, args: 'Sequence[str] | None' = None, env: 'Mapping[str, str] | None' = None, secret_refs: 'Sequence[ComputePodSecretRef | Mapping[str, Any]] | None' = None, ports: 'Sequence[ComputePodPort | Mapping[str, Any]] | None' = None, volume_mounts: 'Sequence[ComputePodVolumeMount | Mapping[str, Any]] | None' = None, ssh_enabled: 'bool' = False, ssh_public_key: 'str | None' = None, ssh_allowed_cidrs: 'Sequence[str] | None' = None, idempotency_key: 'str | None' = None) -> 'ComputePod'
+```
+
+Launch a GPU or CPU Compute Pod (`POST /v1/compute/pods`) with fail-closed allowlist validation.
+
+### `AsyncComputePodsClient.delete`
+
+```python
+async def delete(self, pod_id: 'str') -> 'ComputePod'
+```
+
+Terminate and delete a Compute Pod (`DELETE /v1/compute/pods/{pod_id}`).
+
+### `AsyncComputePodsClient.exec`
+
+```python
+async def exec(self, pod_id: 'str', command: 'str | Sequence[str]', *, workdir: 'str | None' = None, env: 'Mapping[str, str] | None' = None, timeout_seconds: 'int' = 120) -> 'ComputePodExecResult'
+```
+
+Execute a command inside a running Compute Pod (`POST /v1/compute/pods/{pod_id}/exec`).
+
+### `AsyncComputePodsClient.get`
+
+```python
+async def get(self, pod_id: 'str') -> 'ComputePod'
+```
+
+Fetch a single Compute Pod record (`GET /v1/compute/pods/{pod_id}`).
+
+### `AsyncComputePodsClient.list`
+
+```python
+async def list(self, *, status: 'str | None' = None, compute_kind: 'ComputeKind | None' = None, capacity_type: 'CapacityType | None' = None, cloud: 'ComputeCloud | None' = None, region: 'str | None' = None, limit: 'int | None' = None) -> 'ComputePodListResponse'
+```
+
+List Compute Pods scoped to the authenticated organization (`GET /v1/compute/pods`).
+
+### `AsyncComputePodsClient.ports`
+
+```python
+async def ports(self, pod_id: 'str') -> 'ComputePodPortsResponse'
+```
+
+Inspect exposed HTTP/TCP ports and SSH endpoint (`GET /v1/compute/pods/{pod_id}/ports`).
+
+### `AsyncComputePodsClient.ssh_token`
+
+```python
+async def ssh_token(self, pod_id: 'str', *, allowed_cidrs: 'Sequence[str] | None' = None, public_key: 'str | None' = None, ttl_seconds: 'int' = 300) -> 'ComputePodSshToken'
+```
+
+Mint a short-lived SSH certificate and endpoint (`POST /v1/compute/pods/{pod_id}/ssh-token`).

@@ -308,6 +308,7 @@
             "pages": [
               "cli/clusters",
               "cli/compute",
+              "cli/pods",
               "cli/sandbox",
               "cli/tunnel",
               "cli/yield",
@@ -329,6 +330,15 @@
               "cli/onboarding",
               "cli/support",
               "cli/qualify"
+            ]
+          },
+          {
+            "group": "Additional Commands",
+            "pages": [
+              "cli/api",
+              "cli/bench",
+              "cli/evaluators",
+              "cli/scheduler"
             ]
           }
         ]
@@ -399,9 +409,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/fwdi-ai",
-      "x": "https://x.com/forlexai",
-      "linkedin": "https://www.linkedin.com/company/forlex-ai"
+      "github": "https://github.com/fwdi-ai"
     }
   }
 }
