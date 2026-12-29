@@ -39,7 +39,7 @@ jobs:
           node-version: "22"
 
       - name: Install native Rust fwdi CLI for docs parity verification
-        uses: fwdi-ai/setup-fwdi@e8bdda6d1035f3915a6c73a61529f7e12d4278b1
+        uses: fwdi-ai/setup-fwdi@e8bdda6d5d220d5ff72b5db19f29a5fb429d8a60
         with:
           version: "latest"
 
