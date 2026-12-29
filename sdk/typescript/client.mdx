@@ -661,6 +661,26 @@ client.benchmarks.getAttestation(runId: string, opts?: RequestOptions | undefine
 client.benchmarks.verifyAttestation(runId: string, envelope: Record<string, unknown>, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
 ```
 
+## `client.reservations`
+
+### `client.reservations.list`
+
+```ts
+client.reservations.list(params?: { status?: string | undefined; region?: string | undefined; acceleratorType?: string | undefined; limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.reservations.get`
+
+```ts
+client.reservations.get(reservationId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.reservations.check`
+
+```ts
+client.reservations.check(reservationId: string, req: { gpuCount: number; acceleratorType?: string | undefined; region?: string | undefined; }, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
 ## `client.sandboxes`
 
 ### `client.sandboxes.list`

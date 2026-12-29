@@ -26,7 +26,7 @@ const deployments = await client.deployments.list({ limit: 10 });
 console.log(models.data.length, deployments.deployments.length);
 ```
 
-## Namespaces (23 namespaces, 157 operations)
+## Namespaces (24 namespaces, 160 operations)
 
 | Namespace | Operations |
 | :--- | :--- |
@@ -41,6 +41,7 @@ console.log(models.data.length, deployments.deployments.length);
 | [`client.keys`](/sdk/typescript/client#keys) | `list`, `create`, `rotate`, `revoke` |
 | [`client.clusters`](/sdk/typescript/client#clusters) | `list`, `get`, `kubeconfig`, `addons`, `health`, `events`, `sla`, `auditLogs`, `maintenance`, `hardwareFaults`, `shared`, `connectionInfo`, `actionAuthority`, `listApprovals`, `grantApproval`, `revokeApproval`, `assignApprovalMember`, `removeApprovalMember`, `listActionRequests`, `getActionRequest`, `createActionRequest`, `decideActionRequest`, `listMaintenanceWindows`, `createMaintenanceWindow`, `revokeMaintenanceWindow`, `attestation`, `validation.list`, `validation.create`, `validation.get`, `validation.export`, `validation.downloadArtifact`, `validation.handoff`, `validation.cancel`, `validation.getAttestation`, `validation.verifyAttestation`, `healthChecks.catalog`, `healthChecks.list`, `healthChecks.create`, `healthChecks.get`, `healthChecks.nodeOutput`, `healthChecks.cancel`, `healthChecks.export` |
 | [`client.benchmarks`](/sdk/typescript/client#benchmarks) | `listBaselines`, `verify`, `createRun`, `listRuns`, `getRun`, `getAttestation`, `verifyAttestation` |
+| [`client.reservations`](/sdk/typescript/client#reservations) | `list`, `get`, `check` |
 | [`client.sandboxes`](/sdk/typescript/client#sandboxes) | `list`, `create`, `get`, `exec`, `snapshot`, `fork`, `delete` |
 | [`client.training`](/sdk/typescript/client#training) | `list`, `get`, `submit`, `pause`, `resume`, `cancel`, `events`, `checkpoints`, `datasets.list`, `datasets.get`, `plans.list`, `plans.get`, `plans.approve`, `plans.submit` |
 | [`client.evals`](/sdk/typescript/client#evals) | `list`, `run`, `score`, `leaderboard` |
@@ -58,7 +59,7 @@ console.log(models.data.length, deployments.deployments.length);
 
 <CardGroup cols={3}>
   <Card title="ForwardClient" icon="code" href="/sdk/typescript/client">
-    All 23 namespaces and 157 typed methods.
+    All 24 namespaces and 160 typed methods.
   </Card>
   <Card title="Auth, Transport & Errors" icon="shield-halved" href="/sdk/typescript/auth-and-errors">
     ServiceAccountTokenProvider, OIDC exchange, retries, and ForwardApiError.
