@@ -1,0 +1,2658 @@
+{
+  "components": {
+    "schemas": {
+      "CreateFederationRuleRequest": {
+        "properties": {
+          "allowed_claims": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "audience": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issuer": {
+            "format": "uri",
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "subject_match": {
+            "maxLength": 512,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer",
+          "subject_match"
+        ],
+        "type": "object"
+      },
+      "CreateServiceAccountCredentialRequest": {
+        "properties": {
+          "expires_in_days": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "label": {
+            "maxLength": 120,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "CreateServiceAccountCredentialResponse": {
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": "string"
+          },
+          "credential_id": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prefix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "credential_id",
+          "client_secret"
+        ],
+        "type": "object"
+      },
+      "CreateServiceAccountRequest": {
+        "properties": {
+          "create_initial_secret": {
+            "default": true,
+            "type": "boolean"
+          },
+          "description": {
+            "maxLength": 500,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateServiceAccountResponse": {
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credential_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ServiceAccountRecord"
+          }
+        },
+        "required": [
+          "service_account"
+        ],
+        "type": "object"
+      },
+      "CredentialRevokeResponse": {
+        "properties": {
+          "credential_id": {
+            "type": "string"
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revoked",
+          "credential_id"
+        ],
+        "type": "object"
+      },
+      "DynamicClientRegistrationRequest": {
+        "properties": {
+          "client_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "grant_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "redirect_uris": {
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "response_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "token_endpoint_auth_method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_name",
+          "redirect_uris"
+        ],
+        "type": "object"
+      },
+      "DynamicClientRegistrationResponse": {
+        "properties": {
+          "client_id": {
+            "type": "string"
+          },
+          "client_name": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "grant_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "redirect_uris": {
+            "items": {
+              "format": "uri",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "token_endpoint_auth_method": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_id",
+          "client_name",
+          "redirect_uris"
+        ],
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "code": {
+            "description": "Stable machine-readable error code.",
+            "type": "string"
+          },
+          "detail": {
+            "description": "Optional structured validation or framework detail."
+          },
+          "message": {
+            "description": "Human-readable error description.",
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Correlation request identifier (`req_...`).",
+            "type": "string"
+          },
+          "retryable": {
+            "description": "Whether retrying the request may succeed.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId",
+          "retryable"
+        ],
+        "type": "object"
+      },
+      "FederationRuleDeleteResponse": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "rule_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "rule_id"
+        ],
+        "type": "object"
+      },
+      "FederationRuleListResponse": {
+        "properties": {
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/FederationRuleRecord"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rules"
+        ],
+        "type": "object"
+      },
+      "FederationRuleRecord": {
+        "properties": {
+          "allowed_claims": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "audience": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "issuer": {
+            "format": "uri",
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "subject_match": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "issuer",
+          "subject_match"
+        ],
+        "type": "object"
+      },
+      "JwksDocument": {
+        "properties": {
+          "keys": {
+            "items": {
+              "properties": {
+                "alg": {
+                  "type": "string"
+                },
+                "e": {
+                  "type": "string"
+                },
+                "kid": {
+                  "type": "string"
+                },
+                "kty": {
+                  "type": "string"
+                },
+                "n": {
+                  "type": "string"
+                },
+                "use": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kty",
+                "kid",
+                "use",
+                "alg"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "keys"
+        ],
+        "type": "object"
+      },
+      "OAuthTokenRequest": {
+        "properties": {
+          "audience": {
+            "type": "string"
+          },
+          "client_id": {
+            "type": "string"
+          },
+          "client_secret": {
+            "type": "string"
+          },
+          "grant_type": {
+            "enum": [
+              "client_credentials",
+              "urn:ietf:params:oauth:grant-type:token-exchange"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "subject_token": {
+            "type": "string"
+          },
+          "subject_token_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_type"
+        ],
+        "type": "object"
+      },
+      "OAuthTokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "expires_in": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "token_type": {
+            "enum": [
+              "Bearer"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in"
+        ],
+        "type": "object"
+      },
+      "OpenIdConfiguration": {
+        "properties": {
+          "grant_types_supported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "issuer": {
+            "format": "uri",
+            "type": "string"
+          },
+          "jwks_uri": {
+            "format": "uri",
+            "type": "string"
+          },
+          "registration_endpoint": {
+            "format": "uri",
+            "type": "string"
+          },
+          "scopes_supported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "token_endpoint": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer",
+          "jwks_uri",
+          "token_endpoint"
+        ],
+        "type": "object"
+      },
+      "RevocationEvent": {
+        "properties": {
+          "cred_hash": {
+            "description": "SHA-256 hex digest of a revoked credential identifier (`cred:<id>`).",
+            "type": "string"
+          },
+          "issued_before": {
+            "description": "Unix epoch seconds cutoff before which tokens for `sa_hash` are invalid.",
+            "type": "integer"
+          },
+          "new_authz_epoch": {
+            "description": "Monotonically increasing authorization epoch for `org_hash`.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "org_hash": {
+            "description": "SHA-256 hex digest of an organization identifier (`org:<id>`).",
+            "type": "string"
+          },
+          "revoked_at_ms": {
+            "description": "Unix epoch millisecond timestamp when the revocation was recorded.",
+            "type": "integer"
+          },
+          "sa_hash": {
+            "description": "SHA-256 hex digest of a revoked service-account identifier (`sa:<id>`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revoked_at_ms"
+        ],
+        "type": "object"
+      },
+      "RevocationsFeed": {
+        "properties": {
+          "cursor_ms": {
+            "description": "Pagination cursor (Unix epoch ms) to pass as `since_ms` on the next poll.",
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RevocationEvent"
+            },
+            "type": "array"
+          },
+          "has_more": {
+            "description": "True when additional revocation events exist beyond this page.",
+            "type": "boolean"
+          },
+          "hash_alg": {
+            "enum": [
+              "sha256"
+            ],
+            "type": "string"
+          },
+          "next_offset": {
+            "description": "Tie-breaking `offset` to pass alongside `since_ms=cursor_ms` when `has_more`.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "org_epochs": {
+            "additionalProperties": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "description": "Map of SHA-256 `org:<id>` digest to current minimum valid `authz_epoch`.",
+            "type": "object"
+          },
+          "schema_version": {
+            "enum": [
+              1
+            ],
+            "type": "integer"
+          },
+          "server_time_ms": {
+            "description": "Server Unix epoch timestamp in milliseconds.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema_version",
+          "hash_alg",
+          "server_time_ms",
+          "cursor_ms",
+          "has_more",
+          "next_offset",
+          "events",
+          "org_epochs"
+        ],
+        "type": "object"
+      },
+      "ServiceAccountCredentialSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "credential_id": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prefix": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "credential_id",
+          "kind",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ServiceAccountDeleteResponse": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "service_account_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "service_account_id"
+        ],
+        "type": "object"
+      },
+      "ServiceAccountListResponse": {
+        "properties": {
+          "service_accounts": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceAccountRecord"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "service_accounts"
+        ],
+        "type": "object"
+      },
+      "ServiceAccountRecord": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "credentials": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceAccountCredentialSummary"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "federation_rules": {
+            "items": {
+              "$ref": "#/components/schemas/FederationRuleRecord"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "service_account_id": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "service_account_id",
+          "organization_id",
+          "name",
+          "scopes",
+          "active"
+        ],
+        "type": "object"
+      },
+      "ServiceAccountScopeListResponse": {
+        "properties": {
+          "scopes": {
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "scopes"
+        ],
+        "type": "object"
+      },
+      "UpdateServiceAccountRequest": {
+        "properties": {
+          "description": {
+            "maxLength": 500,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "bearerFormat": "JWT",
+        "description": "Human session JWT (required for service-account management) or scoped bearer token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Public v1 machine-identity, service-account, OAuth 2.1 token exchange, dynamic client registration, and OIDC discovery API on auth.fwdi.ai.",
+    "title": "Forward Intelligence Identity API",
+    "version": "1.0.0-alpha.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/.well-known/jwks.json": {
+      "get": {
+        "description": "Return active RSA public signing keys used to verify short-lived access tokens.",
+        "operationId": "getJwks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JwksDocument"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "JSON Web Key Set (JWKS)",
+        "tags": [
+          "discovery"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "fixed",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/.well-known/oauth-authorization-server": {
+      "get": {
+        "description": "Return OAuth 2.0 / 2.1 authorization server metadata including token and registration URLs.",
+        "operationId": "getOAuthAuthorizationServerMetadata",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenIdConfiguration"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "OAuth 2.0 Authorization Server metadata (RFC 8414)",
+        "tags": [
+          "discovery"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/.well-known/openid-configuration": {
+      "get": {
+        "description": "Return OpenID Connect issuer, JWKS URI, token endpoint, and supported grant types.",
+        "operationId": "getOpenIdConfiguration",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenIdConfiguration"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "OpenID Connect discovery document",
+        "tags": [
+          "discovery"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/.well-known/revocations": {
+      "get": {
+        "description": "Return privacy-preserving SHA-256 hashed revocation events and organization authorization epochs for cross-plane token verifiers.",
+        "operationId": "getTokenRevocations",
+        "parameters": [
+          {
+            "description": "Optional lower-bound Unix epoch millisecond cursor (clamped to the retention window).",
+            "in": "query",
+            "name": "since_ms",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Non-negative tie-breaking offset within the `since_ms` millisecond bucket.",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of hashed revocation events returned per page.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 500,
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationsFeed"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "Paginated hashed token & service-account revocation feed",
+        "tags": [
+          "discovery"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-paginated": true,
+        "x-fwdi-pagination-mode": "cursor",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/v1/auth/oauth/register": {
+      "post": {
+        "description": "Register a CLI, MCP, or partner OAuth client with PKCE and redirect URI validation.",
+        "operationId": "registerOAuthClient",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DynamicClientRegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynamicClientRegistrationResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "Dynamically register an OAuth 2.1 public or confidential client (RFC 7591)",
+        "tags": [
+          "oauth"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotency-mode": "not-idempotent",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/v1/oauth/token": {
+      "post": {
+        "description": "Supports `client_credentials` (client secret) and `urn:ietf:params:oauth:grant-type:token-exchange` (federated GitHub Actions / Kubernetes / cloud OIDC JWT) grants.",
+        "operationId": "exchangeOAuthToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthTokenResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [],
+        "summary": "Exchange service-account credentials or OIDC assertion for a short-lived RS256 access token",
+        "tags": [
+          "oauth"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts": {
+      "get": {
+        "description": "List all machine-identity service accounts belonging to an organization.",
+        "operationId": "listServiceAccounts",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountListResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List organization service accounts",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "fixed",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      },
+      "post": {
+        "description": "Create a least-privilege service account scoped to specific API capabilities.",
+        "operationId": "createServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateServiceAccountResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create an organization service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "not-idempotent",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}": {
+      "delete": {
+        "description": "Permanently delete a service account and immediately revoke all active tokens and secrets.",
+        "operationId": "deleteServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountDeleteResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete an organization service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      },
+      "get": {
+        "description": "Return metadata, active credentials, and federation rules for one service account.",
+        "operationId": "getServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountRecord"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get a single organization service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      },
+      "patch": {
+        "description": "Update the display name, description, or granted scope list of a service account.",
+        "operationId": "updateServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceAccountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountRecord"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Update a service account's metadata or scopes",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/credentials": {
+      "post": {
+        "description": "Mint a new secret credential (returned once) or attach a public key for rotation.",
+        "operationId": "createServiceAccountCredential",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceAccountCredentialRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateServiceAccountCredentialResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Issue or rotate a client secret or public-key credential for a service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "not-idempotent",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/credentials/{credential_id}": {
+      "delete": {
+        "description": "Revoke a single credential while leaving other active credentials unaffected.",
+        "operationId": "revokeServiceAccountCredential",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account credential identifier (`cred_...`).",
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialRevokeResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Revoke an individual service-account credential",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/disable": {
+      "post": {
+        "description": "Temporarily disable token exchange and publish an immediate revocation entry.",
+        "operationId": "disableServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountRecord"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Disable a service account and revoke active tokens",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/enable": {
+      "post": {
+        "description": "Re-enable token issuance for a previously disabled service account.",
+        "operationId": "enableServiceAccount",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountRecord"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Re-enable a disabled service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/federation-rules": {
+      "get": {
+        "description": "Return all GitHub Actions, Kubernetes, or cloud OIDC issuer/subject trust rules.",
+        "operationId": "listServiceAccountFederationRules",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FederationRuleListResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List OIDC workload-identity trust rules for a service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "fixed",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      },
+      "post": {
+        "description": "Trust an external OIDC issuer, audience, and subject pattern for keyless token exchange.",
+        "operationId": "createServiceAccountFederationRule",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFederationRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FederationRuleRecord"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Add an OIDC workload-identity trust rule to a service account",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "not-idempotent",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/organizations/{organization_id}/service-accounts/{service_account_id}/federation-rules/{rule_id}": {
+      "delete": {
+        "description": "Remove an OIDC federation rule from a service account.",
+        "operationId": "deleteServiceAccountFederationRule",
+        "parameters": [
+          {
+            "description": "Organization identifier (`org_...`).",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service account identifier (`svc_...`).",
+            "in": "path",
+            "name": "service_account_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "OIDC workload-identity federation rule identifier (`saf_...`).",
+            "in": "path",
+            "name": "rule_id",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FederationRuleDeleteResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete an OIDC workload-identity trust rule",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "signed-in-human"
+      }
+    },
+    "/v1/service-accounts/scopes": {
+      "get": {
+        "description": "Return all grantable machine-identity scopes and their descriptions.",
+        "operationId": "listServiceAccountScopes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAccountScopeListResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or credentials rejected"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden (insufficient role or human session required)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List valid service-account scopes",
+        "tags": [
+          "service-accounts"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-pagination-mode": "fixed",
+        "x-fwdi-stability": "stable",
+        "x-fwdi-who-may-use": "anyone"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Forward Intelligence Production Identity API",
+      "url": "https://auth.fwdi.ai"
+    },
+    {
+      "description": "Forward Intelligence TEST Identity API",
+      "url": "https://auth.test.fwdi.ai"
+    }
+  ]
+}

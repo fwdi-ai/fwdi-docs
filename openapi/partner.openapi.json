@@ -1,0 +1,4831 @@
+{
+  "components": {
+    "schemas": {
+      "DealDeskPartnerPoolPreviewRequest": {
+        "properties": {
+          "acceleratorType": {
+            "default": "h100_80gb",
+            "title": "Acceleratortype",
+            "type": "string"
+          },
+          "clusterId": {
+            "default": "partner-pool-01",
+            "title": "Clusterid",
+            "type": "string"
+          },
+          "executiveOverrideVerified": {
+            "default": false,
+            "title": "Executiveoverrideverified",
+            "type": "boolean"
+          },
+          "grantEnvelope": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grantenvelope"
+          },
+          "hosts": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerHostTelemetryPayload"
+            },
+            "title": "Hosts",
+            "type": "array"
+          },
+          "minMarginFloorPct": {
+            "default": 0.15,
+            "title": "Minmarginfloorpct",
+            "type": "number"
+          },
+          "partnerProvider": {
+            "default": "liquid_compute_private_nodes",
+            "enum": [
+              "liquid_compute_private_nodes",
+              "vast_ai_vetted_datacenter"
+            ],
+            "title": "Partnerprovider",
+            "type": "string"
+          },
+          "region": {
+            "default": "us-central1",
+            "title": "Region",
+            "type": "string"
+          },
+          "requestedSecretRefs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Requestedsecretrefs",
+            "type": "array"
+          },
+          "requestedXpus": {
+            "default": 8,
+            "title": "Requestedxpus",
+            "type": "integer"
+          },
+          "retailHourlyRateUsd": {
+            "title": "Retailhourlyrateusd",
+            "type": "number"
+          },
+          "stageOnly": {
+            "default": false,
+            "title": "Stageonly",
+            "type": "boolean"
+          },
+          "targetOrganizationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetorganizationid"
+          },
+          "wholesaleHourlyCogsUsd": {
+            "title": "Wholesalehourlycogsusd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "wholesaleHourlyCogsUsd",
+          "retailHourlyRateUsd"
+        ],
+        "title": "DealDeskPartnerPoolPreviewRequest",
+        "type": "object"
+      },
+      "DealDeskPartnerPoolPreviewResponse": {
+        "additionalProperties": true,
+        "description": "Partner pool allocation preview and margin evaluation.",
+        "properties": {
+          "allocatedXpus": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Allocatedxpus"
+          },
+          "envelopeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Envelopeid"
+          },
+          "hosts": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Hosts",
+            "type": "array"
+          },
+          "marginEvaluation": {
+            "additionalProperties": true,
+            "title": "Marginevaluation",
+            "type": "object"
+          },
+          "partnerProvider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Partnerprovider"
+          }
+        },
+        "title": "DealDeskPartnerPoolPreviewResponse",
+        "type": "object"
+      },
+      "EnrollPartnerNodeRequest": {
+        "properties": {
+          "availabilityWindow": {
+            "default": "24x7",
+            "title": "Availabilitywindow",
+            "type": "string"
+          },
+          "floorPriceUsdPerGpuHour": {
+            "exclusiveMinimum": 0.0,
+            "title": "Floorpriceusdpergpuhour",
+            "type": "number"
+          },
+          "gpuCount": {
+            "maximum": 512.0,
+            "minimum": 1.0,
+            "title": "Gpucount",
+            "type": "integer"
+          },
+          "gpuType": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Gputype",
+            "type": "string"
+          },
+          "providerName": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Providername",
+            "type": "string"
+          },
+          "region": {
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Region",
+            "type": "string"
+          },
+          "vclusterPrivateNodeId": {
+            "default": "vc-node-auto",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Vclusterprivatenodeid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "providerName",
+          "region",
+          "gpuType",
+          "gpuCount",
+          "floorPriceUsdPerGpuHour"
+        ],
+        "title": "EnrollPartnerNodeRequest",
+        "type": "object"
+      },
+      "ErrorCode": {
+        "description": "Exhaustive machine-readable error codes published in Public API v1 (`FCLI-29g`).",
+        "enum": [
+          "AUTH_REQUIRED",
+          "INVALID_TOKEN",
+          "TOKEN_EXPIRED",
+          "TOKEN_REVOKED",
+          "WRONG_AUDIENCE",
+          "MISSING_SCOPE",
+          "INSUFFICIENT_ROLE",
+          "INSUFFICIENT_FUNDING",
+          "ENTITLEMENT_REQUIRED",
+          "QUOTA_EXCEEDED",
+          "TENANT_SUSPENDED",
+          "HUMAN_ONLY_OPERATION",
+          "DEPLOYMENT_START_FAILED",
+          "BAD_REQUEST",
+          "INVALID_CURSOR",
+          "NOT_FOUND",
+          "METHOD_NOT_ALLOWED",
+          "CONFLICT",
+          "IDEMPOTENCY_CONFLICT",
+          "PRECONDITION_FAILED",
+          "MISDIRECTED_REQUEST",
+          "VALIDATION_ERROR",
+          "RATE_LIMITED",
+          "SERVICE_UNAVAILABLE",
+          "NOT_IMPLEMENTED",
+          "INTERNAL_ERROR"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      },
+      "ErrorResponse": {
+        "description": "Canonical error envelope preserving `detail` verbatim while adding stable structured fields (`FCLI-29g`).",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode",
+            "description": "Stable machine-readable error code"
+          },
+          "detail": {
+            "description": "Backwards-compatible error detail (string or structured payload)",
+            "title": "Detail"
+          },
+          "message": {
+            "description": "Human-readable summary message",
+            "title": "Message",
+            "type": "string"
+          },
+          "missingScope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Missingscope"
+          },
+          "requestId": {
+            "description": "Server correlation ID matching X-Request-Id header",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryAfterSeconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Retryafterseconds"
+          },
+          "retryable": {
+            "description": "Whether repeating the request after backoff may succeed",
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "detail",
+          "code",
+          "message",
+          "requestId",
+          "retryable"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FourGateCertificationInput": {
+        "properties": {
+          "dcgmLevel3Passed": {
+            "title": "Dcgmlevel3Passed",
+            "type": "boolean"
+          },
+          "egressIsolated": {
+            "title": "Egressisolated",
+            "type": "boolean"
+          },
+          "hbmNvmeScrubAttested": {
+            "title": "Hbmnvmescrubattested",
+            "type": "boolean"
+          },
+          "iorMinFloorGbps": {
+            "default": 5.0,
+            "minimum": 0.0,
+            "title": "Iorminfloorgbps",
+            "type": "number"
+          },
+          "iorStorageGbps": {
+            "minimum": 0.0,
+            "title": "Iorstoragegbps",
+            "type": "number"
+          },
+          "ncclBusBwGbps": {
+            "minimum": 0.0,
+            "title": "Ncclbusbwgbps",
+            "type": "number"
+          },
+          "ncclMinFloorGbps": {
+            "default": 200.0,
+            "minimum": 0.0,
+            "title": "Ncclminfloorgbps",
+            "type": "number"
+          },
+          "uncorrectableEccErrors": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Uncorrectableeccerrors",
+            "type": "integer"
+          },
+          "xidFatalErrors": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Xidfatalerrors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dcgmLevel3Passed",
+          "ncclBusBwGbps",
+          "iorStorageGbps",
+          "egressIsolated",
+          "hbmNvmeScrubAttested"
+        ],
+        "title": "FourGateCertificationInput",
+        "type": "object"
+      },
+      "FourGateVerdict": {
+        "properties": {
+          "failureReasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failurereasons",
+            "type": "array"
+          },
+          "forwardVerified": {
+            "title": "Forwardverified",
+            "type": "boolean"
+          },
+          "gate1DcgmL3": {
+            "title": "Gate1Dcgml3",
+            "type": "boolean"
+          },
+          "gate2NcclBandwidth": {
+            "title": "Gate2Ncclbandwidth",
+            "type": "boolean"
+          },
+          "gate3IorStorage": {
+            "title": "Gate3Iorstorage",
+            "type": "boolean"
+          },
+          "gate4SecurityScrub": {
+            "title": "Gate4Securityscrub",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "gate1DcgmL3",
+          "gate2NcclBandwidth",
+          "gate3IorStorage",
+          "gate4SecurityScrub",
+          "forwardVerified"
+        ],
+        "title": "FourGateVerdict",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "MsspFleetRollbackRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "child_org_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Org Ids"
+          },
+          "reason": {
+            "default": "operator_requested_canary_rollback",
+            "maxLength": 256,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "title": "MsspFleetRollbackRequest",
+        "type": "object"
+      },
+      "MsspFleetUpgradeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "child_org_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Org Ids"
+          },
+          "observed_canary_error_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Canary Error Rate"
+          },
+          "observed_canary_eval_pass_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Canary Eval Pass Rate"
+          },
+          "stage": {
+            "default": "canary",
+            "enum": [
+              "canary",
+              "fleet_batch"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "target_version": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Target Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_version"
+        ],
+        "title": "MsspFleetUpgradeRequest",
+        "type": "object"
+      },
+      "MsspPublishPrivateTemplateResponse": {
+        "additionalProperties": true,
+        "description": "Private partner-scoped template publication receipt.",
+        "properties": {
+          "canonicalDigest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Canonicaldigest"
+          },
+          "derivedFromTemplateId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Derivedfromtemplateid"
+          },
+          "partnerOrgId": {
+            "title": "Partnerorgid",
+            "type": "string"
+          },
+          "templateId": {
+            "title": "Templateid",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partnerOrgId",
+          "templateId",
+          "version"
+        ],
+        "title": "MsspPublishPrivateTemplateResponse",
+        "type": "object"
+      },
+      "MsspRegisterClientRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "active_version": {
+            "default": "1.0.0",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Active Version",
+            "type": "string"
+          },
+          "canary_wave": {
+            "default": "fleet",
+            "enum": [
+              "canary",
+              "wave_1",
+              "wave_2",
+              "fleet"
+            ],
+            "title": "Canary Wave",
+            "type": "string"
+          },
+          "clickhouse_partition_isolated": {
+            "default": true,
+            "title": "Clickhouse Partition Isolated",
+            "type": "boolean"
+          },
+          "client_display_name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Client Display Name",
+            "type": "string"
+          },
+          "client_org_id": {
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Client Org Id",
+            "type": "string"
+          },
+          "installation_id": {
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Installation Id",
+            "type": "string"
+          },
+          "ioc_grounding_blocks": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Ioc Grounding Blocks",
+            "type": "integer"
+          },
+          "kms_dek_key_version": {
+            "maxLength": 128,
+            "minLength": 4,
+            "title": "Kms Dek Key Version",
+            "type": "string"
+          },
+          "monthly_hive_acu": {
+            "default": 0.0,
+            "minimum": 0.0,
+            "title": "Monthly Hive Acu",
+            "type": "number"
+          },
+          "monthly_lake_storage_gib": {
+            "default": 0.0,
+            "minimum": 0.0,
+            "title": "Monthly Lake Storage Gib",
+            "type": "number"
+          },
+          "monthly_ocsf_ingest_gib": {
+            "default": 0.0,
+            "minimum": 0.0,
+            "title": "Monthly Ocsf Ingest Gib",
+            "type": "number"
+          },
+          "monthly_wholesale_cogs_usd": {
+            "default": 0.0,
+            "minimum": 0.0,
+            "title": "Monthly Wholesale Cogs Usd",
+            "type": "number"
+          },
+          "pending_critical_alerts": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Pending Critical Alerts",
+            "type": "integer"
+          },
+          "rls_verified": {
+            "default": true,
+            "title": "Rls Verified",
+            "type": "boolean"
+          },
+          "roe_attestation_id": {
+            "maxLength": 128,
+            "minLength": 4,
+            "title": "Roe Attestation Id",
+            "type": "string"
+          },
+          "storage_bucket_scope": {
+            "default": "org_isolated",
+            "enum": [
+              "org_isolated",
+              "shared_pool"
+            ],
+            "title": "Storage Bucket Scope",
+            "type": "string"
+          },
+          "template_id": {
+            "default": "fwdi/secops-alert-triage-l1",
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_org_id",
+          "client_display_name",
+          "installation_id",
+          "kms_dek_key_version",
+          "roe_attestation_id"
+        ],
+        "title": "MsspRegisterClientRequest",
+        "type": "object"
+      },
+      "MsspWhiteLabelDossierResponse": {
+        "additionalProperties": true,
+        "description": "White-label security compliance dossier for an MSSP child organization.",
+        "properties": {
+          "childOrgId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Childorgid"
+          },
+          "generatedAtUtc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Generatedatutc"
+          },
+          "partnerOrgId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Partnerorgid"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ],
+            "title": "Sections"
+          }
+        },
+        "title": "MsspWhiteLabelDossierResponse",
+        "type": "object"
+      },
+      "PartnerCanaryObservationBody": {
+        "additionalProperties": false,
+        "properties": {
+          "acu_burn_ratio": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Acu Burn Ratio"
+          },
+          "client_org_id": {
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Client Org Id",
+            "type": "string"
+          },
+          "error_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Error Rate"
+          },
+          "observed_version": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Observed Version",
+            "type": "string"
+          },
+          "p95_latency_regression_pct": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "P95 Latency Regression Pct"
+          },
+          "shadow_agreement_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Shadow Agreement Rate"
+          }
+        },
+        "required": [
+          "client_org_id",
+          "observed_version",
+          "error_rate",
+          "p95_latency_regression_pct",
+          "shadow_agreement_rate",
+          "acu_burn_ratio"
+        ],
+        "title": "PartnerCanaryObservationBody",
+        "type": "object"
+      },
+      "PartnerFleetClientEnrollBody": {
+        "additionalProperties": false,
+        "properties": {
+          "active_prod_deployments": {
+            "default": 1,
+            "minimum": 0.0,
+            "title": "Active Prod Deployments",
+            "type": "integer"
+          },
+          "active_version": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Active Version",
+            "type": "string"
+          },
+          "canary_wave": {
+            "default": "wave_100pct",
+            "enum": [
+              "canary",
+              "wave_25pct",
+              "wave_100pct"
+            ],
+            "title": "Canary Wave",
+            "type": "string"
+          },
+          "client_display_name": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Client Display Name",
+            "type": "string"
+          },
+          "client_org_id": {
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Client Org Id",
+            "type": "string"
+          },
+          "compute_placement": {
+            "default": "partner_shared_pool",
+            "enum": [
+              "partner_shared_pool",
+              "dedicated_standard",
+              "dedicated_enterprise"
+            ],
+            "title": "Compute Placement",
+            "type": "string"
+          },
+          "installation_id": {
+            "maxLength": 128,
+            "minLength": 2,
+            "title": "Installation Id",
+            "type": "string"
+          },
+          "kms_dek_key_version": {
+            "maxLength": 160,
+            "minLength": 4,
+            "title": "Kms Dek Key Version",
+            "type": "string"
+          },
+          "monthly_hive_acu": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": "0.00",
+            "title": "Monthly Hive Acu"
+          },
+          "monthly_non_gen_eval_calls": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Monthly Non Gen Eval Calls",
+            "type": "integer"
+          },
+          "monthly_sandbox_vcpu_hours": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": "0.00",
+            "title": "Monthly Sandbox Vcpu Hours"
+          },
+          "monthly_traces_gib": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": "0.00",
+            "title": "Monthly Traces Gib"
+          },
+          "monthly_wholesale_cogs_usd": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "default": "0.00",
+            "title": "Monthly Wholesale Cogs Usd"
+          },
+          "rls_nobybassrls_verified": {
+            "default": true,
+            "title": "Rls Nobybassrls Verified",
+            "type": "boolean"
+          },
+          "roe_attestation_id": {
+            "maxLength": 160,
+            "minLength": 4,
+            "title": "Roe Attestation Id",
+            "type": "string"
+          },
+          "storage_bucket_scope": {
+            "default": "org_isolated",
+            "enum": [
+              "org_isolated",
+              "shared_pool"
+            ],
+            "title": "Storage Bucket Scope",
+            "type": "string"
+          },
+          "template_id": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client_org_id",
+          "client_display_name",
+          "installation_id",
+          "template_id",
+          "active_version",
+          "kms_dek_key_version",
+          "roe_attestation_id"
+        ],
+        "title": "PartnerFleetClientEnrollBody",
+        "type": "object"
+      },
+      "PartnerFleetClientResponse": {
+        "additionalProperties": true,
+        "description": "Managed client state in a partner FDE or MSSP fleet.",
+        "properties": {
+          "activeVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activeversion"
+          },
+          "canaryWave": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Canarywave"
+          },
+          "clientDisplayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clientdisplayname"
+          },
+          "clientOrgId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clientorgid"
+          },
+          "isolationValid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Isolationvalid"
+          },
+          "partnerOrgId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Partnerorgid"
+          },
+          "templateId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Templateid"
+          }
+        },
+        "title": "PartnerFleetClientResponse",
+        "type": "object"
+      },
+      "PartnerFleetOverviewResponse": {
+        "additionalProperties": true,
+        "description": "Partner FDE or MSSP fleet overview across managed client organizations.",
+        "properties": {
+          "allClientsIsolated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Allclientsisolated"
+          },
+          "clients": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerFleetClientResponse"
+            },
+            "title": "Clients",
+            "type": "array"
+          },
+          "hasMore": {
+            "default": false,
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "managedClientCount": {
+            "default": 0,
+            "title": "Managedclientcount",
+            "type": "integer"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nextcursor"
+          },
+          "partnerOrgId": {
+            "title": "Partnerorgid",
+            "type": "string"
+          },
+          "totalMonthlyWholesaleCogsUsd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Totalmonthlywholesalecogsusd"
+          }
+        },
+        "required": [
+          "partnerOrgId"
+        ],
+        "title": "PartnerFleetOverviewResponse",
+        "type": "object"
+      },
+      "PartnerFleetRollbackBody": {
+        "additionalProperties": false,
+        "properties": {
+          "bad_version": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Bad Version",
+            "type": "string"
+          },
+          "reason": {
+            "default": "operator_manual_rollback",
+            "maxLength": 240,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "template_id": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Template Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id",
+          "bad_version"
+        ],
+        "title": "PartnerFleetRollbackBody",
+        "type": "object"
+      },
+      "PartnerFleetRolloutResponse": {
+        "additionalProperties": true,
+        "description": "Canary upgrade or rollback receipt across a partner client fleet.",
+        "properties": {
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decision"
+          },
+          "partnerOrgId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Partnerorgid"
+          },
+          "rolledBackClientOrgIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rolledbackclientorgids",
+            "type": "array"
+          },
+          "syncedHostedAppSlugs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Syncedhostedappslugs",
+            "type": "array"
+          },
+          "targetVersion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Targetversion"
+          },
+          "templateId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Templateid"
+          },
+          "upgradedClientOrgIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Upgradedclientorgids",
+            "type": "array"
+          }
+        },
+        "title": "PartnerFleetRolloutResponse",
+        "type": "object"
+      },
+      "PartnerFleetTwinDryRunResponse": {
+        "additionalProperties": true,
+        "description": "Digital-twin dry-run verification receipt for a partner fleet upgrade.",
+        "properties": {
+          "partnerOrgId": {
+            "title": "Partnerorgid",
+            "type": "string"
+          },
+          "passed": {
+            "default": false,
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "recordedAtUtc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Recordedatutc"
+          },
+          "targetVersion": {
+            "title": "Targetversion",
+            "type": "string"
+          },
+          "templateId": {
+            "title": "Templateid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "partnerOrgId",
+          "templateId",
+          "targetVersion"
+        ],
+        "title": "PartnerFleetTwinDryRunResponse",
+        "type": "object"
+      },
+      "PartnerFleetUpgradeBody": {
+        "additionalProperties": false,
+        "properties": {
+          "target_version": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Target Version",
+            "type": "string"
+          },
+          "template_id": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Template Id",
+            "type": "string"
+          },
+          "wave": {
+            "enum": [
+              "canary",
+              "wave_25pct",
+              "wave_100pct"
+            ],
+            "title": "Wave",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id",
+          "target_version",
+          "wave"
+        ],
+        "title": "PartnerFleetUpgradeBody",
+        "type": "object"
+      },
+      "PartnerHostTelemetryPayload": {
+        "properties": {
+          "acceleratorType": {
+            "default": "h100_80gb",
+            "title": "Acceleratortype",
+            "type": "string"
+          },
+          "cgroupV2ControllersPresent": {
+            "default": true,
+            "title": "Cgroupv2Controllerspresent",
+            "type": "boolean"
+          },
+          "containerRuntime": {
+            "default": "containerd",
+            "title": "Containerruntime",
+            "type": "string"
+          },
+          "datacenterId": {
+            "default": "dc-tier4-usc1",
+            "title": "Datacenterid",
+            "type": "string"
+          },
+          "datacenterIso27001Soc2Vetted": {
+            "default": true,
+            "title": "Datacenteriso27001Soc2Vetted",
+            "type": "boolean"
+          },
+          "dcgmLevel3Passed": {
+            "default": true,
+            "title": "Dcgmlevel3Passed",
+            "type": "boolean"
+          },
+          "eccUncorrectableErrors": {
+            "default": 0,
+            "title": "Eccuncorrectableerrors",
+            "type": "integer"
+          },
+          "gpuCount": {
+            "default": 8,
+            "title": "Gpucount",
+            "type": "integer"
+          },
+          "hostId": {
+            "title": "Hostid",
+            "type": "string"
+          },
+          "nodeIp": {
+            "default": "198.51.100.10",
+            "title": "Nodeip",
+            "type": "string"
+          },
+          "nvlinkOrRoceHealthy": {
+            "default": true,
+            "title": "Nvlinkorrocehealthy",
+            "type": "boolean"
+          },
+          "pcieBandwidthGbps": {
+            "default": 32.0,
+            "title": "Pciebandwidthgbps",
+            "type": "number"
+          },
+          "secureBootVerified": {
+            "default": true,
+            "title": "Securebootverified",
+            "type": "boolean"
+          },
+          "vastaiKaaliaPurged": {
+            "default": true,
+            "title": "Vastaikaaliapurged",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hostId"
+        ],
+        "title": "PartnerHostTelemetryPayload",
+        "type": "object"
+      },
+      "PartnerNodeHeartbeatRequest": {
+        "properties": {
+          "ncclBusBwGbps": {
+            "minimum": 0.0,
+            "title": "Ncclbusbwgbps",
+            "type": "number"
+          },
+          "uncorrectableEccErrors": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Uncorrectableeccerrors",
+            "type": "integer"
+          },
+          "xidFatalErrors": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Xidfatalerrors",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ncclBusBwGbps"
+        ],
+        "title": "PartnerNodeHeartbeatRequest",
+        "type": "object"
+      },
+      "PartnerNodeListResponse": {
+        "additionalProperties": true,
+        "description": "Paginated list of enrolled partner compute nodes.",
+        "properties": {
+          "hasMore": {
+            "default": false,
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nextcursor"
+          },
+          "partnerNodes": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerNodeRecord"
+            },
+            "title": "Partnernodes",
+            "type": "array"
+          }
+        },
+        "title": "PartnerNodeListResponse",
+        "type": "object"
+      },
+      "PartnerNodeRecord": {
+        "properties": {
+          "availabilityWindow": {
+            "title": "Availabilitywindow",
+            "type": "string"
+          },
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "floorPriceUsdPerGpuHour": {
+            "title": "Floorpriceusdpergpuhour",
+            "type": "number"
+          },
+          "gpuCount": {
+            "title": "Gpucount",
+            "type": "integer"
+          },
+          "gpuType": {
+            "title": "Gputype",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "providerName": {
+            "title": "Providername",
+            "type": "string"
+          },
+          "quarantineReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quarantinereason"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "settledPayoutUsd": {
+            "default": 0.0,
+            "title": "Settledpayoutusd",
+            "type": "number"
+          },
+          "status": {
+            "default": "pending_certification",
+            "enum": [
+              "pending_certification",
+              "forward_verified",
+              "quarantined",
+              "drained"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tenantId": {
+            "title": "Tenantid",
+            "type": "string"
+          },
+          "updatedAt": {
+            "title": "Updatedat",
+            "type": "string"
+          },
+          "vclusterPrivateNodeId": {
+            "title": "Vclusterprivatenodeid",
+            "type": "string"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FourGateVerdict"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "providerName",
+          "region",
+          "gpuType",
+          "gpuCount",
+          "floorPriceUsdPerGpuHour",
+          "availabilityWindow",
+          "vclusterPrivateNodeId",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "PartnerNodeRecord",
+        "type": "object"
+      },
+      "PartnerNodeWithdrawResponse": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "providerName": {
+            "title": "Providername",
+            "type": "string"
+          },
+          "status": {
+            "const": "withdrawn",
+            "default": "withdrawn",
+            "title": "Status",
+            "type": "string"
+          },
+          "tenantId": {
+            "title": "Tenantid",
+            "type": "string"
+          },
+          "withdrawn": {
+            "default": true,
+            "title": "Withdrawn",
+            "type": "boolean"
+          },
+          "withdrawnAt": {
+            "title": "Withdrawnat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenantId",
+          "providerName",
+          "withdrawnAt"
+        ],
+        "title": "PartnerNodeWithdrawResponse",
+        "type": "object"
+      },
+      "PartnerPrivateTemplatePublishRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "base_template_id": {
+            "maxLength": 192,
+            "minLength": 3,
+            "title": "Base Template Id",
+            "type": "string"
+          },
+          "display_name": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "partner_template_slug": {
+            "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+            "title": "Partner Template Slug",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Summary",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "base_template_id",
+          "partner_template_slug",
+          "version",
+          "display_name",
+          "summary"
+        ],
+        "title": "PartnerPrivateTemplatePublishRequest",
+        "type": "object"
+      },
+      "PartnerTwinDryRunBody": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_tests_passed": {
+            "title": "Contract Tests Passed",
+            "type": "boolean"
+          },
+          "grounding_100pct_verified": {
+            "title": "Grounding 100Pct Verified",
+            "type": "boolean"
+          },
+          "target_version": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Target Version",
+            "type": "string"
+          },
+          "template_id": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Template Id",
+            "type": "string"
+          },
+          "twin_id": {
+            "maxLength": 128,
+            "minLength": 3,
+            "title": "Twin Id",
+            "type": "string"
+          },
+          "zero_raw_secrets_verified": {
+            "title": "Zero Raw Secrets Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "template_id",
+          "target_version",
+          "twin_id",
+          "contract_tests_passed",
+          "grounding_100pct_verified",
+          "zero_raw_secrets_verified"
+        ],
+        "title": "PartnerTwinDryRunBody",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "ServiceAccountBearer": {
+        "bearerFormat": "JWT",
+        "description": "Short-lived OAuth 2.1 service-account bearer token (or scoped API key).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Partner and MSSP fleet operations for authorized Forward Intelligence partners.",
+    "title": "Forward Intelligence Partner API",
+    "version": "1.0.0-alpha.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/deal-desk/partner-pools/preview": {
+      "post": {
+        "description": "Mode 2A Deal Desk partner pool preview enforcing COGS margin floor, 0-GPU staging, and host vetting.",
+        "operationId": "previewDealDeskPartnerPool",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DealDeskPartnerPoolPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealDeskPartnerPoolPreviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:write"
+            ]
+          }
+        ],
+        "summary": "Preview Deal Desk Partner Pool",
+        "tags": [
+          "reseller"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "clusters:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/exchange/partner-nodes": {
+      "get": {
+        "operationId": "listPartnerNodes",
+        "parameters": [
+          {
+            "description": "Maximum number of items to return per page (1-200).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Opaque HMAC-signed tenant-bound cursor returned as `nextCursor` by the previous page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerNodeListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:read"
+            ]
+          }
+        ],
+        "summary": "List Partner Nodes",
+        "tags": [
+          "exchange"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-paginated": true,
+        "x-fwdi-pagination-mode": "cursor",
+        "x-fwdi-scopes": [
+          "clusters:read"
+        ],
+        "x-fwdi-stability": "preview"
+      },
+      "post": {
+        "operationId": "enrollPartnerNode",
+        "parameters": [
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollPartnerNodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerNodeRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:write"
+            ]
+          }
+        ],
+        "summary": "Enroll Partner Node",
+        "tags": [
+          "exchange"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "clusters:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/exchange/partner-nodes/{node_id}": {
+      "delete": {
+        "operationId": "withdrawPartnerNode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerNodeWithdrawResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:write"
+            ]
+          }
+        ],
+        "summary": "Withdraw Partner Node",
+        "tags": [
+          "exchange"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "clusters:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/exchange/partner-nodes/{node_id}/certify": {
+      "post": {
+        "operationId": "certifyPartnerNode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FourGateCertificationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerNodeRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:write"
+            ]
+          }
+        ],
+        "summary": "Certify Partner Node",
+        "tags": [
+          "exchange"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "clusters:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/exchange/partner-nodes/{node_id}/heartbeat": {
+      "post": {
+        "operationId": "heartbeatPartnerNode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "node_id",
+            "required": true,
+            "schema": {
+              "title": "Node Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerNodeHeartbeatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerNodeRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "clusters:write"
+            ]
+          }
+        ],
+        "summary": "Heartbeat Partner Node",
+        "tags": [
+          "exchange"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "clusters:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}/canary-observations": {
+      "post": {
+        "operationId": "recordPartnerCanaryObservation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerCanaryObservationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetClientResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:write"
+            ]
+          }
+        ],
+        "summary": "Record Partner Canary Observation",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "fde:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}/clients": {
+      "post": {
+        "operationId": "enrollPartnerFdeClient",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Child-Delegation-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Child-Delegation-Envelope"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Child-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Child-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerFleetClientEnrollBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetClientResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:write"
+            ]
+          }
+        ],
+        "summary": "Enroll Partner Fde Client",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "fde:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}/cogs.csv": {
+      "get": {
+        "operationId": "downloadPartnerFdeCogsCsv",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Partner FDE fleet wholesale COGS report CSV"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:read"
+            ]
+          }
+        ],
+        "summary": "Download Partner Fde Cogs Csv",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "fde:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}/overview": {
+      "get": {
+        "operationId": "getPartnerFdeFleetOverview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of items to return per page (1-200).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Opaque HMAC-signed tenant-bound cursor returned as `nextCursor` by the previous page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetOverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:read"
+            ]
+          }
+        ],
+        "summary": "Get Partner Fde Fleet Overview",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-paginated": true,
+        "x-fwdi-pagination-mode": "cursor",
+        "x-fwdi-scopes": [
+          "fde:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}/twin-dry-run": {
+      "post": {
+        "operationId": "recordPartnerWave0DryRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerTwinDryRunBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetTwinDryRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:write"
+            ]
+          }
+        ],
+        "summary": "Record Partner Wave0 Dry Run",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "fde:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}:rollback": {
+      "post": {
+        "operationId": "rollbackPartnerFdeFleet",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerFleetRollbackBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetRolloutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:write"
+            ]
+          }
+        ],
+        "summary": "Rollback Partner Fde Fleet",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "fde:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/fde/partner-fleet/{partner_org_id}:upgrade": {
+      "post": {
+        "operationId": "upgradePartnerFdeFleetWave",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerFleetUpgradeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetRolloutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "fde:write"
+            ]
+          }
+        ],
+        "summary": "Upgrade Partner Fde Fleet Wave",
+        "tags": [
+          "fde"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "fde:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}/clients": {
+      "post": {
+        "operationId": "registerMsspManagedClient",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Child-Delegation-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Child-Delegation-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MsspRegisterClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetClientResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:write"
+            ]
+          }
+        ],
+        "summary": "Register Mssp Managed Client",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "secops:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}/clients/{child_org_id}/white-label-dossier": {
+      "get": {
+        "description": "Return a strictly tenant-isolated white-label posture & grounded alert dossier for one managed client.",
+        "operationId": "getMsspWhiteLabelClientDossier",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "child_org_id",
+            "required": true,
+            "schema": {
+              "title": "Child Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "brand_name",
+            "required": false,
+            "schema": {
+              "default": "Managed Autonomous SOC",
+              "maxLength": 96,
+              "minLength": 2,
+              "title": "Brand Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MsspWhiteLabelDossierResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:read"
+            ]
+          }
+        ],
+        "summary": "Get Mssp White Label Client Dossier",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "secops:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}/cogs.csv": {
+      "get": {
+        "description": "Export formula-safe RFC 4180 per-client wholesale COGS CSV for an authenticated MSSP partner.",
+        "operationId": "downloadMsspFleetCogsCsv",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Partner MSSP fleet wholesale COGS report CSV"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:read"
+            ]
+          }
+        ],
+        "summary": "Download Mssp Fleet Cogs Csv",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "secops:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}/overview": {
+      "get": {
+        "description": "Read-only aggregated MSSP SOC queue & per-client isolation/COGS overview.",
+        "operationId": "getMsspFleetOverview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "target_version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Version"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Maximum number of items to return per page (1-200).",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Opaque HMAC-signed tenant-bound cursor returned as `nextCursor` by the previous page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetOverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:read"
+            ]
+          }
+        ],
+        "summary": "Get Mssp Fleet Overview",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-paginated": true,
+        "x-fwdi-pagination-mode": "cursor",
+        "x-fwdi-scopes": [
+          "secops:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}/templates:publish-private": {
+      "post": {
+        "description": "Publish a partner-private SecOps template scoped strictly to `partner_org_id`.",
+        "operationId": "publishMsspPartnerPrivateTemplate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerPrivateTemplatePublishRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MsspPublishPrivateTemplateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:write"
+            ]
+          }
+        ],
+        "summary": "Publish Mssp Partner Private Template",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "secops:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}:rollback": {
+      "post": {
+        "description": "Roll back canary or explicitly scoped child installations without cross-client leakage.",
+        "operationId": "rollbackMsspFleetClients",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MsspFleetRollbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetRolloutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:write"
+            ]
+          }
+        ],
+        "summary": "Rollback Mssp Fleet Clients",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "secops:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/templates/mssp-fleet/{partner_org_id}:upgrade": {
+      "post": {
+        "description": "Execute staged canary upgrade (`canary` -> fresh eval gate -> `fleet_batch`) with auto-rollback.",
+        "operationId": "upgradeMsspFleetStage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "partner_org_id",
+            "required": true,
+            "schema": {
+              "title": "Partner Org Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Fwdi-Pack-Grant-Envelope",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Fwdi-Pack-Grant-Envelope"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MsspFleetUpgradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerFleetRolloutResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "secops:write"
+            ]
+          }
+        ],
+        "summary": "Upgrade Mssp Fleet Stage",
+        "tags": [
+          "secops-mssp-fleet"
+        ],
+        "x-fwdi-audience": "partner",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "secops:write"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Forward Intelligence Production Control Plane",
+      "url": "https://bff.fwdi.ai"
+    },
+    {
+      "description": "Forward Intelligence TEST Control Plane",
+      "url": "https://bff.test.fwdi.ai"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Grid Exchange and Forward Elastic Yield capacity sharing",
+      "name": "exchange"
+    },
+    {
+      "description": "Deal Desk Partner Pools, Channel Reseller Portal, and Server Marketplace",
+      "name": "reseller"
+    }
+  ]
+}

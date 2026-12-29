@@ -419,6 +419,14 @@
           {
             "group": "Control Plane API (bff.fwdi.ai)",
             "openapi": "openapi/grid.openapi.json"
+          },
+          {
+            "group": "Identity API (auth.fwdi.ai)",
+            "openapi": "openapi/identity.openapi.json"
+          },
+          {
+            "group": "Partner API (bff.fwdi.ai)",
+            "openapi": "openapi/partner.openapi.json"
           }
         ]
       }
