@@ -38,11 +38,16 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Verify executable CLI docs parity across all MDX files
-        working-directory: fwdi-python
+      - name: Install native Rust fwdi CLI for docs parity verification
+        uses: fwdi-ai/setup-fwdi@e8bdda6d1035f3915a6c73a61529f7e12d4278b1
+        with:
+          version: "latest"
+
+      - name: Verify executable CLI docs parity against native Rust fwdi binary
         run: |
-          uv sync --all-packages --frozen
-          uv run python scripts/check_docs_parity.py --docs-dir ../fwdi-docs
+          python3 fwdi-docs/scripts/check_rust_cli_docs_parity.py \
+            --fwdi-bin "$(command -v fwdi)" \
+            --docs-dir fwdi-docs
 
       - name: Verify zero customer or internal infrastructure leakage
         working-directory: fwdi-python
