@@ -231,6 +231,7 @@
           {
             "group": "Compute",
             "pages": [
+              "guides/compute/launchpad-compute-pods",
               "guides/compute/dedicated-clusters",
               "guides/compute/on-demand-and-elastic-yield"
             ]

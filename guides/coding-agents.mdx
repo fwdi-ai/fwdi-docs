@@ -47,9 +47,9 @@ Configure any OpenAI-compatible coding harness (Cursor, Claude Code, Codex, Open
 
 | Setting | Value |
 | :--- | :--- |
-| **API Format** | OpenAI-compatible Chat Completions (`POST /v1/chat/completions`) and Responses API |
-| **Base URL** | `https://api.fwdi.ai/v1` |
-| **API Key** | `$FWDI_API_KEY` (stored in your tool's credential store or local environment; `$FORWARD_API_KEY` and legacy `$FORLEX_API_KEY` also work) |
+| **API Format** | OpenAI-compatible Chat Completions (`POST /v1/chat/completions`), Responses API, and Anthropic Messages API (`POST /v1/messages`) |
+| **Base URL** | `https://api.fwdi.ai/v1` (OpenAI SDKs) or `https://api.fwdi.ai` (Anthropic SDKs / Claude Code `ANTHROPIC_BASE_URL`) |
+| **API Key** | `$FWDI_API_KEY` (stored in your tool's credential store or local environment; `$FORWARD_API_KEY` also works) |
 | **Model ID** | Exact enabled model ID from `fwdi models list` (or opt into Smart Router with `grid-auto`) |
 
 ### Cline & OpenCode Recipes

@@ -3,12 +3,85 @@ title: "fwdi scheduler"
 description: "Request multi-cloud OmniScheduler placement quotes without reserving hardware"
 ---
 
-**Runtime support:** `Rust` (`fwdi-cli v0.2.3`)
+**Runtime support:** `Rust` (`1` command in `fwdi-cli v0.2.3`)  
+**Leaf commands:** 1
 
-Request multi-cloud OmniScheduler placement quotes without reserving hardware
+Request multi-cloud **OmniScheduler** placement quotes (`POST /v1/scheduler/quote`) across AWS, GCP, and Forward-owned capacity without reserving hardware or incurring charges.
 
-## Usage
+## Command Summary
+
+| Command | Runtime | Description |
+| :--- | :--- | :--- |
+| `fwdi scheduler quote` | `Rust` | Request a multi-cloud placement quote (`POST /v1/scheduler/quote`) without reserving capacity |
+
+## Commands
+
+### `fwdi scheduler quote`
+
+**Runtime:** `Rust`
+
+Evaluate multi-cloud placement candidates, Spot vs. On-Demand pricing, residency fences, and ranking explanations without launching or reserving compute.
 
 ```text
-fwdi scheduler
+fwdi scheduler quote [-h] --sku SKU [--workload-kind WORKLOAD_KIND] [--units UNITS] [--gpus GPUS] [--vcpus VCPUS] [--zone {global,us,eu,br,apac,regions}] [--region REGIONS] [--zone-pin ZONE_PIN] [--cloud {any,aws,gcp,owned}] [--objective {lowest_cost_to_finish,lowest_hourly_rate,fastest_start}] [--runtime-hours RUNTIME_HOURS] [--deadline-hours DEADLINE_HOURS] [--max-attempts MAX_ATTEMPTS] [--max-hourly-price-usd MAX_HOURLY_PRICE_USD] [--max-rtt-ms MAX_RTT_MS] [--no-spot] [--sovereign-p0b] [--no-explain]
 ```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--sku` | Yes | - | Target accelerator or CPU SKU ID (for example `l4`, `b200`, `h100`, `a100_80gb`, `rtx_pro_6000`, `cpu`). |
+| `--workload-kind` | No | `serverless_training` | Target workload profile: `serverless_launchpad`, `serverless_training`, `serverless_inference`, `sandboxes`, `grid_batch`, `dedicated_training`, or `dedicated_inference`. |
+| `--units` | No | `1` | Number of placement units (nodes or pod replicas) to quote. |
+| `--gpus` | No | `8` | Number of GPUs per unit (`0` for CPU-only quotes). |
+| `--vcpus` | No | `0` | Requested vCPUs per unit (`0` uses the default shape for the selected SKU). |
+| `--zone` | No | `global` | Placement zone / residency scope. Choices: `global`, `us`, `eu`, `br`, `apac`, `regions`. |
+| `--region` | No | `[]` | Explicit region filter (repeatable, for example `--region us-east-2 --region us-central1`). |
+| `--zone-pin` | No | - | Optional specific cloud availability zone pin (for example `us-central1-b`). |
+| `--cloud` | No | `any` | Cloud preference. Choices: `any`, `aws`, `gcp`, `owned`. |
+| `--objective` | No | `lowest_cost_to_finish` | Candidate ranking objective. Choices: `lowest_cost_to_finish`, `lowest_hourly_rate`, `fastest_start`. |
+| `--runtime-hours` | No | `1.0` | Expected workload runtime in hours for cost-to-finish estimation. |
+| `--deadline-hours` | No | - | Optional completion deadline in hours. |
+| `--max-attempts` | No | `8` | Maximum placement/retry attempts considered by the quote planner. |
+| `--max-hourly-price-usd` | No | - | Optional maximum hourly USD price ceiling (bid guard). |
+| `--max-rtt-ms` | No | - | Optional maximum network RTT ceiling in milliseconds. |
+| `--no-spot` | No | `false` | Exclude preemptible Spot offers and quote non-preemptible capacity only. |
+| `--sovereign-p0b` | No | `false` | Enforce strict sovereign single-tenant isolation filtering. |
+| `--no-explain` | No | `false` | Omit detailed candidate scoring and filter explanations from the quote response. |
+
+### Examples
+
+```console Rust CLI (fwdi-cli)
+# Quote a 1x NVIDIA L4 Launchpad Compute Pod in the US at lowest hourly rate
+fwdi scheduler quote \
+  --sku l4 \
+  --workload-kind serverless_launchpad \
+  --gpus 1 \
+  --zone us \
+  --cloud gcp \
+  --objective lowest_hourly_rate \
+  --max-attempts 8
+
+# Quote an 8x NVIDIA B200 Launchpad workload in AWS Ohio (us-east-2) with a bid ceiling
+fwdi scheduler quote \
+  --sku b200 \
+  --workload-kind serverless_launchpad \
+  --gpus 8 \
+  --zone regions \
+  --region us-east-2 \
+  --cloud any \
+  --objective lowest_cost_to_finish \
+  --max-hourly-price-usd 60.00
+
+# Quote a multi-region serverless training run excluding Spot capacity
+fwdi scheduler quote \
+  --sku l4 \
+  --workload-kind serverless_training \
+  --gpus 4 \
+  --zone us \
+  --runtime-hours 6 \
+  --no-spot
+```
+
+## Related Reference
+
+- [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods)
+- [`fwdi pods`](/cli/pods) · [`fwdi compute`](/cli/compute)

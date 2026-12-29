@@ -1,0 +1,297 @@
+---
+title: "Forward Launchpad: Serverless Compute Pods"
+description: "Run isolated GKE gVisor GPU and C4 CPU OCI containers with dynamic Spot pricing, 24-hour Spot price locks (PD-6), mandatory CIDR allowlists, Envoy Gateway HTTPS tunnels, and short-lived Ed25519 SSH certificates."
+---
+
+**Forward Launchpad** (`POST /v1/compute/pods`, `fwdi pods` / `fwdi compute pods`) runs general-purpose GPU and CPU OCI containers on isolated **GKE gVisor (`runsc`)** workers with explicit **Spot** and **On-Demand** capacity lanes, zero worker public IPs, authenticated **Envoy Gateway** HTTPS tunnels (`*.tunnels.fwdi.cloud`), IP-allowlisted raw TCP routes, and short-lived **Ed25519 SSH certificates**.
+
+---
+
+## Product Boundary: Launchpad Compute Pods vs. Forward Sandboxes (`PD-2`)
+
+Choose **Launchpad Compute Pods** when you are bringing your own OCI container workload and want it to run with its native entrypoint. Choose **[Forward Sandboxes](/guides/model-factory/sandboxes-and-traces)** when you need fast standby agent workspaces with pause/resume and live memory forking.
+
+| Dimension | Launchpad Compute Pods (`/v1/compute/pods`) | Forward Sandboxes (`/v1/sandboxes`) |
+| :--- | :--- | :--- |
+| **Workload Model** | General-purpose OCI containers (model serving, vLLM/SGLang, GPU notebooks, batch training, ETL, custom APIs) | Agent tool execution, code interpreters, and evaluation runners |
+| **Entrypoint Behavior** | Honors the image's native `ENTRYPOINT` and `CMD` by default (omit `command` / `--command`) | Boots a managed standby workspace shell for `exec` and agent tool loops |
+| **Hardware Shapes** | `0` GPU (GCP C4 CPU), `1x`/`2x`/`4x`/`8x` NVIDIA L4, AWS Ohio B200, plus Spot-only `H100`, `A100 80GB`, and `RTX PRO 6000` | Tier-free `0`–`1,024` concurrent CPU/GPU standby workspaces (`$0/mo` base) |
+| **Capacity Lanes** | Explicit Spot (dynamic live quote + 24h lock) and On-Demand lanes | Pay-as-you-go per-second metering from `READY` to `PAUSED`/`TERMINATED` |
+| **Access & Networking** | Envoy Gateway HTTPS tunnels (`*.tunnels.fwdi.cloud`), CIDR-allowlisted raw TCP ports, Ed25519 SSH certificates, `exec`, and container logs | `exec`, SSH certificates, Envoy L7 `ext_proc` secret injection, and `.sandbox.internal` Private Sandbox Networks |
+| **Lifecycle Primitives** | `availability`, `create`, `list`, `get`, `logs`, `ports`, `ssh`, `exec`, `tunnels`, `delete` | `create`, `exec`, `pause`, `resume`, `checkpoint`, `snapshot`, `fork`, `terminate` |
+
+---
+
+## Hardware Shapes, `/dev/shm` & Placement Rules
+
+Launchpad Compute Pods support CPU-only (`gpuCount: 0`) and GPU (`gpuCount: 1, 2, 4, 8`) containers across strict regional and SKU guardrails:
+
+| Profile | Accelerator / Host | Allowed Counts | Capacity Lanes | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **CPU Containers (`gpuCount: 0`)** | GCP C4 CPU (Intel Gen 5 Xeon) | Flexible vCPU / RAM | Spot & On-Demand | Per-second container metering on isolated GKE gVisor nodes (`c4-standard-32` / `c4-highmem-48` host profiles) |
+| **NVIDIA L4 (`l4`)** | 24 GB GDDR6 / GPU (GCP G2 `g2-standard`) | `1`, `2`, `4`, `8` | Spot & On-Demand (`$0.65 / GPU-hr` ref) | Auto-sized `/dev/shm` and Local SSD ephemeral scratch |
+| **NVIDIA B200 (`b200`)** | 180 GB HBM3e / GPU (AWS Ohio `us-east-2`) | `1`, `2`, `4`, `8` | Spot & On-Demand (`$8.54 / GPU-hr` ref) | Frontier FP4 serving & multi-GPU training; `>= 10m` warning on Forward-owned B200 capacity |
+| **NVIDIA RTX PRO 6000 (`rtx_pro_6000`)** | 96 GB GDDR7 / GPU | `1`, `2`, `4`, `8` | **Spot only** | On-Demand requests fail closed with HTTP `422 ON_DEMAND_SKU_FORBIDDEN` |
+| **NVIDIA H100 (`h100`)** | 80 GB HBM3 / GPU | **`8` only** (whole node) | **Spot only** | Requires whole 8-GPU node (`allowedCounts: [8]`); `< 8` GPUs returns HTTP `422 WHOLE_NODE_REQUIRED` |
+| **NVIDIA A100 80GB (`a100_80gb`)** | 80 GB HBM2e / GPU | **`8` only** (whole node) | **Spot only** | Requires whole 8-GPU node (`allowedCounts: [8]`); `< 8` GPUs returns HTTP `422 WHOLE_NODE_REQUIRED` |
+
+### NVIDIA L4 Shape Bounds & Auto-Sized `/dev/shm`
+
+When you launch an `l4` Compute Pod without explicit `--vcpus` or `--memory-gib`, Launchpad applies GKE-allocatable defaults matched to the underlying `g2-standard` host shape and enforces allocatable ceilings fail-closed:
+
+| L4 GPU Count | Underlying G2 Shape | Default vCPU / RAM | Max Allocatable vCPU | Max Allocatable RAM | Max Ephemeral Disk |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`1x L4`** | `g2-standard-8` | `4 vCPU` · `16 GiB` | `6 vCPU` | `26 GiB` | `250 GiB` |
+| **`2x L4`** | `g2-standard-24` | `16 vCPU` · `64 GiB` | `20 vCPU` | `84 GiB` | `560 GiB` |
+| **`4x L4`** | `g2-standard-48` | `32 vCPU` · `128 GiB` | `44 vCPU` | `172 GiB` | `1,150 GiB` |
+| **`8x L4`** | `g2-standard-96` | `64 vCPU` · `256 GiB` | `88 vCPU` | `348 GiB` | `2,400 GiB` |
+
+Every GPU Compute Pod automatically mounts a memory-backed `emptyDir` at **`/dev/shm`** sized to **`clamp(memoryGib / 2, 256 MiB, 64 GiB)`** so PyTorch `DataLoader`, NCCL, and vLLM workers never crash on Kubernetes's 64 MiB default shared-memory limit. Because `/dev/shm` is reserved by the runtime, persistent `volumeMounts` targeting `/dev/shm` are rejected at validation time.
+
+<Note>
+**Spot-only and whole-node fail-closed guards:** Requesting `billingMode: "on_demand"` for `h100`, `a100_80gb`, or `rtx_pro_6000` returns HTTP `422 ON_DEMAND_SKU_FORBIDDEN`. Requesting fewer than 8 GPUs on `h100` or `a100_80gb` Spot returns HTTP `422 WHOLE_NODE_REQUIRED` with `allowedCounts: [8]`.
+</Note>
+
+---
+
+## Dynamic Spot Pricing, 24-Hour Lock (`PD-6`) & Preemption
+
+On-Demand and Spot capacity stay strictly separated with zero silent conflation:
+
+- **On-Demand Compute Pods (`billingMode: "on_demand"`):** Non-preemptible dedicated allocation billed at confirmed rates (supported on `cpu`, `l4`, and `b200`).
+- **Spot Compute Pods (`billingMode: "spot"`, default):** Preemptible excess capacity with no uptime SLA and live market-cleared pricing published in `GET /v1/compute/availability` (`fwdi pods availability`) before launch.
+
+### Live Quotes, 24-Hour Price Lock (`PD-6`) & Bid Guard
+
+1. **Discover live offers and signed quote tokens:** `GET /v1/compute/availability` returns available offers with `quotedHourlyRateUsd`, `allowedCounts`, `minPreemptionNoticeSeconds`, and an HMAC-SHA256 signed **`priceQuoteToken`** valid for **5 minutes**.
+2. **24-hour Spot price lock (`PD-6`):** When a Spot Compute Pod launches, its starting hourly rate (`lockedHourlyRateUsd`) is locked for **24 hours** (`priceHoldUntil`). After 24 hours, continued Spot runtime automatically transitions to the prevailing re-quoted Spot rate.
+3. **Bid guard (`maxHourlyPriceUsd` / `--max-price`):** Supply `maxHourlyPriceUsd` to bound your maximum hourly spend. If the live quoted Spot rate exceeds your ceiling (at launch or during an opt-in `requeue`), placement fails closed with HTTP `409 SPOT_PRICE_EXCEEDED_MAX_BID`.
+4. **Per-second metering & 60-second startup preemption waiver:** Spot usage settles strictly across `[Ready=True, Exit/PreemptionNotice]` under billable metric **`grid_compute_spot_usd`** with **`$0` billed during queue wait or container image pull**. If a Spot pod is preempted within **60 seconds** of reaching `Ready=True`, the attempt is automatically waived (`waiverReason: "spot_startup_churn_lt_60s"`).
+
+### Interruption Policies & Provider Warning Windows
+
+Provider preemption notices emit a signed **`compute_pod.preemption_warning`** webhook to your configured organization webhook endpoint and trigger your selected `interruptionPolicy`:
+
+| Supply Pool | Preemption Warning Window |
+| :--- | :--- |
+| **GCP Spot** | `30s` notice |
+| **AWS Spot** | `2m` (`120s`) notice |
+| **Forward-Owned Ohio B200** | `>= 10m` (`600s`) notice |
+
+| `interruptionPolicy` | Behavior on Preemption Notice |
+| :--- | :--- |
+| **`terminate`** *(default)* | Ephemeral-first: stops billing at the exact preemption timestamp, triggers GPU HBM & ephemeral NVMe scrub, tears down the pod and its routes, and records `status: "preempted"`. |
+| **`requeue`** *(opt-in)* | Stops billing on the preempted attempt (zero double-charging), re-quotes live Spot strictly within the same data residency fence up to `maxRequeues` (default `3`), enforces `maxHourlyPriceUsd`, and dispatches a replacement pod. |
+| **`checkpoint_and_requeue`** *(opt-in)* | Runs periodic `/workspace` checkpoint syncs (configured via `checkpointSyncIntervalSeconds`) and performs a final flush on notice before executing `requeue` and restoring `/workspace`. |
+
+<Note>
+**Spend-capped service accounts & prepaid wallets:** Launching Compute Pods with a service account requires the `compute_pods:write` scope and a spend-capped principal. On self-serve prepaid wallet accounts, running Compute Pods are automatically stopped when your wallet balance reaches zero. See [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement) for details.
+</Note>
+
+---
+
+## Security, Isolation & Direct Access
+
+Every Launchpad Compute Pod is hardened by default:
+
+- **GKE gVisor (`runsc`) Sandbox Isolation:** Containers run under `runtimeClassName: gvisor` with tenant-scoped Kubernetes `NetworkPolicy` boundaries and blocked cloud metadata endpoints (`metadata.google.internal` and link-local IMDS).
+- **Zero Worker Public IPs:** Underlying worker nodes carry no public IP addresses. All external ingress terminates at managed regional Envoy Gateway listeners.
+- **Fail-Closed CIDR Allowlists for SSH & Raw TCP:** Enabling SSH (`sshEnabled: true` / `--ssh`) requires non-empty validated IPv4/IPv6 CIDR blocks in `sshAllowedCidrs` (`--ssh-allow-cidr`), and every raw TCP port (`protocol: "tcp"`) requires non-empty `allowedCidrs` (for example `5432:tcp:203.0.113.7/32`). Requests missing valid CIDRs are rejected at admission, and Envoy Gateway `SecurityPolicy` rules must report `Accepted=True` before backend traffic is attached to the `TCPRoute`.
+- **Envoy Gateway HTTPS Tunnels (`*.tunnels.fwdi.cloud`):** Expose HTTP, HTTPS, or WebSocket container ports on TLS-terminated `https://<tunnel-id>.tunnels.fwdi.cloud` URLs. Tunnels default to organization authentication (`requireAuth: true` / `org`) with opt-in `public` mode when explicitly requested (`GET/POST /v1/compute/pods/{pod_id}/tunnels`, `GET /v1/compute/pods/{pod_id}/ports`).
+- **Short-Lived Ed25519 SSH Certificates (`POST /v1/compute/pods/{pod_id}/ssh-token`):** Mints OpenSSH **`ssh-ed25519-cert-v01@openssh.com`** user certificates with a bounded TTL (`60`–`3600` seconds) and `source-address` critical option bound to your `allowedCidrs`. Pass an `ssh-ed25519` public key or let Launchpad generate an ephemeral key, and receive a ready-to-run `sshCommand`.
+- **Container Logs & Remote Exec:** Stream bounded trailing logs via **`GET /v1/compute/pods/{pod_id}/logs`** (`tailLines` `1`–`5000`, `sinceSeconds`, `timestamps`, `container` defaulting to `workload`) and run non-interactive commands via **`POST /v1/compute/pods/{pod_id}/exec`**.
+
+---
+
+## End-to-End Quickstart
+
+The examples below discover live L4 Spot availability, launch a `1x L4` vLLM container with an org-authenticated HTTPS tunnel on port `8000` and CIDR-allowlisted SSH (`203.0.113.7/32`), inspect logs and endpoints, mint a short-lived Ed25519 SSH certificate, execute a check inside the container, and delete the pod.
+
+<CodeGroup>
+```bash CLI (Python & Rust — shared parity commands)
+# 1. Inspect live Spot GPU availability and signed quote tokens
+fwdi pods availability --kind gpu --capacity spot --sku l4 --available-only
+
+# 2. Launch a 1x L4 Spot Compute Pod (honors native OCI ENTRYPOINT/CMD)
+fwdi pods create \
+  --name vllm-l4-dev \
+  --image vllm/vllm-openai:latest \
+  --sku l4 \
+  --gpu-count 1 \
+  --capacity spot \
+  --interruption-policy terminate \
+  --max-price 0.50 \
+  --region us-central1 \
+  --port 8000:http:org \
+  --ssh \
+  --ssh-allow-cidr 203.0.113.7/32
+
+# 3. Inspect pod state, HTTPS tunnels, raw TCP ports, and SSH endpoint
+fwdi pods list --kind gpu
+fwdi pods get "$POD_ID"
+fwdi pods ports "$POD_ID"
+
+# 4. Mint a short-lived Ed25519 SSH certificate & run a remote command
+fwdi pods ssh "$POD_ID" --allow-cidr 203.0.113.7/32 --ttl 900 --print-command
+fwdi pods exec "$POD_ID" -- nvidia-smi
+
+# 5. Terminate the pod and clean up routes
+fwdi pods delete "$POD_ID"
+```
+
+```console Rust CLI (fwdi-cli — logs & tunnels)
+# Fetch bounded container logs (GET /v1/compute/pods/{pod_id}/logs)
+fwdi pods logs "$POD_ID" --tail-lines 200 --since-seconds 600 --timestamps
+
+# List or publish additional Envoy Gateway HTTPS / CIDR-allowlisted TCP tunnels
+fwdi pods tunnels list "$POD_ID"
+fwdi pods tunnels create "$POD_ID" --port 8080 --protocol http --auth org
+fwdi pods tunnels create "$POD_ID" --port 5432 --protocol tcp --allow-cidr 203.0.113.7/32
+
+# Every `fwdi pods` subcommand is also available via the `fwdi compute pods` alias
+fwdi compute pods logs "$POD_ID" --tail-lines 50
+```
+
+```python Python SDK (client.compute_pods)
+import os
+from fwdi import ForwardClient
+
+with ForwardClient(api_key=os.environ["FWDI_API_KEY"]) as client:
+    # 1. Discover live L4 Spot offers and signed quote token
+    avail = client.compute_pods.availability(
+        compute_kind="gpu",
+        capacity_type="spot",
+        sku="l4",
+        available_only=True,
+    )
+    quote_token = avail.offers[0].price_quote_token if avail.offers else None
+
+    # 2. Launch a 1x L4 Spot Compute Pod with HTTPS tunnel + CIDR-allowlisted SSH
+    pod = client.compute_pods.create(
+        name="vllm-l4-dev",
+        image="vllm/vllm-openai:latest",
+        sku_id="l4",
+        gpu_count=1,
+        capacity_type="spot",
+        interruption_policy="terminate",
+        max_hourly_price_usd=0.50,
+        price_quote_token=quote_token,
+        region="us-central1",
+        ports=[{"port": 8000, "protocol": "http", "auth": "org"}],
+        ssh_enabled=True,
+        ssh_allowed_cidrs=["203.0.113.7/32"],
+    )
+
+    # 3. Inspect endpoints, mint an Ed25519 SSH certificate, and exec
+    endpoints = client.compute_pods.ports(pod.id)
+    ssh_cert = client.compute_pods.ssh_token(
+        pod.id,
+        allowed_cidrs=["203.0.113.7/32"],
+        ttl_seconds=900,
+    )
+    check = client.compute_pods.exec(pod.id, ["nvidia-smi"], timeout_seconds=60)
+    print(endpoints.model_dump(by_alias=True))
+    print(ssh_cert.ssh_command)
+    print(check.stdout)
+
+    # 4. Terminate pod
+    client.compute_pods.delete(pod.id)
+```
+
+```ts TypeScript SDK (client.computePods)
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient({ apiKey: process.env.FWDI_API_KEY });
+
+// 1. Discover live L4 Spot availability
+const availability = await client.computePods.availability({
+  computeKind: "gpu",
+  capacityType: "spot",
+  sku: "l4",
+  availableOnly: true,
+  includeQuoteTokens: true,
+});
+const quoteToken = availability.offers?.[0]?.priceQuoteToken ?? undefined;
+
+// 2. Launch a 1x L4 Spot Compute Pod (native OCI ENTRYPOINT/CMD preserved)
+const pod = await client.computePods.create({
+  name: "vllm-l4-dev",
+  image: "vllm/vllm-openai:latest",
+  gpuType: "l4",
+  gpuCount: 1,
+  billingMode: "spot",
+  interruptionPolicy: "terminate",
+  maxHourlyPriceUsd: 0.5,
+  priceQuoteToken: quoteToken,
+  region: "us-central1",
+  ports: [{ containerPort: 8000, protocol: "http", exposeTunnel: true, requireAuth: true }],
+  sshEnabled: true,
+  sshAllowedCidrs: ["203.0.113.7/32"],
+});
+
+// 3. Inspect logs, endpoints, Ed25519 SSH certificate, and run a command
+const logs = await client.computePods.logs(pod.id, { tailLines: 200, timestamps: true });
+const ports = await client.computePods.ports(pod.id);
+const ssh = await client.computePods.sshToken(pod.id, {
+  allowedCidrs: ["203.0.113.7/32"],
+  ttlSeconds: 900,
+});
+const execRes = await client.computePods.exec(pod.id, { command: ["nvidia-smi"] });
+
+console.log({ httpsUrl: ports.ports?.[0]?.endpointUrl, sshCommand: ssh.sshCommand, exitCode: execRes.exitCode });
+console.log(logs.logs);
+
+// 4. Terminate pod
+await client.computePods.delete(pod.id);
+```
+
+```bash cURL (https://bff.fwdi.ai)
+# 1. Inspect live Spot availability and signed quote tokens
+curl -sS "https://bff.fwdi.ai/v1/compute/availability?computeKind=gpu&capacityType=spot&sku=l4&availableOnly=true&includeQuoteTokens=true" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}"
+
+# 2. Launch a 1x L4 Spot Compute Pod
+curl -sS -X POST "https://bff.fwdi.ai/v1/compute/pods" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "vllm-l4-dev",
+    "image": "vllm/vllm-openai:latest",
+    "gpuType": "l4",
+    "gpuCount": 1,
+    "billingMode": "spot",
+    "interruptionPolicy": "terminate",
+    "maxHourlyPriceUsd": 0.50,
+    "region": "us-central1",
+    "ports": [
+      {"containerPort": 8000, "protocol": "http", "exposeTunnel": true, "requireAuth": true}
+    ],
+    "sshEnabled": true,
+    "sshAllowedCidrs": ["203.0.113.7/32"]
+  }'
+
+# 3. Fetch container logs, inspect ports, and mint a short-lived Ed25519 SSH cert
+curl -sS "https://bff.fwdi.ai/v1/compute/pods/${POD_ID}/logs?tailLines=200&timestamps=true" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}"
+
+curl -sS "https://bff.fwdi.ai/v1/compute/pods/${POD_ID}/ports" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}"
+
+curl -sS -X POST "https://bff.fwdi.ai/v1/compute/pods/${POD_ID}/ssh-token" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{"ttlSeconds": 900}'
+
+# 4. Terminate pod
+curl -sS -X DELETE "https://bff.fwdi.ai/v1/compute/pods/${POD_ID}" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}"
+```
+</CodeGroup>
+
+## Related Reference
+
+- [`fwdi pods`](/cli/pods) · [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler)
+- [On-Demand GPUs & Forward Elastic Yield](/guides/compute/on-demand-and-elastic-yield)
+- [Dedicated Multi-XPU Clusters & Day-2 Operations](/guides/compute/dedicated-clusters)
+- [Forward Sandboxes & Forward Traces](/guides/model-factory/sandboxes-and-traces)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)
