@@ -1,6 +1,6 @@
 ---
 title: "Forward Sandboxes & Forward Traces"
-description: "Burst tier-free GKE gVisor sandboxes at $0/mo base with per-second metering and Envoy L7 secret injection, then capture opt-in PII-redacted Traces and promote failures into Eval or RL Tasksets."
+description: "Burst tier-free GKE gVisor sandboxes at $0/mo base with per-second metering, then capture opt-in PII-redacted Traces and promote failures into Eval or RL Tasksets."
 ---
 
 **Forward Sandboxes** and **Forward Traces** form the runtime and feedback backbone of the `Train -> Deploy -> Improve` loop across Model Factory and Agent Factory.
@@ -9,31 +9,45 @@ description: "Burst tier-free GKE gVisor sandboxes at $0/mo base with per-second
 
 ## Forward Sandboxes
 
-Run agent tools, code execution, and evaluation tasks in isolated workspaces co-located on the same internal VPC fabric (`<1ms` hop) as Forward Inference and training rollouts.
+Run agent tools, code execution, and evaluation tasks in isolated workspaces. Sandboxes run in a cluster of their own, without a private connection to Forward Inference, training, or your other resources. From a sandbox, call Forward's public APIs as you would from any other machine.
 
 ### Core Properties
 
 - **Tier-Free Concurrency:** Burst from `0` to `1,024` concurrent sandboxes per organization at **`$0/mo` base fee** (no paid platform tier required).
 - **Per-Second Metering:** CPU and RAM meter strictly from `READY` to `PAUSED` or `TERMINATED`, with **`$0` charged during queue wait or container image pull**. Paused sandboxes and retained snapshots bill disk storage only.
-- **Default GA Runtime (`GKE gVisor + Envoy L7`):** Pods run under `runtimeClassName: gvisor`, `seccompProfile: RuntimeDefault`, non-root UID `65532`, read-only rootfs, dropped Linux capabilities, and fail-closed zero-egress `NetworkPolicy`. Link-local cloud metadata endpoints (`metadata.google.internal` and link-local IMDS) and unauthorized private ranges are blocked unconditionally. Confirm requirements for nested containers, dedicated pools, or optional NVIDIA OpenShell KVM opt-in with Forward in writing before deployment.
-- **Out-of-Pod Envoy L7 `ext_proc` Secret Injection:** Guest code uses opaque placeholders (`osh_cred_placeholder_*`) toward allowlisted HTTPS domains; the external Envoy proxy validates policy and TLS SNI, injects secrets outside the sandbox pod, emits SHA-256 audit fingerprints, and revokes all placeholders on teardown.
+- **Start Time:** A sandbox usually starts within about 15 seconds. After a quiet period, the first one can take about two minutes, because a machine has to start first.
+- **Isolation (gVisor):** Every sandbox runs under gVisor, without Linux capabilities, privilege escalation, or a cloud identity. Sandboxes of other organizations can't connect to yours. Confirm requirements for nested containers, dedicated pools, or optional NVIDIA OpenShell KVM opt-in with Forward in writing before deployment.
+- **Network Access:** A sandbox reaches the public Internet by default. Cloud metadata endpoints and private addresses are always blocked. To restrict a sandbox further, set `openshellPolicy` when you create it:
+  - `{"allowedEgressDomains": ["api.github.com", "*.example.com"]}` allows only these domains, over HTTP and HTTPS. `*.` stands for all subdomains. Your code has to use the proxy in `HTTP_PROXY` and `HTTPS_PROXY`, as most tools do on their own.
+  - `{"airGapped": true}` blocks all traffic, including DNS.
+- **Secret Injection for Agent Tools:** When a Forward agent runs a tool in a sandbox, guest code uses opaque placeholders (`osh_cred_placeholder_*`) toward allowlisted HTTPS domains; the external Envoy proxy validates policy and TLS SNI, injects secrets outside the sandbox pod, emits SHA-256 audit fingerprints, and revokes all placeholders on teardown. Sandboxes that you create with `POST /v1/sandboxes` don't have this. Give them only secrets that the code inside may read.
 
-### Private Sandbox Networks (`.sandbox.internal`) & Tunnels
+### Private Sandbox Networks & Tunnels
 
-When Private Sandbox Networks are enabled for your workspace, each `SandboxNetwork` allocates an isolated overlay with internal DNS answering `<sandbox-name>.<network>.sandbox.internal`. East-west traffic is **default-deny** and opened only via explicit directed tag ACLs:
+Sandboxes in the same private network can connect to each other. They use the name in the `internalDns` field of the other sandbox. With rules, only the listed tags and ports are open. Without rules, all sandboxes in the network can reach each other:
 
 ```json
 {
   "name": "eval-net",
   "rules": [
-    { "from": "tag:agent", "to": "tag:postgres", "protocol": "tcp", "ports": [5432] },
-    { "from": "tag:agent", "to": "tag:mock-erp", "protocol": "tcp", "ports": [8080] }
-  ],
-  "localhost_peer_forwarding": true
+    { "sourceTag": "agent", "targetTag": "postgres", "protocol": "tcp", "port": 5432 },
+    { "sourceTag": "agent", "targetTag": "mock-erp", "protocol": "tcp", "port": 8080 }
+  ]
 }
 ```
 
-Save important artifacts to approved storage before terminating a sandbox. Authenticated Forward Tunnels require a configured regional gateway; until confirmed for your workspace, execute tests inside the sandbox with `exec`.
+Create the network with `POST /v1/sandboxes/networks`. Then pass its ID as `networkId` and the tags as `networkTags` when you create a sandbox. Sandboxes in a network reach the Internet only through `allowedEgressDomains`.
+
+To open a port of a sandbox to the outside, create a Forward Tunnel. You get an address under `tunnels.fwdi.cloud`:
+
+```bash
+fwdi tunnel start --sandbox "$SANDBOX_ID" --port 8080
+curl -H "Authorization: Bearer $FWDI_API_KEY" "$TUNNEL_URL"
+```
+
+A tunnel accepts only API keys of your organization, and your app never receives the key. A browser can't send the key, so a protected tunnel doesn't open there. Add `--no-auth` to let everyone in who knows the address.
+
+Save important artifacts to approved storage before terminating a sandbox.
 
 ### Sandbox CLI & Control Plane Endpoints (`https://bff.fwdi.ai`)
 
@@ -50,6 +64,8 @@ fwdi sandbox terminate "$SANDBOX_ID"
 | `POST /v1/sandboxes` | Create a sandbox |
 | `GET /v1/sandboxes` | List sandboxes and check status |
 | `POST /v1/sandboxes/{id}/exec` | Execute a command inside a running sandbox |
+| `POST /v1/sandboxes/{id}/tunnels` | Open a port of a sandbox to the outside |
+| `POST /v1/sandboxes/networks` | Create a private network for sandboxes |
 | `DELETE /v1/sandboxes/{id}` | Terminate a sandbox |
 
 ---
