@@ -3,7 +3,7 @@ title: "fwdi traces"
 description: "Forward Traces observability & Eval/RL promotion"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi traces ...` if using the Rust binary)  
+**Runtime support:** `Python` (`5` commands) · `Rust` (`3` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi traces` / `forward traces`  
 **Leaf commands:** 5
 
@@ -13,17 +13,17 @@ Forward Traces observability & Eval/RL promotion
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi traces list` | `Python` | List traces |
+| `fwdi traces list` | `Python` `Rust` | List traces |
 | `fwdi traces ingest` | `Python` | Ingest a redacted trace record |
-| `fwdi traces promote` | `Python` | Promote trace to an eval taskset or RL dataset |
+| `fwdi traces promote` | `Python` `Rust` | Promote trace to an eval taskset or RL dataset |
 | `fwdi traces export-env` | `Python` | Export filtered traces as a local fwdi-verifiers Taskset bundle |
-| `fwdi traces export-rollouts` | `Python` | Export governed traces directly into RL rollouts |
+| `fwdi traces export-rollouts` | `Python` `Rust` | Export governed traces directly into RL rollouts |
 
 ## Commands
 
 ### `fwdi traces list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List traces
 
@@ -64,7 +64,7 @@ fwdi traces ingest [-h] [--source {agentic_os,managed_agents,inference,hosted_ev
 
 ### `fwdi traces promote`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Promote trace to an eval taskset or RL dataset
 
@@ -99,7 +99,7 @@ fwdi traces export-env [-h] [--source SOURCE] [--project PROJECT] [--filter REWA
 
 ### `fwdi traces export-rollouts`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Export governed traces directly into RL rollouts
 

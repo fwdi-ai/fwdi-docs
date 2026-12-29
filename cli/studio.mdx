@@ -3,7 +3,7 @@ title: "fwdi studio"
 description: "Operate Forward Agent Studio (flows, connectors, guardrails, simulations)"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi studio ...` if using the Rust binary)  
+**Runtime support:** `Python` (`14` commands) · `Rust` (`1` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi studio` / `forward studio`  
 **Leaf commands:** 14
 
@@ -13,7 +13,7 @@ Operate Forward Agent Studio (flows, connectors, guardrails, simulations)
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi studio workspace` | `Python` | Inspect complete 4-pillar Agent Studio workspace state |
+| `fwdi studio workspace` | `Python` `Rust` | Inspect complete 4-pillar Agent Studio workspace state |
 | `fwdi studio connectors list` | `Python` | List tenant OAuth/MCP connectors |
 | `fwdi studio connectors connect` | `Python` | Initiate or bind an OAuth/MCP connector |
 | `fwdi studio connectors complete` | `Python` | Complete a pending OAuth callback with state nonce |
@@ -32,7 +32,7 @@ Operate Forward Agent Studio (flows, connectors, guardrails, simulations)
 
 ### `fwdi studio workspace`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect complete 4-pillar Agent Studio workspace state
 

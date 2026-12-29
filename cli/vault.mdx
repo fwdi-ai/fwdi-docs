@@ -3,7 +3,7 @@ title: "fwdi vault"
 description: "Inspect scoped Agent Vault metadata and manage bounded file uploads"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi vault ...` if using the Rust binary)  
+**Runtime support:** `Python` (`5` commands) · `Rust` (`4` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi vault` / `forward vault`  
 **Leaf commands:** 5
 
@@ -13,17 +13,17 @@ Inspect scoped Agent Vault metadata and manage bounded file uploads
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi vault list` | `Python` | List authorized Agent Vaults (credentials redacted) |
-| `fwdi vault get` | `Python` | Inspect Agent Vault metadata (credentials redacted) |
-| `fwdi vault files` | `Python` | List file references inside an Agent Vault |
+| `fwdi vault list` | `Python` `Rust` | List authorized Agent Vaults (credentials redacted) |
+| `fwdi vault get` | `Python` `Rust` | Inspect Agent Vault metadata (credentials redacted) |
+| `fwdi vault files` | `Python` `Rust` | List file references inside an Agent Vault |
 | `fwdi vault upload` | `Python` | Upload a bounded local file into a writable Agent Vault |
-| `fwdi vault delete-file` | `Python` | Delete a file reference from an Agent Vault |
+| `fwdi vault delete-file` | `Python` `Rust` | Delete a file reference from an Agent Vault |
 
 ## Commands
 
 ### `fwdi vault list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List authorized Agent Vaults (credentials redacted)
 
@@ -33,7 +33,7 @@ fwdi vault list [-h]
 
 ### `fwdi vault get`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect Agent Vault metadata (credentials redacted)
 
@@ -47,7 +47,7 @@ fwdi vault get [-h] vault_id
 
 ### `fwdi vault files`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List file references inside an Agent Vault
 
@@ -78,7 +78,7 @@ fwdi vault upload [-h] [--content-type CONTENT_TYPE] [--max-mb MAX_MB] vault_id 
 
 ### `fwdi vault delete-file`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Delete a file reference from an Agent Vault
 

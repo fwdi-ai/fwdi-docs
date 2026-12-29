@@ -3,7 +3,7 @@ title: "fwdi agent"
 description: "Estimate, delegate, inspect receipts, cancel, and resume Forward Agent runs"
 ---
 
-**Runtime support:** `Python` (`13` commands) · `Rust` (`5` commands in `fwdi-cli v0.2.2`)  
+**Runtime support:** `Python` (`13` commands) · `Rust` (`9` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi agent` / `forward agent`  
 **Leaf commands:** 13
 
@@ -19,10 +19,10 @@ Estimate, delegate, inspect receipts, cancel, and resume Forward Agent runs
 | `fwdi agent runs list` | `Python` `Rust` | List recent delegated agent runs for this workspace |
 | `fwdi agent runs get` | `Python` `Rust` | Inspect an agent run by ID |
 | `fwdi agent runs lookup` | `Python` | Look up an agent run by Idempotency-Key |
-| `fwdi agent status` | `Python` | Inspect agent run status |
-| `fwdi agent receipt` | `Python` | Inspect verifiable receipt for an agent run |
-| `fwdi agent resume` | `Python` | Approve or reject a paused HITL agent run |
-| `fwdi agent cancel` | `Python` | Cancel an active or paused agent run |
+| `fwdi agent status` | `Python` `Rust` | Inspect agent run status |
+| `fwdi agent receipt` | `Python` `Rust` | Inspect verifiable receipt for an agent run |
+| `fwdi agent resume` | `Python` `Rust` | Approve or reject a paused HITL agent run |
+| `fwdi agent cancel` | `Python` `Rust` | Cancel an active or paused agent run |
 | `fwdi agent traces list` | `Python` | List persisted agent traces |
 | `fwdi agent traces correct` | `Python` | Propose a trace-to-diff correction |
 | `fwdi agent corrections promote` | `Python` | Evaluate against golden evals and promote an attested version |
@@ -123,7 +123,7 @@ fwdi agent runs lookup [-h] key
 
 ### `fwdi agent status`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect agent run status
 
@@ -137,7 +137,7 @@ fwdi agent status [-h] run_id
 
 ### `fwdi agent receipt`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect verifiable receipt for an agent run
 
@@ -151,7 +151,7 @@ fwdi agent receipt [-h] run_id
 
 ### `fwdi agent resume`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Approve or reject a paused HITL agent run
 
@@ -167,7 +167,7 @@ fwdi agent resume [-h] --decision {approve,reject} [--note NOTE] run_id
 
 ### `fwdi agent cancel`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Cancel an active or paused agent run
 

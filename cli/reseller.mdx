@@ -3,9 +3,9 @@ title: "fwdi reseller"
 description: "Operate authorized Mode 2B reseller child organizations and bounded allocations"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi reseller ...` if using the Rust binary)  
+**Runtime support:** `Python` (`8` commands) · `Rust` (`1` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi reseller` / `forward reseller`  
-**Leaf commands:** 4
+**Leaf commands:** 8
 
 Operate authorized Mode 2B reseller child organizations and bounded allocations
 
@@ -16,6 +16,10 @@ Operate authorized Mode 2B reseller child organizations and bounded allocations
 | `fwdi reseller sub-orgs create` | `Python` | Bootstrap an isolated reseller child organization |
 | `fwdi reseller allocations list` | `Python` | List delegated child allocations for this reseller org |
 | `fwdi reseller allocations create` | `Python` | Delegate bounded capacity to a child org (enforces org_isolated storage) |
+| `fwdi reseller allocations reconcile` | `Python` | Check and report drift between Grid API and billing reseller allocations |
+| `fwdi reseller links list` | `Python` | List reseller-client links |
+| `fwdi reseller links set` | `Python` | Set earning model and operating role for a client |
+| `fwdi reseller commissions` | `Python` `Rust` | Read-only reseller commission statement (RSL-07) |
 | `fwdi reseller suspend` | `Python` | Suspend a reseller child organization and cordon workloads |
 
 ## Commands
@@ -68,6 +72,67 @@ fwdi reseller allocations create [-h] --entitlement-key ENTITLEMENT_KEY --quota-
 | `--quota-file` | Yes | - | JSON file defining quotaEnvelope (storage_bucket_scope=org_isolated) |
 | `--grant-envelope` | No | - | - |
 | `--child-delegation-envelope` | No | - | - |
+
+### `fwdi reseller allocations reconcile`
+
+**Runtime:** `Python`
+
+Check and report drift between Grid API and billing reseller allocations
+
+```text
+fwdi reseller allocations reconcile [-h] [--grant-envelope GRANT_ENVELOPE]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--grant-envelope` | No | - | - |
+
+### `fwdi reseller links list`
+
+**Runtime:** `Python`
+
+List reseller-client links
+
+```text
+fwdi reseller links list [-h] [--include-inactive]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--include-inactive` | No | `false` | - |
+
+### `fwdi reseller links set`
+
+**Runtime:** `Python`
+
+Set earning model and operating role for a client
+
+```text
+fwdi reseller links set [-h] --client-org-id CLIENT_ORG_ID --earning-model {wholesale,commission} --operating-role {hands_on,financial_only} [--parent-contract-id PARENT_CONTRACT_ID] [--starts-at STARTS_AT] [--ends-at ENDS_AT]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--client-org-id` | Yes | - | - |
+| `--earning-model` | Yes | - | Choices: `wholesale`, `commission`. |
+| `--operating-role` | Yes | - | Choices: `hands_on`, `financial_only`. |
+| `--parent-contract-id` | No | - | - |
+| `--starts-at` | No | - | - |
+| `--ends-at` | No | - | - |
+
+### `fwdi reseller commissions`
+
+**Runtime:** `Python` `Rust`
+
+Read-only reseller commission statement (RSL-07)
+
+```text
+fwdi reseller commissions [-h] [--currency CURRENCY]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--currency` | No | - | - |
 
 ### `fwdi reseller suspend`
 

@@ -3,7 +3,7 @@ title: "fwdi architect"
 description: "Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights)"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi architect ...` if using the Rust binary)  
+**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.2` and `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi architect` / `forward architect`  
 **Leaf commands:** 4
 
@@ -13,16 +13,16 @@ Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights)
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi architect workspace` | `Python` | Inspect Architect personas, prompt library, and built apps |
-| `fwdi architect plan` | `Python` | Generate Stage-01 Plan Mode clarifying questions and editable PRD |
-| `fwdi architect build` | `Python` | Run all 3 Architect stages and register the generated Studio SuperFlow |
-| `fwdi architect insights` | `Python` | Fetch Enterprise Admin Insights & Opportunity Map |
+| `fwdi architect workspace` | `Python` `Rust` | Inspect Architect personas, prompt library, and built apps |
+| `fwdi architect plan` | `Python` `Rust` | Generate Stage-01 Plan Mode clarifying questions and editable PRD |
+| `fwdi architect build` | `Python` `Rust` | Run all 3 Architect stages and register the generated Studio SuperFlow |
+| `fwdi architect insights` | `Python` `Rust` | Fetch Enterprise Admin Insights & Opportunity Map |
 
 ## Commands
 
 ### `fwdi architect workspace`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect Architect personas, prompt library, and built apps
 
@@ -37,7 +37,7 @@ fwdi architect workspace [-h] [--persona-id PERSONA_ID] [--demo]
 
 ### `fwdi architect plan`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Generate Stage-01 Plan Mode clarifying questions and editable PRD
 
@@ -55,7 +55,7 @@ fwdi architect plan [-h] [--prompt PROMPT] [--persona-id PERSONA_ID] [--build-mo
 
 ### `fwdi architect build`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Run all 3 Architect stages and register the generated Studio SuperFlow
 
@@ -72,7 +72,7 @@ fwdi architect build [-h] [--prompt PROMPT] [--persona-id PERSONA_ID] [--build-m
 
 ### `fwdi architect insights`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Fetch Enterprise Admin Insights & Opportunity Map
 

@@ -308,6 +308,7 @@
             "pages": [
               "cli/clusters",
               "cli/compute",
+              "cli/pods",
               "cli/sandbox",
               "cli/tunnel",
               "cli/yield",
@@ -329,6 +330,15 @@
               "cli/onboarding",
               "cli/support",
               "cli/qualify"
+            ]
+          },
+          {
+            "group": "Additional Commands",
+            "pages": [
+              "cli/api",
+              "cli/bench",
+              "cli/evaluators",
+              "cli/scheduler"
             ]
           }
         ]
@@ -384,10 +394,6 @@
           {
             "group": "Inference API (api.fwdi.ai)",
             "openapi": "openapi/inference.openapi.json"
-          },
-          {
-            "group": "Agent Factory API (api.fwdi.ai)",
-            "openapi": "openapi/agent.openapi.json"
           },
           {
             "group": "Control Plane API (bff.fwdi.ai)",

@@ -3,9 +3,9 @@ title: "fwdi secops"
 description: "Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi secops ...` if using the Rust binary)  
+**Runtime support:** `Python` (`10` commands) · `Rust` (`1` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi secops` / `forward secops`  
-**Leaf commands:** 13
+**Leaf commands:** 10
 
 Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets
 
@@ -13,11 +13,8 @@ Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team 
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi secops ingest` | `Python` | Ingest OCSF 1.1.0 security events into Forward SIEM-Lite |
-| `fwdi secops query` | `Python` | Execute a read-only SQL query against the isolated OCSF lake ($0 query fee) |
+| `fwdi secops ingest` | `Python` `Rust` | Ingest OCSF 1.1.0 security events into Forward SIEM-Lite |
 | `fwdi secops ai-fleet ingest` | `Python` | Ingest AI-Fleet MCP/OpenDetector/Envoy/ACU telemetry batch |
-| `fwdi secops ai-fleet quarantine` | `Python` | Quarantine an AI agent deployment under signed RoE |
-| `fwdi secops ai-fleet unquarantine` | `Python` | Restore a quarantined AI agent deployment |
 | `fwdi secops rl qualify` | `Python` | Scrub, 13-gram-decontaminate, and qualify a SOC LoRA RL trace batch |
 | `fwdi secops purple-team validate` | `Python` | Run continuous adversary-emulation purple-team validation |
 | `fwdi secops mssp overview` | `Python` | Show aggregated MSSP fleet queue & canary readiness |
@@ -37,7 +34,7 @@ Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team 
 
 ### `fwdi secops ingest`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Ingest OCSF 1.1.0 security events into Forward SIEM-Lite
 
@@ -50,21 +47,6 @@ fwdi secops ingest [-h] --file EVENTS_FILE [--mode {lake_ingest,federated_query}
 | `--file` | Yes | - | JSON/YAML file or inline JSON list/object |
 | `--mode` | No | `lake_ingest` | Choices: `lake_ingest`, `federated_query`. |
 | `--source-tier` | No | `cloud_audit` | - |
-
-### `fwdi secops query`
-
-**Runtime:** `Python`
-
-Execute a read-only SQL query against the isolated OCSF lake ($0 query fee)
-
-```text
-fwdi secops query [-h] --sql SQL [--limit LIMIT]
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `--sql` | Yes | - | Read-only SELECT query |
-| `--limit` | No | `100` | - |
 
 ### `fwdi secops ai-fleet ingest`
 
@@ -79,37 +61,6 @@ fwdi secops ai-fleet ingest [-h] --file EVENTS_FILE
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--file` | Yes | - | - |
-
-### `fwdi secops ai-fleet quarantine`
-
-**Runtime:** `Python`
-
-Quarantine an AI agent deployment under signed RoE
-
-```text
-fwdi secops ai-fleet quarantine [-h] --reason REASON [--roe-attestation-id ROE_ATTESTATION_ID] deployment_id
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `deployment_id` | Yes | - | - |
-| `--reason` | Yes | - | - |
-| `--roe-attestation-id` | No | - | - |
-
-### `fwdi secops ai-fleet unquarantine`
-
-**Runtime:** `Python`
-
-Restore a quarantined AI agent deployment
-
-```text
-fwdi secops ai-fleet unquarantine [-h] --reason REASON deployment_id
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `deployment_id` | Yes | - | - |
-| `--reason` | Yes | - | - |
 
 ### `fwdi secops rl qualify`
 

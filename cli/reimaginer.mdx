@@ -3,7 +3,7 @@ title: "fwdi reimaginer"
 description: "Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs)"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi reimaginer ...` if using the Rust binary)  
+**Runtime support:** `Python` (`7` commands) · `Rust` (`4` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi reimaginer` / `forward reimaginer`  
 **Leaf commands:** 7
 
@@ -13,19 +13,19 @@ Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs)
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi reimaginer workspace` | `Python` | Inspect RADAR methodology catalog, FDE pod roles, and engagements |
+| `fwdi reimaginer workspace` | `Python` `Rust` | Inspect RADAR methodology catalog, FDE pod roles, and engagements |
 | `fwdi reimaginer engagements create` | `Python` | Create a tenant-scoped Forward Reimaginer RADAR engagement |
 | `fwdi reimaginer engagements sign-off` | `Python` | Record explicit business-owner sign-off for a RADAR stage |
-| `fwdi reimaginer workbench` | `Python` | Inspect Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement |
-| `fwdi reimaginer dual-sod-sign-off` | `Python` | Record named Business Owner + Security Approver Dual-SoD RADAR sign-off |
-| `fwdi reimaginer shadow-calibration` | `Python` | Update live Shadow-Mode agreement curve, disagreement clusters & Cost per Accepted Outcome |
+| `fwdi reimaginer workbench` | `Python` `Rust` | Inspect Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement |
+| `fwdi reimaginer dual-sod-sign-off` | `Python` `Rust` | Record named Business Owner + Security Approver Dual-SoD RADAR sign-off |
+| `fwdi reimaginer shadow-calibration` | `Python` `Rust` | Update live Shadow-Mode agreement curve, disagreement clusters & Cost per Accepted Outcome |
 | `fwdi reimaginer skill-patches approve` | `Python` | Approve a SKILL.md patch for a disagreement cluster |
 
 ## Commands
 
 ### `fwdi reimaginer workspace`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect RADAR methodology catalog, FDE pod roles, and engagements
 
@@ -72,7 +72,7 @@ fwdi reimaginer engagements sign-off [-h] --stage STAGE --signer SIGNER [--notes
 
 ### `fwdi reimaginer workbench`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect Hybrid Human + Digital FDE Workbench state for a Reimaginer engagement
 
@@ -86,7 +86,7 @@ fwdi reimaginer workbench [-h] engagement_id
 
 ### `fwdi reimaginer dual-sod-sign-off`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Record named Business Owner + Security Approver Dual-SoD RADAR sign-off
 
@@ -106,7 +106,7 @@ fwdi reimaginer dual-sod-sign-off [-h] --stage {reimagine,align,deploy,adopt,rea
 
 ### `fwdi reimaginer shadow-calibration`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Update live Shadow-Mode agreement curve, disagreement clusters & Cost per Accepted Outcome
 

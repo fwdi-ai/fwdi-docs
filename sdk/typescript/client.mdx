@@ -1,13 +1,21 @@
 ---
 title: "ForwardClient (TypeScript)"
-description: "Auto-generated namespace and method reference for @fwdi/sdk ForwardClient (v0.2.0)."
+description: "Auto-generated namespace and method reference for @fwdi/sdk ForwardClient (v0.2.1)."
 ---
 
-Generated directly from `src/client.ts` (`@fwdi/sdk@0.2.0`) via the TypeScript Compiler API.
+Generated directly from `src/client.ts` (`@fwdi/sdk@0.2.1`) via the TypeScript Compiler API.
 
 ## Constructor Options (`ForwardClientOptions`)
 
 Pass `apiKey`, or `clientId` + `clientSecret`, or `clientId` + `oidcProvider` (`"github_actions"` or `"kubernetes"`). Unspecified values fall back to `FWDI_*` environment variables when running on Node/Bun/Deno.
+
+## `client.setActingFor`
+
+### `client.setActingFor`
+
+```ts
+client.setActingFor(ownerOrgId?: string | undefined, actionRequestId?: string | undefined): void
+```
 
 ## `client.inference`
 
@@ -102,7 +110,13 @@ client.batches.get(jobId: string, opts?: RequestOptions | undefined): Promise<Ba
 ### `client.batches.create`
 
 ```ts
-client.batches.create(req: CreateBatchJobRequest, opts?: RequestOptions | undefined): Promise<BatchJobRecord>
+client.batches.create(req: CreateBatchJobRequest | CreateFileBatchRequest, opts?: RequestOptions | undefined): Promise<BatchJobRecord>
+```
+
+### `client.batches.listOpenAI`
+
+```ts
+client.batches.listOpenAI(params?: { limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<BatchJobListResponse>
 ```
 
 ### `client.batches.cancel`
@@ -409,6 +423,242 @@ client.clusters.maintenance(clusterId: string, params?: ClusterMaintenanceQuery 
 
 ```ts
 client.clusters.hardwareFaults(clusterId: string, params?: ClusterHardwareFaultsQuery | undefined, opts?: RequestOptions | undefined): Promise<ClusterHardwareFaultsResponse>
+```
+
+### `client.clusters.shared`
+
+```ts
+client.clusters.shared(params?: { assignedToMe?: boolean | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<SharedClustersResponse>
+```
+
+### `client.clusters.connectionInfo`
+
+```ts
+client.clusters.connectionInfo(clusterId: string, params?: { ownerOrgId?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<ClusterConnectionInfo>
+```
+
+### `client.clusters.actionAuthority`
+
+```ts
+client.clusters.actionAuthority(opts?: RequestOptions | undefined): Promise<ClusterActionAuthorityResponse>
+```
+
+### `client.clusters.listApprovals`
+
+```ts
+client.clusters.listApprovals(clusterId: string, params?: { includeInactive?: boolean | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.grantApproval`
+
+```ts
+client.clusters.grantApproval(clusterId: string, req: GrantClusterCompanyApprovalBody, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.revokeApproval`
+
+```ts
+client.clusters.revokeApproval(clusterId: string, approvalId: string, reason?: string | undefined, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.assignApprovalMember`
+
+```ts
+client.clusters.assignApprovalMember(clusterId: string, approvalId: string, req: AssignClusterApprovalMemberBody, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.removeApprovalMember`
+
+```ts
+client.clusters.removeApprovalMember(clusterId: string, approvalId: string, memberUserId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.listActionRequests`
+
+```ts
+client.clusters.listActionRequests(clusterId: string, params?: { status?: ClusterActionRequestStatus | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<{ actionRequests: ClusterActionRequest[]; count: number; }>
+```
+
+### `client.clusters.getActionRequest`
+
+```ts
+client.clusters.getActionRequest(clusterId: string, requestId: string, opts?: RequestOptions | undefined): Promise<{ actionRequest: ClusterActionRequest; }>
+```
+
+### `client.clusters.createActionRequest`
+
+```ts
+client.clusters.createActionRequest(clusterId: string, req: CreateClusterActionRequestBody, opts?: RequestOptions | undefined): Promise<{ actionRequest: ClusterActionRequest; }>
+```
+
+### `client.clusters.decideActionRequest`
+
+```ts
+client.clusters.decideActionRequest(clusterId: string, requestId: string, req: DecideClusterActionRequestBody, opts?: RequestOptions | undefined): Promise<{ actionRequest: ClusterActionRequest; }>
+```
+
+### `client.clusters.listMaintenanceWindows`
+
+```ts
+client.clusters.listMaintenanceWindows(clusterId: string, params?: { includeInactive?: boolean | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<{ maintenanceWindows: ClusterMaintenanceWindow[]; count: number; }>
+```
+
+### `client.clusters.createMaintenanceWindow`
+
+```ts
+client.clusters.createMaintenanceWindow(clusterId: string, req: CreateClusterMaintenanceWindowBody, opts?: RequestOptions | undefined): Promise<{ maintenanceWindow: ClusterMaintenanceWindow; }>
+```
+
+### `client.clusters.revokeMaintenanceWindow`
+
+```ts
+client.clusters.revokeMaintenanceWindow(clusterId: string, windowId: string, opts?: RequestOptions | undefined): Promise<{ maintenanceWindow: ClusterMaintenanceWindow; }>
+```
+
+### `client.clusters.attestation`
+
+```ts
+client.clusters.attestation(clusterId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.list`
+
+```ts
+client.clusters.validation.list(clusterId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.create`
+
+```ts
+client.clusters.validation.create(clusterId: string, req: { customer_reference: string; contract_reference?: string | undefined; supersedes_run_id?: string | undefined; profile?: "standard" | "deep" | undefined; baseline_id?: string | undefined; }, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.get`
+
+```ts
+client.clusters.validation.get(clusterId: string, runId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.export`
+
+```ts
+client.clusters.validation.export(clusterId: string, runId: string, format: "json" | "csv" | "html" | "pdf" | "zip", opts?: RequestOptions | undefined): Promise<Uint8Array<ArrayBufferLike>>
+```
+
+### `client.clusters.validation.downloadArtifact`
+
+```ts
+client.clusters.validation.downloadArtifact(clusterId: string, runId: string, artifactId: string, opts?: RequestOptions | undefined): Promise<Uint8Array<ArrayBufferLike>>
+```
+
+### `client.clusters.validation.handoff`
+
+```ts
+client.clusters.validation.handoff(clusterId: string, runId: string, req: { action: "release" | "deliver" | "acknowledge"; package_sha256: string; }, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.cancel`
+
+```ts
+client.clusters.validation.cancel(clusterId: string, runId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.getAttestation`
+
+```ts
+client.clusters.validation.getAttestation(clusterId: string, runId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.validation.verifyAttestation`
+
+```ts
+client.clusters.validation.verifyAttestation(clusterId: string, runId: string, envelope: Record<string, unknown>, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.catalog`
+
+```ts
+client.clusters.healthChecks.catalog(clusterId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.list`
+
+```ts
+client.clusters.healthChecks.list(clusterId: string, params?: { limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.create`
+
+```ts
+client.clusters.healthChecks.create(clusterId: string, req: { checkType: string; profile?: "standard" | "deep" | undefined; nodeAliases?: string[] | undefined; params?: Record<string, unknown> | undefined; force?: boolean | undefined; }, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.get`
+
+```ts
+client.clusters.healthChecks.get(clusterId: string, checkRunId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.nodeOutput`
+
+```ts
+client.clusters.healthChecks.nodeOutput(clusterId: string, checkRunId: string, nodeAlias: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.cancel`
+
+```ts
+client.clusters.healthChecks.cancel(clusterId: string, checkRunId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.clusters.healthChecks.export`
+
+```ts
+client.clusters.healthChecks.export(clusterId: string, checkRunId: string, format: "json" | "csv" | "html" | "pdf", opts?: RequestOptions | undefined): Promise<Uint8Array<ArrayBufferLike>>
+```
+
+## `client.benchmarks`
+
+### `client.benchmarks.listBaselines`
+
+```ts
+client.benchmarks.listBaselines(opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.verify`
+
+```ts
+client.benchmarks.verify(req: Record<string, unknown>, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.createRun`
+
+```ts
+client.benchmarks.createRun(req: Record<string, unknown>, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.listRuns`
+
+```ts
+client.benchmarks.listRuns(params?: { clusterId?: string | undefined; limit?: number | undefined; after?: string | undefined; } | undefined, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.getRun`
+
+```ts
+client.benchmarks.getRun(runId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.getAttestation`
+
+```ts
+client.benchmarks.getAttestation(runId: string, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
+```
+
+### `client.benchmarks.verifyAttestation`
+
+```ts
+client.benchmarks.verifyAttestation(runId: string, envelope: Record<string, unknown>, opts?: RequestOptions | undefined): Promise<Record<string, unknown>>
 ```
 
 ## `client.sandboxes`
