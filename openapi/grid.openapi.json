@@ -4924,6 +4924,312 @@
         "title": "CPTJobRequest",
         "type": "object"
       },
+      "CapacityReservationCheckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "acceleratorType": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acceleratortype"
+          },
+          "gpuCount": {
+            "maximum": 65536.0,
+            "minimum": 1.0,
+            "title": "Gpucount",
+            "type": "integer"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "required": [
+          "gpuCount"
+        ],
+        "title": "CapacityReservationCheckRequest",
+        "type": "object"
+      },
+      "CapacityReservationCheckResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "allocatedGpus": {
+            "title": "Allocatedgpus",
+            "type": "integer"
+          },
+          "availableGpus": {
+            "title": "Availablegpus",
+            "type": "integer"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "requestedGpus": {
+            "title": "Requestedgpus",
+            "type": "integer"
+          },
+          "reservationId": {
+            "title": "Reservationid",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "exhausted",
+              "released",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "totalGpus": {
+            "title": "Totalgpus",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reservationId",
+          "eligible",
+          "status",
+          "totalGpus",
+          "allocatedGpus",
+          "availableGpus",
+          "requestedGpus",
+          "reasons"
+        ],
+        "title": "CapacityReservationCheckResponse",
+        "type": "object"
+      },
+      "CapacityReservationListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "default": false,
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "reservations": {
+            "items": {
+              "$ref": "#/components/schemas/CapacityReservationResponse"
+            },
+            "title": "Reservations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "reservations"
+        ],
+        "title": "CapacityReservationListResponse",
+        "type": "object"
+      },
+      "CapacityReservationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "acceleratorType": {
+            "title": "Acceleratortype",
+            "type": "string"
+          },
+          "allocatedGpus": {
+            "title": "Allocatedgpus",
+            "type": "integer"
+          },
+          "availableGpus": {
+            "title": "Availablegpus",
+            "type": "integer"
+          },
+          "boundClusterIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Boundclusterids",
+            "type": "array"
+          },
+          "cloudProvider": {
+            "enum": [
+              "gcp",
+              "aws",
+              "bare_metal",
+              "partner"
+            ],
+            "title": "Cloudprovider",
+            "type": "string"
+          },
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "createdBy": {
+            "title": "Createdby",
+            "type": "string"
+          },
+          "endsAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endsat"
+          },
+          "lockMode": {
+            "enum": [
+              "specific_locked",
+              "full_lock",
+              "unlocked_shared"
+            ],
+            "title": "Lockmode",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "oikosContractId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oikoscontractid"
+          },
+          "orderFormReference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orderformreference"
+          },
+          "providerReservationRef": {
+            "title": "Providerreservationref",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "reservationId": {
+            "title": "Reservationid",
+            "type": "string"
+          },
+          "startsAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startsat"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "exhausted",
+              "released",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tenantId": {
+            "title": "Tenantid",
+            "type": "string"
+          },
+          "totalGpus": {
+            "title": "Totalgpus",
+            "type": "integer"
+          },
+          "updatedAt": {
+            "title": "Updatedat",
+            "type": "string"
+          },
+          "zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone"
+          }
+        },
+        "required": [
+          "reservationId",
+          "tenantId",
+          "name",
+          "cloudProvider",
+          "providerReservationRef",
+          "region",
+          "acceleratorType",
+          "totalGpus",
+          "allocatedGpus",
+          "availableGpus",
+          "lockMode",
+          "status",
+          "boundClusterIds",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "CapacityReservationResponse",
+        "type": "object"
+      },
       "ChatCompletionChoice": {
         "additionalProperties": true,
         "description": "Single chat completion choice.",
@@ -8095,6 +8401,18 @@
             "default": "us-central1",
             "title": "Region",
             "type": "string"
+          },
+          "reservation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reservation Id"
           },
           "reservation_lock_mode": {
             "anyOf": [
@@ -13635,6 +13953,18 @@
             "default": "us-central1",
             "title": "Region",
             "type": "string"
+          },
+          "reservation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reservation Id"
           },
           "reservation_lock_mode": {
             "anyOf": [
@@ -89494,6 +89824,486 @@
         "x-fwdi-idempotency-mode": "idempotency-key",
         "x-fwdi-idempotent": true,
         "x-fwdi-scopes": [],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/reservations": {
+      "get": {
+        "description": "List pre-reserved Dedicated AI Cluster capacity blocks owned by the active organization.",
+        "operationId": "listCustomerReservations",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "active",
+                    "exhausted",
+                    "released",
+                    "expired"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accelerator_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accelerator Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 512,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityReservationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "usage:read"
+            ]
+          }
+        ],
+        "summary": "List Customer Reservations",
+        "tags": [
+          "reservations"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "usage:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/reservations/{reservation_id}": {
+      "get": {
+        "description": "Inspect an owned Capacity Reservation including available GPUs and bound Dedicated AI Clusters.",
+        "operationId": "getCustomerReservation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reservation_id",
+            "required": true,
+            "schema": {
+              "title": "Reservation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityReservationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "usage:read"
+            ]
+          }
+        ],
+        "summary": "Get Customer Reservation",
+        "tags": [
+          "reservations"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-scopes": [
+          "usage:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/reservations/{reservation_id}/check": {
+      "post": {
+        "description": "Preflight check whether a Dedicated AI Cluster allocation fits inside an owned Capacity Reservation.",
+        "operationId": "checkCustomerReservationCapacity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reservation_id",
+            "required": true,
+            "schema": {
+              "title": "Reservation Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapacityReservationCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapacityReservationCheckResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "policies:write"
+            ]
+          }
+        ],
+        "summary": "Check Customer Reservation Capacity",
+        "tags": [
+          "reservations"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "policies:write"
+        ],
         "x-fwdi-stability": "preview"
       }
     },

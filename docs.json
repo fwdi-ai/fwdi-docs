@@ -338,6 +338,7 @@
               "cli/api",
               "cli/bench",
               "cli/evaluators",
+              "cli/reservations",
               "cli/scheduler"
             ]
           }

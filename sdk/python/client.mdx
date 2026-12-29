@@ -7,8 +7,8 @@ Auto-generated from `fwdi.client` (`v0.9.2`). `AsyncForwardClient` mirrors `Forw
 
 ## Method Parity Summary
 
-- `ForwardClient`: **380** public methods
-- `AsyncForwardClient`: **380** public methods
+- `ForwardClient`: **383** public methods
+- `AsyncForwardClient`: **383** public methods
 
 ## `ForwardClient`
 
@@ -136,6 +136,12 @@ def certify_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 'dict[
 
 ```python
 def chat_completions(self, **kwargs: 'Any') -> 'dict[str, Any]'
+```
+
+### `ForwardClient.check_reservation_capacity`
+
+```python
+def check_reservation_capacity(self, reservation_id: 'str', *, gpu_count: 'int', accelerator_type: 'str | None' = None, region: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.check_usage_authorization`
@@ -1088,6 +1094,12 @@ Fetch the active automated hardware-fault remediation policy for a cluster.
 def get_reseller_commission_statement(self, *, currency: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `ForwardClient.get_reservation`
+
+```python
+def get_reservation(self, reservation_id: 'str') -> 'dict[str, Any]'
+```
+
 ### `ForwardClient.get_rl_rollout_pool`
 
 ```python
@@ -1592,6 +1604,12 @@ def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None) -> '
 
 ```python
 def list_reseller_links(self, *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `ForwardClient.list_reservations`
+
+```python
+def list_reservations(self, *, status: 'str | None' = None, region: 'str | None' = None, accelerator_type: 'str | None' = None, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `ForwardClient.list_roe_audit_receipts`
@@ -2568,6 +2586,12 @@ async def certify_partner_node(self, node_id: 'str', spec: 'dict[str, Any]') -> 
 async def chat_completions(self, **kwargs: 'Any') -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.check_reservation_capacity`
+
+```python
+async def check_reservation_capacity(self, reservation_id: 'str', *, gpu_count: 'int', accelerator_type: 'str | None' = None, region: 'str | None' = None) -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.check_usage_authorization`
 
 ```python
@@ -3502,6 +3526,12 @@ Fetch the active automated hardware-fault remediation policy for a cluster.
 async def get_reseller_commission_statement(self, *, currency: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
+### `AsyncForwardClient.get_reservation`
+
+```python
+async def get_reservation(self, reservation_id: 'str') -> 'dict[str, Any]'
+```
+
 ### `AsyncForwardClient.get_rl_rollout_pool`
 
 ```python
@@ -4004,6 +4034,12 @@ async def list_reseller_allocations(self, *, grant_envelope: 'str | None' = None
 
 ```python
 async def list_reseller_links(self, *, include_inactive: 'bool' = False) -> 'dict[str, Any]'
+```
+
+### `AsyncForwardClient.list_reservations`
+
+```python
+async def list_reservations(self, *, status: 'str | None' = None, region: 'str | None' = None, accelerator_type: 'str | None' = None, limit: 'int | None' = None, after: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `AsyncForwardClient.list_roe_audit_receipts`
