@@ -1,9 +1,9 @@
 ---
 title: "Clusters, Helm, SecOps & Workspace"
-description: "Day-2 cluster helpers, Helm preflight, SecOpsClient, and docs-parity (fwdi v0.9.0)."
+description: "Day-2 cluster helpers, Helm preflight, SecOpsClient, and docs-parity (fwdi v0.9.2)."
 ---
 
-Auto-generated from `fwdi.cluster_ops`, `fwdi.helm_preflight`, `fwdi.workspace_ops`, `fwdi.secops`, `fwdi.docs_parity`, and `fwdi.qualification` (`v0.9.0`).
+Auto-generated from `fwdi.cluster_ops`, `fwdi.helm_preflight`, `fwdi.workspace_ops`, `fwdi.secops`, `fwdi.docs_parity`, and `fwdi.qualification` (`v0.9.2`).
 
 ## `SecOpsClient`
 
@@ -16,18 +16,6 @@ def __init__(self, grid_client: 'httpx.Client') -> 'None'
 ```
 
 Initialize self. See help(type(self)) for accurate signature.
-
-### `SecOpsClient.crypto_shred_tenant`
-
-```python
-def crypto_shred_tenant(self, *, confirm_organization_id: 'str', reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `SecOpsClient.export_lake`
-
-```python
-def export_lake(self, *, export_format: 'str' = 'jsonl', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
 
 ### `SecOpsClient.ingest_ai_fleet`
 
@@ -87,24 +75,6 @@ def mssp_white_label_dossier(self, partner_org_id: 'str', client_org_id: 'str', 
 
 ```python
 def qualify_soc_rl(self, payload: 'Mapping[str, Any]', *, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `SecOpsClient.quarantine_agent`
-
-```python
-def quarantine_agent(self, deployment_id: 'str', *, reason: 'str', roe_attestation_id: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `SecOpsClient.query_lake`
-
-```python
-def query_lake(self, sql: 'str', *, limit: 'int' = 100, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `SecOpsClient.unquarantine_agent`
-
-```python
-def unquarantine_agent(self, deployment_id: 'str', *, reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
 ### `SecOpsClient.validate_purple_team`
@@ -167,24 +137,6 @@ async def mssp_white_label_dossier(self, partner_org_id: 'str', client_org_id: '
 async def qualify_soc_rl(self, payload: 'Mapping[str, Any]', *, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
 ```
 
-### `AsyncSecOpsClient.quarantine_agent`
-
-```python
-async def quarantine_agent(self, deployment_id: 'str', *, reason: 'str', roe_attestation_id: 'str | None' = None, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `AsyncSecOpsClient.query_lake`
-
-```python
-async def query_lake(self, sql: 'str', *, limit: 'int' = 100, pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
-### `AsyncSecOpsClient.unquarantine_agent`
-
-```python
-async def unquarantine_agent(self, deployment_id: 'str', *, reason: 'str', pack_grant_envelope: 'str | None' = None) -> 'dict[str, Any]'
-```
-
 ### `AsyncSecOpsClient.validate_purple_team`
 
 ```python
@@ -196,9 +148,9 @@ async def validate_purple_team(self, *, protected_asset_tags: 'Sequence[str] | N
 | Symbol | Signature | Summary |
 | :--- | :--- | :--- |
 | `build_exec_kubeconfig` | `def build_exec_kubeconfig(*, cluster_id: 'str', api_server: 'str', ca_data: 'str \| None' = None, ca_file: 'str \| None' = None, tls_server_name: 'str \| None' = None, impersonate_user: 'str \| None' = None, impersonate_groups: 'Sequence[str]' = (), namespace: 'str \| None' = None, exec_command: 'str \| None' = None, exec_args: 'Sequence[str] \| None' = None, base_dir: 'Path \| None' = None) -> 'dict[str, Any]'` | Build a secret-free Kubernetes kubeconfig using `fwdi clusters exec-credential`. |
-| `resolve_exec_credential` | `def resolve_exec_credential(cluster_id: 'str', *, base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf0a459269c60>, http_client: 'httpx.Client \| None' = None, warn_stream: 'Any' = None) -> 'dict[str, Any]'` | Produce a Kubernetes `client.authentication.k8s.io/v1` `ExecCredential` payload. |
-| `run_live_cluster_doctor_checks` | `def run_live_cluster_doctor_checks(cluster_id: 'str', *, kubeconfig_path: 'Path', base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf0a45926ae80>, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf0a459b1ccc0>, dns_resolver: 'Callable[[str], str]' = <built-in function gethostbyname>, tcp_probe_fn: 'Callable[[str, int], tuple[bool, str]] \| None' = None, tls_probe_fn: 'Callable[[str, int, str \| None, str \| None], tuple[bool, str]] \| None' = None) -> 'list[dict[str, Any]]'` | Run client-side live diagnostics (tooling, DNS, TCP, TLS, token expiry, API discovery, RBAC, identity). |
-| `run_managed_helm_install` | `def run_managed_helm_install(*, release: 'str', chart: 'str', namespace: 'str \| None' = None, create_namespace: 'bool' = False, version: 'str \| None' = None, values_files: 'Sequence[str]' = (), set_values: 'Sequence[str]' = (), kubeconfig: 'str \| None' = None, kube_context: 'str \| None' = None, kube_as_user: 'str \| None' = None, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', adapt: 'str \| None' = None, dry_run: 'bool' = False, skip_server_dry_run: 'bool' = False, wait: 'bool' = False, timeout: 'str \| None' = None, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf0a459b1ccc0>) -> 'dict[str, Any]'` | Preflight, optionally adapt with explicit consent, server-dry-run, and install a Helm chart cleanly. |
+| `resolve_exec_credential` | `def resolve_exec_credential(cluster_id: 'str', *, base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf55f96bc3560>, http_client: 'httpx.Client \| None' = None, warn_stream: 'Any' = None) -> 'dict[str, Any]'` | Produce a Kubernetes `client.authentication.k8s.io/v1` `ExecCredential` payload. |
+| `run_live_cluster_doctor_checks` | `def run_live_cluster_doctor_checks(cluster_id: 'str', *, kubeconfig_path: 'Path', base_dir: 'Path \| None' = None, now_fn: 'Callable[[], datetime]' = <function <lambda> at 0xf55f96bf87c0>, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf55f97428b80>, dns_resolver: 'Callable[[str], str]' = <built-in function gethostbyname>, tcp_probe_fn: 'Callable[[str, int], tuple[bool, str]] \| None' = None, tls_probe_fn: 'Callable[[str, int, str \| None, str \| None], tuple[bool, str]] \| None' = None) -> 'list[dict[str, Any]]'` | Run client-side live diagnostics (tooling, DNS, TCP, TLS, token expiry, API discovery, RBAC, identity). |
+| `run_managed_helm_install` | `def run_managed_helm_install(*, release: 'str', chart: 'str', namespace: 'str \| None' = None, create_namespace: 'bool' = False, version: 'str \| None' = None, values_files: 'Sequence[str]' = (), set_values: 'Sequence[str]' = (), kubeconfig: 'str \| None' = None, kube_context: 'str \| None' = None, kube_as_user: 'str \| None' = None, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', adapt: 'str \| None' = None, dry_run: 'bool' = False, skip_server_dry_run: 'bool' = False, wait: 'bool' = False, timeout: 'str \| None' = None, run_cmd: 'Callable[..., subprocess.CompletedProcess[str]]' = <function run at 0xf55f97428b80>) -> 'dict[str, Any]'` | Preflight, optionally adapt with explicit consent, server-dry-run, and install a Helm chart cleanly. |
 | `adapt_rendered_helm_manifests` | `def adapt_rendered_helm_manifests(raw_text: 'str', *, profile: 'AdaptationProfile') -> 'HelmAdaptationResult'` | Apply a deterministic, audited Plane 2B post-renderer profile to rendered Helm YAML. |
 | `analyze_rendered_helm_manifests` | `def analyze_rendered_helm_manifests(manifests: 'Sequence[Mapping[str, Any]]', *, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', protected_namespaces: 'Sequence[str]' = ('ceph-csi-cephfs', 'external-secrets', 'forward-addon-eso', 'forward-addon-jobset', 'forward-addon-kueue', 'forward-system', 'gpu-operator', 'kube-flannel', 'kube-node-lease', 'kube-public', 'kube-system', 'network-operator', 'vcluster-platform'), require_explicit_approved_shape_selector: 'bool' = False) -> 'HelmPreflightReport'` | Analyze parsed Kubernetes manifests against Plane 2B tenant boundaries (`DAC-15` / `FCLI-13`). |
 | `analyze_rendered_helm_text` | `def analyze_rendered_helm_text(rendered_text: 'str', *, node_access_level: 'NodeAccessLevel' = 'managed_no_ssh', require_explicit_approved_shape_selector: 'bool' = False) -> 'HelmPreflightReport'` | Parse rendered JSON or multi-document YAML text and run offline Plane 2B preflight analysis. |

@@ -3,9 +3,9 @@ title: "fwdi clusters"
 description: "Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig"
 ---
 
-**Runtime support:** `Python` (`93` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.2`)  
+**Runtime support:** `Python` (`109` commands) · `Rust` (`45` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi clusters` / `forward clusters`  
-**Leaf commands:** 93
+**Leaf commands:** 109
 
 Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig
 
@@ -29,26 +29,26 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters disconnect` | `Python` | Remove ONLY FWDI-managed local kubeconfig entry for a cluster (preserves unrelated contexts) |
 | `fwdi clusters doctor` | `Python` | Diagnose cluster readiness, OIDC auth state, and live local kubeconfig health (secrets redacted) |
 | `fwdi clusters explain` | `Python` | Translate a Kubernetes/Helm `forward-private-node-*` policy denial into plain-English remediation |
-| `fwdi clusters ssh` | `Python` | Inspect Private Node SSH connection metadata for a cluster |
-| `fwdi clusters quote` | `Python` | Request a Dedicated AI Cluster pricing quote |
-| `fwdi clusters validation list` | `Python` | List validation runs for a cluster |
-| `fwdi clusters validation create` | `Python` | Create a cluster validation run |
-| `fwdi clusters validation get` | `Python` | Inspect a cluster validation run |
-| `fwdi clusters validation export` | `Python` | Export a cluster validation evidence package |
-| `fwdi clusters validation artifact-download` | `Python` | Download a customer-visible validation artifact |
-| `fwdi clusters validation handoff` | `Python` | Execute reviewer/customer validation handoff action |
-| `fwdi clusters validation customer-acceptance` | `Python` | Import a customer acceptance report (GCAT) |
-| `fwdi clusters validation cancel` | `Python` | Cancel a running cluster validation run |
-| `fwdi clusters logs` | `Python` | Inspect cluster control-plane provisioning logs |
+| `fwdi clusters ssh` | `Python` `Rust` | Inspect Private Node SSH connection metadata for a cluster |
+| `fwdi clusters quote` | `Python` `Rust` | Request a Dedicated AI Cluster pricing quote |
+| `fwdi clusters validation list` | `Python` `Rust` | List validation runs for a cluster |
+| `fwdi clusters validation create` | `Python` `Rust` | Create a cluster validation run |
+| `fwdi clusters validation get` | `Python` `Rust` | Inspect a cluster validation run |
+| `fwdi clusters validation export` | `Python` `Rust` | Export a cluster validation evidence package |
+| `fwdi clusters validation artifact-download` | `Python` `Rust` | Download a customer-visible validation artifact |
+| `fwdi clusters validation handoff` | `Python` `Rust` | Execute reviewer/customer validation handoff action |
+| `fwdi clusters validation customer-acceptance` | `Python` `Rust` | Import a customer acceptance report (GCAT) |
+| `fwdi clusters validation cancel` | `Python` `Rust` | Cancel a running cluster validation run |
+| `fwdi clusters logs` | `Python` `Rust` | Inspect cluster control-plane provisioning logs |
 | `fwdi clusters helm preflight` | `Python` | Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries |
 | `fwdi clusters helm check` | `Python` | Analyze rendered YAML/JSON manifests (`helm template`) against Plane 2B tenant boundaries |
 | `fwdi clusters helm post-renderer` | `Python` | Deterministic, audited Plane 2B Helm --post-renderer (reads rendered YAML from stdin, outputs YAML) |
 | `fwdi clusters helm install` | `Python` | Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm |
 | `fwdi clusters helm upgrade` | `Python` | Preflight, optionally adapt with explicit --adapt consent, server-dry-run, and run stock Helm |
-| `fwdi clusters addons list` | `Python` | List digest-pinned platform-managed add-ons and installed state |
+| `fwdi clusters addons list` | `Python` `Rust` | List digest-pinned platform-managed add-ons and installed state |
 | `fwdi clusters addons preview` | `Python` | Preview a digest-pinned Plane 2B managed add-on (DAC-22) |
 | `fwdi clusters addons enable` | `Python` | Enable a digest-pinned Plane 2B managed add-on (DAC-22) |
-| `fwdi clusters addons upgrade` | `Python` | Upgrade a digest-pinned Plane 2B managed add-on (DAC-22) |
+| `fwdi clusters addons upgrade` | `Python` `Rust` | Upgrade a digest-pinned Plane 2B managed add-on (DAC-22) |
 | `fwdi clusters addons rollback` | `Python` | Rollback a digest-pinned Plane 2B managed add-on (DAC-22) |
 | `fwdi clusters addons disable` | `Python` | Disable a digest-pinned Plane 2B managed add-on (DAC-22) |
 | `fwdi clusters health` | `Python` `Rust` | Inspect cluster control-plane observability, provisioning, and live health |
@@ -66,27 +66,43 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters access viewers members` | `Python` | List eligible organization members for Grafana viewer access |
 | `fwdi clusters access viewers grant` | `Python` | Grant Grafana viewer access to a user ID |
 | `fwdi clusters access viewers revoke` | `Python` | Revoke Grafana viewer access from a user ID |
-| `fwdi clusters hardware-faults` | `Python` | List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23) |
+| `fwdi clusters access companies list` | `Python` | List company approvals on a cluster |
+| `fwdi clusters access companies approve` | `Python` | Approve another company to access a cluster you own |
+| `fwdi clusters access companies revoke` | `Python` | Revoke or surrender a company cluster approval |
+| `fwdi clusters access companies add-member` | `Python` | Assign one of your company's users to an active approval |
+| `fwdi clusters access companies remove-member` | `Python` | Remove a named user from a company approval |
+| `fwdi clusters shared` | `Python` `Rust` | List clusters shared with your organization ('Shared with us') |
+| `fwdi clusters connection-info` | `Python` `Rust` | Fetch secret-free OIDC connection details for a cluster without org-admin rights |
+| `fwdi clusters action-authority` | `Python` `Rust` | Fetch the canonical FCLI-41a cluster action authority table shared by server, CLI, SDKs, and Console |
+| `fwdi clusters requests list` | `Python` `Rust` | List disruptive action requests for a cluster |
+| `fwdi clusters requests get` | `Python` `Rust` | Fetch one disruptive action request |
+| `fwdi clusters requests create` | `Python` `Rust` | Request owner agreement before a disruptive maintain action |
+| `fwdi clusters requests approve` | `Python` `Rust` | Approve a disruptive action request (human cluster owner/admin) |
+| `fwdi clusters requests refuse` | `Python` `Rust` | Refuse a disruptive action request (human cluster owner/admin) |
+| `fwdi clusters maintenance-windows list` | `Python` `Rust` | List maintenance windows for a cluster |
+| `fwdi clusters maintenance-windows create` | `Python` `Rust` | Create a bounded maintenance window (human cluster owner/admin) |
+| `fwdi clusters maintenance-windows revoke` | `Python` `Rust` | Immediately revoke an active maintenance window |
+| `fwdi clusters hardware-faults` | `Python` `Rust` | List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23) |
 | `fwdi clusters approve-drain` | `Python` | Record Level-2 customer drain approval for a GPU hardware fault incident (DAC-23/25) |
 | `fwdi clusters remediation-policy` | `Python` | Inspect (GET) or update (PUT with --mode) cluster automated remediation policy (DAC-23/25) |
-| `fwdi clusters create` | `Python` | Provision a Dedicated AI Cluster with contract sync |
-| `fwdi clusters storage update` | `Python` | Update cluster 4-tier AI storage configuration |
+| `fwdi clusters create` | `Python` `Rust` | Provision a Dedicated AI Cluster with contract sync |
+| `fwdi clusters storage update` | `Python` `Rust` | Update cluster 4-tier AI storage configuration |
 | `fwdi clusters storage availability` | `Python` | Inspect live 4-tier AI storage availability and network physics |
-| `fwdi clusters storage lustre-resize` | `Python` | Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters storage lustre-resize` | `Python` `Rust` | Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod) |
 | `fwdi clusters firewall update` | `Python` | Update authorized CIDRs or explicit public access policy |
-| `fwdi clusters upgrade paths` | `Python` | List available Kubernetes & vCluster upgrade paths |
-| `fwdi clusters upgrade trigger` | `Python` | Trigger an ordered, skew-safe cluster control-plane upgrade |
-| `fwdi clusters upgrade status` | `Python` | Inspect upgrade operation status |
-| `fwdi clusters upgrade rollback` | `Python` | Roll back a dedicated vCluster upgrade to its snapshot |
+| `fwdi clusters upgrade paths` | `Python` `Rust` | List available Kubernetes & vCluster upgrade paths |
+| `fwdi clusters upgrade trigger` | `Python` `Rust` | Trigger an ordered, skew-safe cluster control-plane upgrade |
+| `fwdi clusters upgrade status` | `Python` `Rust` | Inspect upgrade operation status |
+| `fwdi clusters upgrade rollback` | `Python` `Rust` | Roll back a dedicated vCluster upgrade to its snapshot |
 | `fwdi clusters upgrade converge-gpu-nodes` | `Python` | Converge deferred physical GPU node pools up to the host Kubernetes version |
 | `fwdi clusters ssh-keys set` | `Python` | Replace the authorized SSH public key set (or --disable) |
 | `fwdi clusters ssh-keys add` | `Python` | Append one SSH public key to a cluster's authorized key set |
 | `fwdi clusters node-access update` | `Python` | Update cluster Node Remote Access / Node Admin policy |
 | `fwdi clusters node-access reimage-complete` | `Python` | Submit hardware scrub & reimage evidence to complete a Level-2 downgrade |
-| `fwdi clusters private-links list` | `Python` | List PrivateLink / PSC endpoints attached to a cluster |
-| `fwdi clusters private-links create` | `Python` | Create a PrivateLink / PSC / cross-cloud VPN endpoint (TEST-gated; HTTP 501 in prod) |
-| `fwdi clusters private-links verify` | `Python` | Verify connectivity for a PrivateLink / PSC endpoint (TEST-gated; HTTP 501 in prod) |
-| `fwdi clusters private-links delete` | `Python` | Delete a PrivateLink / PSC endpoint from a cluster |
+| `fwdi clusters private-links list` | `Python` `Rust` | List PrivateLink / PSC endpoints attached to a cluster |
+| `fwdi clusters private-links create` | `Python` `Rust` | Create a PrivateLink / PSC / cross-cloud VPN endpoint (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters private-links verify` | `Python` `Rust` | Verify connectivity for a PrivateLink / PSC endpoint (TEST-gated; HTTP 501 in prod) |
+| `fwdi clusters private-links delete` | `Python` `Rust` | Delete a PrivateLink / PSC endpoint from a cluster |
 | `fwdi clusters s3-mounts list` | `Python` | List external object-storage mounts for a cluster |
 | `fwdi clusters s3-mounts create` | `Python` | Mount an external object-storage bucket into a cluster (TEST-gated; HTTP 501 in prod) |
 | `fwdi clusters s3-mounts verify` | `Python` | Verify access and connectivity for an external bucket mount (TEST-gated; HTTP 501 in prod) |
@@ -95,11 +111,11 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters self-heal` | `Python` | Trigger an automated hot-spare self-healing drill (TEST-gated; HTTP 501 in prod) |
 | `fwdi clusters sla-reconcile` | `Python` | Run a dry-run SLA / contract-delivery drift reconciliation for a cluster |
 | `fwdi clusters remittance submit` | `Python` | Submit bank wire remittance advice to unlock staging |
-| `fwdi clusters grafana get` | `Python` | Inspect Grafana exposure status and URL |
+| `fwdi clusters grafana get` | `Python` `Rust` | Inspect Grafana exposure status and URL |
 | `fwdi clusters grafana set` | `Python` | Enable or disable public Grafana dashboard exposure |
 | `fwdi clusters swap-generation` | `Python` | Swap cluster accelerator generation with contract amendment (TEST-gated; HTTP 501 in prod) |
-| `fwdi clusters manifests` | `Python` | Fetch rendered supercluster infrastructure manifests |
-| `fwdi clusters delete` | `Python` | Deallocate and decommission a Dedicated AI Cluster |
+| `fwdi clusters manifests` | `Python` `Rust` | Fetch rendered supercluster infrastructure manifests |
+| `fwdi clusters delete` | `Python` `Rust` | Deallocate and decommission a Dedicated AI Cluster |
 | `fwdi clusters audit-logs status` | `Python` | Inspect Kubernetes audit log streaming configuration and policy |
 | `fwdi clusters audit-logs enable` | `Python` | Enable non-blocking sidecar Kubernetes audit log streaming |
 | `fwdi clusters audit-logs disable` | `Python` | Disable customer audit log streaming sinks for a cluster |
@@ -110,6 +126,13 @@ Seven Dedicated Cluster Day-2 commands currently return HTTP `501` in production
 | `fwdi clusters audit-logs sinks verify` | `Python` | Verify IAM, TLS, and SSRF checks for an audit log sink |
 | `fwdi clusters audit-logs sinks delete` | `Python` | Delete a configured audit log sink |
 | `fwdi clusters audit-logs events` | `Python` | Query or export recent Kubernetes audit.k8s.io/v1 events |
+
+## Group Options
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--for, --owner-org-id` | No | - | Owner org ID when operating a client's cluster as an approved company (X-Fwdi-Act-For-Org) |
+| `--action-request-id` | No | - | Approved single-use owner agreement request ID for disruptive maintain actions |
 
 ## Commands
 
@@ -329,7 +352,7 @@ fwdi clusters explain [-h] [error_text]
 
 ### `fwdi clusters ssh`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect Private Node SSH connection metadata for a cluster
 
@@ -343,7 +366,7 @@ fwdi clusters ssh [-h] cluster_id
 
 ### `fwdi clusters quote`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Request a Dedicated AI Cluster pricing quote
 
@@ -361,7 +384,7 @@ fwdi clusters quote [-h] --gpu ACCELERATOR_TYPE --gpus XPU_COUNT [--term-months 
 
 ### `fwdi clusters validation list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List validation runs for a cluster
 
@@ -375,7 +398,7 @@ fwdi clusters validation list [-h] cluster_id
 
 ### `fwdi clusters validation create`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Create a cluster validation run
 
@@ -392,7 +415,7 @@ fwdi clusters validation create [-h] --customer-reference CUSTOMER_REFERENCE [--
 
 ### `fwdi clusters validation get`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect a cluster validation run
 
@@ -407,7 +430,7 @@ fwdi clusters validation get [-h] cluster_id run_id
 
 ### `fwdi clusters validation export`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Export a cluster validation evidence package
 
@@ -424,7 +447,7 @@ fwdi clusters validation export [-h] [--format {json,csv,html,zip}] [--out OUT] 
 
 ### `fwdi clusters validation artifact-download`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Download a customer-visible validation artifact
 
@@ -441,7 +464,7 @@ fwdi clusters validation artifact-download [-h] --out OUT cluster_id run_id arti
 
 ### `fwdi clusters validation handoff`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Execute reviewer/customer validation handoff action
 
@@ -458,7 +481,7 @@ fwdi clusters validation handoff [-h] --action {release,deliver,acknowledge} --p
 
 ### `fwdi clusters validation customer-acceptance`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Import a customer acceptance report (GCAT)
 
@@ -475,7 +498,7 @@ fwdi clusters validation customer-acceptance [-h] --metadata-file METADATA_FILE 
 
 ### `fwdi clusters validation cancel`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Cancel a running cluster validation run
 
@@ -490,7 +513,7 @@ fwdi clusters validation cancel [-h] cluster_id run_id
 
 ### `fwdi clusters logs`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect cluster control-plane provisioning logs
 
@@ -621,7 +644,7 @@ fwdi clusters helm upgrade [-h] [-n NAMESPACE] [--create-namespace] [--version C
 
 ### `fwdi clusters addons list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List digest-pinned platform-managed add-ons and installed state
 
@@ -685,7 +708,7 @@ fwdi clusters addons enable [-h] [--cluster CLUSTER_ID] [--version TARGET_VERSIO
 
 ### `fwdi clusters addons upgrade`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Upgrade a digest-pinned Plane 2B managed add-on (DAC-22)
 
@@ -1017,9 +1040,272 @@ fwdi clusters access viewers revoke [-h] cluster_id viewer_id
 | `cluster_id` | Yes | - | - |
 | `viewer_id` | Yes | - | - |
 
-### `fwdi clusters hardware-faults`
+### `fwdi clusters access companies list`
 
 **Runtime:** `Python`
+
+List company approvals on a cluster
+
+```text
+fwdi clusters access companies list [-h] [--include-inactive] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--include-inactive` | No | `false` | - |
+
+### `fwdi clusters access companies approve`
+
+**Runtime:** `Python`
+
+Approve another company to access a cluster you own
+
+```text
+fwdi clusters access companies approve [-h] --org-id APPROVED_ORG_ID [--level {view,operate,maintain}] [--scope {namespaces,cluster}] [-n ALLOWED_NAMESPACES] --expires-at EXPIRES_AT [--acknowledge-shell-data-access] [--allow-service-accounts] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--org-id` | Yes | - | - |
+| `--level` | No | `view` | Choices: `view`, `operate`, `maintain`. |
+| `--scope` | No | `namespaces` | Choices: `namespaces`, `cluster`. |
+| `-n, --namespace` | No | `[]` | - |
+| `--expires-at` | Yes | - | ISO-8601 expiry timestamp (e.g. 2027-06-01T00:00:00Z) |
+| `--acknowledge-shell-data-access` | No | `false` | Required for operate/maintain: acknowledge that a shell can read workload data |
+| `--allow-service-accounts` | No | `false` | Permit service accounts from the approved company at view or operate level (never maintain) |
+
+### `fwdi clusters access companies revoke`
+
+**Runtime:** `Python`
+
+Revoke or surrender a company cluster approval
+
+```text
+fwdi clusters access companies revoke [-h] [--reason REASON] cluster_id approval_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `approval_id` | Yes | - | - |
+| `--reason` | No | - | - |
+
+### `fwdi clusters access companies add-member`
+
+**Runtime:** `Python`
+
+Assign one of your company's users to an active approval
+
+```text
+fwdi clusters access companies add-member [-h] [--user-id USER_ID] [--email USER_EMAIL] [--name DISPLAY_NAME] [--principal-type {user,service_account}] cluster_id approval_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `approval_id` | Yes | - | - |
+| `--user-id` | No | - | - |
+| `--email` | No | - | - |
+| `--name` | No | - | - |
+| `--principal-type` | No | `user` | Principal type ('user' or 'service_account' when owner enabled allowServiceAccounts) Choices: `user`, `service_account`. |
+
+### `fwdi clusters access companies remove-member`
+
+**Runtime:** `Python`
+
+Remove a named user from a company approval
+
+```text
+fwdi clusters access companies remove-member [-h] cluster_id approval_id member_user_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `approval_id` | Yes | - | - |
+| `member_user_id` | Yes | - | - |
+
+### `fwdi clusters shared`
+
+**Runtime:** `Python` `Rust`
+
+List clusters shared with your organization ('Shared with us')
+
+```text
+fwdi clusters shared [-h] [--assigned-to-me]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--assigned-to-me` | No | `false` | - |
+
+### `fwdi clusters connection-info`
+
+**Runtime:** `Python` `Rust`
+
+Fetch secret-free OIDC connection details for a cluster without org-admin rights
+
+```text
+fwdi clusters connection-info [-h] [--for CONNECTION_OWNER_ORG_ID] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--for, --owner-org-id` | No | - | Explicit cluster owner organization ID when multiple owners share the same cluster ID |
+
+### `fwdi clusters action-authority`
+
+**Runtime:** `Python` `Rust`
+
+Fetch the canonical FCLI-41a cluster action authority table shared by server, CLI, SDKs, and Console
+
+```text
+fwdi clusters action-authority [-h]
+```
+
+### `fwdi clusters requests list`
+
+**Runtime:** `Python` `Rust`
+
+List disruptive action requests for a cluster
+
+```text
+fwdi clusters requests list [-h] [--status STATUS] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--status` | No | - | - |
+
+### `fwdi clusters requests get`
+
+**Runtime:** `Python` `Rust`
+
+Fetch one disruptive action request
+
+```text
+fwdi clusters requests get [-h] cluster_id request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `request_id` | Yes | - | - |
+
+### `fwdi clusters requests create`
+
+**Runtime:** `Python` `Rust`
+
+Request owner agreement before a disruptive maintain action
+
+```text
+fwdi clusters requests create [-h] [--for REQ_OWNER_ORG_ID] --action {checkpoint_drain,reboot,replacement,restoration,upgrade,maintenance} --summary SUMMARY --reason REASON [--machine-id MACHINE_IDS] [--operation-id OPERATION_ID] [--window-start WINDOW_START] [--window-end WINDOW_END] [--expires-at EXPIRES_AT] [--wait] [--timeout-seconds TIMEOUT_SECONDS] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--for, --owner-org-id` | No | - | Cluster owner organization ID |
+| `--action` | Yes | - | Choices: `checkpoint_drain`, `reboot`, `replacement`, `restoration`, `upgrade`, `maintenance`. |
+| `--summary` | Yes | - | - |
+| `--reason` | Yes | - | - |
+| `--machine-id` | No | `[]` | - |
+| `--operation-id` | No | - | - |
+| `--window-start` | No | - | - |
+| `--window-end` | No | - | - |
+| `--expires-at` | No | - | - |
+| `--wait` | No | `false` | Poll until owner approves or refuses |
+| `--timeout-seconds` | No | `300` | - |
+
+### `fwdi clusters requests approve`
+
+**Runtime:** `Python` `Rust`
+
+Approve a disruptive action request (human cluster owner/admin)
+
+```text
+fwdi clusters requests approve [-h] [--note DECISION_NOTE] cluster_id request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `request_id` | Yes | - | - |
+| `--note` | No | - | - |
+
+### `fwdi clusters requests refuse`
+
+**Runtime:** `Python` `Rust`
+
+Refuse a disruptive action request (human cluster owner/admin)
+
+```text
+fwdi clusters requests refuse [-h] [--note DECISION_NOTE] cluster_id request_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `request_id` | Yes | - | - |
+| `--note` | No | - | - |
+
+### `fwdi clusters maintenance-windows list`
+
+**Runtime:** `Python` `Rust`
+
+List maintenance windows for a cluster
+
+```text
+fwdi clusters maintenance-windows list [-h] [--include-inactive] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--include-inactive` | No | `false` | - |
+
+### `fwdi clusters maintenance-windows create`
+
+**Runtime:** `Python` `Rust`
+
+Create a bounded maintenance window (human cluster owner/admin)
+
+```text
+fwdi clusters maintenance-windows create [-h] --org-id APPROVED_ORG_ID --action {checkpoint_drain,reboot,replacement,restoration,upgrade,maintenance} [--machine-id ALLOWED_MACHINE_IDS] --starts-at STARTS_AT --ends-at ENDS_AT [--reason REASON] cluster_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `--org-id` | Yes | - | - |
+| `--action` | Yes | - | Choices: `checkpoint_drain`, `reboot`, `replacement`, `restoration`, `upgrade`, `maintenance`. |
+| `--machine-id` | No | `[]` | - |
+| `--starts-at` | Yes | - | - |
+| `--ends-at` | Yes | - | - |
+| `--reason` | No | - | - |
+
+### `fwdi clusters maintenance-windows revoke`
+
+**Runtime:** `Python` `Rust`
+
+Immediately revoke an active maintenance window
+
+```text
+fwdi clusters maintenance-windows revoke [-h] cluster_id window_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `cluster_id` | Yes | - | - |
+| `window_id` | Yes | - | - |
+
+### `fwdi clusters hardware-faults`
+
+**Runtime:** `Python` `Rust`
 
 List GPU hardware fault incidents for a Dedicated AI Cluster (DAC-23)
 
@@ -1090,7 +1376,7 @@ fwdi clusters remediation-policy [-h] [--mode {notify_only,quarantine_and_idle_r
 
 ### `fwdi clusters create`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Provision a Dedicated AI Cluster with contract sync
 
@@ -1113,7 +1399,7 @@ fwdi clusters create [-h] --name NAME --gpu ACCELERATOR_TYPE --gpus XPU_COUNT [-
 
 ### `fwdi clusters storage update`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Update cluster 4-tier AI storage configuration
 
@@ -1150,7 +1436,7 @@ fwdi clusters storage availability [-h] [--region REGION] [--gpu ACCELERATOR_TYP
 
 ### `fwdi clusters storage lustre-resize`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Perform an online Managed Lustre capacity/throughput resize (TEST-gated; HTTP 501 in prod)
 
@@ -1183,7 +1469,7 @@ fwdi clusters firewall update [-h] [--cidr CIDRS] [--public-access] [--acknowled
 
 ### `fwdi clusters upgrade paths`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List available Kubernetes & vCluster upgrade paths
 
@@ -1199,7 +1485,7 @@ fwdi clusters upgrade paths [-h] [--track {lts,latest}] [--disruption-mode DISRU
 
 ### `fwdi clusters upgrade trigger`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Trigger an ordered, skew-safe cluster control-plane upgrade
 
@@ -1218,7 +1504,7 @@ fwdi clusters upgrade trigger [-h] [--track {lts,latest}] [--target-k8s-version 
 
 ### `fwdi clusters upgrade status`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect upgrade operation status
 
@@ -1233,7 +1519,7 @@ fwdi clusters upgrade status [-h] cluster_id operation_id
 
 ### `fwdi clusters upgrade rollback`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Roll back a dedicated vCluster upgrade to its snapshot
 
@@ -1334,7 +1620,7 @@ fwdi clusters node-access reimage-complete [-h] --workflow-id WORKFLOW_ID --hard
 
 ### `fwdi clusters private-links list`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 List PrivateLink / PSC endpoints attached to a cluster
 
@@ -1348,7 +1634,7 @@ fwdi clusters private-links list [-h] cluster_id
 
 ### `fwdi clusters private-links create`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Create a PrivateLink / PSC / cross-cloud VPN endpoint (TEST-gated; HTTP 501 in prod)
 
@@ -1367,7 +1653,7 @@ fwdi clusters private-links create [-h] [--type {aws_privatelink,gcp_psc,aws_gcp
 
 ### `fwdi clusters private-links verify`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Verify connectivity for a PrivateLink / PSC endpoint (TEST-gated; HTTP 501 in prod)
 
@@ -1382,7 +1668,7 @@ fwdi clusters private-links verify [-h] cluster_id link_id
 
 ### `fwdi clusters private-links delete`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Delete a PrivateLink / PSC endpoint from a cluster
 
@@ -1545,7 +1831,7 @@ fwdi clusters remittance submit [-h] --wire-ref WIRE_REF [--invoice-id INVOICE_I
 
 ### `fwdi clusters grafana get`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Inspect Grafana exposure status and URL
 
@@ -1592,7 +1878,7 @@ fwdi clusters swap-generation [-h] --target-accelerator TARGET_ACCELERATOR [--ta
 
 ### `fwdi clusters manifests`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Fetch rendered supercluster infrastructure manifests
 
@@ -1606,7 +1892,7 @@ fwdi clusters manifests [-h] cluster_id
 
 ### `fwdi clusters delete`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Deallocate and decommission a Dedicated AI Cluster
 

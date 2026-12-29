@@ -1,9 +1,9 @@
 ---
 title: "ForwardClient (Rust)"
-description: "Auto-generated method reference for fwdi_client::ForwardClient (v0.2.2)."
+description: "Auto-generated method reference for fwdi_client::ForwardClient (v0.2.3)."
 ---
 
-Generated directly from `crates/fwdi-client/src` (`v0.2.2`). Every method honors canonical host separation (`api.fwdi.ai` vs `bff.fwdi.ai` vs `auth.fwdi.ai`), `X-Request-Id` correlation, and bounded `Retry-After` retries.
+Generated directly from `crates/fwdi-client/src` (`v0.2.3`). Every method honors canonical host separation (`api.fwdi.ai` vs `bff.fwdi.ai` vs `auth.fwdi.ai`), `X-Request-Id` correlation, and bounded `Retry-After` retries.
 
 ## Core, Inference & Deployments
 
@@ -36,6 +36,14 @@ pub fn auth_url(&self) -> &str
 ```rust
 pub fn org_id(&self) -> Option<&str>
 ```
+
+### `with_acting_for`
+
+```rust
+pub fn with_acting_for(&self, owner_org_id: Option<&str>, action_request_id: Option<&str>,) -> Self
+```
+
+Return a cloned client configured with `X-Fwdi-Act-For-Org` and optional `X-Fwdi-Action-Request-Id`.
 
 ### `http_client`
 
@@ -301,7 +309,7 @@ pub async fn revoke_key(&self, key_id: &str) -> Result<serde_json::Value, Client
 pub async fn rotate_key(&self, old_key_id: &str, req: &CreateKeyRequest, idempotency_key: Option<String>,) -> Result<RotateKeyResult, ClientError>
 ```
 
-Safely rotate an API key: create replacement -&gt; verify replacement against `/health` -&gt; revoke old key.
+Safely rotate an API key: create replacement -&gt; verify replacement against authenticated `GET /v1/models` -&gt; revoke old key.
 
 ## Audit Export (Control Plane: bff.fwdi.ai)
 
@@ -571,6 +579,66 @@ pub async fn list_clusters(&self) -> Result<serde_json::Value, ClientError>
 pub async fn get_cluster(&self, cluster_id: &str) -> Result<serde_json::Value, ClientError>
 ```
 
+### `list_shared_clusters`
+
+```rust
+pub async fn list_shared_clusters(&self, assigned_to_me: bool,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_connection_info`
+
+```rust
+pub async fn get_cluster_connection_info(&self, cluster_id: &str, owner_org_id: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_action_authority`
+
+```rust
+pub async fn get_cluster_action_authority(&self) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_cluster_action_requests`
+
+```rust
+pub async fn list_cluster_action_requests(&self, cluster_id: &str, status: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `get_cluster_action_request`
+
+```rust
+pub async fn get_cluster_action_request(&self, cluster_id: &str, request_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_cluster_action_request`
+
+```rust
+pub async fn create_cluster_action_request(&self, cluster_id: &str, body: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `decide_cluster_action_request`
+
+```rust
+pub async fn decide_cluster_action_request(&self, cluster_id: &str, request_id: &str, decision: &str, decision_note: Option<&str>,) -> Result<serde_json::Value, ClientError>
+```
+
+### `list_cluster_maintenance_windows`
+
+```rust
+pub async fn list_cluster_maintenance_windows(&self, cluster_id: &str, include_inactive: bool,) -> Result<serde_json::Value, ClientError>
+```
+
+### `create_cluster_maintenance_window`
+
+```rust
+pub async fn create_cluster_maintenance_window(&self, cluster_id: &str, body: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `revoke_cluster_maintenance_window`
+
+```rust
+pub async fn revoke_cluster_maintenance_window(&self, cluster_id: &str, window_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
 ### `get_cluster_kubeconfig`
 
 ```rust
@@ -693,4 +761,18 @@ pub async fn launch_compute_instance(&self, spec: &serde_json::Value, idempotenc
 
 ```rust
 pub async fn terminate_compute_instance(&self, allocation_id: &str,) -> Result<serde_json::Value, ClientError>
+```
+
+## OmniScheduler Placement Quotes & Availability (`ENG-10626`)
+
+### `scheduler_quote`
+
+```rust
+pub async fn scheduler_quote(&self, spec: &serde_json::Value,) -> Result<serde_json::Value, ClientError>
+```
+
+### `compute_availability`
+
+```rust
+pub async fn compute_availability(&self, query: &[(String, String)],) -> Result<serde_json::Value, ClientError>
 ```

@@ -1,9 +1,9 @@
 ---
 title: "Python SDK Overview"
-description: "Typed sync and async Python SDK (fwdi v0.9.0) with LocalForwardServer."
+description: "Typed sync and async Python SDK (fwdi v0.9.2) with LocalForwardServer."
 ---
 
-`fwdi` (`v0.9.0`) ships synchronous (`ForwardClient`) and asynchronous (`AsyncForwardClient`) clients with 100% method parity across Agent Factory, Model Factory, Inference, and Compute, plus the zero-dependency `$0`-burn `LocalForwardServer`.
+`fwdi` (`v0.9.2`) ships synchronous (`ForwardClient`) and asynchronous (`AsyncForwardClient`) clients with 100% method parity across Agent Factory, Model Factory, Inference, and Compute, plus the zero-dependency `$0`-burn `LocalForwardServer`.
 
 ## Install
 
@@ -52,56 +52,11 @@ with LocalForwardServer() as srv:
 ```
 </CodeGroup>
 
-## End-to-End Cookbook Examples
-
-<CodeGroup>
-```python Service Account + Chat + Error Handling
-import os
-from fwdi import ForwardClient
-from fwdi.service_accounts import ForwardApiError, ServiceAccountTokenProvider
-
-provider = ServiceAccountTokenProvider(
-    client_id=os.environ["FWDI_CLIENT_ID"],
-    client_secret=os.environ["FWDI_CLIENT_SECRET"],
-)
-with ForwardClient(token_provider=provider) as client:
-    model_id = client.list_models()["data"][0]["id"]
-    reply = client.chat_completions(
-        model=model_id,
-        messages=[{"role": "user", "content": "Summarize clause 4.2 in one sentence."}],
-        max_tokens=256,
-        temperature=0,
-    )
-    print(reply["choices"][0]["message"]["content"])
-
-    try:
-        print(len(client.list_deployments()["deployments"]))
-    except ForwardApiError as exc:
-        print(f"HTTP {exc.status_code} ({exc.code}) req={exc.request_id} scope={exc.missing_scope}")
-```
-
-```python Async Org Audit Logs + Files & Batch
-import asyncio, os
-from fwdi import AsyncForwardClient
-
-async def main() -> None:
-    async with AsyncForwardClient(
-        api_key=os.environ["FWDI_API_KEY"],
-        grid_token=os.environ["FWDI_GRID_TOKEN"],
-        org_id=os.environ["FWDI_ORG_ID"],
-    ) as client:
-        events = await client.query_org_audit_logs_events(limit=10)
-        print("Recent audit events:", len(events.get("events", [])))
-
-asyncio.run(main())
-```
-</CodeGroup>
-
 ## Reference Modules
 
 <CardGroup cols={2}>
   <Card title="ForwardClient & AsyncForwardClient" icon="code" href="/sdk/python/client">
-    336 sync and 336 async methods across inference, deployments, clusters, sandboxes, agents, and training.
+    383 sync and 383 async methods across inference, deployments, clusters, sandboxes, agents, and training.
   </Card>
   <Card title="Service Accounts, Auth & Errors" icon="shield-halved" href="/sdk/python/service-accounts">
     Scoped service accounts, OIDC token exchange, ForwardApiError, pagination, and lifecycle waiters.

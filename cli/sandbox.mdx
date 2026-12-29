@@ -3,7 +3,7 @@ title: "fwdi sandbox"
 description: "Manage Forward Sandboxes within your workspace's runtime limits"
 ---
 
-**Runtime support:** `Python` (`15` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.2`)  
+**Runtime support:** `Python` (`15` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi sandbox` / `forward sandbox`  
 **Leaf commands:** 15
 
@@ -16,7 +16,7 @@ Manage Forward Sandboxes within your workspace's runtime limits
 | `fwdi sandbox list` | `Python` `Rust` | List sandboxes |
 | `fwdi sandbox create` | `Python` `Rust` | Create a sandbox |
 | `fwdi sandbox exec` | `Python` `Rust` | Execute a command inside a sandbox |
-| `fwdi sandbox ssh` | `Python` | Retrieve SSH connection details or run a remote command on a sandbox |
+| `fwdi sandbox ssh` | `Python` | Mint a short-lived SSH token, retrieve SSH connection details, or run a remote command on a sandbox |
 | `fwdi sandbox pause` | `Python` | Pause a sandbox |
 | `fwdi sandbox resume` | `Python` | Resume a sandbox |
 | `fwdi sandbox checkpoint` | `Python` | Checkpoint a sandbox |
@@ -83,16 +83,22 @@ fwdi sandbox exec [-h] [--workdir WORKDIR] sandbox_id cmd [cmd ...]
 
 **Runtime:** `Python`
 
-Retrieve SSH connection details or run a remote command on a sandbox
+Mint a short-lived SSH token, retrieve SSH connection details, or run a remote command on a sandbox
 
 ```text
-fwdi sandbox ssh [-h] [--cmd CMD] sandbox_id
+fwdi sandbox ssh [-h] [--cmd CMD] [--allow-cidr ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP] [--ssh-key SSH_KEY] [--ttl TTL] [--print-command] sandbox_id
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `sandbox_id` | Yes | - | - |
 | `--cmd` | No | - | Optional command to execute over the sandbox control channel |
+| `--allow-cidr` | No | `[]` | Allowed client CIDR for SSH access (repeatable, for example `203.0.113.7/32`) |
+| `--allow-my-ip` | No | `false` | Resolve caller's IP as a `/32` CIDR (or `/128` for IPv6) for the SSH allowlist |
+| `--my-ip` | No | - | Explicit caller IP converted to `/32` CIDR for SSH allowlist (implies `--allow-my-ip`) |
+| `--ssh-key` | No | - | Optional SSH public key string or `.pub` file path |
+| `--ttl` | No | `300` | Short-lived SSH certificate TTL in seconds |
+| `--print-command` | No | `false` | Return ready-to-run `ssh` command without opening an interactive session |
 
 ### `fwdi sandbox pause`
 

@@ -3,7 +3,7 @@ title: "fwdi vector-maps"
 description: "Build, inspect, and query tenant-isolated 3D Vector Maps"
 ---
 
-**Runtime support:** `Python` (`fwdi v0.9.0` — invoke via `uvx fwdi vector-maps ...` if using the Rust binary)  
+**Runtime support:** `Python` (`4` commands) · `Rust` (`1` commands in `fwdi-cli v0.2.3`)  
 **Aliases:** `fwdi vector-maps` / `forward vector-maps`  
 **Leaf commands:** 4
 
@@ -15,7 +15,7 @@ Build, inspect, and query tenant-isolated 3D Vector Maps
 | :--- | :--- | :--- |
 | `fwdi vector-maps jobs create` | `Python` | Start a 3D Vector Map projection job |
 | `fwdi vector-maps jobs get` | `Python` | Get status & manifest of a 3D Vector Map job |
-| `fwdi vector-maps points` | `Python` | Fetch 3D Vector Map points (json or binary byte count) |
+| `fwdi vector-maps points` | `Python` `Rust` | Fetch 3D Vector Map points (json or binary byte count) |
 | `fwdi vector-maps query` | `Python` | Project a live semantic query into an existing 3D Vector Map |
 
 ## Commands
@@ -55,7 +55,7 @@ fwdi vector-maps jobs get [-h] [--source-backend SOURCE_BACKEND] job_id
 
 ### `fwdi vector-maps points`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
 Fetch 3D Vector Map points (json or binary byte count)
 

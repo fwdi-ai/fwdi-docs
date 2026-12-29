@@ -3,7 +3,7 @@ title: "CLI Reference Overview"
 description: "Auto-generated CLI reference, exit codes, and Python/Rust matrix for fwdi and forward."
 ---
 
-Auto-generated directly from Python `fwdi` (`v0.9.0`, **45 command groups / 409 leaf commands**) and native single-binary Rust `fwdi-cli` (`v0.2.2`). Every executable example in these docs is verified by `fwdi qualify docs-parity` in CI.
+Auto-generated directly from Python `fwdi` (`v0.9.2`, **46 command groups / 442 leaf commands**) and native single-binary Rust `fwdi-cli` (`v0.2.3`). Every executable example in these docs is verified by `fwdi qualify docs-parity` in CI.
 
 ## Install
 
@@ -60,32 +60,33 @@ Both Python `fwdi` and Rust `fwdi-cli` enforce identical exit codes for CI pipel
 | `5` | `CLIExitCode.NOT_FOUND` | Requested resource not found or outside tenant scope (HTTP 404). |
 | `6` | `CLIExitCode.CONFLICT` | State conflict, precondition mismatch, or idempotency collision (HTTP 409 / 412). |
 | `7` | `CLIExitCode.RATE_LIMITED` | Rate limit exceeded; retry after Retry-After seconds (HTTP 429). |
-| `8` | `CLIExitCode.TRANSIENT` | Transient network or upstream 5xx error; safe to retry with backoff. |
+| `8` | `CLIExitCode.TRANSIENT` | Network failure or upstream error (HTTP 5xx). Safe to retry with backoff if the command only reads. Anything else may have taken effect, so check first. This matters most for `exec`, because its command may have run. |
 | `9` | `CLIExitCode.TIMEOUT` | Client polling or request timeout exceeded. |
+| `20` | `CLIExitCode.AWAITING_OWNER_AGREEMENT` | Disruptive cross-organization cluster action requires the cluster owner's explicit agreement (submit/poll `forward clusters requests`). |
 
 ## Command Groups
 
 | Command Group | Leaf Commands | Runtime Support | Description |
 | :--- | :--- | :--- | :--- |
-| [`fwdi login`](/cli/login) | 1 | `Python` | Save Forward API key and base URLs to ~/.forward/config.json |
+| [`fwdi login`](/cli/login) | 1 | `Python` `Rust` | Save Forward API key and base URLs to ~/.forward/config.json |
 | [`fwdi auth`](/cli/auth) | 4 | `Python` `Rust` | Manage local authentication profiles and inspect active identity |
 | [`fwdi context`](/cli/context) | 4 | `Python` `Rust` | Manage named Forward workspace contexts and active organization |
-| [`fwdi capabilities`](/cli/capabilities) | 1 | `Python` | Inspect enabled entitlements and the 30-workflow automation catalog |
+| [`fwdi capabilities`](/cli/capabilities) | 1 | `Python` `Rust` | Inspect enabled entitlements and the 30-workflow automation catalog |
 | [`fwdi doctor`](/cli/doctor) | 1 | `Python` `Rust` | Run local credential, config permission, binary, and API health checks |
 | [`fwdi usage`](/cli/usage) | 6 | `Python` `Rust` | Inspect Forward workspace usage, quota, run receipts, and CSV/JSON exports |
 | [`fwdi keys`](/cli/keys) | 4 | `Python` `Rust` | Manage scoped workspace API keys (list, create, rotate, revoke) |
 | [`fwdi service-accounts`](/cli/service-accounts) | 12 | `Python` `Rust` | Manage scoped organization service accounts, secrets, and keyless OIDC federation |
-| [`fwdi onboarding`](/cli/onboarding) | 2 | `Python` | Inspect or complete workspace onboarding status |
-| [`fwdi settings`](/cli/settings) | 2 | `Python` | Inspect or update permitted organization workspace settings |
-| [`fwdi policy`](/cli/policy) | 6 | `Python` | Inspect, diff, and update permitted governance and routing policies |
+| [`fwdi onboarding`](/cli/onboarding) | 2 | `Python` `Rust` | Inspect or complete workspace onboarding status |
+| [`fwdi settings`](/cli/settings) | 2 | `Python` `Rust` | Inspect or update permitted organization workspace settings |
+| [`fwdi policy`](/cli/policy) | 6 | `Python` `Rust` | Inspect, diff, and update permitted governance and routing policies |
 | [`fwdi audit`](/cli/audit) | 10 | `Python` `Rust` | Query, stream, and export organization & serverless multi-tenant audit logs |
-| [`fwdi webhooks`](/cli/webhooks) | 2 | `Python` | Configure and test customer quota alert webhooks |
-| [`fwdi status`](/cli/status) | 1 | `Python` | Inspect public Forward service health status |
-| [`fwdi support`](/cli/support) | 4 | `Python` | Preview redacted diagnostic bundles and manage org-scoped Forward Support requests |
+| [`fwdi webhooks`](/cli/webhooks) | 2 | `Python` `Rust` | Configure and test customer quota alert webhooks |
+| [`fwdi status`](/cli/status) | 1 | `Python` `Rust` | Inspect public Forward service health status |
+| [`fwdi support`](/cli/support) | 4 | `Python` `Rust` | Preview redacted diagnostic bundles and manage org-scoped Forward Support requests |
 | [`fwdi agent`](/cli/agent) | 13 | `Python` `Rust` | Estimate, delegate, inspect receipts, cancel, and resume Forward Agent runs |
-| [`fwdi mcp`](/cli/mcp) | 3 | `Python` | Inspect, verify, and disconnect scoped MCP tool connections |
-| [`fwdi vault`](/cli/vault) | 5 | `Python` | Inspect scoped Agent Vault metadata and manage bounded file uploads |
-| [`fwdi clusters`](/cli/clusters) | 93 | `Python` `Rust` | Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig |
+| [`fwdi mcp`](/cli/mcp) | 3 | `Python` `Rust` | Inspect, verify, and disconnect scoped MCP tool connections |
+| [`fwdi vault`](/cli/vault) | 5 | `Python` `Rust` | Inspect scoped Agent Vault metadata and manage bounded file uploads |
+| [`fwdi clusters`](/cli/clusters) | 109 | `Python` `Rust` | Inspect Dedicated AI Clusters and connect via SSO/OIDC kubeconfig |
 | [`fwdi files`](/cli/files) | 5 | `Python` `Rust` | Manage scoped files for batch inference and training inputs |
 | [`fwdi batch`](/cli/batch) | 5 | `Python` `Rust` | Submit, monitor, cancel, and retrieve file-backed batch inference jobs |
 | [`fwdi deployments`](/cli/deployments) | 5 | `Python` `Rust` | Manage dedicated inference deployments |
@@ -94,22 +95,23 @@ Both Python `fwdi` and Rust `fwdi-cli` enforce identical exit codes for CI pipel
 | [`fwdi models`](/cli/models) | 1 | `Python` `Rust` | Inspect Forward Hosted and Gateway models |
 | [`fwdi inference`](/cli/inference) | 1 | `Python` `Rust` | Test Forward Inference endpoints |
 | [`fwdi sandbox`](/cli/sandbox) | 15 | `Python` `Rust` | Manage Forward Sandboxes within your workspace's runtime limits |
-| [`fwdi tunnel`](/cli/tunnel) | 2 | `Python` | Manage authenticated Forward Tunnels |
-| [`fwdi env`](/cli/env) | 4 | `Python` | Forward Environments & Verifiers Hub |
+| [`fwdi tunnel`](/cli/tunnel) | 2 | `Python` `Rust` | Manage authenticated Forward Tunnels |
+| [`fwdi env`](/cli/env) | 4 | `Python` `Rust` | Forward Environments & Verifiers Hub |
 | [`fwdi eval`](/cli/eval) | 4 | `Python` `Rust` | Hosted Evaluations & Non-Generative Scorer |
-| [`fwdi traces`](/cli/traces) | 5 | `Python` | Forward Traces observability & Eval/RL promotion |
+| [`fwdi traces`](/cli/traces) | 5 | `Python` `Rust` | Forward Traces observability & Eval/RL promotion |
 | [`fwdi volumes`](/cli/volumes) | 3 | `Python` `Rust` | Manage Persistent Training Volumes |
 | [`fwdi train`](/cli/train) | 59 | `Python` `Rust` | Manage Hosted Training lifecycle |
-| [`fwdi compute`](/cli/compute) | 5 | `Python` `Rust` | Self-serve Multi-XPU On-Demand Compute |
-| [`fwdi yield`](/cli/yield) | 11 | `Python` | Forward Elastic Yield (Mode 1 P0a lending & Mode 2 Partner Supply) |
-| [`fwdi marketplace`](/cli/marketplace) | 5 | `Python` | Discover authorized marketplace listings, access requests, and server leases |
-| [`fwdi grants`](/cli/grants) | 4 | `Python` | Manage external cloud grant packages without surrendering account control |
-| [`fwdi reseller`](/cli/reseller) | 4 | `Python` | Operate authorized Mode 2B reseller child organizations and bounded allocations |
-| [`fwdi qualify`](/cli/qualify) | 2 | `Python` | Evaluate 30-workflow release qualification scorecard and executable docs parity |
-| [`fwdi architect`](/cli/architect) | 4 | `Python` | Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights) |
-| [`fwdi studio`](/cli/studio) | 14 | `Python` | Operate Forward Agent Studio (flows, connectors, guardrails, simulations) |
-| [`fwdi reimaginer`](/cli/reimaginer) | 7 | `Python` | Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs) |
-| [`fwdi vector-maps`](/cli/vector-maps) | 4 | `Python` | Build, inspect, and query tenant-isolated 3D Vector Maps |
+| [`fwdi compute`](/cli/compute) | 13 | `Python` `Rust` | Self-serve Multi-XPU On-Demand Compute |
+| [`fwdi yield`](/cli/yield) | 11 | `Python` `Rust` | Forward Elastic Yield (Mode 1 P0a lending & Mode 2 Partner Supply) |
+| [`fwdi marketplace`](/cli/marketplace) | 5 | `Python` `Rust` | Discover authorized marketplace listings, access requests, and server leases |
+| [`fwdi grants`](/cli/grants) | 4 | `Python` `Rust` | Manage external cloud grant packages without surrendering account control |
+| [`fwdi reseller`](/cli/reseller) | 8 | `Python` `Rust` | Operate authorized Mode 2B reseller child organizations and bounded allocations |
+| [`fwdi qualify`](/cli/qualify) | 2 | `Python` `Rust` | Evaluate 30-workflow release qualification scorecard and executable docs parity |
+| [`fwdi architect`](/cli/architect) | 4 | `Python` `Rust` | Operate Forward Architect (workspace, Stage-01 plan, 3-stage build, insights) |
+| [`fwdi studio`](/cli/studio) | 14 | `Python` `Rust` | Operate Forward Agent Studio (flows, connectors, guardrails, simulations) |
+| [`fwdi reimaginer`](/cli/reimaginer) | 7 | `Python` `Rust` | Operate Forward Reimaginer (RADAR FDE engagements & stage sign-offs) |
+| [`fwdi vector-maps`](/cli/vector-maps) | 4 | `Python` `Rust` | Build, inspect, and query tenant-isolated 3D Vector Maps |
 | [`fwdi local`](/cli/local) | 17 | `Python` | Run $0-burn local small tests & remote-parity emulators across all Forward products |
-| [`fwdi secops`](/cli/secops) | 13 | `Python` | Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets |
+| [`fwdi secops`](/cli/secops) | 10 | `Python` `Rust` | Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets |
+| [`fwdi pods`](/cli/pods) | 8 | `Python` `Rust` | Manage Forward Compute Pods (GPU and CPU Spot & On-Demand containers) |
 | [`fwdi version`](/cli/version) | 1 | `Rust` | Print CLI version and build metadata. |
