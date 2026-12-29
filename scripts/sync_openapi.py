@@ -115,24 +115,36 @@ def _filter_spec(
     return doc, stats
 
 
-def sync_openapi_specs(source_dir: Path, out_dir: Path) -> dict[str, Any]:
-    """Filter inference, agent, and grid OpenAPI 3.1 specs into `out_dir`."""
+def sync_openapi_specs(source_dir: Path, out_dir: Path, *, partner_dir: Path | None = None) -> dict[str, Any]:
+    """Filter inference, grid, identity, and partner OpenAPI 3.1 specs into `out_dir`."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    agent_raw = json.loads((source_dir / "agent.openapi.json").read_text(encoding="utf-8"))
     inference_raw = json.loads((source_dir / "inference.openapi.json").read_text(encoding="utf-8"))
     grid_raw = json.loads((source_dir / "grid.openapi.json").read_text(encoding="utf-8"))
 
-    agent_doc, agent_stats = _filter_spec(agent_raw)
-    # Deduplicate overlapping agent routes out of inference so Mintlify endpoint slugs remain unique.
-    agent_paths = set(agent_doc.get("paths", {}).keys())
-    inference_doc, inference_stats = _filter_spec(inference_raw, exclude_paths=agent_paths)
+    inference_doc, inference_stats = _filter_spec(inference_raw)
     grid_doc, grid_stats = _filter_spec(grid_raw, strip_unprovisioned=True)
 
-    outputs = {
+    outputs: dict[str, tuple[dict[str, Any], dict[str, int]]] = {
         "inference.openapi.json": (inference_doc, inference_stats),
-        "agent.openapi.json": (agent_doc, agent_stats),
         "grid.openapi.json": (grid_doc, grid_stats),
     }
+
+    identity_path = source_dir / "identity.openapi.json"
+    if identity_path.is_file():
+        identity_raw = json.loads(identity_path.read_text(encoding="utf-8"))
+        outputs["identity.openapi.json"] = _filter_spec(identity_raw, strip_unprovisioned=False)
+
+    resolved_partner = partner_dir or (source_dir.parent.parent / "partner" / "v1")
+    partner_path = resolved_partner / "partner.openapi.json"
+    if partner_path.is_file():
+        partner_raw = json.loads(partner_path.read_text(encoding="utf-8"))
+        outputs["partner.openapi.json"] = _filter_spec(partner_raw, strip_unprovisioned=False)
+
+    # Remove retired empty agent.openapi.json if still present.
+    retired_agent = out_dir / "agent.openapi.json"
+    if retired_agent.exists():
+        retired_agent.unlink()
+
     summary: dict[str, Any] = {}
     for filename, (doc, stats) in outputs.items():
         target = out_dir / filename
