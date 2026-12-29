@@ -1,17 +1,18 @@
 ---
 title: "API Reference Overview"
-description: "Interactive OpenAPI 3.1 reference across Inference API (api.fwdi.ai), Agent Factory API (api.fwdi.ai), and Control Plane API (bff.fwdi.ai)."
+description: "Interactive OpenAPI 3.1 v1.0.0 reference across Inference API (api.fwdi.ai), Control Plane API (bff.fwdi.ai), Identity API (auth.fwdi.ai), and Partner API (bff.fwdi.ai)."
 ---
 
-The interactive API Reference is generated directly from the sanitized, Sigstore-attested OpenAPI 3.1 specifications published in [`fwdi-ai/fwdi-openapi`](https://github.com/fwdi-ai/fwdi-openapi), with internal routes, internal orchestration properties, and unprovisioned HTTP `501` routes filtered out.
+The interactive API Reference is generated directly from the sanitized **v1.0.0** OpenAPI 3.1 specifications published in [`fwdi-ai/fwdi-openapi`](https://github.com/fwdi-ai/fwdi-openapi), with internal routes, internal orchestration properties, and unprovisioned HTTP `501` routes filtered out.
 
-## Canonical API Surfaces
+## Canonical API Surfaces (`v1.0.0`)
 
 | Surface | Production Base URL | TEST Base URL | OpenAPI 3.1 Spec |
 | :--- | :--- | :--- | :--- |
 | **Inference API** | `https://api.fwdi.ai` | `https://api.test.fwdi.ai` | `openapi/inference.openapi.json` |
-| **Agent Factory API** | `https://api.fwdi.ai` | `https://api.test.fwdi.ai` | `openapi/agent.openapi.json` |
 | **Control Plane API** | `https://bff.fwdi.ai` | `https://bff.test.fwdi.ai` | `openapi/grid.openapi.json` |
+| **Identity API** | `https://auth.fwdi.ai` | `https://auth.test.fwdi.ai` | `openapi/identity.openapi.json` |
+| **Partner API** | `https://bff.fwdi.ai` | `https://bff.test.fwdi.ai` | `openapi/partner.openapi.json` |
 
 ## Authentication Header
 
