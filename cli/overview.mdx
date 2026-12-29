@@ -42,7 +42,7 @@ docker run --rm -e FWDI_API_KEY ghcr.io/fwdi-ai/fwdi:latest models list
 | `--no-color` | No | `false` | Disable ANSI color sequences |
 | `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
 | `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
-| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY, FORWARD_API_KEY or FORLEX_API_KEY) |
+| `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY or FORWARD_API_KEY) |
 | `--grid-token` | No | - | Optional Console session token for organization admin mutations |
 | `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
 
@@ -94,14 +94,14 @@ Both Python `fwdi` and Rust `fwdi-cli` enforce identical exit codes for CI pipel
 | [`fwdi apps`](/cli/apps) | 18 | `Python` `Rust` | Operate hosted Agent applications and HITL approval queues |
 | [`fwdi models`](/cli/models) | 1 | `Python` `Rust` | Inspect Forward Hosted and Gateway models |
 | [`fwdi inference`](/cli/inference) | 1 | `Python` `Rust` | Test Forward Inference endpoints |
-| [`fwdi sandbox`](/cli/sandbox) | 15 | `Python` `Rust` | Manage Forward Sandboxes within your workspace's runtime limits |
+| [`fwdi sandbox`](/cli/sandbox) | 16 | `Python` `Rust` | Manage Forward Sandboxes within your workspace's runtime limits |
 | [`fwdi tunnel`](/cli/tunnel) | 2 | `Python` `Rust` | Manage authenticated Forward Tunnels |
 | [`fwdi env`](/cli/env) | 4 | `Python` `Rust` | Forward Environments & Verifiers Hub |
 | [`fwdi eval`](/cli/eval) | 4 | `Python` `Rust` | Hosted Evaluations & Non-Generative Scorer |
 | [`fwdi traces`](/cli/traces) | 5 | `Python` `Rust` | Forward Traces observability & Eval/RL promotion |
 | [`fwdi volumes`](/cli/volumes) | 3 | `Python` `Rust` | Manage Persistent Training Volumes |
 | [`fwdi train`](/cli/train) | 59 | `Python` `Rust` | Manage Hosted Training lifecycle |
-| [`fwdi compute`](/cli/compute) | 13 | `Python` `Rust` | Self-serve Multi-XPU On-Demand Compute |
+| [`fwdi compute`](/cli/compute) | 17 | `Python` `Rust` | Self-serve Multi-XPU On-Demand Compute and Launchpad Compute Pods alias |
 | [`fwdi yield`](/cli/yield) | 11 | `Python` `Rust` | Forward Elastic Yield (Mode 1 P0a lending & Mode 2 Partner Supply) |
 | [`fwdi marketplace`](/cli/marketplace) | 5 | `Python` `Rust` | Discover authorized marketplace listings, access requests, and server leases |
 | [`fwdi grants`](/cli/grants) | 4 | `Python` `Rust` | Manage external cloud grant packages without surrendering account control |
@@ -113,5 +113,6 @@ Both Python `fwdi` and Rust `fwdi-cli` enforce identical exit codes for CI pipel
 | [`fwdi vector-maps`](/cli/vector-maps) | 4 | `Python` `Rust` | Build, inspect, and query tenant-isolated 3D Vector Maps |
 | [`fwdi local`](/cli/local) | 17 | `Python` | Run $0-burn local small tests & remote-parity emulators across all Forward products |
 | [`fwdi secops`](/cli/secops) | 10 | `Python` `Rust` | Operate Forward SecOps OCSF SIEM-Lite, AI Fleet quarantine, SOC RL, Purple-Team & MSSP fleets |
-| [`fwdi pods`](/cli/pods) | 8 | `Python` `Rust` | Manage Forward Compute Pods (GPU and CPU Spot & On-Demand containers) |
+| [`fwdi pods`](/cli/pods) | 11 | `Python` `Rust` | Manage Forward Launchpad Compute Pods (GPU and CPU Spot & On-Demand containers) |
+| [`fwdi scheduler`](/cli/scheduler) | 1 | `Rust` | Request multi-cloud OmniScheduler placement quotes without reserving hardware |
 | [`fwdi version`](/cli/version) | 1 | `Rust` | Print CLI version and build metadata. |

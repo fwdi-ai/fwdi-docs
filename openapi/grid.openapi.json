@@ -2244,6 +2244,387 @@
         "title": "AiFleetTelemetryIngestRequest",
         "type": "object"
       },
+      "ApprovalInboxDecideRequest": {
+        "description": "Decision request payload for ``POST /v1/agents/approvals/{approval_id}/decide``.",
+        "properties": {
+          "additionalAcu": {
+            "default": 0.0,
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Additionalacu",
+            "type": "number"
+          },
+          "decision": {
+            "enum": [
+              "approve",
+              "reject"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "editedArguments": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Editedarguments"
+          },
+          "formData": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Formdata"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "title": "ApprovalInboxDecideRequest",
+        "type": "object"
+      },
+      "ApprovalInboxDecisionResult": {
+        "description": "Unified decision response returned after routing an approval decision to its owner.",
+        "properties": {
+          "approval": {
+            "$ref": "#/components/schemas/ApprovalInboxItem"
+          },
+          "approval_receipt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Receipt"
+          },
+          "resumed_run": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumed Run"
+          }
+        },
+        "required": [
+          "approval"
+        ],
+        "title": "ApprovalInboxDecisionResult",
+        "type": "object"
+      },
+      "ApprovalInboxItem": {
+        "description": "Canonical tenant-scoped approval record aggregated across hosted apps, workflows, and direct runs.",
+        "properties": {
+          "action_summary": {
+            "title": "Action Summary",
+            "type": "string"
+          },
+          "allowed_approver_group_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Approver Group Ids",
+            "type": "array"
+          },
+          "allowed_approver_roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Approver Roles",
+            "type": "array"
+          },
+          "allowed_approver_user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Approver User Ids",
+            "type": "array"
+          },
+          "approval_id": {
+            "title": "Approval Id",
+            "type": "string"
+          },
+          "artifact_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Id"
+          },
+          "artifact_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Kind"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decided_via": {
+            "anyOf": [
+              {
+                "enum": [
+                  "operator",
+                  "guest_hitl",
+                  "slack",
+                  "teams"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided Via"
+          },
+          "decision_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Notes"
+          },
+          "exclude_initiator": {
+            "default": true,
+            "title": "Exclude Initiator",
+            "type": "boolean"
+          },
+          "initiator_id": {
+            "default": "operator",
+            "title": "Initiator Id",
+            "type": "string"
+          },
+          "interrupt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interrupt Id"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "requested_payload": {
+            "additionalProperties": true,
+            "title": "Requested Payload",
+            "type": "object"
+          },
+          "resumed_output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumed Output"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "source_kind": {
+            "enum": [
+              "hosted_app",
+              "workflow",
+              "direct_run"
+            ],
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "processing",
+              "approved",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "thread_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thread Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tool_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Name"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace Id"
+          }
+        },
+        "required": [
+          "approval_id",
+          "tenant_id",
+          "source_kind",
+          "status",
+          "run_id",
+          "title",
+          "reason",
+          "action_summary"
+        ],
+        "title": "ApprovalInboxItem",
+        "type": "object"
+      },
+      "ApprovalInboxPage": {
+        "description": "Cursor-paginated response for ``GET /v1/agents/approvals``.",
+        "properties": {
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalInboxItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "total_count": {
+            "default": 0,
+            "title": "Total Count",
+            "type": "integer"
+          }
+        },
+        "title": "ApprovalInboxPage",
+        "type": "object"
+      },
       "ApprovePlan": {
         "additionalProperties": false,
         "properties": {
@@ -9508,6 +9889,22 @@
       "CommitVaultFileBody": {
         "description": "Commit an uploaded Vault file and trigger durable 1024-d vector indexing .",
         "properties": {
+          "allowedGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Allowedgroupids",
+            "type": "array"
+          },
+          "allowedUserIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 256,
+            "title": "Alloweduserids",
+            "type": "array"
+          },
           "content": {
             "anyOf": [
               {
@@ -11088,6 +11485,270 @@
         "title": "ConnectorFactorySynthesizeBody",
         "type": "object"
       },
+      "ConsoleArchitectDeployBody": {
+        "description": "Request body for 1-click Architect deploy (`POST /v1/agents/architect/deploy`) -> Stage-03 Hosted App.",
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "appId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appid"
+          },
+          "buildMode": {
+            "$ref": "#/components/schemas/ArchitectBuildMode",
+            "default": "guided"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "edges": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edges"
+          },
+          "flowId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flowid"
+          },
+          "maxAcuPerRun": {
+            "default": 2.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 500.0,
+            "title": "Maxacuperrun",
+            "type": "number"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "nodes": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodes"
+          },
+          "personaId": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personaid"
+          },
+          "planId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planid"
+          },
+          "prdEdits": {
+            "additionalProperties": true,
+            "title": "Prdedits",
+            "type": "object"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "maxLength": 16000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "requireHitlForWrites": {
+            "default": true,
+            "title": "Requirehitlforwrites",
+            "type": "boolean"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "maxLength": 63,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          }
+        },
+        "title": "ConsoleArchitectDeployBody",
+        "type": "object"
+      },
+      "ConsoleArchitectDeployResponse": {
+        "description": "Typed Stage-03 Hosted App deployment response for `POST /v1/agents/architect/deploy`.",
+        "properties": {
+          "appUrl": {
+            "title": "Appurl",
+            "type": "string"
+          },
+          "connectedIntegrations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Connectedintegrations",
+            "type": "array"
+          },
+          "deployed": {
+            "default": true,
+            "title": "Deployed",
+            "type": "boolean"
+          },
+          "hostedApp": {
+            "additionalProperties": true,
+            "title": "Hostedapp",
+            "type": "object"
+          },
+          "llmStatus": {
+            "title": "Llmstatus",
+            "type": "string"
+          },
+          "llmWarning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llmwarning"
+          },
+          "missingIntegrations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Missingintegrations",
+            "type": "array"
+          },
+          "optionalSetupActions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Optionalsetupactions",
+            "type": "array"
+          },
+          "planId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planid"
+          },
+          "shareablePath": {
+            "title": "Shareablepath",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "staticValidation": {
+            "additionalProperties": true,
+            "title": "Staticvalidation",
+            "type": "object"
+          },
+          "studioFlowId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Studioflowid"
+          }
+        },
+        "required": [
+          "slug",
+          "shareablePath",
+          "appUrl",
+          "hostedApp",
+          "staticValidation",
+          "llmStatus"
+        ],
+        "title": "ConsoleArchitectDeployResponse",
+        "type": "object"
+      },
       "ConsoleArchitectPlanBody": {
         "description": "Request body for Architect Stage 01 Plan Mode or Full 3-Stage Build.",
         "properties": {
@@ -12518,13 +13179,46 @@
             ],
             "title": "Accesskeyid"
           },
+          "allowedGroupIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Allowedgroupids",
+            "type": "array"
+          },
+          "allowedUserIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 256,
+            "title": "Alloweduserids",
+            "type": "array"
+          },
+          "authMode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "capability_token",
+                  "bearer"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authmode"
+          },
           "authType": {
             "anyOf": [
               {
                 "enum": [
                   "project_iam",
                   "iam_role",
-                  "access_key"
+                  "access_key",
+                  "capability_token",
+                  "bearer"
                 ],
                 "type": "string"
               },
@@ -12580,6 +13274,45 @@
               }
             ],
             "title": "Endpointurl"
+          },
+          "externalVaultBearerToken": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalvaultbearertoken"
+          },
+          "externalVaultPack": {
+            "default": "vaults-knowledge",
+            "maxLength": 128,
+            "title": "Externalvaultpack",
+            "type": "string"
+          },
+          "externalVaultProtocol": {
+            "default": "mcp",
+            "enum": [
+              "mcp",
+              "http"
+            ],
+            "title": "Externalvaultprotocol",
+            "type": "string"
+          },
+          "externalVaultUrl": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalvaulturl"
           },
           "kmsKeyArn": {
             "anyOf": [
@@ -12680,7 +13413,8 @@
             "default": "project_scoped_s3",
             "enum": [
               "project_scoped_s3",
-              "remote_s3"
+              "remote_s3",
+              "external_vault"
             ],
             "title": "Storagemode",
             "type": "string"
@@ -17767,6 +18501,23 @@
       "DryRunTemplateRequest": {
         "description": "Request payload for `POST /v1/templates/{id}:dry-run`.",
         "properties": {
+          "approverBindings": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approverbindings"
+          },
+          "autoProvisionVault": {
+            "default": false,
+            "title": "Autoprovisionvault",
+            "type": "boolean"
+          },
           "backofficeOverlayOverrides": {
             "anyOf": [
               {
@@ -17920,6 +18671,18 @@
               }
             ],
             "title": "Secopsoverrides"
+          },
+          "vaultName": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vaultname"
           },
           "version": {
             "anyOf": [
@@ -18161,6 +18924,18 @@
             ],
             "default": null,
             "title": "Mergeditsmsreoverlay"
+          },
+          "provisionedVaultId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provisionedvaultid"
           },
           "recommendedComputeProfile": {
             "default": "shared_pro",
@@ -21410,6 +22185,18 @@
             "title": "Decision",
             "type": "string"
           },
+          "editedArguments": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Editedarguments"
+          },
           "formData": {
             "anyOf": [
               {
@@ -21530,6 +22317,11 @@
             "title": "Requirehitlforwrites",
             "type": "boolean"
           },
+          "requireKnownRequesterForApprovals": {
+            "default": false,
+            "title": "Requireknownrequesterforapprovals",
+            "type": "boolean"
+          },
           "screens": {
             "items": {
               "additionalProperties": true,
@@ -21578,6 +22370,75 @@
           "paused"
         ],
         "title": "GridCronToggleBody",
+        "type": "object"
+      },
+      "GridDeleteHostedAppRunResponse": {
+        "description": "Typed deletion receipt returned by `DELETE /v1/agents/apps/{slug}/runs/{run_id}` (``).",
+        "properties": {
+          "channel_events_deleted": {
+            "title": "Channel Events Deleted",
+            "type": "integer"
+          },
+          "deleted": {
+            "title": "Deleted",
+            "type": "boolean"
+          },
+          "deleted_at": {
+            "title": "Deleted At",
+            "type": "string"
+          },
+          "guest_hitl_links_deleted": {
+            "title": "Guest Hitl Links Deleted",
+            "type": "integer"
+          },
+          "hosted_app_approvals_deleted": {
+            "title": "Hosted App Approvals Deleted",
+            "type": "integer"
+          },
+          "hosted_app_runs_deleted": {
+            "title": "Hosted App Runs Deleted",
+            "type": "integer"
+          },
+          "post_purge_remaining_count": {
+            "title": "Post Purge Remaining Count",
+            "type": "integer"
+          },
+          "receipt_sha256": {
+            "title": "Receipt Sha256",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "traces_deleted": {
+            "default": 0,
+            "title": "Traces Deleted",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deleted",
+          "tenant_id",
+          "slug",
+          "run_id",
+          "hosted_app_runs_deleted",
+          "hosted_app_approvals_deleted",
+          "guest_hitl_links_deleted",
+          "channel_events_deleted",
+          "post_purge_remaining_count",
+          "deleted_at",
+          "receipt_sha256"
+        ],
+        "title": "GridDeleteHostedAppRunResponse",
         "type": "object"
       },
       "GridMintGuestHitlLinkBody": {
@@ -21796,6 +22657,7 @@
             "enum": [
               "embed_widget",
               "slack",
+              "teams",
               "whatsapp",
               "email",
               "webhook",
@@ -25036,6 +25898,23 @@
       "InstantiateTemplateRequest": {
         "description": "Request payload for `POST /v1/templates/{id}:instantiate`.",
         "properties": {
+          "approverBindings": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approverbindings"
+          },
+          "autoProvisionVault": {
+            "default": false,
+            "title": "Autoprovisionvault",
+            "type": "boolean"
+          },
           "backofficeOverlayOverrides": {
             "anyOf": [
               {
@@ -25228,6 +26107,18 @@
               }
             ],
             "title": "Targetinstanceid"
+          },
+          "vaultName": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vaultname"
           },
           "version": {
             "anyOf": [
@@ -30604,7 +31495,8 @@
             "default": "hybrid_rrf",
             "enum": [
               "hybrid_rrf",
-              "lexical_preview_fallback"
+              "lexical_preview_fallback",
+              "external_vault_zero_copy"
             ],
             "title": "Retrieval Mode",
             "type": "string"
@@ -32740,8 +33632,8 @@
             "type": "integer"
           },
           "max_attempts": {
-            "default": 2,
-            "maximum": 10.0,
+            "default": 8,
+            "maximum": 20.0,
             "minimum": 1.0,
             "title": "Max Attempts",
             "type": "integer"
@@ -36386,6 +37278,58 @@
             "default": null,
             "title": "Hostedappslug"
           },
+          "hostedAppSyncAttempts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hostedappsyncattempts"
+          },
+          "hostedAppSyncError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hostedappsyncerror"
+          },
+          "hostedAppSyncStatus": {
+            "anyOf": [
+              {
+                "enum": [
+                  "synced",
+                  "pending_retry"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hostedappsyncstatus"
+          },
+          "hostedAppSyncUpdatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hostedappsyncupdatedat"
+          },
           "installationId": {
             "title": "Installationid",
             "type": "string"
@@ -36401,6 +37345,18 @@
           "materializedIrDigest": {
             "title": "Materializedirdigest",
             "type": "string"
+          },
+          "provisionedVaultId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provisionedvaultid"
           },
           "reimaginerEngagementId": {
             "anyOf": [
@@ -39388,13 +40344,60 @@
             ],
             "title": "Accesskeyid"
           },
+          "allowedGroupIds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowedgroupids"
+          },
+          "allowedUserIds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 256,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alloweduserids"
+          },
+          "authMode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "capability_token",
+                  "bearer"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authmode"
+          },
           "authType": {
             "anyOf": [
               {
                 "enum": [
                   "project_iam",
                   "iam_role",
-                  "access_key"
+                  "access_key",
+                  "capability_token",
+                  "bearer"
                 ],
                 "type": "string"
               },
@@ -39438,6 +40441,30 @@
               }
             ],
             "title": "Endpointurl"
+          },
+          "externalVaultBearerToken": {
+            "anyOf": [
+              {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalvaultbearertoken"
+          },
+          "externalVaultUrl": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Externalvaulturl"
           },
           "kmsKeyArn": {
             "anyOf": [
@@ -42511,6 +43538,363 @@
         "x-fwdi-stability": "stable"
       }
     },
+    "/v1/agents/approvals": {
+      "get": {
+        "description": "List unified org approvals across hosted apps, workflows, and direct runs.",
+        "operationId": "listGridApprovalInbox",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "processing",
+                    "approved",
+                    "rejected"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_kind",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "hosted_app",
+                    "workflow",
+                    "direct_run"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Kind"
+            }
+          },
+          {
+            "in": "query",
+            "name": "slug",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 63,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Slug"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 512,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalInboxPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "agent:read"
+            ]
+          }
+        ],
+        "summary": "List Grid Approval Inbox",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "agent:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/agents/approvals/{approval_id}/decide": {
+      "post": {
+        "description": "Approve or reject any tenant approval from the unified org inbox.",
+        "operationId": "decideGridApprovalInboxItem",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "approval_id",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 2,
+              "title": "Approval Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApprovalInboxDecideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalInboxDecisionResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "HumanUserBearer": []
+          }
+        ],
+        "summary": "Decide Grid Approval Inbox Item",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "human-only",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-human-only": true,
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [],
+        "x-fwdi-stability": "preview"
+      }
+    },
     "/v1/agents/apps": {
       "get": {
         "description": "List tenant-owned Stage-03 hosted apps.",
@@ -43712,6 +45096,7 @@
               "enum": [
                 "embed_widget",
                 "slack",
+                "teams",
                 "whatsapp",
                 "email",
                 "webhook",
@@ -44284,6 +45669,147 @@
         "x-fwdi-stability": "preview"
       }
     },
+    "/v1/agents/apps/{slug}/runs/{run_id}": {
+      "delete": {
+        "description": "Hard-delete a tenant-owned hosted-app run and linked traces, approvals, guest links, and events (``).",
+        "operationId": "deleteGridHostedAppRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "maxLength": 63,
+              "minLength": 3,
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 2,
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridDeleteHostedAppRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "agent:run"
+            ]
+          }
+        ],
+        "summary": "Delete Grid Hosted App Run",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "naturally-idempotent",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "agent:run"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
     "/v1/agents/architect/admin/insights": {
       "get": {
         "description": "Return Enterprise Admin Insights & Opportunity Map for the tenant's Architect apps.",
@@ -44680,6 +46206,146 @@
           }
         ],
         "summary": "Compile Console Backoffice Sop Flowchart",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotency-mode": "idempotency-key",
+        "x-fwdi-idempotent": true,
+        "x-fwdi-scopes": [
+          "agent:run"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
+    "/v1/agents/architect/deploy": {
+      "post": {
+        "description": "Validate an Architect plan/flow with 6-pass static checks and publish a runnable Stage-03 Hosted App.",
+        "operationId": "deployConsoleArchitectApp",
+        "parameters": [
+          {
+            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsoleArchitectDeployBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsoleArchitectDeployResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "agent:run"
+            ]
+          }
+        ],
+        "summary": "Deploy Console Architect App",
         "tags": [
           "agents"
         ],
@@ -69919,162 +71585,6 @@
         "x-fwdi-stability": "preview"
       }
     },
-    "/v1/clusters/{cluster_id}/lustre/resize": {
-      "post": {
-        "operationId": "resizeClusterLustre",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "maxLength": 256,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LustreResizeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterLustreResizeResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Resize Cluster Lustre",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "storage_change",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "idempotency-key",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
-      }
-    },
     "/v1/clusters/{cluster_id}/maintenance-policy": {
       "post": {
         "deprecated": true,
@@ -72636,160 +74146,6 @@
           "clusters:read"
         ],
         "x-fwdi-stability": "preview"
-      },
-      "post": {
-        "operationId": "createClusterPrivateLink",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "maxLength": 256,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreatePrivateLinkRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterPrivateLinkRecord"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Create Cluster Private Link",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "network_change",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "idempotency-key",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
       }
     },
     "/v1/clusters/{cluster_id}/private-links/{link_id}": {
@@ -72915,150 +74271,6 @@
           }
         ],
         "summary": "Delete Cluster Private Link",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "network_change",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "naturally-idempotent",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
-      }
-    },
-    "/v1/clusters/{cluster_id}/private-links/{link_id}/verify": {
-      "post": {
-        "operationId": "verifyClusterPrivateLink",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "link_id",
-            "required": true,
-            "schema": {
-              "title": "Link Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterPrivateLinkRecord"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Verify Cluster Private Link Route",
         "tags": [
           "clusters"
         ],
@@ -73804,162 +75016,6 @@
           "serviceAccountAllowed": false
         },
         "x-fwdi-idempotency-mode": "naturally-idempotent",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
-      }
-    },
-    "/v1/clusters/{cluster_id}/self-heal": {
-      "post": {
-        "operationId": "triggerClusterSelfHeal",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "maxLength": 256,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TriggerSelfHealRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterSelfHealResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Trigger Cluster Self Heal",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "approved_company",
-          "minApprovalLevel": "maintain",
-          "oikosAction": "restoration",
-          "redactOwnerPricing": true,
-          "requiresOwnerAgreement": true,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "idempotency-key",
         "x-fwdi-idempotent": true,
         "x-fwdi-scopes": [
           "clusters:write"
@@ -74874,160 +75930,6 @@
           "clusters:read"
         ],
         "x-fwdi-stability": "preview"
-      },
-      "post": {
-        "operationId": "createClusterS3Mount",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "maxLength": 256,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateS3MountRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterS3MountRecord"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Create Cluster S3 Mount",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "storage_change",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "idempotency-key",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
       }
     },
     "/v1/clusters/{cluster_id}/storage/s3-mounts/{mount_id}": {
@@ -75153,150 +76055,6 @@
           }
         ],
         "summary": "Delete Cluster S3 Mount",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "storage_change",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "naturally-idempotent",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
-        "x-fwdi-stability": "preview"
-      }
-    },
-    "/v1/clusters/{cluster_id}/storage/s3-mounts/{mount_id}/verify": {
-      "post": {
-        "operationId": "verifyClusterS3Mount",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "mount_id",
-            "required": true,
-            "schema": {
-              "title": "Mount Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterS3MountRecord"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Verify Cluster S3 Mount",
         "tags": [
           "clusters"
         ],
@@ -75472,162 +76230,6 @@
         "x-fwdi-idempotency-mode": "idempotency-key",
         "x-fwdi-idempotent": true,
         "x-fwdi-scopes": [],
-        "x-fwdi-stability": "preview"
-      }
-    },
-    "/v1/clusters/{cluster_id}/swap-generation": {
-      "post": {
-        "operationId": "swapClusterGeneration",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "cluster_id",
-            "required": true,
-            "schema": {
-              "title": "Cluster Id",
-              "type": "string"
-            }
-          },
-          {
-            "description": "Optional client-generated idempotency key (24h deduplication window; payload mismatch returns 409 IDEMPOTENCY_CONFLICT).",
-            "in": "header",
-            "name": "Idempotency-Key",
-            "required": false,
-            "schema": {
-              "maxLength": 256,
-              "minLength": 1,
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SwapClusterGenerationRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ClusterSwapGenerationResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Authentication required or token invalid/expired/revoked"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource not found"
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Resource or idempotency conflict"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Rate limit exceeded (honor Retry-After header)"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Internal server error (report X-Request-Id to support)"
-          },
-          "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
-          }
-        },
-        "security": [
-          {
-            "ServiceAccountBearer": [
-              "clusters:write"
-            ]
-          }
-        ],
-        "summary": "Swap Cluster Generation",
-        "tags": [
-          "clusters"
-        ],
-        "x-fwdi-audience": "public",
-        "x-fwdi-canonical-host": "bff.fwdi.ai",
-        "x-fwdi-cluster-authority": {
-          "authority": "owner_only",
-          "minApprovalLevel": null,
-          "oikosAction": "owner_only",
-          "redactOwnerPricing": false,
-          "requiresOwnerAgreement": false,
-          "serviceAccountAllowed": false
-        },
-        "x-fwdi-idempotency-mode": "idempotency-key",
-        "x-fwdi-idempotent": true,
-        "x-fwdi-scopes": [
-          "clusters:write"
-        ],
         "x-fwdi-stability": "preview"
       }
     },
@@ -115095,10 +115697,6 @@
       "name": "exchange"
     },
     {
-      "description": "AWS Marketplace entitlements",
-      "name": "marketplace"
-    },
-    {
       "description": "Deal Desk Partner Pools, Channel Reseller Portal, and Server Marketplace",
       "name": "reseller"
     },
@@ -115109,10 +115707,6 @@
     {
       "description": "Launchpad Compute Pods on gVisor Spot-first ComputeClasses",
       "name": "compute-pods"
-    },
-    {
-      "description": "Stripe ACU sync",
-      "name": "billing"
     }
   ]
 }
