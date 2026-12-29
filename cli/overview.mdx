@@ -1,21 +1,20 @@
 ---
 title: "CLI Reference Overview"
-description: "Auto-generated CLI reference, exit codes, and Python/Rust matrix for fwdi and forward."
+description: "Canonical Forward Intelligence CLI reference (native Rust single binary), exit codes, and command groups."
 ---
 
-Auto-generated directly from Python `fwdi` (`v0.9.2`, **46 command groups / 442 leaf commands**) and native single-binary Rust `fwdi-cli` (`v0.2.3`). Every executable example in these docs is verified by `fwdi qualify docs-parity` in CI.
+The official Forward Intelligence CLI (`fwdi`) is a **single native Rust binary** (`v0.3.2`, **51 command groups / 425+ platform commands + 568-operation `fwdi api` escape hatch**). Every executable example in these docs is verified in CI directly against the published Rust binary.
 
 ## Install
 
 <CodeGroup>
-```bash Python CLI (full 400+ command coverage)
-uv tool install fwdi
+```bash Homebrew (macOS & Linux)
+brew install fwdi-ai/tap/fwdi
 fwdi --version
-forward --version
 ```
 
-```bash Rust Native Binary (single binary, zero Python runtime)
-brew install fwdi-ai/tap/fwdi
+```bash Cargo (crates.io)
+cargo install fwdi-cli
 fwdi --version
 ```
 
@@ -24,11 +23,12 @@ docker run --rm -e FWDI_API_KEY ghcr.io/fwdi-ai/fwdi:latest models list
 ```
 </CodeGroup>
 
-## Python & Rust CLI Coexistence
+## Runtime Architecture & `fwdi local`
 
-- Both runtimes share the same `~/.forward/config.json` profiles, environment variables (`FWDI_API_KEY`, `FWDI_CLIENT_ID`, `FWDI_CLIENT_SECRET`, `FWDI_BASE_URL`, `FWDI_GRID_URL`, `FWDI_AUTH_URL`, `FWDI_ORG_ID`), and exit code table (`0` through `9`).
-- Commands available in the native Rust binary are tagged `Python` `Rust` across this reference.
-- If you invoke a Python-only command (such as `local`, `reimaginer`, `architect`, `studio`, or `secops`) on the Rust binary, it exits with code `2` (`USAGE`) and prints the exact `uvx fwdi ...` handoff.
+- All platform, inference, training, sandbox, compute pod, cluster, SecOps, marketplace, reseller, and workspace commands run natively in the single Rust binary (`<15 ms` startup, zero Python dependency).
+- Headless / SSH sign-in uses RFC 8628 Device Authorization (`fwdi auth login --device`), and organization switching rotates tokens without re-authenticating (`fwdi auth switch-org <org_id>`).
+- The 17 offline `fwdi local` commands stay in the official Python SDK (`pip install fwdi`) because they load and execute your local Python verifier and flow files. When you run `fwdi local ...`, the Rust binary automatically invokes `python3 -m fwdi.local_cli` when the Python SDK is installed.
+- The legacy Python CLI is retired as of `fwdi@0.11.0`; `pip install fwdi` installs the Python SDK plus a lightweight launcher shim that delegates directly to your installed Rust `fwdi` binary.
 
 ## Global Options
 

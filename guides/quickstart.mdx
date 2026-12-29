@@ -8,13 +8,13 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
 <Steps>
   <Step title="Install the CLI or SDK">
     <CodeGroup>
-    ```bash Python CLI (400+ commands, v0.9.2)
-    uv tool install fwdi
+    ```bash Official Native CLI (Homebrew, v0.3.2)
+    brew install fwdi-ai/tap/fwdi
     fwdi --version
     ```
 
-    ```bash Rust Native CLI (Homebrew, v0.2.3)
-    brew install fwdi-ai/tap/fwdi
+    ```bash Official Native CLI (Cargo)
+    cargo install fwdi-cli
     fwdi --version
     ```
 
@@ -23,7 +23,7 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
     ```
 
     ```bash TypeScript SDK
-    npm install --save-exact @fwdi/sdk@0.2.1
+    npm install --save-exact @fwdi/sdk@0.3.0
     ```
 
     ```bash Rust SDK
@@ -31,7 +31,7 @@ Get from zero to a live Forward Intelligence API call and an offline `$0`-burn v
     ```
     </CodeGroup>
 
-    Both `fwdi` and `forward` command aliases are installed by the Python package (and the equivalent `fwdi-cli` meta-package). For production containers, signed distroless images are published at `ghcr.io/fwdi-ai/fwdi:latest`.
+    The single-binary Rust `fwdi` CLI covers 100% of Forward Intelligence platform operations (`568` contract-generated API endpoints, `<15 ms` startup, zero Python runtime required). Signed distroless container images are published at `ghcr.io/fwdi-ai/fwdi:latest`, and GitHub Actions workflows can install verified binaries via `fwdi-ai/setup-fwdi`. `pip install fwdi` provides the official Python SDK (and powers `fwdi local` offline emulators).
   </Step>
 
   <Step title="Authenticate and discover enabled models">
