@@ -1,0 +1,76 @@
+---
+title: "Marketplace, Elastic Yield & Reseller — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Marketplace, Elastic Yield & Reseller (33 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `allocateResellerSubOrganizationCapacity` | `POST /v1/reseller/sub-organizations/{child_org_id}/allocations` | Human sign-in required | Yes |
+| `certifyPartnerNode` | `POST /v1/exchange/partner-nodes/{node_id}/certify` | `clusters:write` | Yes |
+| `createGrant` | `POST /v1/aws-connections/grants` | `clusters:write` | Yes |
+| `createHostEnrollmentToken` | `POST /v1/marketplace/hosts/enrollment-tokens` | `clusters:write` | No |
+| `createHostRecoveryToken` | `POST /v1/marketplace/hosts/{host_id}/recovery-tokens` | `clusters:write` | No |
+| `createMarketplaceServerCollectionLease` | `POST /v1/marketplace/servers/leases` | `clusters:write` | Yes |
+| `createResellerCollectionAllocation` | `POST /v1/reseller/allocations` | Human sign-in required | Yes |
+| `createResellerSubOrganization` | `POST /v1/reseller/sub-organizations` | Human sign-in required | Yes |
+| `downloadGrantTemplate` | `GET /v1/aws-connections/{connection_id}/grant/template` | `clusters:read` | No |
+| `emitResellerSubCustomerUsage` | `POST /v1/reseller/usage` | Human sign-in required | Yes |
+| `enrollPartnerNode` | `POST /v1/exchange/partner-nodes` | `clusters:write` | Yes |
+| `getElasticYieldPolicy` | `GET /v1/exchange/elastic-yield/clusters/{cluster_id}` | `clusters:read` | No |
+| `getGrant` | `GET /v1/aws-connections/{connection_id}/grant` | `clusters:read` | No |
+| `getMarketplaceHostStatus` | `GET /v1/marketplace/hosts/{host_id}` | `clusters:read` | No |
+| `getResellerCommissionStatement` | `GET /v1/reseller/commissions/statement` | `usage:read` | No |
+| `heartbeatPartnerNode` | `POST /v1/exchange/partner-nodes/{node_id}/heartbeat` | `clusters:write` | Yes |
+| `leaseMarketplaceServerUnit` | `POST /v1/marketplace/servers/{server_unit_id}/lease` | `clusters:write` | Yes |
+| `listListings` | `GET /v1/exchange/listings` | Public / Bearer | No |
+| `listPartnerNodes` | `GET /v1/exchange/partner-nodes` | `clusters:read` | No |
+| `listResellerAllocations` | `GET /v1/reseller/allocations` | `usage:read` | No |
+| `listResellerClientLinks` | `GET /v1/reseller/links` | `usage:read` | No |
+| `listServerMarketplaceInventory` | `GET /v1/marketplace/servers` | `clusters:read` | No |
+| `myRequests` | `GET /v1/exchange/access-requests` | `clusters:read` | No |
+| `previewDealDeskPartnerPool` | `POST /v1/deal-desk/partner-pools/preview` | `clusters:write` | Yes |
+| `reclaimElasticYieldCluster` | `POST /v1/exchange/elastic-yield/clusters/{cluster_id}/reclaim` | `clusters:write` | Yes |
+| `reconcileResellerAllocations` | `GET /v1/reseller/allocations/reconcile` | `usage:read` | No |
+| `registerGrant` | `POST /v1/aws-connections/{connection_id}/grant/register` | `clusters:write` | Yes |
+| `requestAccess` | `POST /v1/exchange/access-requests` | `clusters:write` | Yes |
+| `suspendResellerSubOrganization` | `POST /v1/reseller/sub-organizations/{child_org_id}/suspend` | Human sign-in required | Yes |
+| `updateElasticYieldPolicy` | `PUT /v1/exchange/elastic-yield/clusters/{cluster_id}` | `clusters:write` | Yes |
+| `updateMarketplaceHostPricing` | `PUT /v1/marketplace/hosts/{host_id}/pricing` | `clusters:write` | Yes |
+| `upsertResellerClientLink` | `POST /v1/reseller/links` | Human sign-in required | Yes |
+| `withdrawPartnerNode` | `DELETE /v1/exchange/partner-nodes/{node_id}` | `clusters:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api allocateResellerSubOrganizationCapacity --param child_org_id=child_org_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_allocate_reseller_sub_organization_capacity("child_org_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.marketplace.allocateResellerSubOrganizationCapacity("child_org_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_allocate_reseller_sub_organization_capacity("child_org_id_id", &[], None, None).await?;
+```
+</Tab>
+</Tabs>

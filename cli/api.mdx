@@ -1,14 +1,34 @@
 ---
 title: "fwdi api"
-description: "Send an authenticated request directly to any Forward Intelligence API endpoint"
+description: "Call any public or partner operation in the Forward Intelligence contract by operationId or HTTP path"
 ---
 
-**Runtime support:** `Rust` (`fwdi-cli v0.2.3`)
+**Runtime support:** `Rust` (`fwdi-cli v0.3.0`)
 
-Send an authenticated request directly to any Forward Intelligence API endpoint
+Call any operation in the published Forward Intelligence OpenAPI v1 contract directly from the native Rust CLI with automatic authentication, retries, idempotency, host-allowlist protection, and structured output (`json`, `table`, `yaml`).
 
-## Usage
+## Browse & Inspect Operations
 
 ```text
-fwdi api
+fwdi api --list
+fwdi api --list --area clusters
+fwdi api --describe listClusterAddons
+```
+
+## Invoke by Operation ID or HTTP Path
+
+```text
+fwdi api listClusterAddons --param cluster_id=clu_123
+fwdi api createClusterS3Mount --param cluster_id=clu_123 --data @mount.json
+fwdi api GET /v1/clusters/clu_123/addons
+```
+
+## Shell Completions
+
+Generate native shell completions for all 442+ CLI commands across `bash`, `zsh`, `fish`, and `powershell`:
+
+```text
+fwdi completions bash > ~/.local/share/bash-completion/completions/fwdi
+fwdi completions zsh > ~/.zfunc/_fwdi
+fwdi completions fish > ~/.config/fish/completions/fwdi.fish
 ```

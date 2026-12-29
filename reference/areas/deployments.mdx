@@ -1,0 +1,49 @@
+---
+title: "Inference Deployments — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Inference Deployments (6 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `createDeployment` | `POST /v1/deployments` | `deployments:write` | Yes |
+| `deleteDeployment` | `DELETE /v1/deployments/{deployment_id}` | `deployments:write` | Yes |
+| `getDeployment` | `GET /v1/deployments/{deployment_id}` | `deployments:read` | No |
+| `listDeployments` | `GET /v1/deployments` | `deployments:read` | No |
+| `reconcileDeployment` | `POST /v1/deployments/{deployment_id}/reconcile` | `deployments:write` | Yes |
+| `updateDeployment` | `PATCH /v1/deployments/{deployment_id}` | `deployments:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api createDeployment
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_create_deployment()
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.deployments.createDeployment();
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_create_deployment(&[], None, None).await?;
+```
+</Tab>
+</Tabs>

@@ -1,0 +1,163 @@
+---
+title: "Dedicated AI Clusters — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Dedicated AI Clusters (120 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `addManagedSshKey` | `POST /v1/clusters/{cluster_id}/ssh/keys` | `clusters:write` | Yes |
+| `addViewer` | `PUT /v1/clusters/{cluster_id}/observability/grafana/viewers/{viewer_id}` | `clusters:write` | Yes |
+| `approveClusterHardwareFaultDrain` | `POST /v1/clusters/{cluster_id}/hardware-faults/{incident_id}/approve-drain` | `clusters:write` | Yes |
+| `artifact` | `GET /v1/clusters/{cluster_id}/validation-runs/{run_id}/artifacts/{artifact_id}` | `clusters:read` | No |
+| `assignClusterApprovalMember` | `POST /v1/clusters/{cluster_id}/access/approvals/{approval_id}/members` | `clusters:write` | Yes |
+| `assignClusterComputeNodes` | `POST /v1/clusters/{cluster_id}/compute-nodes` | `clusters:write` | Yes |
+| `cancelHealthCheck` | `POST /v1/clusters/{cluster_id}/health-checks/{check_run_id}/cancel` | `clusters:write` | Yes |
+| `cancelRun` | `POST /v1/clusters/{cluster_id}/validation-runs/{run_id}/cancel` | `clusters:write` | Yes |
+| `completeClusterNodeAccessReimageDowngrade` | `POST /v1/clusters/{cluster_id}/node-access/reimage-complete` | `clusters:write` | Yes |
+| `convergeClusterGpuNodes` | `POST /v1/clusters/{cluster_id}/upgrade/converge-gpu-nodes` | `clusters:write` | Yes |
+| `createAuditLogSink` | `POST /v1/clusters/{cluster_id}/audit-logs/sinks` | `clusters:write` | Yes |
+| `createBenchmarkRun` | `POST /v1/benchmarks/runs` | `policies:write` | Yes |
+| `createCluster` | `POST /v1/clusters` | `clusters:write` | Yes |
+| `createClusterAccessDelegation` | `POST /v1/clusters/{cluster_id}/access/delegations` | `clusters:write` | Yes |
+| `createClusterActionRequest` | `POST /v1/clusters/{cluster_id}/action-requests` | `clusters:write` | Yes |
+| `createClusterMaintenanceWindow` | `POST /v1/clusters/{cluster_id}/maintenance-windows` | Human sign-in required | Yes |
+| `createClusterPrivateLink` | `POST /v1/clusters/{cluster_id}/private-links` | `clusters:write` | Yes |
+| `createClusterS3Mount` | `POST /v1/clusters/{cluster_id}/storage/s3-mounts` | `clusters:write` | Yes |
+| `createHealthCheck` | `POST /v1/clusters/{cluster_id}/health-checks` | `clusters:write` | Yes |
+| `createRun` | `POST /v1/clusters/{cluster_id}/validation-runs` | `clusters:write` | Yes |
+| `decideClusterActionRequest` | `POST /v1/clusters/{cluster_id}/action-requests/{request_id}/decide` | Human sign-in required | Yes |
+| `deleteAuditLogSink` | `DELETE /v1/clusters/{cluster_id}/audit-logs/sinks/{sink_id}` | `clusters:write` | Yes |
+| `deleteCluster` | `DELETE /v1/clusters/{cluster_id}` | `clusters:write` | Yes |
+| `deleteClusterAccessDelegation` | `DELETE /v1/clusters/{cluster_id}/access/delegations/{delegation_id}` | `clusters:write` | Yes |
+| `deleteClusterPrivateLink` | `DELETE /v1/clusters/{cluster_id}/private-links/{link_id}` | `clusters:write` | Yes |
+| `deleteClusterS3Mount` | `DELETE /v1/clusters/{cluster_id}/storage/s3-mounts/{mount_id}` | `clusters:write` | Yes |
+| `disableClusterAddon` | `POST /v1/clusters/{cluster_id}/addons/{addon_id}:disable` | `clusters:write` | Yes |
+| `downloadDedicatedVclusterKubeconfig` | `GET /v1/clusters/{cluster_id}/kubeconfig/download` | Human sign-in required | No |
+| `enableClusterAddon` | `POST /v1/clusters/{cluster_id}/addons/{addon_id}:enable` | `clusters:write` | Yes |
+| `evaluateClusterSalesEscalation` | `POST /v1/clusters/evaluate-sales-escalation` | `clusters:write` | Yes |
+| `exportHealthCheck` | `GET /v1/clusters/{cluster_id}/health-checks/{check_run_id}/export` | `clusters:read` | No |
+| `exportRun` | `GET /v1/clusters/{cluster_id}/validation-runs/{run_id}/export` | `clusters:read` | No |
+| `findMembers` | `GET /v1/clusters/{cluster_id}/observability/grafana/members` | `clusters:read` | No |
+| `getAuditLogConfig` | `GET /v1/clusters/{cluster_id}/audit-logs/config` | `clusters:read` | No |
+| `getAuditLogOidcIdentity` | `GET /v1/clusters/{cluster_id}/audit-logs/oidc-identity` | `clusters:read` | No |
+| `getBenchmarkBaselines` | `GET /v1/benchmarks/baselines` | `usage:read` | No |
+| `getBenchmarkRun` | `GET /v1/benchmarks/runs/{run_id}` | `usage:read` | No |
+| `getBenchmarkRunAttestation` | `GET /v1/benchmarks/runs/{run_id}/attestation` | `usage:read` | No |
+| `getCluster` | `GET /v1/clusters/{cluster_id}` | `clusters:read` | No |
+| `getClusterActionAuthorityCatalog` | `GET /v1/clusters/action-authority` | `clusters:read` | No |
+| `getClusterActionRequest` | `GET /v1/clusters/{cluster_id}/action-requests/{request_id}` | `clusters:read` | No |
+| `getClusterAddonOperation` | `GET /v1/clusters/{cluster_id}/addons/operations/{operation_id}` | `clusters:read` | No |
+| `getClusterAttestation` | `GET /v1/clusters/{cluster_id}/attestation` | `clusters:read` | No |
+| `getClusterConnectionInfo` | `GET /v1/clusters/{cluster_id}/connection-info` | `clusters:read` | No |
+| `getClusterHardwareRemediationPolicy` | `GET /v1/clusters/{cluster_id}/remediation-policy` | `clusters:read` | No |
+| `getClusterLogs` | `GET /v1/clusters/{cluster_id}/logs` | `clusters:read` | No |
+| `getClusterObservability` | `GET /v1/clusters/{cluster_id}/observability` | `clusters:read` | No |
+| `getClusterProvisioningStatus` | `GET /v1/clusters/{cluster_id}/provisioning-status` | `clusters:read` | No |
+| `getClusterStorageAvailability` | `GET /v1/clusters/storage-availability` | `clusters:read` | No |
+| `getClusterSuperclusterManifests` | `GET /v1/clusters/{cluster_id}/manifests` | `clusters:read` | No |
+| `getClusterUpgradeOperation` | `GET /v1/clusters/{cluster_id}/upgrade/operations/{operation_id}` | `clusters:read` | No |
+| `getClusterUpgradePaths` | `GET /v1/clusters/{cluster_id}/upgrade-paths` | `clusters:read` | No |
+| `getCustomerCustomPricing` | `GET /v1/clusters/custom-pricing` | `clusters:read` | No |
+| `getDedicatedVcluster` | `GET /v1/clusters/{cluster_id}/vcluster` | `clusters:read` | No |
+| `getDedicatedVclusterKubeconfig` | `GET /v1/clusters/{cluster_id}/kubeconfig` | Human sign-in required | No |
+| `getHealthCheck` | `GET /v1/clusters/{cluster_id}/health-checks/{check_run_id}` | `clusters:read` | No |
+| `getHealthCheckCatalog` | `GET /v1/clusters/{cluster_id}/health-checks/catalog` | `clusters:read` | No |
+| `getHealthCheckNodeOutput` | `GET /v1/clusters/{cluster_id}/health-checks/{check_run_id}/nodes/{node_alias}/output` | `clusters:read` | No |
+| `getManagedSshLogin` | `GET /v1/clusters/{cluster_id}/ssh` | `clusters:read` | No |
+| `getObservability` | `GET /v1/clusters/{cluster_id}/observability/grafana` | `clusters:read` | No |
+| `getRun` | `GET /v1/clusters/{cluster_id}/validation-runs/{run_id}` | `clusters:read` | No |
+| `getRunAttestation` | `GET /v1/clusters/{cluster_id}/validation-runs/{run_id}/attestation` | `clusters:read` | No |
+| `getSharedVclusterRuntimeStatus` | `GET /v1/clusters/shared-vcluster/status` | `clusters:read` | No |
+| `getSpotTestEnvironmentProfile` | `GET /v1/clusters/test-spot/profile` | `clusters:read` | No |
+| `grantClusterCompanyApproval` | `POST /v1/clusters/{cluster_id}/access/approvals` | `clusters:write` | Yes |
+| `handoff` | `POST /v1/clusters/{cluster_id}/validation-runs/{run_id}/handoff` | `clusters:write` | Yes |
+| `importGcat` | `POST /v1/clusters/{cluster_id}/validation-runs/{run_id}/customer-acceptance` | `clusters:write` | Yes |
+| `ingestAuditLogEvents` | `POST /v1/clusters/{cluster_id}/audit-logs/events` | `clusters:write` | Yes |
+| `listAuditLogSinks` | `GET /v1/clusters/{cluster_id}/audit-logs/sinks` | `clusters:read` | No |
+| `listBenchmarkRuns` | `GET /v1/benchmarks/runs` | `usage:read` | No |
+| `listClusterAccessDelegations` | `GET /v1/clusters/{cluster_id}/access/delegations` | `clusters:read` | No |
+| `listClusterActionRequests` | `GET /v1/clusters/{cluster_id}/action-requests` | `clusters:read` | No |
+| `listClusterAddons` | `GET /v1/clusters/{cluster_id}/addons` | `clusters:read` | No |
+| `listClusterCompanyApprovals` | `GET /v1/clusters/{cluster_id}/access/approvals` | `clusters:read` | No |
+| `listClusterHardwareFaults` | `GET /v1/clusters/{cluster_id}/hardware-faults` | `clusters:read` | No |
+| `listClusterMaintenanceWindows` | `GET /v1/clusters/{cluster_id}/maintenance-windows` | `clusters:read` | No |
+| `listClusterPrivateLinks` | `GET /v1/clusters/{cluster_id}/private-links` | `clusters:read` | No |
+| `listClusterS3Mounts` | `GET /v1/clusters/{cluster_id}/storage/s3-mounts` | `clusters:read` | No |
+| `listClusters` | `GET /v1/clusters` | `clusters:read` | No |
+| `listDedicatedVclusterWorkloads` | `GET /v1/clusters/{cluster_id}/vcluster/workloads` | `clusters:read` | No |
+| `listHealthChecks` | `GET /v1/clusters/{cluster_id}/health-checks` | `clusters:read` | No |
+| `listRuns` | `GET /v1/clusters/{cluster_id}/validation-runs` | `clusters:read` | No |
+| `listSharedClusters` | `GET /v1/clusters/shared` | `clusters:read` | No |
+| `listViewers` | `GET /v1/clusters/{cluster_id}/observability/grafana/viewers` | `clusters:read` | No |
+| `observabilityOptions` | `GET /v1/cluster-observability/options` | `clusters:read` | No |
+| `previewClusterAddon` | `POST /v1/clusters/{cluster_id}/addons/{addon_id}:preview` | `clusters:write` | Yes |
+| `provisionDedicatedVcluster` | `POST /v1/clusters/{cluster_id}/vcluster/provision` | `clusters:write` | Yes |
+| `queryAuditLogEvents` | `GET /v1/clusters/{cluster_id}/audit-logs/events` | `clusters:read` | No |
+| `quoteCluster` | `POST /v1/clusters/quote` | `clusters:write` | Yes |
+| `reclaimClusterBorrowedP0` | `POST /v1/clusters/{cluster_id}/reclaim-p0` | `clusters:write` | Yes |
+| `removeClusterApprovalMember` | `DELETE /v1/clusters/{cluster_id}/access/approvals/{approval_id}/members/{member_user_id}` | `clusters:write` | Yes |
+| `removeViewer` | `DELETE /v1/clusters/{cluster_id}/observability/grafana/viewers/{viewer_id}` | `clusters:write` | Yes |
+| `resizeClusterLustre` | `POST /v1/clusters/{cluster_id}/lustre/resize` | `clusters:write` | Yes |
+| `revokeClusterCompanyApproval` | `DELETE /v1/clusters/{cluster_id}/access/approvals/{approval_id}` | `clusters:write` | Yes |
+| `revokeClusterMaintenanceWindow` | `DELETE /v1/clusters/{cluster_id}/maintenance-windows/{window_id}` | Human sign-in required | Yes |
+| `rollbackClusterAddon` | `POST /v1/clusters/{cluster_id}/addons/{addon_id}:rollback` | `clusters:write` | Yes |
+| `rollbackClusterControlPlaneUpgrade` | `POST /v1/clusters/{cluster_id}/upgrade/{upgrade_id}/rollback` | `clusters:write` | Yes |
+| `runClusterProvisioningPipeline` | `POST /v1/clusters/{cluster_id}/provisioning-pipeline/run` | `clusters:write` | Yes |
+| `runDedicatedVclusterWorkload` | `POST /v1/clusters/{cluster_id}/vcluster/workloads` | `clusters:write` | Yes |
+| `submitClusterPrepaymentRemittanceAdvice` | `POST /v1/clusters/{cluster_id}/prepayment/remittance-advice` | Human sign-in required | Yes |
+| `swapClusterGeneration` | `POST /v1/clusters/{cluster_id}/swap-generation` | `clusters:write` | Yes |
+| `triggerClusterSelfHeal` | `POST /v1/clusters/{cluster_id}/self-heal` | `clusters:write` | Yes |
+| `updateAuditLogConfig` | `PUT /v1/clusters/{cluster_id}/audit-logs/config` | `clusters:write` | Yes |
+| `updateClusterHardwareRemediationPolicy` | `PUT /v1/clusters/{cluster_id}/remediation-policy` | `clusters:write` | Yes |
+| `updateClusterKubectlFirewall2` | `PUT /v1/clusters/{cluster_id}/firewall` | `clusters:write` | Yes |
+| `updateClusterMaintenancePolicy2` | `PUT /v1/clusters/{cluster_id}/maintenance-policy` | `clusters:write` | Yes |
+| `updateClusterNodeAccessPolicy` | `PUT /v1/clusters/{cluster_id}/node-access` | `clusters:write` | Yes |
+| `updateClusterStorage` | `PATCH /v1/clusters/{cluster_id}/storage` | `clusters:write` | Yes |
+| `updateManagedSshKeys` | `PUT /v1/clusters/{cluster_id}/ssh/keys` | `clusters:write` | Yes |
+| `updateObservability` | `PATCH /v1/clusters/{cluster_id}/observability/grafana` | `clusters:write` | Yes |
+| `upgradeClusterAddon` | `POST /v1/clusters/{cluster_id}/addons/{addon_id}:upgrade` | `clusters:write` | Yes |
+| `upgradeClusterControlPlane` | `POST /v1/clusters/{cluster_id}/upgrade` | `clusters:write` | Yes |
+| `verifyAuditLogSink` | `POST /v1/clusters/{cluster_id}/audit-logs/sinks/{sink_id}/verify` | `clusters:write` | Yes |
+| `verifyBenchmark` | `POST /v1/benchmarks/verify` | `policies:write` | Yes |
+| `verifyBenchmarkRunAttestation` | `POST /v1/benchmarks/runs/{run_id}/attestation/verify` | `policies:write` | Yes |
+| `verifyClusterPrivateLink` | `POST /v1/clusters/{cluster_id}/private-links/{link_id}/verify` | `clusters:write` | Yes |
+| `verifyClusterS3Mount` | `POST /v1/clusters/{cluster_id}/storage/s3-mounts/{mount_id}/verify` | `clusters:write` | Yes |
+| `verifyClusterVclusterWorkload` | `POST /v1/clusters/{cluster_id}/vcluster-workload/verify` | `clusters:write` | Yes |
+| `verifyRunAttestation` | `POST /v1/clusters/{cluster_id}/validation-runs/{run_id}/attestation/verify` | `clusters:write` | Yes |
+| `verifySpotTestEnvironment` | `POST /v1/clusters/test-spot/verify` | `clusters:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api addManagedSshKey --param cluster_id=cluster_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_add_managed_ssh_key("cluster_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.clusters.addManagedSshKey("cluster_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_add_managed_ssh_key("cluster_id_id", &[], None, None).await?;
+```
+</Tab>
+</Tabs>
