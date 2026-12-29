@@ -6,27 +6,38 @@ description: "Adapt domain-specialized models with Managed SFT/DPO/ORPO jobs, 6-
 **Model Factory** turns authorized task outcomes, verifier environments, and calibrated feedback into domain-specialized models that deploy directly onto Forward Inference (`Dedicated` endpoints or `<50ms` Serverless Multi-LoRA).
 
 <Info>
-Hosted fine-tuning and Model Factory training paths operate **by invitation** and receive a separate commercial scope from inference token rates. Request access at [fwdi.ai/training](https://fwdi.ai/training).
+US self-serve Managed Training and 6-Stage Auto-Training run on prepaid wallet credits in `us-central1` (`grid_model_factory_usd_v1`, billed in USD). The Training API, Agent RL / RL Rollouts, Custom Training, and EU (`europe-west4`) regional cells operate separately during phased rollout. Request custom or enterprise scoping at [fwdi.ai/training](https://fwdi.ai/training).
 </Info>
 
 ## Three Training Paths
 
 | Path | Who It Is For | How It Works |
 | :--- | :--- | :--- |
-| **Managed Training Jobs** | ML engineers running standard adaptation | Built-in SFT, DPO, or ORPO jobs on your OpenAI-compatible chat/preference JSONL datasets (LoRA adapters; invitation) |
-| **Training API** | Teams writing custom training loops | Connect your training loop to shared Serverless LoRA trainers or Dedicated full-parameter trainers, paired with [RL Rollouts](/guides/model-factory/rl-and-rollouts) (invitation) |
+| **Managed Training Jobs & Auto-Training** | ML engineers running standard adaptation | Built-in SFT, CPT, DPO, or ORPO jobs on your OpenAI-compatible chat/preference JSONL datasets using Cloud-KMS-signed A100 recipes (`us-central1` self-serve prepaid) |
+| **Training API** | Teams writing custom training loops | Connect your training loop to shared Serverless LoRA trainers or Dedicated full-parameter trainers, paired with [RL Rollouts](/guides/model-factory/rl-and-rollouts) (phased rollout; by invitation) |
 | **Custom Training** | Organizations needing co-designed ML adaptation | Forward ML engineers co-design, qualify, and operate custom distillation, multimodal, or distributed post-training jobs (quoted) |
 
 For multi-step agent trajectories trained against deterministic verifiers, see [Agent Learning (RL) & RL Rollouts](/guides/model-factory/rl-and-rollouts).
 
+## Qualified Self-Serve Recipes (`us-central1`)
+
+Every self-serve managed job runs exclusively against Cloud-KMS-signed, serving-qualified recipes verified for optimizer updates, export/reload parity, and vLLM serving:
+
+| Base Model | Qualified Objectives | Context | Hardware Profile |
+| :--- | :--- | :--- | :--- |
+| **`Qwen/Qwen2.5-7B-Instruct`** | SFT (LoRA), ORPO (LoRA) | Up to 32,768 (SFT) / 4,096 (ORPO) | GKE A100 (`us-central1`) |
+| **`Qwen/Qwen2.5-14B-Instruct`** | CPT (LoRA), DPO (LoRA) | 4,096 | GKE A100 (`us-central1`) |
+| **`Qwen/Qwen2.5-32B-Instruct`** | SFT (LoRA, FSDP2 multi-node) | 4,096 | GKE A100 (`us-central1`) |
+
 ## Supported Adaptation Methods
 
-- **SFT (Supervised Fine-Tuning):** Text and vision labeled chat JSONL (`messages` with `role` and `content`). The standard starting point.
+- **SFT (Supervised Fine-Tuning):** Chat JSONL (`messages` with `role` and `content`). The standard starting point.
+- **CPT (Continued Pre-Training):** Domain corpus adaptation on raw JSONL documents.
 - **DPO / ORPO (Preference Optimization):** One-turn preference pairs (`preferred_output` and `non_preferred_output`). ORPO adds a supervised term without holding a separate reference model.
-- **Agent RL / RFT:** Trajectory optimization against deterministic verifiers and calibrated rubrics (scoped pilot).
+- **Agent RL / RFT:** Trajectory optimization against deterministic verifiers and calibrated rubrics (scoped pilot / phased rollout).
 - **Distillation & Full-Parameter Updates:** Custom dedicated loops (not managed presets).
 
-## Candidate Model Families for Scoping
+## Additional Candidate Model Families (Custom / Scoping)
 
 Published open checkpoints establish scoping candidates; actual trainer compatibility, sequence length, license, and serving format are confirmed per engagement:
 

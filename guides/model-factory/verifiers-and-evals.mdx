@@ -16,21 +16,21 @@ In the SDK, every environment has four composable parts used for local authoring
 
 ### Open-Source Compatibility (`verifiers v1` & Harbor)
 
-Adopt existing open-source RL and agent benchmarks without rewriting them:
+Adopt existing open-source RL and agent benchmarks without rewriting them (`pip install "fwdi-verifiers[verifiers]>=0.1.2"`):
 
-- **`fwdi_verifiers.compat.verifiers_v1`:** Adapts installed upstream `verifiers >= 1.0` environments directly into a native `Taskset x Harness x RuntimeConfig x Rubric` bundle.
+- **`fwdi_verifiers.compat.verifiers_v1`:** Adapts installed upstream `verifiers >= 0.4.0, < 1.0` (`verifiers.v1.load_environment` / `EnvConfig` / async `Task.score`) directly into a native `Taskset x Harness x RuntimeConfig x Rubric` bundle.
 - **`fwdi_verifiers.compat.harbor`:** Parses Harbor `tasks.json`, `Dockerfile`, and workspace files while stripping `tests/` and withheld grading paths from local mount dicts via `AntiRewardHackingProxy.sanitize_sandbox_mounts`.
 
 ```python
 from fwdi_verifiers.compat.verifiers_v1 import adapt_verifiers_environment
 
-env = adapt_verifiers_environment("org/upstream-coding-env")
+env = adapt_verifiers_environment({"env_id": "org/upstream-coding-env", "taskset_id": "default"})
 ```
 
 ## Execution Model & Planned Isolation
 
 <Note>
-**Today:** Hosted Evaluations run **single-turn chat completion calls** directly from the API process rather than inside per-task rollout sandboxes (only FDE connector contract checks execute inside a Kubernetes sandbox). If a worker restarts or its lease expires before completion, the run is marked `failed` and must be resubmitted; interrupted runs do not resume automatically.
+**Today:** Hosted Evaluations persist every answer and score incrementally in PostgreSQL so dedicated `forlex-grid-api-hosted-evals` workers resume pending tasks across restarts. Tasks currently execute single-turn chat completion calls (only FDE connector contract checks execute inside a Kubernetes sandbox); multi-turn sandboxed rollout workers with per-rollout network interception are in phased rollout.
 </Note>
 
 - **Available today in the `fwdi-verifiers` SDK:** `AntiRewardHackingProxy` provides local mount-path filtering (`sanitize_sandbox_mounts`), command and path pattern checks (`assert_command_safe`, `assert_path_safe`), and in-memory turn logging (`record_gateway_turn`).
