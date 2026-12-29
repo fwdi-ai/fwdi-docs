@@ -1,0 +1,60 @@
+---
+title: "Files & Batch Jobs — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Files & Batch Jobs (17 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `cancelBatch` | `POST /v1/batches/{batch_id}/cancel` | `batches:write` | Yes |
+| `cancelBatchJob` | `POST /v1/batch/jobs/{job_id}/cancel` | `batches:write` | Yes |
+| `cancelOpenaiBatch` | `POST /v1/batches/{batch_id}/cancel` | `batches:write` | Yes |
+| `createBatch` | `POST /v1/batches` | `batches:write` | Yes |
+| `createBatchJob` | `POST /v1/batch/jobs` | `batches:write` | Yes |
+| `createOpenaiBatch` | `POST /v1/batches` | `batches:write` | Yes |
+| `getBatch` | `GET /v1/batches/{batch_id}` | `batches:read` | No |
+| `getBatchJob` | `GET /v1/batch/jobs/{job_id}` | `batches:read` | No |
+| `listBatchJobs` | `GET /v1/batch/jobs` | `batches:read` | No |
+| `listBatches` | `GET /v1/batches` | `batches:read` | No |
+| `listOpenaiBatches` | `GET /v1/batches` | `batches:read` | No |
+| `listTenantFiles` | `GET /v1/files` | `files:read` | No |
+| `removeFile` | `DELETE /v1/files/{file_id}` | `files:write` | Yes |
+| `retrieveFile` | `GET /v1/files/{file_id}` | `files:read` | No |
+| `retrieveFileContent` | `GET /v1/files/{file_id}/content` | `files:read` | No |
+| `retrieveOpenaiBatch` | `GET /v1/batches/{batch_id}` | `batches:read` | No |
+| `uploadFile2` | `POST /v1/files` | `files:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api cancelBatch --param batch_id=batch_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_cancel_batch("batch_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.filesBatch.cancelBatch("batch_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_cancel_batch("batch_id_id", &[], None).await?;
+```
+</Tab>
+</Tabs>

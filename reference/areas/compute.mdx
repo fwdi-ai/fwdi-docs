@@ -1,0 +1,59 @@
+---
+title: "Compute Pods & On-Demand GPUs — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Compute Pods & On-Demand GPUs (16 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `createComputePod` | `POST /v1/compute/pods` | `compute_pods:write` | Yes |
+| `createComputePodSshToken` | `POST /v1/compute/pods/{pod_id}/ssh-token` | `compute_pods:write` | No |
+| `createComputePodTunnel` | `POST /v1/compute/pods/{pod_id}/tunnels` | `compute_pods:write` | Yes |
+| `deleteComputePod` | `DELETE /v1/compute/pods/{pod_id}` | `compute_pods:write` | Yes |
+| `execComputePod` | `POST /v1/compute/pods/{pod_id}/exec` | `compute_pods:write` | Yes |
+| `execOnDemandAllocation` | `POST /v1/clusters/on-demand/{allocation_id}/exec` | Human sign-in required | Yes |
+| `getComputeAvailability` | `GET /v1/compute/availability` | `clusters:read` | No |
+| `getComputePod` | `GET /v1/compute/pods/{pod_id}` | `compute_pods:read` | No |
+| `launchOnDemandAllocation` | `POST /v1/clusters/on-demand/launch` | Human sign-in required | Yes |
+| `listComputePodPorts` | `GET /v1/compute/pods/{pod_id}/ports` | `compute_pods:read` | No |
+| `listComputePodTunnels` | `GET /v1/compute/pods/{pod_id}/tunnels` | `compute_pods:read` | No |
+| `listComputePods` | `GET /v1/compute/pods` | `compute_pods:read` | No |
+| `listOnDemandAllocations` | `GET /v1/clusters/on-demand` | `clusters:read` | No |
+| `listOnDemandSkus` | `GET /v1/clusters/on-demand/skus` | Public / Bearer | No |
+| `postSchedulerQuote` | `POST /v1/scheduler/quote` | `clusters:read` | Yes |
+| `terminateOnDemandAllocation` | `DELETE /v1/clusters/on-demand/{allocation_id}` | Human sign-in required | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api createComputePod
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_create_compute_pod()
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.compute.createComputePod();
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_create_compute_pod(&[], None, None).await?;
+```
+</Tab>
+</Tabs>

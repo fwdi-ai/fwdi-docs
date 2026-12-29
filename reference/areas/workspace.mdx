@@ -1,0 +1,91 @@
+---
+title: "Workspace, Audit, Policies & Support — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Workspace, Audit, Policies & Support (48 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `checkUsageAuthorization` | `POST /v1/usage/authorization-check` | `usage:read` | Yes |
+| `completeOnboarding` | `POST /v1/onboarding/complete` | Human sign-in required | Yes |
+| `createApiKey` | `POST /v1/keys` | Human sign-in required | No |
+| `createOrgAuditLogSink` | `POST /v1/audit/sinks` | `policies:write` | Yes |
+| `createSupportRequest` | `POST /v1/support/requests` | `support:write` | Yes |
+| `deleteApiKey` | `DELETE /v1/keys/{key_id}` | Human sign-in required | Yes |
+| `deleteOrgAuditLogSink` | `DELETE /v1/audit/sinks/{sink_id}` | `policies:write` | Yes |
+| `enrollHostd` | `POST /v1/hostd/enroll` | `policies:write` | No |
+| `exportAuditLog` | `GET /v1/audit/export` | `audit:read` | No |
+| `exportUsageCsv` | `GET /v1/usage/export` | `usage:read` | No |
+| `flushOrgAuditLogSinks` | `POST /v1/audit/sinks/flush` | `policies:write` | Yes |
+| `getCopySettings` | `GET /v1/settings/copy` | `policies:read` | No |
+| `getEntitlementsSummary` | `GET /v1/access-control/entitlements/summary` | `usage:read` | No |
+| `getGovernancePolicy` | `GET /v1/governance/policy` | `policies:read` | No |
+| `getHealth` | `GET /health` | Public / Bearer | No |
+| `getOnboardingStatus` | `GET /v1/onboarding/status` | Human sign-in required | No |
+| `getOrgAuditLogConfig` | `GET /v1/audit/config` | `audit:read` | No |
+| `getOrganizationSettings` | `GET /v1/settings/organization` | `policies:read` | No |
+| `getPublicClusterCatalog` | `GET /v1/catalog/clusters` | Public / Bearer | No |
+| `getPublicStatus` | `GET /v1/status/public` | Public / Bearer | No |
+| `getQuotaWebhookStatus` | `GET /v1/webhooks/quota` | Human sign-in required | No |
+| `getRoutingPolicy` | `GET /v1/policies/routing` | `policies:read` | No |
+| `getSupportRequest` | `GET /v1/support/requests/{support_request_id}` | `support:read` | No |
+| `getUsageQuota` | `GET /v1/usage/quota` | `usage:read` | No |
+| `getUsageRunReceipt` | `GET /v1/usage/runs/{run_id}` | `usage:read` | No |
+| `getUsageSummary` | `GET /v1/usage` | `usage:read` | No |
+| `health` | `GET /health` | Public / Bearer | No |
+| `ingestOrgAuditLogEvents` | `POST /v1/audit/events` | `policies:write` | Yes |
+| `listApiKeys` | `GET /v1/keys` | Human sign-in required | No |
+| `listOrgAuditLogSinks` | `GET /v1/audit/sinks` | `audit:read` | No |
+| `listSupportRequests` | `GET /v1/support/requests` | `support:read` | No |
+| `listUsageAlerts` | `GET /v1/usage/alerts` | `usage:read` | No |
+| `localizeCopySettings` | `POST /v1/settings/copy/localize` | `policies:write` | Yes |
+| `queryOrgAuditLogEvents` | `GET /v1/audit/events` | `audit:read` | No |
+| `ready` | `GET /ready` | Public / Bearer | No |
+| `recordHostdHeartbeat` | `POST /v1/hostd/heartbeat` | `policies:write` | No |
+| `recoverHostdCertificate` | `POST /v1/hostd/cert/recover` | `policies:write` | No |
+| `registerQuotaWebhook` | `POST /v1/webhooks/quota` | Human sign-in required | Yes |
+| `renewHostdCertificate` | `POST /v1/hostd/cert/renew` | `policies:write` | No |
+| `requestHostdPhysicalChallenge` | `POST /v1/hostd/challenges/request` | `policies:write` | No |
+| `requestHostdRecoveryNonce` | `POST /v1/hostd/cert/recover-nonce` | `policies:write` | No |
+| `submitHostdPhysicalChallenge` | `POST /v1/hostd/challenges/{challenge_id}/submit` | `policies:write` | No |
+| `testQuotaWebhook` | `POST /v1/webhooks/quota/test` | Human sign-in required | Yes |
+| `updateGovernancePolicy` | `PUT /v1/governance/policy` | `policies:write` | Yes |
+| `updateOrgAuditLogConfig` | `PUT /v1/audit/config` | `policies:write` | Yes |
+| `updateOrganizationSettings` | `PATCH /v1/settings/organization` | `policies:write` | Yes |
+| `updateRoutingPolicy` | `PUT /v1/policies/routing` | `policies:write` | Yes |
+| `verifyOrgAuditLogSink` | `POST /v1/audit/sinks/{sink_id}/verify` | `policies:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api checkUsageAuthorization
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_check_usage_authorization()
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.workspace.checkUsageAuthorization();
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_check_usage_authorization(&[], None, None).await?;
+```
+</Tab>
+</Tabs>
