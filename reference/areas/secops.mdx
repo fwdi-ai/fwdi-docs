@@ -1,0 +1,71 @@
+---
+title: "SecOps & Managed Security — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for SecOps & Managed Security (28 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `deleteSecopsAlert` | `DELETE /v1/secops/alerts/routes/{route_id}` | `secops:write` | Yes |
+| `deleteSecopsConnectorBinding` | `DELETE /v1/secops/connectors/{vendor}` | `secops:write` | Yes |
+| `dispatchSocLoraRlBatch` | `POST /v1/secops/rl/dispatch` | `secops:write` | Yes |
+| `downloadMsspFleetCogsCsv` | `GET /v1/templates/mssp-fleet/{partner_org_id}/cogs.csv` | `secops:read` | No |
+| `emitAndDispatchSecopsStorageSnapshot` | `POST /v1/secops/lake/metering/snapshot` | `secops:write` | Yes |
+| `getMsspFleetOverview` | `GET /v1/templates/mssp-fleet/{partner_org_id}/overview` | `secops:read` | No |
+| `getMsspWhiteLabelClientDossier` | `GET /v1/templates/mssp-fleet/{partner_org_id}/clients/{child_org_id}/white-label-dossier` | `secops:read` | No |
+| `getSecopsLakeMetering` | `GET /v1/secops/lake/metering` | `secops:read` | No |
+| `ingestAiFleetTelemetry` | `POST /v1/secops/ingest/ai-fleet` | `secops:write` | Yes |
+| `ingestOcsfEvents` | `POST /v1/secops/ingest/ocsf` | `secops:write` | Yes |
+| `listSecopsAlertDispatches` | `GET /v1/secops/alerts/dispatches` | `secops:read` | No |
+| `listSecopsAlertRoutes` | `GET /v1/secops/alerts/routes` | `secops:read` | No |
+| `listSecopsConnectorBindings` | `GET /v1/secops/connectors` | `secops:read` | No |
+| `listSocLoraRlDispatches` | `GET /v1/secops/rl/dispatches` | `secops:read` | No |
+| `publishMsspPartnerPrivateTemplate` | `POST /v1/templates/mssp-fleet/{partner_org_id}/templates:publish-private` | `secops:write` | Yes |
+| `pullOcsfBucketJsonl` | `POST /v1/secops/ingest/bucket-pull` | `secops:write` | Yes |
+| `qualifySocLoraRlBatch` | `POST /v1/secops/rl/qualify` | `secops:write` | Yes |
+| `querySecopsLakeAlerts` | `GET /v1/secops/lake/alerts` | `secops:read` | No |
+| `querySecopsLakeEvents` | `GET /v1/secops/lake/events` | `secops:read` | No |
+| `registerMsspManagedClient` | `POST /v1/templates/mssp-fleet/{partner_org_id}/clients` | `secops:write` | Yes |
+| `replaySecopsAlertDispatches` | `POST /v1/secops/alerts/dispatches:replay` | `secops:write` | Yes |
+| `replaySecopsLakeLagoOutbox` | `POST /v1/secops/lake/metering/replay` | `secops:write` | Yes |
+| `rollbackMsspFleetClients` | `POST /v1/templates/mssp-fleet/{partner_org_id}:rollback` | `secops:write` | Yes |
+| `runSecopsPurpleTeamValidation` | `POST /v1/secops/purple-team/validate` | `secops:write` | Yes |
+| `testSecopsConnectorBinding` | `POST /v1/secops/connectors/{vendor}/test` | `secops:write` | Yes |
+| `upgradeMsspFleetStage` | `POST /v1/templates/mssp-fleet/{partner_org_id}:upgrade` | `secops:write` | Yes |
+| `upsertSecopsAlert` | `POST /v1/secops/alerts/routes` | `secops:write` | Yes |
+| `upsertSecopsConnectorBinding` | `PUT /v1/secops/connectors/{vendor}` | `secops:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api deleteSecopsAlert --param route_id=route_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_delete_secops_alert("route_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.secops.deleteSecopsAlert("route_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_delete_secops_alert("route_id_id", &[], None).await?;
+```
+</Tab>
+</Tabs>

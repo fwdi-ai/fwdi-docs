@@ -1,0 +1,55 @@
+---
+title: "Inference & Models — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Inference & Models (12 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `chatCompletions` | `POST /v1/chat/completions` | `inference:invoke` | No |
+| `createCompletion` | `POST /v1/completions` | `inference:invoke` | No |
+| `createEmbedding` | `POST /v1/embeddings` | `inference:invoke` | No |
+| `listModels` | `GET /v1/models` | `models:read` | No |
+| `listModels2` | `GET /v1/models` | `models:read` | No |
+| `listProviderModels` | `GET /v1/openrouter/provider/models` | `models:read` | No |
+| `listRegionalProviderModels` | `GET /v1/openrouter/provider/regions/{region_scope}/models` | `models:read` | No |
+| `providerChatCompletions` | `POST /v1/openrouter/provider/chat/completions` | `inference:invoke` | No |
+| `regionalProviderChatCompletions` | `POST /v1/openrouter/provider/regions/{region_scope}/chat/completions` | `inference:invoke` | No |
+| `registerCustomModel` | `POST /v1/models/custom` | `deployments:write` | Yes |
+| `rerankDocuments` | `POST /v1/rerank` | `inference:invoke` | No |
+| `retrieveModel` | `GET /v1/models/{model_id}` | `models:read` | No |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api chatCompletions
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_chat_completions()
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.inference.chatCompletions();
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_chat_completions(&[], None).await?;
+```
+</Tab>
+</Tabs>

@@ -5498,6 +5498,12 @@
                 "schema": {
                   "$ref": "#/components/schemas/ChatCompletionResponse"
                 }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-Sent Events stream (`text/event-stream`).",
+                  "type": "string"
+                }
               }
             },
             "description": "Successful Response"
@@ -5598,7 +5604,12 @@
         "x-fwdi-scopes": [
           "inference:invoke"
         ],
-        "x-fwdi-stability": "preview"
+        "x-fwdi-stability": "preview",
+        "x-fwdi-streaming": {
+          "contentType": "text/event-stream",
+          "mode": "sse-optional",
+          "param": "stream"
+        }
       }
     },
     "/v1/completions": {
@@ -5692,6 +5703,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CompletionResponse"
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-Sent Events stream (`text/event-stream`).",
+                  "type": "string"
                 }
               }
             },
@@ -5793,7 +5810,12 @@
         "x-fwdi-scopes": [
           "inference:invoke"
         ],
-        "x-fwdi-stability": "preview"
+        "x-fwdi-stability": "preview",
+        "x-fwdi-streaming": {
+          "contentType": "text/event-stream",
+          "mode": "sse-optional",
+          "param": "stream"
+        }
       }
     },
     "/v1/embeddings": {
@@ -7155,6 +7177,12 @@
         ],
         "x-fwdi-audience": "public",
         "x-fwdi-canonical-host": "api.fwdi.ai",
+        "x-fwdi-download": {
+          "binary": true,
+          "contentTypes": [
+            "application/octet-stream"
+          ]
+        },
         "x-fwdi-idempotent": false,
         "x-fwdi-pagination-mode": "singleton",
         "x-fwdi-scopes": [
@@ -7572,6 +7600,12 @@
                 "schema": {
                   "$ref": "#/components/schemas/ChatCompletionResponse"
                 }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-Sent Events stream (`text/event-stream`).",
+                  "type": "string"
+                }
               }
             },
             "description": "Successful Response"
@@ -7665,7 +7699,12 @@
         "x-fwdi-scopes": [
           "inference:invoke"
         ],
-        "x-fwdi-stability": "preview"
+        "x-fwdi-stability": "preview",
+        "x-fwdi-streaming": {
+          "contentType": "text/event-stream",
+          "mode": "sse-optional",
+          "param": "stream"
+        }
       }
     },
     "/v1/openrouter/provider/models": {
@@ -7797,6 +7836,12 @@
                 "schema": {
                   "$ref": "#/components/schemas/ChatCompletionResponse"
                 }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "description": "Server-Sent Events stream (`text/event-stream`).",
+                  "type": "string"
+                }
               }
             },
             "description": "Successful Response"
@@ -7900,7 +7945,12 @@
         "x-fwdi-scopes": [
           "inference:invoke"
         ],
-        "x-fwdi-stability": "preview"
+        "x-fwdi-stability": "preview",
+        "x-fwdi-streaming": {
+          "contentType": "text/event-stream",
+          "mode": "sse-optional",
+          "param": "stream"
+        }
       }
     },
     "/v1/openrouter/provider/regions/{region_scope}/models": {

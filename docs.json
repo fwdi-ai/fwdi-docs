@@ -231,6 +231,7 @@
           {
             "group": "Compute",
             "pages": [
+              "guides/compute/launchpad-compute-pods",
               "guides/compute/dedicated-clusters",
               "guides/compute/on-demand-and-elastic-yield"
             ]
@@ -350,7 +351,26 @@
           {
             "group": "Overview",
             "pages": [
-              "sdk/overview"
+              "sdk/overview",
+              "reference/sdk-matrix"
+            ]
+          },
+          {
+            "group": "Unified Contract Reference (Python, TS, Rust & CLI)",
+            "pages": [
+              "reference/areas/agents",
+              "reference/areas/clusters",
+              "reference/areas/compute",
+              "reference/areas/deployments",
+              "reference/areas/files-batch",
+              "reference/areas/identity",
+              "reference/areas/inference",
+              "reference/areas/marketplace",
+              "reference/areas/model-factory",
+              "reference/areas/reservations",
+              "reference/areas/sandboxes",
+              "reference/areas/secops",
+              "reference/areas/workspace"
             ]
           },
           {

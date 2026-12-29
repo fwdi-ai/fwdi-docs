@@ -1,114 +1,122 @@
 ---
 title: "fwdi pods"
-description: "Manage Forward Compute Pods (GPU and CPU Spot & On-Demand containers)"
+description: "Manage Forward Launchpad Compute Pods (GPU and CPU Spot & On-Demand containers)"
 ---
 
-**Runtime support:** `Python` (`8` commands) · `Rust` (`6` commands in `fwdi-cli v0.2.3`)  
-**Aliases:** `fwdi pods` / `forward pods`  
-**Leaf commands:** 8
+**Runtime support:** `Python` (`8` commands) · `Rust` (`11` commands in `fwdi-cli v0.2.3`)  
+**Aliases:** `fwdi pods` / `forward pods` / `fwdi compute pods` / `forward compute pods`  
+**Leaf commands:** 11
 
-Manage Forward Compute Pods (GPU and CPU Spot & On-Demand containers)
+Manage **Forward Launchpad Compute Pods** (`/v1/compute/pods`) — isolated GKE gVisor GPU and C4 CPU OCI containers with live dynamic Spot pricing, 24-hour Spot price locks (`PD-6`), Envoy Gateway HTTPS tunnels (`*.tunnels.fwdi.cloud`), CIDR-allowlisted raw TCP ports, short-lived Ed25519 SSH certificates, and bounded container logs.
+
+For architecture, hardware shapes, Spot pricing rules, and SDK examples, see [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods).
 
 ## Command Summary
 
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
-| `fwdi pods availability` | `Python` | Inspect live worldwide GPU and CPU Spot & On-Demand availability and signed quotes |
-| `fwdi pods create` | `Python` `Rust` | Launch a GPU or CPU Forward Compute Pod (honors native OCI ENTRYPOINT/CMD by default) |
+| `fwdi pods availability` | `Python` `Rust` | Inspect live worldwide GPU and CPU Spot & On-Demand availability and signed quotes (`GET /v1/compute/availability`) |
+| `fwdi pods create` | `Python` `Rust` | Launch a GPU or CPU Forward Compute Pod (honors native OCI `ENTRYPOINT`/`CMD` by default) |
 | `fwdi pods list` | `Python` `Rust` | List Forward Compute Pods in the active organization |
 | `fwdi pods get` | `Python` `Rust` | Get details for a Forward Compute Pod |
-| `fwdi pods exec` | `Python` `Rust` | Execute a command inside a running Forward Compute Pod |
-| `fwdi pods ssh` | `Python` | Mint a short-lived SSH certificate and connection command for a Forward Compute Pod |
-| `fwdi pods ports` | `Python` `Rust` | Inspect HTTP/WS tunnels, raw TCP ports, and SSH endpoint for a pod |
 | `fwdi pods delete` | `Python` `Rust` | Terminate and delete a Forward Compute Pod |
+| `fwdi pods exec` | `Python` `Rust` | Execute a command inside a running Forward Compute Pod |
+| `fwdi pods logs` | `Rust` | Fetch bounded container logs from a Compute Pod (`GET /v1/compute/pods/{pod_id}/logs`) |
+| `fwdi pods ssh` | `Python` `Rust` | Mint a short-lived Ed25519 SSH certificate and connection command (`POST /v1/compute/pods/{pod_id}/ssh-token`; Rust alias: `ssh-token`) |
+| `fwdi pods ports` | `Python` `Rust` | Inspect exposed HTTP(S) tunnels, raw TCP ports, and SSH endpoint for a pod |
+| `fwdi pods tunnels list` | `Rust` | List active HTTPS/TCP tunnels bound to a Compute Pod (`GET /v1/compute/pods/{pod_id}/tunnels`) |
+| `fwdi pods tunnels create` | `Rust` | Publish an HTTPS or CIDR-allowlisted raw TCP tunnel for a Compute Pod port (`POST /v1/compute/pods/{pod_id}/tunnels`) |
+
+All subcommands above are also exposed under the [`fwdi compute pods`](/cli/compute) alias in both `Python` and `Rust`.
 
 ## Commands
 
 ### `fwdi pods availability`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
-Inspect live worldwide GPU and CPU Spot & On-Demand availability and signed quotes
+Inspect live worldwide GPU and CPU Spot & On-Demand availability and signed quotes (`GET /v1/compute/availability`).
 
 ```text
-fwdi pods availability [-h] [--kind {gpu,cpu,all}] [--capacity {spot,on_demand,flex_start,all}] [--cloud {any,gcp,aws}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--sku SKU] [--available-only]
+fwdi pods availability [-h] [--kind {gpu,cpu,all}] [--capacity {spot,on_demand,flex_start,all}] [--cloud {any,gcp,aws,owned}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--sku SKU] [--available-only]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--kind` | No | - | Filter by compute kind Choices: `gpu`, `cpu`, `all`. |
-| `--capacity` | No | - | Filter by capacity type Choices: `spot`, `on_demand`, `flex_start`, `all`. |
-| `--cloud` | No | - | Filter by cloud provider Choices: `any`, `gcp`, `aws`. |
-| `--residency` | No | - | Filter by residency fence Choices: `us_only`, `eu_gdpr`, `br_lgpd`, `apac`, `global`. |
-| `--sku` | No | - | Filter by SKU ID (for example l4, b200, h100, cpu_arm64) |
-| `--available-only` | No | `false` | Return only currently available offers |
+| `--kind` | No | - | Filter by compute kind. Choices: `gpu`, `cpu`, `all`. |
+| `--capacity` | No | - | Filter by capacity type. Choices: `spot`, `on_demand`, `flex_start`, `all`. |
+| `--cloud` | No | - | Filter by cloud provider. Choices: `any`, `gcp`, `aws` (`owned` also accepted in `Rust`). |
+| `--residency` | No | - | Filter by data residency fence. Choices: `us_only`, `eu_gdpr`, `br_lgpd`, `apac`, `global`. |
+| `--sku` | No | - | Filter by GPU or CPU SKU ID (for example `l4`, `b200`, `h100`, `a100_80gb`, `rtx_pro_6000`, `cpu_arm64`). |
+| `--available-only` | No | `false` | Return only currently available offers. |
 
 ### `fwdi pods create`
 
 **Runtime:** `Python` `Rust`
 
-Launch a GPU or CPU Forward Compute Pod (honors native OCI ENTRYPOINT/CMD by default)
+Launch a GPU or CPU Forward Compute Pod (`POST /v1/compute/pods`). Honors the image's native OCI `ENTRYPOINT`/`CMD` when `--command` is omitted. In `Rust`, `--spec` accepts an inline JSON object or path to a JSON spec file merged with explicit flags.
 
 ```text
-fwdi pods create [-h] [--name NAME] --image IMAGE [--image-pull-secret IMAGE_PULL_SECRET] [--kind {gpu,cpu}] [--sku SKU] [--gpu-count GPU_COUNT] [--vcpus VCPUS] [--memory-gib MEMORY_GIB] [--arch {amd64,arm64}] [--ephemeral-disk-gib EPHEMERAL_DISK_GIB] [--capacity {spot,on_demand,flex_start,auto_cheapest}] [--interruption-policy {terminate,requeue,checkpoint_and_requeue}] [--max-price MAX_PRICE] [--price-quote-token PRICE_QUOTE_TOKEN] [--allow-fallback-to-on-demand] [--cloud {any,gcp,aws}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--region REGION] [--command POD_COMMAND] [--arg POD_ARGS] [--env ENV_VARS] [--secret-ref SECRET_REFS] [--port PORTS] [--volume VOLUMES] [--ssh] [--ssh-key SSH_KEY] [--ssh-allow-cidr SSH_ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP]
+fwdi pods create [-h] [--spec SPEC] [--name NAME] [--image IMAGE] [--image-pull-secret IMAGE_PULL_SECRET] [--kind {gpu,cpu}] [--sku SKU] [--gpu-count GPU_COUNT] [--vcpus VCPUS] [--memory-gib MEMORY_GIB] [--arch {amd64,arm64}] [--ephemeral-disk-gib EPHEMERAL_DISK_GIB] [--capacity {spot,on_demand,flex_start,elastic_yield,auto_cheapest}] [--interruption-policy {terminate,requeue,checkpoint_and_requeue}] [--max-price MAX_PRICE] [--price-quote-token PRICE_QUOTE_TOKEN] [--allow-fallback-to-on-demand] [--cloud {any,gcp,aws,owned}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--region REGION] [--command POD_COMMAND] [--arg POD_ARGS] [--env ENV_VARS] [--secret-ref SECRET_REFS] [--port PORTS] [--volume VOLUMES] [--ssh] [--ssh-key SSH_KEY] [--ssh-allow-cidr SSH_ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--name` | No | - | Optional Compute Pod name |
-| `--image` | Yes | - | OCI container image reference |
-| `--image-pull-secret` | No | - | Private registry image pull secret reference |
-| `--kind` | No | `gpu` | Compute kind (`gpu` or `cpu`) Choices: `gpu`, `cpu`. |
-| `--sku` | No | - | GPU or CPU SKU ID (for example l4, b200, h100, cpu_arm64) |
-| `--gpu-count` | No | - | Number of GPUs (for `--kind gpu`) |
-| `--vcpus` | No | - | Number of vCPUs |
-| `--memory-gib` | No | - | Memory in GiB (for example 16 or 16G) |
-| `--arch` | No | - | CPU architecture Choices: `amd64`, `arm64`. |
-| `--ephemeral-disk-gib, --disk-gib` | No | - | Ephemeral scratch disk size in GiB |
-| `--capacity` | No | `spot` | Capacity type Choices: `spot`, `on_demand`, `flex_start`, `auto_cheapest`. |
-| `--interruption-policy` | No | `terminate` | Spot preemption interruption policy (default: terminate) Choices: `terminate`, `requeue`, `checkpoint_and_requeue`. |
-| `--max-price` | No | - | Maximum hourly USD price bid (`maxHourlyPriceUsd`) |
-| `--price-quote-token` | No | - | Signed dynamic Spot price quote token from `fwdi pods availability` |
-| `--allow-fallback-to-on-demand` | No | `false` | Allow automatic fallback to On-Demand when Spot capacity is unavailable |
-| `--cloud` | No | - | Preferred cloud provider Choices: `any`, `gcp`, `aws`. |
-| `--residency` | No | - | Data residency fence Choices: `us_only`, `eu_gdpr`, `br_lgpd`, `apac`, `global`. |
-| `--region` | No | - | Target region or `auto` |
-| `--command` | No | - | Optional entrypoint override (omit to honor the image's native OCI ENTRYPOINT/CMD) |
-| `--arg` | No | `[]` | Container argument passed in `args` (repeatable) |
-| `--env` | No | `[]` | Environment variable `KEY=VAL` (repeatable) |
-| `--secret-ref` | No | `[]` | Secret reference `ENV_VAR=SECRET_NAME` (repeatable) |
-| `--port` | No | `[]` | Port spec (repeatable): `8000`, `8000:http:org`, `8000:http:public`, or `5432:tcp:203.0.113.7/32` (`5432:tcp` requires `--allow-my-ip`) |
-| `--volume` | No | `[]` | Persistent volume mount `VOLUME_ID:/mount/path[:ro\|rw]` (repeatable) |
-| `--ssh` | No | `false` | Enable dedicated regional SSH access (requires `--ssh-allow-cidr` or `--allow-my-ip`) |
-| `--ssh-key` | No | - | SSH public key string or `.pub` file path (implies `--ssh`) |
-| `--ssh-allow-cidr` | No | `[]` | Allowed client CIDR for SSH access (repeatable, for example `203.0.113.7/32`) |
-| `--allow-my-ip` | No | `false` | Resolve caller's IP as a `/32` CIDR (or `/128` for IPv6) and add to SSH/TCP allowlists |
-| `--my-ip` | No | - | Explicit caller IP address converted to `/32` CIDR for SSH/TCP allowlists (implies `--allow-my-ip`) |
+| `--spec` | No | - | `Rust`: Inline JSON object or path to a JSON spec file (merged with explicit CLI flags). |
+| `--name` | No | - | Optional Compute Pod name. |
+| `--image` | Yes* | - | OCI container image reference (*required unless supplied via `--spec` in `Rust`). |
+| `--image-pull-secret` | No | `[]` | Private registry image pull secret reference (repeatable in `Rust`). |
+| `--kind` | No | `gpu` | Compute kind (`gpu` or `cpu`). Choices: `gpu`, `cpu`. |
+| `--sku` | No | - | GPU or CPU SKU ID (for example `l4`, `b200`, `h100`, `a100_80gb`, `rtx_pro_6000`, `cpu_arm64`). |
+| `--gpu-count` | No | - | Number of GPUs for `--kind gpu` (`0`, `1`, `2`, `4`, or `8`; `h100` and `a100_80gb` Spot require `8`). |
+| `--vcpus` | No | - | Number of vCPUs (auto-defaulted per L4 G2 shape when omitted). |
+| `--memory-gib` | No | - | Memory in GiB (for example `16` or `16G`; auto-defaulted per L4 G2 shape when omitted). |
+| `--arch` | No | - | CPU architecture. Choices: `amd64`, `arm64`. |
+| `--ephemeral-disk-gib, --disk-gib` | No | - | Ephemeral scratch disk size in GiB. |
+| `--capacity` | No | `spot` | Capacity type. Choices: `spot`, `on_demand`, `flex_start`, `auto_cheapest` (`elastic_yield` also accepted in `Rust`). |
+| `--interruption-policy` | No | `terminate` | Spot preemption interruption policy (default: `terminate`). Choices: `terminate`, `requeue`, `checkpoint_and_requeue`. |
+| `--max-price` | No | - | Maximum hourly USD price bid (`maxHourlyPriceUsd`; fails closed with HTTP `409` if exceeded). |
+| `--price-quote-token` | No | - | 5-minute HMAC-SHA256 signed dynamic Spot price quote token from `fwdi pods availability`. |
+| `--allow-fallback-to-on-demand` | No | `false` | Allow automatic fallback to On-Demand when Spot capacity is unavailable. |
+| `--cloud` | No | - | Preferred cloud provider. Choices: `any`, `gcp`, `aws` (`owned` also accepted in `Rust`). |
+| `--residency` | No | - | Data residency fence. Choices: `us_only`, `eu_gdpr`, `br_lgpd`, `apac`, `global`. |
+| `--region` | No | - | Target region (for example `us-central1`, `us-east-2`) or `auto`. |
+| `--command` | No | - | Optional entrypoint override (repeatable in `Rust`; omit to honor the image's native OCI `ENTRYPOINT`/`CMD`). |
+| `--arg` | No | `[]` | Container argument passed in `args` (repeatable). |
+| `--env` | No | `[]` | Environment variable `KEY=VAL` (repeatable). |
+| `--secret-ref` | No | `[]` | Secret reference `ENV_VAR=SECRET_NAME` or `ENV_VAR=SECRET_NAME:KEY` (repeatable). |
+| `--port` | No | `[]` | Port spec (repeatable): `8000`, `8000:http:org`, `8000:http:public`, or `5432:tcp:203.0.113.7/32` (raw TCP requires explicit CIDRs; `Python` also allows `5432:tcp` with `--allow-my-ip`). |
+| `--volume` | No | `[]` | Persistent volume mount `VOLUME_ID:/mount/path[:ro\|rw]` (repeatable; `/dev/shm` is reserved). |
+| `--ssh` | No | `false` | Enable dedicated regional SSH access (requires `--ssh-allow-cidr`, or `--allow-my-ip` in `Python`). |
+| `--ssh-key` | No | - | SSH public key string or `.pub` file path (implies `--ssh`). |
+| `--ssh-allow-cidr` | No | `[]` | Allowed client IPv4/IPv6 CIDR for SSH access (repeatable, for example `203.0.113.7/32`). |
+| `--allow-my-ip` | No | `false` | `Python`: Resolve caller's IP as a `/32` CIDR (or `/128` for IPv6) and add to SSH/TCP allowlists. |
+| `--my-ip` | No | - | `Python`: Explicit caller IP address converted to `/32` CIDR for SSH/TCP allowlists (implies `--allow-my-ip`). |
 
 ### `fwdi pods list`
 
 **Runtime:** `Python` `Rust`
 
-List Forward Compute Pods in the active organization
+List Forward Compute Pods in the active organization (`GET /v1/compute/pods`).
 
 ```text
-fwdi pods list [-h] [--status STATUS] [--kind {gpu,cpu}] [--capacity {spot,on_demand,flex_start,auto_cheapest}] [--cloud {any,gcp,aws}] [--region REGION] [--limit LIMIT]
+fwdi pods list [-h] [--status STATUS] [--kind {gpu,cpu}] [--capacity {spot,on_demand,flex_start,elastic_yield,auto_cheapest}] [--cloud {any,gcp,aws,owned}] [--region REGION] [--limit LIMIT]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--status` | No | - | Filter by pod status |
-| `--kind` | No | - | Filter by compute kind Choices: `gpu`, `cpu`. |
-| `--capacity` | No | - | Filter by capacity type Choices: `spot`, `on_demand`, `flex_start`, `auto_cheapest`. |
-| `--cloud` | No | - | Filter by cloud provider Choices: `any`, `gcp`, `aws`. |
-| `--region` | No | - | Filter by region |
-| `--limit` | No | - | Maximum pods to return |
+| `--status` | No | - | Filter by pod status (`creating`, `provisioning`, `pending`, `running`, `stopping`, `stopped`, `terminated`, `failed`, `preempted`). |
+| `--kind` | No | - | Filter by compute kind. Choices: `gpu`, `cpu`. |
+| `--capacity` | No | - | Filter by capacity type. Choices: `spot`, `on_demand`, `flex_start`, `auto_cheapest` (`elastic_yield` also accepted in `Rust`). |
+| `--cloud` | No | - | Filter by cloud provider. Choices: `any`, `gcp`, `aws` (`owned` also accepted in `Rust`). |
+| `--region` | No | - | Filter by region. |
+| `--limit` | No | - | Maximum pods to return. |
 
 ### `fwdi pods get`
 
 **Runtime:** `Python` `Rust`
 
-Get details for a Forward Compute Pod
+Get details for a Forward Compute Pod (`GET /v1/compute/pods/{pod_id}`).
 
 ```text
 fwdi pods get [-h] pod_id
@@ -116,65 +124,13 @@ fwdi pods get [-h] pod_id
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `pod_id` | Yes | - | Compute Pod identifier |
-
-### `fwdi pods exec`
-
-**Runtime:** `Python` `Rust`
-
-Execute a command inside a running Forward Compute Pod
-
-```text
-fwdi pods exec [-h] [--workdir WORKDIR] [--timeout TIMEOUT] [--env ENV_VARS] pod_id cmd [cmd ...]
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `pod_id` | Yes | - | Compute Pod identifier |
-| `--workdir` | No | - | Working directory inside the container |
-| `--timeout` | No | `120` | Command timeout in seconds |
-| `--env` | No | `[]` | Environment variable `KEY=VAL` (repeatable) |
-| `cmd` | Yes | - | Command to execute (separate flags with `--`) |
-
-### `fwdi pods ssh`
-
-**Runtime:** `Python`
-
-Mint a short-lived SSH certificate and connection command for a Forward Compute Pod
-
-```text
-fwdi pods ssh [-h] [--allow-cidr ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP] [--ssh-key SSH_KEY] [--ttl TTL] [--print-command] pod_id
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `pod_id` | Yes | - | Compute Pod identifier |
-| `--allow-cidr` | No | `[]` | Allowed client CIDR for SSH access (repeatable, for example `203.0.113.7/32`) |
-| `--allow-my-ip` | No | `false` | Resolve caller's IP as a `/32` CIDR (or `/128` for IPv6) for the SSH allowlist |
-| `--my-ip` | No | - | Explicit caller IP converted to `/32` CIDR for SSH allowlist (implies `--allow-my-ip`) |
-| `--ssh-key` | No | - | Optional SSH public key string or `.pub` file path |
-| `--ttl` | No | `300` | Short-lived SSH certificate TTL in seconds |
-| `--print-command` | No | `false` | Print ready-to-run `ssh` command metadata without launching an interactive shell |
-
-### `fwdi pods ports`
-
-**Runtime:** `Python` `Rust`
-
-Inspect HTTP/WS tunnels, raw TCP ports, and SSH endpoint for a pod
-
-```text
-fwdi pods ports [-h] pod_id
-```
-
-| Argument / Flag | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `pod_id` | Yes | - | Compute Pod identifier |
+| `pod_id` | Yes | - | Compute Pod identifier. |
 
 ### `fwdi pods delete`
 
 **Runtime:** `Python` `Rust`
 
-Terminate and delete a Forward Compute Pod
+Terminate and delete a Forward Compute Pod (`DELETE /v1/compute/pods/{pod_id}`), tearing down tunnels, TCP routes, and network policies.
 
 ```text
 fwdi pods delete [-h] pod_id
@@ -182,4 +138,112 @@ fwdi pods delete [-h] pod_id
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `pod_id` | Yes | - | Compute Pod identifier |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+
+### `fwdi pods exec`
+
+**Runtime:** `Python` `Rust`
+
+Execute a command inside a running Forward Compute Pod (`POST /v1/compute/pods/{pod_id}/exec`).
+
+```text
+fwdi pods exec [-h] [--spec SPEC] [--workdir WORKDIR] [--timeout TIMEOUT] [--env ENV_VARS] pod_id [--] cmd [cmd ...]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+| `--spec` | No | - | `Rust`: Inline JSON object or path to a JSON exec request spec. |
+| `--workdir` | No | `/workspace` | Working directory inside the container. |
+| `--timeout` | No | `60` (`Rust`) / `120` (`Python`) | Command timeout in seconds (`1`–`3600`). |
+| `--env` | No | `[]` | `Python`: Environment variable `KEY=VAL` (repeatable). |
+| `cmd` | Yes* | - | Command and arguments to execute (separate flags with `--`; optional in `Rust` when provided via `--spec`). |
+
+### `fwdi pods logs`
+
+**Runtime:** `Rust`
+
+Fetch bounded container logs from a Forward Compute Pod (`GET /v1/compute/pods/{pod_id}/logs`).
+
+```text
+fwdi pods logs [-h] [--tail-lines TAIL_LINES] [--since-seconds SINCE_SECONDS] [--timestamps] pod_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+| `--tail-lines` | No | `200` | Maximum number of trailing log lines to return (`1`–`5000`). |
+| `--since-seconds` | No | - | Return logs newer than this many seconds (`1`–`604800`). |
+| `--timestamps` | No | `false` | Include RFC3339 timestamps on each log line. |
+
+### `fwdi pods ssh`
+
+**Runtime:** `Python` `Rust` (Rust alias: `fwdi pods ssh-token`)
+
+Mint a short-lived Ed25519 SSH certificate (`ssh-ed25519-cert-v01@openssh.com`) and connection command for a Forward Compute Pod (`POST /v1/compute/pods/{pod_id}/ssh-token`).
+
+```text
+fwdi pods ssh [-h] [--spec SPEC] [--allow-cidr ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP] [--ssh-key SSH_KEY] [--ttl TTL] [--print-command] pod_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+| `--spec` | No | - | `Rust`: Inline JSON object or path to a JSON SSH token request spec. |
+| `--allow-cidr` | No | `[]` | Allowed client IPv4/IPv6 CIDR for SSH access (repeatable, for example `203.0.113.7/32`). |
+| `--allow-my-ip` | No | `false` | `Python`: Resolve caller's IP as a `/32` CIDR (or `/128` for IPv6) for the SSH allowlist. |
+| `--my-ip` | No | - | `Python`: Explicit caller IP converted to `/32` CIDR for SSH allowlist (implies `--allow-my-ip`). |
+| `--ssh-key` | No | - | Optional `ssh-ed25519` public key string or `.pub` file path. |
+| `--ttl` | No | `300` (`Python`) / `900` (API) | Short-lived SSH certificate TTL in seconds (`60`–`3600`). |
+| `--print-command` | No | `false` | Return ready-to-run `ssh` command metadata without opening an interactive shell. |
+
+### `fwdi pods ports`
+
+**Runtime:** `Python` `Rust`
+
+Inspect exposed HTTP(S) tunnels (`*.tunnels.fwdi.cloud`), CIDR-allowlisted raw TCP ports, and SSH endpoint for a pod (`GET /v1/compute/pods/{pod_id}/ports`).
+
+```text
+fwdi pods ports [-h] pod_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+
+### `fwdi pods tunnels list`
+
+**Runtime:** `Rust`
+
+List active HTTPS and TCP tunnels bound to a Compute Pod (`GET /v1/compute/pods/{pod_id}/tunnels`).
+
+```text
+fwdi pods tunnels list [-h] pod_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+
+### `fwdi pods tunnels create`
+
+**Runtime:** `Rust`
+
+Publish an Envoy Gateway HTTPS tunnel (`*.tunnels.fwdi.cloud`) or a CIDR-allowlisted raw TCP tunnel for a Compute Pod port (`POST /v1/compute/pods/{pod_id}/tunnels`).
+
+```text
+fwdi pods tunnels create [-h] --port PORT [--protocol {http,https,tcp}] [--auth {org,public}] [--allow-cidr ALLOW_CIDRS] pod_id
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pod_id` | Yes | - | Compute Pod identifier. |
+| `--port` | Yes | - | Target container port (`1`–`65535`). |
+| `--protocol` | No | `http` | Tunnel protocol. Choices: `http`, `https`, `tcp`. |
+| `--auth` | No | `org` | Access control for HTTP(S) tunnels. Choices: `org`, `public`. |
+| `--allow-cidr` | Conditional | `[]` | Allowed client IPv4/IPv6 CIDR (required for `--protocol tcp`, repeatable, for example `203.0.113.7/32`). |
+
+## Related Reference
+
+- [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods)
+- [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler) · [`fwdi sandbox`](/cli/sandbox)

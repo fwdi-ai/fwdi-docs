@@ -1,0 +1,46 @@
+---
+title: "Capacity Reservations — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Capacity Reservations (3 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `checkCustomerReservationCapacity` | `POST /v1/reservations/{reservation_id}/check` | `clusters:read` | Yes |
+| `getCustomerReservation` | `GET /v1/reservations/{reservation_id}` | `clusters:read` | No |
+| `listCustomerReservations` | `GET /v1/reservations` | `clusters:read` | No |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api checkCustomerReservationCapacity --param reservation_id=reservation_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_check_customer_reservation_capacity("reservation_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.reservations.checkCustomerReservationCapacity("reservation_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_check_customer_reservation_capacity("reservation_id_id", &[], None, None).await?;
+```
+</Tab>
+</Tabs>

@@ -1,0 +1,62 @@
+---
+title: "Identity & Service Accounts — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Identity & Service Accounts (19 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `createServiceAccount` | `POST /v1/organizations/{organization_id}/service-accounts` | Public / Bearer | No |
+| `createServiceAccountCredential` | `POST /v1/organizations/{organization_id}/service-accounts/{service_account_id}/credentials` | Public / Bearer | No |
+| `createServiceAccountFederationRule` | `POST /v1/organizations/{organization_id}/service-accounts/{service_account_id}/federation-rules` | Public / Bearer | No |
+| `deleteServiceAccount` | `DELETE /v1/organizations/{organization_id}/service-accounts/{service_account_id}` | Public / Bearer | Yes |
+| `deleteServiceAccountFederationRule` | `DELETE /v1/organizations/{organization_id}/service-accounts/{service_account_id}/federation-rules/{rule_id}` | Public / Bearer | Yes |
+| `disableServiceAccount` | `POST /v1/organizations/{organization_id}/service-accounts/{service_account_id}/disable` | Public / Bearer | Yes |
+| `enableServiceAccount` | `POST /v1/organizations/{organization_id}/service-accounts/{service_account_id}/enable` | Public / Bearer | Yes |
+| `exchangeOAuthToken` | `POST /v1/oauth/token` | Public / Bearer | Yes |
+| `getJwks` | `GET /.well-known/jwks.json` | Public / Bearer | Yes |
+| `getOAuthAuthorizationServerMetadata` | `GET /.well-known/oauth-authorization-server` | Public / Bearer | Yes |
+| `getOpenIdConfiguration` | `GET /.well-known/openid-configuration` | Public / Bearer | Yes |
+| `getServiceAccount` | `GET /v1/organizations/{organization_id}/service-accounts/{service_account_id}` | Public / Bearer | Yes |
+| `getTokenRevocations` | `GET /.well-known/revocations` | Public / Bearer | Yes |
+| `listServiceAccountFederationRules` | `GET /v1/organizations/{organization_id}/service-accounts/{service_account_id}/federation-rules` | Public / Bearer | Yes |
+| `listServiceAccountScopes` | `GET /v1/service-accounts/scopes` | Public / Bearer | Yes |
+| `listServiceAccounts` | `GET /v1/organizations/{organization_id}/service-accounts` | Public / Bearer | Yes |
+| `registerOAuthClient` | `POST /v1/auth/oauth/register` | Public / Bearer | No |
+| `revokeServiceAccountCredential` | `DELETE /v1/organizations/{organization_id}/service-accounts/{service_account_id}/credentials/{credential_id}` | Public / Bearer | Yes |
+| `updateServiceAccount` | `PATCH /v1/organizations/{organization_id}/service-accounts/{service_account_id}` | Public / Bearer | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api createServiceAccount --param organization_id=organization_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_create_service_account("organization_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.identity.createServiceAccount("organization_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_create_service_account("organization_id_id", &[], None, None).await?;
+```
+</Tab>
+</Tabs>

@@ -82,7 +82,7 @@ fwdi marketplace lease [-h] [--isolation-driver ISOLATION_DRIVER] [--gpu-slices 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `server_unit_id` | Yes | - | - |
-| `--isolation-driver` | No | `container_rootless` | Canonical isolation driver: container_rootless, kata_microvm, cluster_pure_node, or bare_metal_ssh (deprecated aliases openshell_container, container_rootless_pquota, kubevirt_vm, kata_vm, vcluster_private_node are normalized) |
+| `--isolation-driver` | No | `container_rootless` | Isolation driver: `container_rootless`, `kata_vm` (Kata VM isolation), `cluster_pure_node`, or `bare_metal_ssh` (legacy aliases such as `openshell_container`, `container_rootless_pquota`, `kubevirt_vm`, and `vcluster_private_node` are normalized automatically) |
 | `--gpu-slices` | No | `1` | - |
 | `--gpu-index-mask` | No | `1` | - |
 | `--whole-host` | No | `false` | - |

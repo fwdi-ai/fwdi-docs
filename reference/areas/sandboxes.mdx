@@ -1,0 +1,60 @@
+---
+title: "Sandboxes & Tunnels — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Sandboxes & Tunnels (17 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `checkpointSandbox` | `POST /v1/sandboxes/{sandbox_id}/checkpoint` | `sandboxes:write` | Yes |
+| `createSandbox` | `POST /v1/sandboxes` | `sandboxes:write` | Yes |
+| `createSandboxNetwork` | `POST /v1/sandboxes/networks` | `sandboxes:write` | Yes |
+| `createSandboxSshToken` | `POST /v1/sandboxes/{sandbox_id}/ssh-token` | `sandboxes:write` | No |
+| `createSandboxTunnel` | `POST /v1/sandboxes/{sandbox_id}/tunnels` | `sandboxes:write` | Yes |
+| `deleteSandbox` | `DELETE /v1/sandboxes/{sandbox_id}` | `sandboxes:write` | Yes |
+| `execSandbox` | `POST /v1/sandboxes/{sandbox_id}/exec` | `sandboxes:write` | Yes |
+| `forkSandbox` | `POST /v1/sandboxes/{sandbox_id}/fork` | `sandboxes:write` | Yes |
+| `getSandbox` | `GET /v1/sandboxes/{sandbox_id}` | `sandboxes:read` | No |
+| `getSandboxCapabilities` | `GET /v1/sandboxes/capabilities` | Public / Bearer | No |
+| `listSandboxNetworks` | `GET /v1/sandboxes/networks` | `sandboxes:read` | No |
+| `listSandboxTunnels` | `GET /v1/sandboxes/{sandbox_id}/tunnels` | `sandboxes:read` | No |
+| `listSandboxes` | `GET /v1/sandboxes` | `sandboxes:read` | No |
+| `pauseSandbox` | `POST /v1/sandboxes/{sandbox_id}/pause` | `sandboxes:write` | Yes |
+| `resumeSandbox` | `POST /v1/sandboxes/{sandbox_id}/resume` | `sandboxes:write` | Yes |
+| `snapshotSandbox` | `POST /v1/sandboxes/{sandbox_id}/snapshot` | `sandboxes:write` | Yes |
+| `upgradeSandboxOpenshell` | `POST /v1/sandboxes/{sandbox_id}/upgrade-openshell` | `sandboxes:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api checkpointSandbox --param sandbox_id=sandbox_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_checkpoint_sandbox("sandbox_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.sandboxes.checkpointSandbox("sandbox_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_checkpoint_sandbox("sandbox_id_id", &[], None).await?;
+```
+</Tab>
+</Tabs>

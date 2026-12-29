@@ -1,0 +1,161 @@
+---
+title: "Model Factory (Training, Datasets, Evals & Traces) — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Model Factory (Training, Datasets, Evals & Traces) (118 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `approvePlan` | `POST /v1/training/auto/plans/{plan_id}/approve` | `training:write` | Yes |
+| `approvePlan2` | `POST /v1/training/plans/{plan_id}:approve` | `training:write` | Yes |
+| `cancelJob` | `POST /v1/training/jobs/{job_id}:cancel` | `training:write` | Yes |
+| `cancelTrainingFuture` | `POST /v1/training/futures/{future_id}/cancel` | `training:write` | No |
+| `closePrimitiveSession` | `DELETE /v1/training/primitives/sessions/{session_id}` | `training:write` | Yes |
+| `completeDatasetUpload` | `POST /v1/training/datasets/{dataset_id}:complete-upload` | `training:write` | Yes |
+| `controlGenerationRun` | `POST /v1/training/generation-runs/{run_id}/control` | `training:write` | Yes |
+| `controlTrial` | `POST /v1/training/auto/plans/{plan_id}/trials/{job_id}/control` | `training:write` | Yes |
+| `createDataset` | `POST /v1/training/datasets` | `training:write` | Yes |
+| `createEvaluator` | `POST /v1/evaluators` | `evaluations:write` | Yes |
+| `createGenerationRun` | `POST /v1/training/generation-runs` | `training:write` | Yes |
+| `createPlan` | `POST /v1/training/auto/plans` | `training:write` | Yes |
+| `createPlan2` | `POST /v1/training/plans` | `training:write` | Yes |
+| `createTrainingJob` | `POST /v1/training/jobs` | `training:write` | Yes |
+| `createTrainingSession` | `POST /v1/training/sessions` | `training:write` | No |
+| `createVolume` | `POST /v1/volumes` | `volumes:write` | Yes |
+| `deleteTrace` | `DELETE /v1/traces/{trace_id}` | Human sign-in required | Yes |
+| `deleteTrainingSession` | `DELETE /v1/training/sessions/{session_id}` | `training:write` | Yes |
+| `deleteVolume` | `DELETE /v1/volumes/{volume_id}` | `volumes:write` | Yes |
+| `deployJobCheckpoint` | `POST /v1/training/jobs/{job_id}:deploy` | `training:write` | Yes |
+| `eraseTenantTraces` | `DELETE /v1/traces` | Human sign-in required | Yes |
+| `executeAsyncRlStep` | `POST /v1/training/async-rl/step` | `training:write` | Yes |
+| `executePinnedRollouts` | `POST /v1/rl/rollouts` | `training:write` | No |
+| `exportTracesToRollouts` | `POST /v1/traces:export-rollouts` | `traces:write` | Yes |
+| `generate` | `POST /v1/training/dataset-generations` | `training:write` | Yes |
+| `getActivationRequest` | `GET /v1/training/activation-requests/{request_id}` | `training:read` | No |
+| `getArtifact` | `GET /v1/training/artifacts/{artifact_id}` | `training:read` | No |
+| `getAsyncRlCapabilities` | `GET /v1/training/async-rl/capabilities` | `training:read` | No |
+| `getCard` | `GET /v1/training/datasets/{dataset_id}/card` | `training:read` | No |
+| `getDataset` | `GET /v1/training/datasets/{dataset_id}` | `training:read` | No |
+| `getDatasetUploadEndpoint` | `POST /v1/training/datasets:upload-endpoint` | `training:write` | Yes |
+| `getEnvironment` | `GET /v1/environments/{env_id}` | `evaluations:read` | No |
+| `getEvaluationLeaderboard` | `GET /v1/evaluations/leaderboard` | `evaluations:read` | No |
+| `getEvaluator` | `GET /v1/evaluators/{evaluator_id}` | `evaluations:read` | No |
+| `getGeneration` | `GET /v1/training/dataset-generations/{generation_id}` | `training:read` | No |
+| `getGenerationRun` | `GET /v1/training/generation-runs/{run_id}` | `training:read` | No |
+| `getHostedEvaluation` | `GET /v1/evaluations/hosted/{run_id}` | `evaluations:read` | No |
+| `getImport` | `GET /v1/training/dataset-imports/{import_id}` | `training:read` | No |
+| `getJobCheckpoints` | `GET /v1/training/jobs/{job_id}/checkpoints` | `training:read` | No |
+| `getJobEvents` | `GET /v1/training/jobs/{job_id}/events` | `training:read` | No |
+| `getJobReport` | `GET /v1/training/jobs/{job_id}/report` | `training:read` | No |
+| `getJobRewardCurve` | `GET /v1/training/jobs/{job_id}/reward-curve` | `training:read` | No |
+| `getJobScoreboard` | `GET /v1/training/jobs/{job_id}/scoreboard` | `training:read` | No |
+| `getPlan` | `GET /v1/training/auto/plans/{plan_id}` | `training:read` | No |
+| `getPlan2` | `GET /v1/training/plans/{plan_id}` | `training:read` | No |
+| `getPolicy` | `GET /v1/training/datasets/{dataset_id}/policy` | `training:read` | No |
+| `getPreview` | `GET /v1/training/dataset-imports/previews/{import_id}` | `training:read` | No |
+| `getPrimitiveCapabilities` | `GET /v1/training/primitives/capabilities` | `training:read` | No |
+| `getPrimitiveSession` | `GET /v1/training/primitives/sessions/{session_id}` | `training:read` | No |
+| `getReports` | `GET /v1/evals/reports` | `evaluations:read` | No |
+| `getRolloutBatchReceipt` | `GET /v1/rl/rollouts/{batch_id}/receipt` | `training:read` | No |
+| `getRolloutPoolStatus` | `GET /v1/rl/rollouts/pool` | `training:read` | No |
+| `getTrace` | `GET /v1/traces/{trace_id}` | `traces:read` | No |
+| `getTrainingCapabilities` | `GET /v1/training/capabilities` | `training:read` | No |
+| `getTrainingFuture` | `GET /v1/training/futures/{future_id}` | `training:read` | No |
+| `getTrainingJob` | `GET /v1/training/jobs/{job_id}` | `training:read` | No |
+| `getTrainingSession` | `GET /v1/training/sessions/{session_id}` | `training:read` | No |
+| `grantPolicy` | `POST /v1/training/datasets/{dataset_id}/policy` | `training:write` | Yes |
+| `ingestTrace` | `POST /v1/traces` | `traces:write` | Yes |
+| `listArtifacts` | `GET /v1/training/artifacts` | `training:read` | No |
+| `listDatasets` | `GET /v1/training/datasets` | `training:read` | No |
+| `listEnvironments` | `GET /v1/environments` | `evaluations:read` | No |
+| `listEvaluators` | `GET /v1/evaluators` | `evaluations:read` | No |
+| `listHostedEvaluations` | `GET /v1/evaluations/hosted` | `evaluations:read` | No |
+| `listPlans` | `GET /v1/training/plans` | `training:read` | No |
+| `listPrimitiveSessionCheckpoints` | `GET /v1/training/primitives/sessions/{session_id}/checkpoints` | `training:read` | No |
+| `listPrimitiveSessionFutures` | `GET /v1/training/primitives/sessions/{session_id}/futures` | `training:read` | No |
+| `listPrimitiveSessions` | `GET /v1/training/primitives/sessions` | `training:read` | No |
+| `listTraces` | `GET /v1/traces` | `traces:read` | No |
+| `listTrainingJobs` | `GET /v1/training/jobs` | `training:read` | No |
+| `listTrainingSessionCheckpoints` | `GET /v1/training/sessions/{session_id}/checkpoints` | `training:read` | No |
+| `listTrainingSessionFutures` | `GET /v1/training/sessions/{session_id}/futures` | `training:read` | No |
+| `listTrainingSessions` | `GET /v1/training/sessions` | `training:read` | No |
+| `listTrials` | `GET /v1/training/auto/plans/{plan_id}/trials` | `training:read` | No |
+| `listVolumes` | `GET /v1/volumes` | `volumes:read` | No |
+| `parkPrimitiveSession` | `POST /v1/training/primitives/sessions/{session_id}:park` | `training:write` | Yes |
+| `parkTrainingSession` | `POST /v1/training/sessions/{session_id}/park` | `training:write` | Yes |
+| `pauseJob` | `POST /v1/training/jobs/{job_id}:pause` | `training:write` | Yes |
+| `postReport` | `POST /v1/evals/reports` | `evaluations:write` | Yes |
+| `previewEvidence` | `GET /v1/training/dataset-imports/previews/{import_id}/evidence/{name}` | `training:read` | No |
+| `previewImport` | `POST /v1/training/dataset-imports/preview` | `training:write` | Yes |
+| `previewRecipes` | `POST /v1/training/auto/preview` | `training:write` | Yes |
+| `promoteAdapter` | `POST /v1/training/promote-adapter` | `training:write` | Yes |
+| `promoteArtifact` | `POST /v1/training/artifacts/{artifact_id}:promote` | `training:write` | Yes |
+| `promoteTrace` | `POST /v1/traces/{trace_id}/promote` | `traces:write` | Yes |
+| `publishGenerationRun` | `POST /v1/training/generation-runs/{run_id}/publish` | `training:write` | Yes |
+| `purgeExpiredTraces` | `POST /v1/traces:purge-expired` | Human sign-in required | Yes |
+| `registerEnvironment` | `POST /v1/environments` | `evaluations:write` | Yes |
+| `registerImport` | `POST /v1/training/dataset-imports` | `training:write` | Yes |
+| `renderDatasetSamples` | `GET /v1/training/datasets/{dataset_id}/render-samples` | `training:read` | No |
+| `resumeJob` | `POST /v1/training/jobs/{job_id}:resume` | `training:write` | Yes |
+| `resumePrimitiveSession` | `POST /v1/training/primitives/sessions/{session_id}:resume` | `training:write` | Yes |
+| `resumeTrainingSession` | `POST /v1/training/sessions/{session_id}/resume` | `training:write` | Yes |
+| `reviewExtraction` | `POST /v1/training/dataset-imports/previews/{import_id}/extraction-review` | `training:write` | Yes |
+| `reviewGeneration` | `POST /v1/training/dataset-generations/{generation_id}/decisions` | `training:write` | Yes |
+| `runHostedEvaluation` | `POST /v1/evaluations/hosted` | `evaluations:write` | Yes |
+| `scoreNonGenerative` | `POST /v1/evaluations` | `evaluations:write` | Yes |
+| `selectPlanWinner` | `POST /v1/training/plans/{plan_id}:select-winner` | `training:write` | Yes |
+| `sessionForwardBackward` | `POST /v1/training/sessions/{session_id}/forward_backward` | `training:write` | Yes |
+| `sessionLoadState` | `POST /v1/training/sessions/{session_id}/load_state` | `training:write` | Yes |
+| `sessionOptimStep` | `POST /v1/training/sessions/{session_id}/optim_step` | `training:write` | Yes |
+| `sessionSample` | `POST /v1/training/sessions/{session_id}/sample` | `training:write` | Yes |
+| `sessionSaveState` | `POST /v1/training/sessions/{session_id}/save_state` | `training:write` | Yes |
+| `sessionSaveWeightsForSampler` | `POST /v1/training/sessions/{session_id}/save_weights_for_sampler` | `training:write` | Yes |
+| `submitAgenticRl` | `POST /v1/training/agentic-rl` | `training:write` | Yes |
+| `submitByKind` | `POST /v1/training/{kind}` | `training:write` | Yes |
+| `submitCpt` | `POST /v1/training/cpt` | `training:write` | Yes |
+| `submitPlan` | `POST /v1/training/auto/plans/{plan_id}/submit` | `training:write` | Yes |
+| `submitPlan2` | `POST /v1/training/plans/{plan_id}:submit` | `training:write` | Yes |
+| `submitPlanSweep` | `POST /v1/training/plans/{plan_id}:submit-sweep` | `training:write` | Yes |
+| `submitPretrain` | `POST /v1/training/pretrain` | `training:write` | Yes |
+| `submitRft` | `POST /v1/training/rft` | `training:write` | Yes |
+| `submitRl` | `POST /v1/training/rl` | `training:write` | Yes |
+| `submitSft` | `POST /v1/training/sft` | `training:write` | Yes |
+| `syncPolicyRevisionToRolloutPool` | `POST /v1/rl/policy-revisions/{revision_id}/sync` | `training:write` | No |
+| `updateTraceConsent` | `PATCH /v1/traces/{trace_id}/consent` | `traces:write` | Yes |
+| `uploadEndpoint` | `POST /v1/training/dataset-imports/upload-endpoint` | `training:write` | Yes |
+| `validateEvaluator` | `POST /v1/evaluators/{evaluator_id}:validate` | `evaluations:write` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api approvePlan --param plan_id=plan_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_approve_plan("plan_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.modelFactory.approvePlan("plan_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_approve_plan("plan_id_id", &[], None, None).await?;
+```
+</Tab>
+</Tabs>

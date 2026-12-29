@@ -1,0 +1,174 @@
+---
+title: "Agents, Apps & Templates — Multi-Language Reference"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Agents, Apps & Templates (131 operations)"
+---
+
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+
+| Operation | Method & Path | Scope / Auth | Idempotent |
+| --- | --- | --- | --- |
+| `approveShadowSkillPatch` | `POST /v1/fde/reimaginer/engagements/{engagement_id}/skill-patches/{cluster_id}:approve` | Human sign-in required | Yes |
+| `attestInstallationRoe` | `POST /v1/templates/installations/{installation_id}/roe:attest` | Human sign-in required | Yes |
+| `attestTemplateRoe` | `POST /v1/templates/{template_id}:roe-attest` | Human sign-in required | Yes |
+| `autoDeployAgentFromRequest` | `POST /v1/agents/auto-deploy` | `agent:run` | Yes |
+| `buildConsoleArchitectApp` | `POST /v1/agents/architect/build` | `agent:run` | Yes |
+| `cancelAgentRun` | `POST /v1/agents/runs/{run_id}/cancel` | `agent:run` | Yes |
+| `commitVaultFile2` | `POST /v1/agents/vaults/{vault_id}/files:commit` | `agent:run` | Yes |
+| `compileConsoleBackofficeSopFlowchart` | `POST /v1/agents/architect/compile-backoffice-sop` | `agent:run` | Yes |
+| `completeConsoleStudioOauth` | `POST /v1/agents/studio/connectors/{connection_id}:complete` | `agent:run` | Yes |
+| `configureAgentFlywheel2` | `PUT /v1/agents/flywheel` | `agent:run` | Yes |
+| `connectConsoleStudioOauth` | `POST /v1/agents/studio/connectors/{provider_id}:connect` | `agent:run` | Yes |
+| `createAgentDeployment` | `POST /v1/agents/deployments` | `agent:run` | Yes |
+| `createAgentMcpServer` | `POST /v1/agents/mcp-servers` | `agent:run` | Yes |
+| `createAgentVault` | `POST /v1/agents/vaults` | `agent:run` | Yes |
+| `createAgentVectorMapJob` | `POST /v1/agents/vector-maps/jobs` | `agent:run` | Yes |
+| `createConsoleArchitectPlan` | `POST /v1/agents/architect/plan` | `agent:run` | Yes |
+| `createConsoleReimaginerEngagement` | `POST /v1/agents/reimaginer/engagements` | `agent:run` | Yes |
+| `createGridHostedApp` | `POST /v1/agents/apps` | `agent:run` | Yes |
+| `createVaultTusUpload` | `POST /v1/agents/vaults/{vault_id}/tus` | `agent:run` | No |
+| `decideGridApprovalInboxItem` | `POST /v1/agents/approvals/{approval_id}/decide` | Human sign-in required | Yes |
+| `decideGridHostedAppApproval` | `POST /v1/agents/apps/{slug}/approvals/{approval_id}/decide` | Human sign-in required | Yes |
+| `delegateAgentRun` | `POST /v1/agents/delegate` | `agent:run` | Yes |
+| `deleteAgentDeployment` | `DELETE /v1/agents/deployments/{deployment_id}` | `agent:run` | Yes |
+| `deleteAgentMcpServer` | `DELETE /v1/agents/mcp-servers/{server_id}` | `agent:run` | Yes |
+| `deleteAgentVault` | `DELETE /v1/agents/vaults/{vault_id}` | `agent:run` | Yes |
+| `deleteGridAppChannel` | `DELETE /v1/agents/apps/{slug}/channels/{channel_type}` | `agent:run` | Yes |
+| `deleteGridHostedAppRun` | `DELETE /v1/agents/apps/{slug}/runs/{run_id}` | `agent:run` | Yes |
+| `deleteVaultFile` | `DELETE /v1/agents/vaults/{vault_id}/files/{file_id}` | `agent:run` | Yes |
+| `deleteVaultTusUpload` | `DELETE /v1/agents/vaults/{vault_id}/tus/{upload_id}` | `agent:run` | Yes |
+| `deployConsoleArchitectApp` | `POST /v1/agents/architect/deploy` | `agent:run` | Yes |
+| `disconnectConsoleStudioOauth` | `DELETE /v1/agents/studio/connectors/{connection_id}` | `agent:run` | Yes |
+| `downloadPartnerFdeCogsCsv` | `GET /v1/fde/partner-fleet/{partner_org_id}/cogs.csv` | `fde:read` | No |
+| `dryRunTemplate` | `POST /v1/templates/{template_id}:dry-run` | `templates:write` | Yes |
+| `enrollPartnerFdeClient` | `POST /v1/fde/partner-fleet/{partner_org_id}/clients` | `fde:write` | Yes |
+| `estimateAgentRun` | `POST /v1/agents/estimate` | `agent:run` | Yes |
+| `generateConsoleStudioFlow` | `POST /v1/agents/studio/flows:generate` | `agent:run` | Yes |
+| `getAgentCatalog` | `GET /v1/agents/catalog` | `agent:read` | No |
+| `getAgentDeployment2` | `GET /v1/agents/deployments/{deployment_id}` | `agent:read` | No |
+| `getAgentFlywheel` | `GET /v1/agents/flywheel` | `agent:read` | No |
+| `getAgentRun` | `GET /v1/agents/runs/{run_id}` | `agent:read` | No |
+| `getAgentRunByIdempotencyKey` | `GET /v1/agents/runs/by-idempotency/{idempotency_key}` | `agent:read` | No |
+| `getAgentRunReceipt` | `GET /v1/agents/runs/{run_id}/receipt` | `agent:read` | No |
+| `getAgentVault` | `GET /v1/agents/vaults/{vault_id}` | `agent:read` | No |
+| `getAgentVectorMapJob` | `GET /v1/agents/vector-maps/jobs/{job_id}` | `agent:read` | No |
+| `getAgentVectorMapPoints` | `GET /v1/agents/vector-maps/{map_id}/points` | `agent:read` | No |
+| `getArchitectWorkspace` | `GET /v1/agents/architect/workspace` | `agent:read` | No |
+| `getConnectorBundleArtifacts` | `GET /v1/fde/connector-factory/{run_id}/bundle` | `fde:read` | No |
+| `getConsoleArchitectAdminInsights` | `GET /v1/agents/architect/admin/insights` | `agent:read` | No |
+| `getConsoleStudioPublishedVersion` | `GET /v1/agents/studio/flows/{flow_id}/versions/{version}` | `agent:read` | No |
+| `getGridHostedApp` | `GET /v1/agents/apps/{slug}` | `agent:read` | No |
+| `getHybridReimaginerWorkbench` | `GET /v1/fde/reimaginer/engagements/{engagement_id}/workbench` | `fde:read` | No |
+| `getInstallationRoe` | `GET /v1/templates/installations/{installation_id}/roe` | `templates:read` | No |
+| `getInstallationSecopsShadowReadiness` | `GET /v1/templates/installations/{installation_id}/secops-shadow:readiness` | `templates:read` | No |
+| `getMarketplaceGaReadiness` | `GET /v1/templates/marketplace/readiness` | `templates:read` | No |
+| `getOpenshellClusterTelemetry` | `GET /v1/agents/openshell/telemetry` | `agent:read` | No |
+| `getOpenshellK8sBundle` | `GET /v1/agents/openshell/k8s-bundle` | `agent:read` | No |
+| `getPartnerFdeFleetOverview` | `GET /v1/fde/partner-fleet/{partner_org_id}/overview` | `fde:read` | No |
+| `getReimaginerWorkspace` | `GET /v1/agents/reimaginer/workspace` | `agent:read` | No |
+| `getRoeAttestation` | `GET /v1/templates/roe/{attestation_id}` | `templates:read` | No |
+| `getRoeRequest` | `GET /v1/templates/roe/requests/{request_id}` | `templates:read` | No |
+| `getStudioWorkspace` | `GET /v1/agents/studio/workspace` | `agent:read` | No |
+| `getTemplate` | `GET /v1/templates/{template_id}` | `templates:read` | No |
+| `getTemplateInstallation` | `GET /v1/templates/installations/{installation_id}` | `templates:read` | No |
+| `getVaultTusUpload` | `GET /v1/agents/vaults/{vault_id}/tus/{upload_id}` | `agent:read` | No |
+| `hardenConsoleStudioSimulation` | `POST /v1/agents/studio/simulations/{simulation_run_id}:harden` | `agent:run` | Yes |
+| `instantiateTemplate` | `POST /v1/templates/{template_id}:instantiate` | `templates:write` | Yes |
+| `invokeDeployedAgent` | `POST /v1/agents/deployed/{deployment_id}` | `agent:run` | Yes |
+| `issueVaultTemporaryCredentials2` | `POST /v1/agents/vaults/{vault_id}:temporary-credentials` | `agent:run` | No |
+| `listAgentDeployments` | `GET /v1/agents/deployments` | `agent:read` | No |
+| `listAgentMcpServers` | `GET /v1/agents/mcp-servers` | `agent:read` | No |
+| `listAgentRuns` | `GET /v1/agents/runs` | `agent:read` | No |
+| `listAgentVaults` | `GET /v1/agents/vaults` | `agent:read` | No |
+| `listConsoleStudioConnectors` | `GET /v1/agents/studio/connectors` | `agent:read` | No |
+| `listGridAgentTraces` | `GET /v1/agents/traces` | `agent:read` | No |
+| `listGridAppChannels` | `GET /v1/agents/apps/{slug}/channels` | `agent:read` | No |
+| `listGridApprovalInbox` | `GET /v1/agents/approvals` | `agent:read` | No |
+| `listGridFlowVersions` | `GET /v1/agents/flows/{flow_id}/versions` | `agent:read` | No |
+| `listGridHostedAppApprovals` | `GET /v1/agents/apps/{slug}/approvals` | `agent:read` | No |
+| `listGridHostedApps` | `GET /v1/agents/apps` | `agent:read` | No |
+| `listRoeAuditReceipts` | `GET /v1/templates/roe/{attestation_id}/audit-receipts` | `templates:read` | No |
+| `listTemplateInstallations` | `GET /v1/templates/installations` | `templates:read` | No |
+| `listTemplates` | `GET /v1/templates` | `templates:read` | No |
+| `listVaultFiles` | `GET /v1/agents/vaults/{vault_id}/files` | `agent:read` | No |
+| `mcpStreamableHttp` | `POST /v1/agents/apps/{slug}/mcp` | `agent:run` | Yes |
+| `mintGridGuestHitlLink` | `POST /v1/agents/apps/{slug}/guest-hitl-links` | `agent:run` | No |
+| `patchVaultTusUpload` | `PATCH /v1/agents/vaults/{vault_id}/tus/{upload_id}` | `agent:run` | No |
+| `presignVaultObjectUpload` | `POST /v1/agents/vaults/{vault_id}/presign-upload` | `agent:run` | Yes |
+| `projectAgentVectorMapQueryPoint` | `POST /v1/agents/vector-maps/{map_id}/query-point` | `agent:run` | Yes |
+| `promoteAgentDeploymentArtifact` | `POST /v1/agents/deployments/{deployment_id}:promote-artifact` | `agent:run` | Yes |
+| `promoteGridCorrection` | `POST /v1/agents/corrections/{correction_id}/promote` | `agent:run` | Yes |
+| `promoteInstallationSecopsAutonomy` | `POST /v1/templates/installations/{installation_id}/secops-shadow:promote` | `templates:write` | Yes |
+| `proposeGridCorrectionFromTrace` | `POST /v1/agents/traces/{trace_id}/correct` | `agent:run` | Yes |
+| `publishConsoleStudioFlow` | `POST /v1/agents/studio/flows/{flow_id}:publish` | `agent:run` | Yes |
+| `publishTemplate` | `POST /v1/templates` | `templates:write` | Yes |
+| `qualifyFdeLoraRlBatch` | `POST /v1/fde/rl/qualify` | `fde:write` | Yes |
+| `recordDualSodRadarSignOff` | `POST /v1/fde/reimaginer/engagements/{engagement_id}:dual-sod-sign-off` | Human sign-in required | Yes |
+| `recordPartnerCanaryObservation` | `POST /v1/fde/partner-fleet/{partner_org_id}/canary-observations` | `fde:write` | Yes |
+| `recordPartnerWave0DryRun` | `POST /v1/fde/partner-fleet/{partner_org_id}/twin-dry-run` | `fde:write` | Yes |
+| `registerConnectorStaging` | `POST /v1/fde/connector-factory/{run_id}:register-staging` | `fde:write` | Yes |
+| `requestInstallationRoe` | `POST /v1/templates/installations/{installation_id}/roe:request` | `templates:write` | Yes |
+| `requestTemplateRoe` | `POST /v1/templates/{template_id}:roe-request` | `templates:write` | Yes |
+| `resumeAgentRun` | `POST /v1/agents/runs/{run_id}/resume` | `agent:run` | Yes |
+| `revokeInstallationRoe` | `POST /v1/templates/installations/{installation_id}/roe:revoke` | `templates:write` | Yes |
+| `revokeRoeAttestation` | `POST /v1/templates/roe/{attestation_id}:revoke` | `templates:write` | Yes |
+| `revokeTemplateVersion` | `POST /v1/templates/{template_id}:revoke` | `templates:write` | Yes |
+| `rollbackGridFlowVersion` | `POST /v1/agents/flows/{flow_id}/rollback/{target_version}` | `agent:run` | Yes |
+| `rollbackPartnerFdeFleet` | `POST /v1/fde/partner-fleet/{partner_org_id}:rollback` | `fde:write` | Yes |
+| `rollbackTemplateInstallation` | `POST /v1/templates/installations/{installation_id}:rollback` | `templates:write` | Yes |
+| `runConsoleStudioSimulation` | `POST /v1/agents/studio/simulations:run` | `agent:run` | Yes |
+| `runGridHostedApp` | `POST /v1/agents/apps/{slug}/run` | `agent:run` | Yes |
+| `saveConsoleStudioFlow` | `POST /v1/agents/studio/flows` | `agent:run` | Yes |
+| `signOffConsoleReimaginerStage` | `POST /v1/agents/reimaginer/engagements/{engagement_id}:sign-off` | Human sign-in required | Yes |
+| `streamAgentRun` | `GET /v1/agents/runs/{run_id}/stream` | `agent:read` | No |
+| `submitInstallationSecopsShadowFeedback` | `POST /v1/templates/installations/{installation_id}/secops-shadow:feedback` | `templates:write` | Yes |
+| `synthesizeConnectorBundle` | `POST /v1/fde/connector-factory:synthesize` | `fde:write` | Yes |
+| `testConsoleGuardrailPolicy` | `POST /v1/agents/studio/guardrails:test` | `agent:run` | Yes |
+| `toggleGridCronChannel` | `POST /v1/agents/apps/{slug}/channels/cron/toggle` | `agent:run` | Yes |
+| `transcribeAgentVoice` | `POST /v1/agents/transcribe` | `agent:run` | Yes |
+| `triggerAgentFlywheelCycle` | `POST /v1/agents/flywheel:trigger` | `agent:run` | Yes |
+| `triggerFdeRoeKillSwitch` | `POST /v1/fde/roe:kill-switch` | `fde:write` | Yes |
+| `updateAgentDeployment` | `PATCH /v1/agents/deployments/{deployment_id}` | `agent:run` | Yes |
+| `updateAgentMcpServer` | `PATCH /v1/agents/mcp-servers/{server_id}` | `agent:run` | Yes |
+| `updateAgentVault` | `PATCH /v1/agents/vaults/{vault_id}` | `agent:run` | Yes |
+| `updateConsoleGuardrailPolicy` | `PUT /v1/agents/studio/guardrails/policy` | `agent:run` | Yes |
+| `updateShadowCalibration` | `POST /v1/fde/reimaginer/engagements/{engagement_id}/shadow-calibration` | `fde:write` | Yes |
+| `upgradePartnerFdeFleetWave` | `POST /v1/fde/partner-fleet/{partner_org_id}:upgrade` | `fde:write` | Yes |
+| `upgradeTemplateInstallation` | `POST /v1/templates/installations/{installation_id}:upgrade` | `templates:write` | Yes |
+| `upsertGridAppChannel` | `POST /v1/agents/apps/{slug}/channels` | `agent:run` | Yes |
+| `validateConsoleStudioFlow` | `POST /v1/agents/studio/flows:validate` | `agent:run` | Yes |
+| `verifyAgentMcpServer` | `POST /v1/agents/mcp-servers/{server_id}:verify` | `agent:run` | Yes |
+| `verifyOrAdviseOpenshellPolicy` | `POST /v1/agents/openshell/prover:verify` | `agent:run` | Yes |
+
+## Quick Multi-Language Example
+
+<Tabs>
+<Tab title="CLI (Rust)">
+```text
+fwdi api approveShadowSkillPatch --param engagement_id=engagement_id_example --param cluster_id=cluster_id_example
+```
+</Tab>
+<Tab title="Python">
+```python
+from fwdi import ForwardClient
+
+client = ForwardClient()
+result = client.op_approve_shadow_skill_patch("engagement_id_id", "cluster_id_id")
+```
+</Tab>
+<Tab title="TypeScript">
+```typescript
+import { ForwardClient } from "@fwdi/sdk";
+
+const client = new ForwardClient();
+const result = await client.ops.agents.approveShadowSkillPatch("engagement_id_id", "cluster_id_id");
+```
+</Tab>
+<Tab title="Rust">
+```rust
+use fwdi_client::{ForwardClient, ForwardClientConfig};
+
+let client = ForwardClient::new(ForwardClientConfig::default())?;
+let result = client.op_approve_shadow_skill_patch("engagement_id_id", "cluster_id_id", &[], None).await?;
+```
+</Tab>
+</Tabs>

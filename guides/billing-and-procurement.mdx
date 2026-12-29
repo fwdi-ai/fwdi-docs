@@ -1,9 +1,9 @@
 ---
 title: "Billing, Metering & Enterprise Procurement"
-description: "Token, cached-input, and Batch formulas, Direct USD and hive_acu metering, Forward 2.0 platform meters, Dedicated Agent Compute by-request pricing, Purchasing Checklist, and security evidence review."
+description: "Token, cached-input, and Batch formulas, Launchpad Compute Pods Spot metering (grid_compute_spot_usd), 24h price holds, 60s preemption waiver, prepaid wallet enforcement, Direct USD and hive_acu metering, and enterprise purchasing."
 ---
 
-Forward publishes indicative USD references on [fwdi.ai/pricing](https://fwdi.ai/pricing) for new-account planning. Self-serve Console and API onboarding covers eligible Forward Inference models, Shared Agent Factory plans, and Forward Sandboxes; dedicated capacity, sovereign enclaves, and enterprise contracts are governed by your written account agreement.
+Forward publishes indicative USD references on [fwdi.ai/pricing](https://fwdi.ai/pricing) for new-account planning. Self-serve Console and API onboarding covers eligible Forward Inference models, Shared Agent Factory plans, Forward Sandboxes, and Launchpad Compute Pods; dedicated capacity, sovereign enclaves, and enterprise contracts are governed by your written account agreement.
 
 ---
 
@@ -24,6 +24,17 @@ monthly_usd = (uncached_input / 1,000,000) * input_rate
 
 ---
 
+## Launchpad Compute Pods & Prepaid Wallet Metering
+
+**[Forward Launchpad Compute Pods](/guides/compute/launchpad-compute-pods)** enforce transparent per-second metering with strict Spot vs. On-Demand SLA separation and automated prepaid wallet protection:
+
+- **Dynamic Spot Pass-Through Metering (`grid_compute_spot_usd`):** Spot Compute Pods settle strictly across **`[Ready=True, Exit/PreemptionNotice]`** in USD under billable metric code **`grid_compute_spot_usd`**. Queue wait and container image pull time bill **`$0.00`**.
+- **24-Hour Spot Price Hold (`PD-6`):** Every Spot Compute Pod locks its starting quoted hourly rate (`lockedHourlyRateUsd`) for **24 hours** from launch (`priceHoldUntil`). After 24 hours, continued Spot runtime automatically transitions to the prevailing re-quoted Spot rate. Supplying `maxHourlyPriceUsd` (`--max-price`) guarantees launch or opt-in `requeue` never exceeds your hourly ceiling (`HTTP 409 SPOT_PRICE_EXCEEDED_MAX_BID`).
+- **60-Second Startup Preemption Waiver:** If a Spot Compute Pod is preempted within **60 seconds** of reaching `Ready=True`, usage for that preempted attempt is automatically waived (`waiverReason: "spot_startup_churn_lt_60s"`).
+- **Prepaid Wallet Top-Ups & Empty-Wallet Workload Stop:** Self-serve accounts fund usage through a USD prepaid wallet (with a minimum top-up displayed at checkout and optional auto-recharge when your balance crosses your configured threshold). Prepaid wallet credits are non-refundable except as required by applicable law. When a prepaid wallet balance reaches zero, new metered API requests fail closed (`HTTP 402`) and running **Launchpad Compute Pods** and **Forward Sandboxes** are automatically stopped/paused until credit is added.
+
+---
+
 ## Agent Factory & Forward 2.0 Platform Meters
 
 Agent Factory execution meters in **Direct USD** and Agentic Compute Units (`hive_acu`), with invoice-level guards preventing double charges when model inference is included in an agreed ACU package.
@@ -40,6 +51,7 @@ Effective rates and activation dates are confirmed in Console or in writing:
 
 | Product Surface | Billable Metric Code | Indicative Reference Band | Billing Boundary |
 | :--- | :--- | :--- | :--- |
+| **Launchpad Compute Pods (Spot)** | `grid_compute_spot_usd` | Live market-cleared Spot rate (quoted via `GET /v1/compute/availability`) | Per-second `[Ready=True, Exit/Preemption]`; `$0` image pull; **24h price hold (`PD-6`)**; **`< 60s` startup preemption waiver** |
 | **Forward Sandboxes** | `grid_sandbox_vcpu_hours`, `grid_sandbox_memory_gib_hours`, `grid_sandbox_disk_gib_hours` | `$0.018–$0.020/vCPU-hr` · `$0.011–$0.0125/GiB-hr` · `$0.0002/disk-GiB-hr` | `$0/mo` base (`0–1,024` concurrent); per-second `READY -> PAUSED/TERMINATED`; `$0` during queue/image pull |
 | **Hosted Evaluations** | Forward Inference target | **`$0.00` sandbox compute** | Inference tokens/GPU-seconds bill normally; external `--api-base-url` targets show a latency-based estimate in the run record today (measured Sandbox PAYG billing is planned) |
 | **Non-Generative Scoring** | `POST /v1/evaluations` | Prompt tokens only (`0` completion tokens) | Rubric scoring; OpenDetector retains separate scope |
@@ -75,6 +87,8 @@ Start a deployment brief or security document review at [fwdi.ai/trust](https://
 
 ## Related Reference
 
+- [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods) · [`fwdi pods`](/cli/pods)
 - [`fwdi usage`](/cli/usage) · [`fwdi audit`](/cli/audit)
+- [On-Demand GPUs & Forward Elastic Yield](/guides/compute/on-demand-and-elastic-yield)
 - [Organization & Cluster Audit Logs](/guides/audit-logs)
 - [Agent Governance & Security](/guides/agent-factory/governance)
