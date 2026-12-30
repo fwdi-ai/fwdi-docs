@@ -3,7 +3,7 @@ title: "CLI Reference Overview"
 description: "Canonical Forward Intelligence CLI reference (native Rust single binary), exit codes, and command groups."
 ---
 
-The official Forward Intelligence CLI (`fwdi`) is a **single native Rust binary** (`v0.3.2`, **51 command groups / 425+ platform commands + 568-operation `fwdi api` escape hatch**). Every executable example in these docs is verified in CI directly against the published Rust binary.
+The official Forward Intelligence CLI (`fwdi`) is a **single native Rust binary** (`v0.3.6`, **51 command groups / 425+ platform commands + 568-operation `fwdi api` escape hatch**). Every executable example in these docs is verified in CI directly against the published Rust binary.
 
 ## Install
 
@@ -42,9 +42,25 @@ docker run --rm -e FWDI_API_KEY ghcr.io/fwdi-ai/fwdi:latest models list
 | `--no-color` | No | `false` | Disable ANSI color sequences |
 | `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
 | `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
+| `--endpoint-region` | No | `us` | Regional endpoint preset (`us`, `eu`, `us-central1`, `europe-west4`, `us-test`, `eu-test`; env: `FWDI_REGION`) |
+| `--request-timeout` | No | `180` | HTTP request timeout in seconds for long-running inference/agent/training requests (env: `FWDI_REQUEST_TIMEOUT`) |
+| `--max-retries` | No | `3` | Maximum attempts for idempotent GET/PUT/DELETE or `--idempotency-key` requests on transient 429/5xx/network errors (env: `FWDI_MAX_RETRIES`) |
 | `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY or FORWARD_API_KEY) |
 | `--grid-token` | No | - | Optional Console session token for organization admin mutations |
 | `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
+
+## Regional Data Residency (US & EU)
+
+Target US (`us-central1`) or EU (`europe-west4`) Forward control-plane and inference endpoints with `--endpoint-region` or `FWDI_REGION` (explicit `--base-url` / `--grid-url` flags always take precedence):
+
+```bash
+# Route requests to the EU (europe-west4) control plane & inference endpoints
+fwdi doctor --offline --endpoint-region eu
+
+# Persist region selection for an entire CI/terminal session
+export FWDI_REGION=eu
+fwdi models list
+```
 
 ## Stable Exit Codes (`0` to `9`)
 
