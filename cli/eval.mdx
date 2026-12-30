@@ -3,9 +3,9 @@ title: "fwdi eval"
 description: "Hosted Evaluations & Non-Generative Scorer"
 ---
 
-**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.2` and `fwdi-cli v0.2.3`)  
-**Aliases:** `fwdi eval` / `forward eval`  
-**Leaf commands:** 4
+**Runtime support:** `Python` `Rust` (full parity in `fwdi` and `fwdi-cli >= 0.3.5`)  
+**Aliases:** `fwdi eval` / `fwdi evals` / `forward eval`  
+**Leaf commands:** 5
 
 Hosted Evaluations & Non-Generative Scorer
 
@@ -14,9 +14,10 @@ Hosted Evaluations & Non-Generative Scorer
 | Command | Runtime | Description |
 | :--- | :--- | :--- |
 | `fwdi eval list` | `Python` `Rust` | List hosted evaluation runs |
+| `fwdi eval get` | `Rust` | Inspect a hosted evaluation run (`GET /v1/evaluations/hosted/{id}`) |
 | `fwdi eval leaderboard` | `Python` `Rust` | Show Forward-EnterpriseBench leaderboard |
-| `fwdi eval run` | `Python` `Rust` | Run a single-turn hosted evaluation (resubmit if interrupted; $0 sandbox fee on Forward Inference) |
-| `fwdi eval score` | `Python` `Rust` | Call non-generative POST /v1/evaluations |
+| `fwdi eval run` | `Python` `Rust` | Run a durable hosted evaluation ($0 sandbox fee on Forward Inference) |
+| `fwdi eval score` | `Python` `Rust` | Call non-generative `POST /v1/evaluations` decision-model scorer (0 output tokens) |
 
 ## Commands
 
@@ -29,6 +30,20 @@ List hosted evaluation runs
 ```text
 fwdi eval list [-h]
 ```
+
+### `fwdi eval get`
+
+**Runtime:** `Rust`
+
+Inspect a hosted evaluation run (`GET /v1/evaluations/hosted/{id}`)
+
+```text
+fwdi eval get <run_id>
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `run_id` | Yes | - | Hosted evaluation run ID (alias: `fwdi eval status <run_id>`) |
 
 ### `fwdi eval leaderboard`
 
@@ -75,15 +90,19 @@ fwdi eval run [-h] [--env ENV_OPT] --model MODEL [--seeds SEEDS] [--max-tasks MA
 
 **Runtime:** `Python` `Rust`
 
-Call non-generative POST /v1/evaluations
+Call non-generative `POST /v1/evaluations` backed by `fwdi-nemotron-3.5-decision-8b` (0 output tokens; pass global `--idempotency-key` so retries reuse the original answer at $0 extra charge).
 
 ```text
-fwdi eval score [-h] --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--mode {rubric,opendetector_injection}]
+fwdi [--idempotency-key KEY] eval score --prompt PROMPT --candidate CANDIDATE [--rubric RUBRIC] [--mode {rubric,opendetector_injection}] [--output-kind {boolean,choice,score}] [--choice LABEL]... [--model MODEL]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--prompt` | Yes | - | - |
-| `--candidate` | Yes | - | - |
-| `--rubric` | No | - | - |
+| `--prompt` | Yes | - | Original task prompt |
+| `--candidate` | Yes | - | Candidate output to grade |
+| `--rubric` | No | - | Evaluation rubric criteria (optional for `opendetector_injection`) |
 | `--mode` | No | `rubric` | Choices: `rubric`, `opendetector_injection`. |
+| `--output-kind` | No | `boolean` | Choices: `boolean`, `choice`, `score`. |
+| `--choice` | No | - | Choice label when `--output-kind=choice` (repeatable, at least 2 labels). |
+| `--model` | No | `forward/rubric-scorer-v1` | Logical scorer model identifier. |
+| `--idempotency-key` *(global)* | No | - | Sent as `Idempotency-Key` header (24h replay cache; retries cost $0). |

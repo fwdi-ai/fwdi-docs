@@ -3,8 +3,8 @@ title: "fwdi volumes"
 description: "Manage Persistent Training Volumes"
 ---
 
-**Runtime support:** `Python` `Rust` (full parity in `fwdi v0.9.2` and `fwdi-cli v0.2.3`)  
-**Aliases:** `fwdi volumes` / `forward volumes`  
+**Runtime support:** `Python` `Rust` (full parity in `fwdi` and `fwdi-cli >= 0.3.5`)  
+**Aliases:** `fwdi volumes` / `fwdi volume` / `forward volumes`  
 **Leaf commands:** 3
 
 Manage Persistent Training Volumes
@@ -43,7 +43,7 @@ fwdi volumes create [-h] --name NAME [--size-gib SIZE_GIB] [--tier {zonal_rapid,
 | :--- | :--- | :--- | :--- |
 | `--name` | Yes | - | - |
 | `--size-gib` | No | `200` | - |
-| `--tier` | No | `zonal_rapid` | Choices: `zonal_rapid`, `regional_hns_lake`. |
+| `--tier` | No | `regional_hns_lake` | Choices: `regional_hns_lake`, `zonal_rapid`. |
 
 ### `fwdi volumes delete`
 
