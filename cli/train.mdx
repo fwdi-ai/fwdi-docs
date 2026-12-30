@@ -79,15 +79,19 @@ Manage Hosted Training lifecycle
 
 **Runtime:** `Python` `Rust`
 
-Submit a Hosted Training TOML config
+Submit a hosted training job from a JSON/TOML spec with optional placement and persistent volume mounts.
 
 ```text
-fwdi train submit [-h] config
+fwdi train submit --spec <JSON_OR_PATH> [--zone {global,us,eu,br,apac,regions}] [--region REGION]... [--cloud {any,aws,gcp,owned}] [--objective {lowest_cost_to_finish,lowest_hourly_rate,fastest_start}] [--volume VOL_ID:/mount[:ro|rw]]...
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `config` | Yes | - | Path to TOML training configuration file |
+| `--spec` | Yes | - | Inline JSON object or path to training spec file |
+| `--volume` | No | - | Repeatable persistent volume mount (`VOL_ID:/mount[:ro\|rw]`) |
+| `--zone` | No | `global` | Placement zone (`global`, `us`, `eu`, `br`, `apac`, `regions`) |
+| `--cloud` | No | `any` | Cloud preference (`any`, `aws`, `gcp`, `owned`) |
+| `--objective` | No | `lowest_cost_to_finish` | Ranking objective |
 
 ### `fwdi train status`
 
@@ -137,20 +141,21 @@ fwdi train resume [-h] job_id
 
 ### `fwdi train deploy`
 
-**Runtime:** `Python`
+**Runtime:** `Python` `Rust`
 
-1-click deploy checkpoint (Multi-LoRA or Dedicated)
+1-click deploy a registered checkpoint (`POST /v1/training/jobs/{id}:deploy`) in Multi-LoRA or Dedicated GPU mode.
 
 ```text
-fwdi train deploy [-h] --step STEP [--mode {multi_lora,dedicated}] [--adapter-name ADAPTER_NAME] job_id
+fwdi train deploy <job_id> --step STEP [--mode {multi_lora,dedicated}] [--gpu-type GPU] [--adapter-name ADAPTER_NAME]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `job_id` | Yes | - | - |
-| `--step` | Yes | - | - |
+| `job_id` | Yes | - | Training job ID |
+| `--step` | Yes | - | Registered checkpoint step integer |
 | `--mode` | No | `multi_lora` | Choices: `multi_lora`, `dedicated`. |
-| `--adapter-name` | No | - | - |
+| `--gpu-type` | No | - | Target GKE GPU family for dedicated endpoints (`l4`, `a100_40gb`, `a100_80gb`, `rtx_pro_6000`, `h100`). |
+| `--adapter-name` | No | - | Optional adapter or endpoint display alias. |
 
 ### `fwdi train list`
 
