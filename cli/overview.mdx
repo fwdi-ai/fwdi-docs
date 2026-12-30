@@ -63,11 +63,13 @@ fwdi doctor --offline --endpoint-region eu
 export FWDI_REGION=eu
 fwdi models list
 
-# Explicitly target US execution from a flexible EU-home profile
-fwdi --target-region us-central1 models list
+# Explicitly target US execution from a flexible EU-home profile (or pass --target-region us-central1)
+export FWDI_TARGET_REGION=us-central1
+fwdi models list
 
-# Opt into global placement while keeping home-region control-plane ingress
-fwdi --placement-zone global models list
+# Opt into global placement while keeping home-region control-plane ingress (or pass --placement-zone global)
+export FWDI_PLACEMENT_ZONE=global
+fwdi models list
 ```
 
 Python and TypeScript SDKs mirror the exact same options (`home_region`, `endpoint_region`, `target_region`, `placement_zone` in `fwdi` Python; `homeRegion`, `endpointRegion`, `targetRegion`, `placementZone` in `@fwdi/sdk`).
