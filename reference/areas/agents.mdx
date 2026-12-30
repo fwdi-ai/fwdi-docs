@@ -1,9 +1,9 @@
 ---
 title: "Agents, Apps & Templates — Multi-Language Reference"
-description: "Generated Python, TypeScript, Rust, and CLI operations for Agents, Apps & Templates (131 operations)"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Agents, Apps & Templates (149 operations)"
 ---
 
-Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`b5a18033c397`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
 
 | Operation | Method & Path | Scope / Auth | Idempotent |
 | --- | --- | --- | --- |
@@ -99,6 +99,24 @@ Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operation
 | `promoteGridCorrection` | `POST /v1/agents/corrections/{correction_id}/promote` | `agent:run` | Yes |
 | `promoteInstallationSecopsAutonomy` | `POST /v1/templates/installations/{installation_id}/secops-shadow:promote` | `templates:write` | Yes |
 | `proposeGridCorrectionFromTrace` | `POST /v1/agents/traces/{trace_id}/correct` | `agent:run` | Yes |
+| `proxyDeletePrivatePack` | `DELETE /v1/agents/packs/private/{pack_name}` | `agent:run` | Yes |
+| `proxyGetPrivatePack` | `GET /v1/agents/packs/private/{pack_name}` | `agent:read` | No |
+| `proxyListPrivatePacks` | `GET /v1/agents/packs/private` | `agent:read` | No |
+| `proxyPublishPrivatePack` | `POST /v1/agents/packs/private` | `agent:run` | Yes |
+| `proxyResumeDualIrRunStream` | `GET /v1/agents/workflows/runs/{run_id}/stream` | `agent:read` | No |
+| `proxyRuntimeA2aTask` | `POST /v1/agents/runtime/a2a/tasks` | `agent:run` | Yes |
+| `proxyRuntimeAgentCard` | `GET /v1/agents/runtime/.well-known/agent.json` | `agent:read` | No |
+| `proxyRuntimeCreateThread` | `POST /v1/agents/runtime/threads` | `agent:run` | Yes |
+| `proxyRuntimeCreateThreadRun` | `POST /v1/agents/runtime/threads/{thread_id}/runs` | `agent:run` | Yes |
+| `proxyRuntimeGetThread` | `GET /v1/agents/runtime/threads/{thread_id}` | `agent:read` | No |
+| `proxyRuntimeListAssistants` | `GET /v1/agents/runtime/assistants` | `agent:read` | No |
+| `proxyRuntimeMcpCall` | `POST /v1/agents/runtime/mcp/tools/{tool_name}:call` | `agent:run` | Yes |
+| `proxyRuntimeMcpTools` | `GET /v1/agents/runtime/mcp/tools` | `agent:read` | No |
+| `proxyRuntimeResponses` | `POST /v1/agents/runtime/responses` | `agent:run` | Yes |
+| `proxyRuntimeResumeRunStream` | `GET /v1/agents/runtime/runs/{run_id}/events/stream` | `agent:read` | No |
+| `proxyRuntimeStreamThreadRun` | `POST /v1/agents/runtime/threads/{thread_id}/runs/stream` | `agent:run` | Yes |
+| `proxyStreamAgentBundle` | `POST /v1/agents/bundles/{agent_id}:stream` | `agent:run` | Yes |
+| `proxyStreamWorkflowGraph` | `POST /v1/agents/workflows/{workflow_id}:stream` | `agent:run` | Yes |
 | `publishConsoleStudioFlow` | `POST /v1/agents/studio/flows/{flow_id}:publish` | `agent:run` | Yes |
 | `publishTemplate` | `POST /v1/templates` | `templates:write` | Yes |
 | `qualifyFdeLoraRlBatch` | `POST /v1/fde/rl/qualify` | `fde:write` | Yes |
