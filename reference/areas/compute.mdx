@@ -1,9 +1,9 @@
 ---
 title: "Compute Pods & On-Demand GPUs — Multi-Language Reference"
-description: "Generated Python, TypeScript, Rust, and CLI operations for Compute Pods & On-Demand GPUs (16 operations)"
+description: "Generated Python, TypeScript, Rust, and CLI operations for Compute Pods & On-Demand GPUs (18 operations)"
 ---
 
-Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
+Generated from OpenAPI contract `v1.0.0-alpha.1` (`b5a18033c397`). All operations below are available identically across Python (`fwdi`), TypeScript (`@fwdi/sdk`), Rust (`fwdi-client`), and the native Rust CLI (`fwdi api`).
 
 | Operation | Method & Path | Scope / Auth | Idempotent |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ Generated from OpenAPI contract `v1.0.0-alpha.1` (`51aaedc96c80`). All operation
 | `execOnDemandAllocation` | `POST /v1/clusters/on-demand/{allocation_id}/exec` | Human sign-in required | Yes |
 | `getComputeAvailability` | `GET /v1/compute/availability` | `clusters:read` | No |
 | `getComputePod` | `GET /v1/compute/pods/{pod_id}` | `compute_pods:read` | No |
+| `getComputePodLogs` | `GET /v1/compute/pods/{pod_id}/logs` | `compute_pods:read` | No |
+| `getOmniSchedulerRuntimeStatus` | `GET /v1/scheduler/runtime-status` | `clusters:read` | No |
 | `launchOnDemandAllocation` | `POST /v1/clusters/on-demand/launch` | Human sign-in required | Yes |
 | `listComputePodPorts` | `GET /v1/compute/pods/{pod_id}/ports` | `compute_pods:read` | No |
 | `listComputePodTunnels` | `GET /v1/compute/pods/{pod_id}/tunnels` | `compute_pods:read` | No |
