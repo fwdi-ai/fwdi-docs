@@ -42,16 +42,18 @@ docker run --rm -e FWDI_API_KEY ghcr.io/fwdi-ai/fwdi:latest models list
 | `--no-color` | No | `false` | Disable ANSI color sequences |
 | `--base-url` | No | - | Override Inference API base URL (default: https://api.fwdi.ai) |
 | `--grid-url` | No | - | Override Control Plane base URL (default: https://bff.fwdi.ai) |
-| `--endpoint-region` | No | `us` | Regional endpoint preset (`us`, `eu`, `us-central1`, `europe-west4`, `us-test`, `eu-test`; env: `FWDI_REGION`) |
-| `--request-timeout` | No | `180` | HTTP request timeout in seconds for long-running inference/agent/training requests (env: `FWDI_REQUEST_TIMEOUT`) |
+| `--endpoint-region` | No | `us` | Regional endpoint preset (`us`, `eu`, `br`, `apac`, `us-central1`, `europe-west4`, `us-test`, `eu-test`; env: `FWDI_REGION`) |
+| `--target-region` | No | - | Explicit target execution region (`us-central1`, `europe-west4`, or `global`) sent as `X-Fwdi-Target-Region` (env: `FWDI_TARGET_REGION`) |
+| `--placement-zone` | No | - | Explicit placement zone override (`global`, `us`, `eu`, `br`, `apac`) forwarded as `X-Fwdi-Target-Region` (env: `FWDI_PLACEMENT_ZONE`) |
+| `--request-timeout` | No | `180` | HTTP request timeout in seconds for long-running inference/agent/training requests (env: `FWDI_TIMEOUT`) |
 | `--max-retries` | No | `3` | Maximum attempts for idempotent GET/PUT/DELETE or `--idempotency-key` requests on transient 429/5xx/network errors (env: `FWDI_MAX_RETRIES`) |
 | `--api-key` | No | - | Override Forward API key (env: FWDI_API_KEY or FORWARD_API_KEY) |
 | `--grid-token` | No | - | Optional Console session token for organization admin mutations |
 | `--org-id` | No | - | Optional organization ID (env: FORWARD_ORG_ID) |
 
-## Regional Data Residency (US & EU)
+## Regional Data Residency (US, EU, BR & APAC)
 
-Target US (`us-central1`) or EU (`europe-west4`) Forward control-plane and inference endpoints with `--endpoint-region` or `FWDI_REGION` (explicit `--base-url` / `--grid-url` flags always take precedence):
+EU-home profiles route directly to `eu.api.fwdi.ai` and `eu.bff.fwdi.ai` without crossing US ingress. Target any supported region (`us`, `eu`, `br`, `apac`) with `--endpoint-region` / `FWDI_REGION`, or opt into cross-region execution on flexible organizations with `--target-region` / `--placement-zone` (sending `X-Fwdi-Target-Region` and surfacing `X-Fwdi-Execution-Region` and `X-Fwdi-Residency-Mode` response headers; Strict Home-Region Lock returns HTTP `421` / exit code `4` with remediation guidance):
 
 ```bash
 # Route requests to the EU (europe-west4) control plane & inference endpoints
@@ -60,7 +62,21 @@ fwdi doctor --offline --endpoint-region eu
 # Persist region selection for an entire CI/terminal session
 export FWDI_REGION=eu
 fwdi models list
+
+# Explicitly target US execution from a flexible EU-home profile (or pass --target-region us-central1)
+export FWDI_TARGET_REGION=us-central1
+fwdi models list
+
+# Opt into global placement while keeping home-region control-plane ingress (or pass --placement-zone global)
+export FWDI_PLACEMENT_ZONE=global
+fwdi models list
 ```
+
+Python and TypeScript SDKs mirror the exact same options (`home_region`, `endpoint_region`, `target_region`, `placement_zone` in `fwdi` Python; `homeRegion`, `endpointRegion`, `targetRegion`, `placementZone` in `@fwdi/sdk`).
+
+## Client Identification (`User-Agent`)
+
+Every Forward CLI and SDK identifies only its client name, surface (`cli` vs `sdk`), and package version in the HTTP `User-Agent` header (`fwdi-cli/<version>`, `fwdi-sdk-rust/<version>`, `fwdi-sdk-python/<version>`, `fwdi-sdk-typescript/<version>`). No user, hostname, or machine identifiers are transmitted.
 
 ## Stable Exit Codes (`0` to `9`)
 
@@ -72,7 +88,7 @@ Both Python `fwdi` and Rust `fwdi-cli` enforce identical exit codes for CI pipel
 | `1` | `CLIExitCode.ERROR` | General CLI or API error. |
 | `2` | `CLIExitCode.USAGE` | Invalid arguments, validation failure (HTTP 422), or unsupported command handoff. |
 | `3` | `CLIExitCode.AUTH` | Authentication required or invalid/expired credentials (HTTP 401). |
-| `4` | `CLIExitCode.ENTITLEMENT` | Missing scope, role permission, or organization entitlement (HTTP 403). |
+| `4` | `CLIExitCode.ENTITLEMENT` | Missing scope, role permission, organization entitlement, or strict residency lock rejection (HTTP 403 / 421). |
 | `5` | `CLIExitCode.NOT_FOUND` | Requested resource not found or outside tenant scope (HTTP 404). |
 | `6` | `CLIExitCode.CONFLICT` | State conflict, precondition mismatch, or idempotency collision (HTTP 409 / 412). |
 | `7` | `CLIExitCode.RATE_LIMITED` | Rate limit exceeded; retry after Retry-After seconds (HTTP 429). |
