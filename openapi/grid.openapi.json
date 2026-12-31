@@ -994,6 +994,31 @@
         "title": "AgentMcpServersListResponse",
         "type": "object"
       },
+      "AgentPermissionsResponse": {
+        "additionalProperties": true,
+        "description": "What the caller may change around agents (`GET /v1/agents/permissions`).",
+        "properties": {
+          "canManage": {
+            "description": "Owners, admins and their API keys may do everything. Only people decide about approvals.",
+            "title": "Canmanage",
+            "type": "boolean"
+          },
+          "membersMay": {
+            "description": "All that members may change, as `POST /v1/...`.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Membersmay",
+            "type": "array"
+          }
+        },
+        "required": [
+          "canManage",
+          "membersMay"
+        ],
+        "title": "AgentPermissionsResponse",
+        "type": "object"
+      },
       "AgentRunListResponse": {
         "additionalProperties": true,
         "description": "Paginated list of agent runs (`GET /v1/agents/runs`).",
@@ -8828,6 +8853,17 @@
             ],
             "title": "Shared Storage Group Id"
           },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
+            "type": "string"
+          },
           "storage_bucket_scope": {
             "anyOf": [
               {
@@ -8859,6 +8895,8 @@
                 "type": "null"
               }
             ],
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier selector retained for backward compatibility. Prefer 'storageTierGroup'.",
             "title": "Storage Tier"
           },
           "subscription_at": {
@@ -9485,7 +9523,20 @@
               }
             ],
             "default": null,
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier alias retained for backward compatibility. Prefer 'storageTierGroup'.",
             "title": "Storagetier"
+          },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
+            "type": "string"
           }
         },
         "title": "ClusterStorageUpdateResponse",
@@ -10870,6 +10921,18 @@
             "default": null,
             "title": "Residency"
           },
+          "restoredFromSnapshotId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Restoredfromsnapshotid"
+          },
           "runtimeClass": {
             "default": "gvisor",
             "title": "Runtimeclass",
@@ -10955,6 +11018,18 @@
             "default": false,
             "title": "Settlementpending",
             "type": "boolean"
+          },
+          "snapshotId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Snapshotid"
           },
           "sshAllowedCidrs": {
             "items": {
@@ -11107,6 +11182,44 @@
           "secretKey"
         ],
         "title": "ComputePodSecretRef",
+        "type": "object"
+      },
+      "ComputePodSnapshotPolicy": {
+        "description": "Opt-in CPU/GPU memory snapshot & CPU startup-boost policy for Launchpad Compute Pods (`CPOD-57`).",
+        "properties": {
+          "enableCpuStartupBoost": {
+            "default": false,
+            "title": "Enablecpustartupboost",
+            "type": "boolean"
+          },
+          "enabled": {
+            "default": false,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "includeGpuMemory": {
+            "default": true,
+            "title": "Includegpumemory",
+            "type": "boolean"
+          },
+          "triggerMode": {
+            "default": "manual",
+            "enum": [
+              "manual",
+              "post_ready"
+            ],
+            "title": "Triggermode",
+            "type": "string"
+          },
+          "ttlSeconds": {
+            "default": 86400,
+            "maximum": 604800.0,
+            "minimum": 300.0,
+            "title": "Ttlseconds",
+            "type": "integer"
+          }
+        },
+        "title": "ComputePodSnapshotPolicy",
         "type": "object"
       },
       "ComputePodSshTokenRequest": {
@@ -11326,6 +11439,11 @@
             "title": "Createdat",
             "type": "string"
           },
+          "globalVanityAlias": {
+            "default": false,
+            "title": "Globalvanityalias",
+            "type": "boolean"
+          },
           "httpsUrl": {
             "title": "Httpsurl",
             "type": "string"
@@ -11359,6 +11477,18 @@
           "tenantId": {
             "title": "Tenantid",
             "type": "string"
+          },
+          "vanityHttpsUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Vanityhttpsurl"
           }
         },
         "required": [
@@ -14798,6 +14928,17 @@
             ],
             "title": "Shared Storage Group Id"
           },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
+            "type": "string"
+          },
           "storage_bucket_scope": {
             "anyOf": [
               {
@@ -14829,6 +14970,8 @@
                 "type": "null"
               }
             ],
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier selector retained for backward compatibility. Prefer 'storageTierGroup'.",
             "title": "Storage Tier"
           },
           "subscription_at": {
@@ -14888,6 +15031,11 @@
           "allowExternalMarketplaceOverflow": {
             "default": false,
             "title": "Allowexternalmarketplaceoverflow",
+            "type": "boolean"
+          },
+          "allowRunwayBurst": {
+            "default": false,
+            "title": "Allowrunwayburst",
             "type": "boolean"
           },
           "args": {
@@ -15061,6 +15209,23 @@
             ],
             "title": "Pricequotetoken"
           },
+          "purchaseOption": {
+            "anyOf": [
+              {
+                "enum": [
+                  "spot",
+                  "on_demand",
+                  "dws_flex_start",
+                  "aws_capacity_block"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchaseoption"
+          },
           "region": {
             "default": "us-central1",
             "maxLength": 64,
@@ -15080,6 +15245,18 @@
             ],
             "title": "Residency"
           },
+          "restoreFromSnapshotId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Restorefromsnapshotid"
+          },
           "secretRefs": {
             "items": {
               "anyOf": [
@@ -15093,6 +15270,16 @@
             },
             "title": "Secretrefs",
             "type": "array"
+          },
+          "snapshotPolicy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComputePodSnapshotPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "sshAllowedCidrs": {
             "items": {
@@ -15150,6 +15337,15 @@
               }
             ],
             "title": "Workingdir"
+          },
+          "workloadRegime": {
+            "default": "decoupled_elastic",
+            "enum": [
+              "decoupled_elastic",
+              "gang_training"
+            ],
+            "title": "Workloadregime",
+            "type": "string"
           }
         },
         "required": [
@@ -15162,6 +15358,11 @@
       "CreateComputePodTunnelRequest": {
         "description": "Create an HTTPS tunnel pointing at an exposed port on a Launchpad Compute Pod.",
         "properties": {
+          "globalVanityAlias": {
+            "default": false,
+            "title": "Globalvanityalias",
+            "type": "boolean"
+          },
           "requireAuth": {
             "default": true,
             "title": "Requireauth",
@@ -15327,6 +15528,18 @@
             ],
             "title": "Slaclass",
             "type": "string"
+          },
+          "storage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelStorageSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional vendor-neutral storage configuration for model weight caching, KV-cache offloading, LoRA adapters, and customer-managed encryption."
           },
           "tensorParallelSize": {
             "default": 1,
@@ -16639,12 +16852,32 @@
             "type": "integer"
           },
           "storageTier": {
-            "default": "zonal_rapid",
-            "enum": [
-              "zonal_rapid",
-              "regional_hns_lake"
+            "anyOf": [
+              {
+                "enum": [
+                  "zonal_rapid",
+                  "regional_hns_lake"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Storagetier",
+            "default": null,
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier alias retained for backward compatibility. Prefer 'storageTierGroup'.",
+            "title": "Storagetier"
+          },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
             "type": "string"
           }
         },
@@ -18340,6 +18573,18 @@
             "title": "Status",
             "type": "string"
           },
+          "storage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelStorageSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional vendor-neutral storage configuration for model weight caching, KV-cache offloading, LoRA adapters, and customer-managed encryption."
+          },
           "tenantId": {
             "title": "Tenantid",
             "type": "string"
@@ -19569,6 +19814,17 @@
           },
           "status": {
             "title": "Status",
+            "type": "string"
+          },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
             "type": "string"
           },
           "updatedAt": {
@@ -21653,6 +21909,16 @@
         },
         "title": "ForkSandboxRequest",
         "type": "object"
+      },
+      "ForwardAgentModelTier": {
+        "description": "Model cost/capability tier for a single LLM call .",
+        "enum": [
+          "flash",
+          "standard",
+          "flagship"
+        ],
+        "title": "ModelTier",
+        "type": "string"
       },
       "ForwardSelfEntitlementSummary": {
         "properties": {
@@ -26357,7 +26623,7 @@
             "type": "number"
           },
           "model_tier": {
-            "$ref": "#/components/schemas/forlex__apps__forward_agent__runs__models__ModelTier"
+            "$ref": "#/components/schemas/ForwardAgentModelTier"
           },
           "router_decision": {
             "title": "Router Decision",
@@ -27040,6 +27306,62 @@
         ],
         "title": "ModelKind",
         "type": "string"
+      },
+      "ModelStorageSpec": {
+        "description": "Vendor-neutral storage configuration for inference model weight caching, KV-cache offloading, LoRA adapter artifacts, and customer-managed encryption keys.",
+        "properties": {
+          "cmekKeyUri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional customer-managed encryption key (CMEK) URI for encrypting cached model weights and deployment storage artifacts.",
+            "title": "Cmekkeyuri"
+          },
+          "kvOffloadTier": {
+            "default": "auto",
+            "description": "Vendor-neutral storage tier for KV-cache offloading: 'auto' (platform-selected), 'none' (disabled), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "auto",
+              "none",
+              "extreme"
+            ],
+            "title": "Kvoffloadtier",
+            "type": "string"
+          },
+          "loraAdapterRef": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional reference URI or identifier for a LoRA adapter artifact mounted onto the deployment.",
+            "title": "Loraadapterref"
+          },
+          "weightCacheTier": {
+            "default": "auto",
+            "description": "Vendor-neutral storage tier for model weight caching: 'auto' (platform-selected), 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "auto",
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Weightcachetier",
+            "type": "string"
+          }
+        },
+        "title": "ModelStorageSpec",
+        "type": "object"
       },
       "ModelTier-Input": {
         "enum": [
@@ -29805,6 +30127,18 @@
         "additionalProperties": true,
         "description": "Public metadata for an organization API key (`FCLI-29c`).",
         "properties": {
+          "canManage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the key can change agents and their tools. A key that a member created can only run them. Older keys have no value here and can change them.",
+            "title": "Canmanage"
+          },
           "createdAt": {
             "title": "Createdat",
             "type": "string"
@@ -36857,7 +37191,7 @@
           "model_tier": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/forlex__apps__forward_agent__runs__models__ModelTier"
+                "$ref": "#/components/schemas/ForwardAgentModelTier"
               },
               {
                 "type": "null"
@@ -40511,7 +40845,8 @@
             "type": "boolean"
           },
           "monthlyRateUsdPerGib": {
-            "default": 0.08,
+            "default": 0.04,
+            "description": "Effective monthly storage rate in USD per GiB ($0.04 default for Standard Elastic Regional Storage; varies by storageTierGroup).",
             "title": "Monthlyrateusdpergib",
             "type": "number"
           },
@@ -40539,11 +40874,32 @@
             "type": "string"
           },
           "storageTier": {
-            "enum": [
-              "zonal_rapid",
-              "regional_hns_lake"
+            "anyOf": [
+              {
+                "enum": [
+                  "zonal_rapid",
+                  "regional_hns_lake"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Storagetier",
+            "default": null,
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier alias retained for backward compatibility. Prefer 'storageTierGroup'.",
+            "title": "Storagetier"
+          },
+          "storageTierGroup": {
+            "default": "standard",
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "enum": [
+              "standard",
+              "performance",
+              "extreme"
+            ],
+            "title": "Storagetiergroup",
             "type": "string"
           },
           "tenantId": {
@@ -40561,7 +40917,6 @@
           "tenantId",
           "name",
           "sizeGib",
-          "storageTier",
           "createdAt"
         ],
         "title": "TrainingVolumeRecord",
@@ -41678,6 +42033,24 @@
             ],
             "title": "Shared Storage Group Id"
           },
+          "storageTierGroup": {
+            "anyOf": [
+              {
+                "enum": [
+                  "standard",
+                  "performance",
+                  "extreme"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Vendor-neutral 3-tier storage group: 'standard' (Elastic Regional Storage), 'performance' (Fast Workspace & Hot Cache), or 'extreme' (Shared Parallel All-Flash POSIX in Super-Hubs).",
+            "title": "Storagetiergroup"
+          },
           "storage_bucket_scope": {
             "anyOf": [
               {
@@ -41709,6 +42082,8 @@
                 "type": "null"
               }
             ],
+            "deprecated": true,
+            "description": "Deprecated legacy storage tier selector retained for backward compatibility. Prefer 'storageTierGroup'.",
             "title": "Storage Tier"
           },
           "workload_mode": {
@@ -41792,6 +42167,18 @@
               }
             ],
             "title": "Minreplicas"
+          },
+          "storage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelStorageSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional vendor-neutral storage configuration for model weight caching, KV-cache offloading, LoRA adapters, and customer-managed encryption."
           },
           "tensorParallelSize": {
             "anyOf": [
@@ -44169,16 +44556,6 @@
         ],
         "title": "ModelTier",
         "type": "string"
-      },
-      "forlex__apps__forward_agent__runs__models__ModelTier": {
-        "description": "Model cost/capability tier for a single LLM call .",
-        "enum": [
-          "flash",
-          "standard",
-          "flagship"
-        ],
-        "title": "ModelTier",
-        "type": "string"
       }
     },
     "securitySchemes": {
@@ -45330,7 +45707,7 @@
     },
     "/v1/agents/apps/{slug}/approvals/{approval_id}/decide": {
       "post": {
-        "description": "Approve or reject a pending HITL approval in the Console inbox, atomically claiming before resume.",
+        "description": "Approve or reject a pending HITL approval in the Console inbox, atomically claiming before resume.\n\nIf the agent then takes longer than 45 seconds, the approval stays `processing` with a `running` `resumed_run` until\nit's done. Ask for the approvals, or for that run, to see when.",
         "operationId": "decideGridHostedAppApproval",
         "parameters": [
           {
@@ -46209,22 +46586,19 @@
         },
         "security": [
           {
-            "ServiceAccountBearer": [
-              "agent:run"
-            ]
+            "HumanUserBearer": []
           }
         ],
         "summary": "Mint Grid Guest Hitl Link",
         "tags": [
           "agents"
         ],
-        "x-fwdi-audience": "public",
+        "x-fwdi-audience": "human-only",
         "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-human-only": true,
         "x-fwdi-idempotency-mode": "not-idempotent",
         "x-fwdi-idempotent": false,
-        "x-fwdi-scopes": [
-          "agent:run"
-        ],
+        "x-fwdi-scopes": [],
         "x-fwdi-stability": "preview"
       }
     },
@@ -46387,7 +46761,7 @@
     },
     "/v1/agents/apps/{slug}/run": {
       "post": {
-        "description": "Execute a live Stage-03 hosted app run and persist trace + HITL approval when gated.",
+        "description": "Execute a live Stage-03 hosted app run and persist trace + HITL approval when gated.\n\nA run that takes longer than 45 seconds goes on, and comes back as `running`. Ask for it with\n`GET /v1/agents/apps/{slug}/runs/{run_id}` until it has another status.",
         "operationId": "runGridHostedApp",
         "parameters": [
           {
@@ -46673,6 +47047,144 @@
         "x-fwdi-idempotent": true,
         "x-fwdi-scopes": [
           "agent:run"
+        ],
+        "x-fwdi-stability": "preview"
+      },
+      "get": {
+        "description": "Get a run that was started with `POST /v1/agents/apps/{slug}/run`, in the same form as that answers.\n\nThe run that goes on after an approval has the id of its `resumed_run`. If the server of a run stops, nobody knows\nwhat the agent has done. Then the run is `failed` with the error `run_lost`.",
+        "operationId": "getGridHostedAppRun",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "maxLength": 63,
+              "minLength": 3,
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 4,
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostedAppRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "agent:read"
+            ]
+          }
+        ],
+        "summary": "Get Grid Hosted App Run",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-scopes": [
+          "agent:read"
         ],
         "x-fwdi-stability": "preview"
       }
@@ -52033,6 +52545,113 @@
         "x-fwdi-stability": "preview"
       }
     },
+    "/v1/agents/permissions": {
+      "get": {
+        "description": "Tell what the caller may change around agents: everything, or only what members may. Each route checks again.",
+        "operationId": "getAgentPermissions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPermissionsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication required or token invalid/expired/revoked"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing required scope, wrong audience, entitlement, or human-only operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource or idempotency conflict"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit exceeded (honor Retry-After header)"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error (report X-Request-Id to support)"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Upstream service temporarily unavailable (honor Retry-After header)"
+          }
+        },
+        "security": [
+          {
+            "ServiceAccountBearer": [
+              "agent:read"
+            ]
+          }
+        ],
+        "summary": "Get Agent Permissions",
+        "tags": [
+          "agents"
+        ],
+        "x-fwdi-audience": "public",
+        "x-fwdi-canonical-host": "bff.fwdi.ai",
+        "x-fwdi-idempotent": false,
+        "x-fwdi-pagination-mode": "singleton",
+        "x-fwdi-scopes": [
+          "agent:read"
+        ],
+        "x-fwdi-stability": "preview"
+      }
+    },
     "/v1/agents/reimaginer/engagements": {
       "post": {
         "description": "Create a tenant-scoped Forward Reimaginer RADAR FDE engagement.",
@@ -52886,7 +53505,7 @@
     },
     "/v1/agents/runs/{run_id}/cancel": {
       "post": {
-        "description": "Cancel an active or interrupted tenant-owned agent run.",
+        "description": "Cancel an active or interrupted tenant-owned agent run. Members can only cancel their own.",
         "operationId": "cancelAgentRun",
         "parameters": [
           {
