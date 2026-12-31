@@ -30,7 +30,7 @@ env = adapt_verifiers_environment({"env_id": "org/upstream-coding-env", "taskset
 ## Execution Model & Planned Isolation
 
 <Note>
-**Today:** Hosted Evaluations persist every answer and score incrementally in PostgreSQL so dedicated `forlex-grid-api-hosted-evals` workers resume pending tasks across restarts. Tasks currently execute single-turn chat completion calls (only FDE connector contract checks execute inside a Kubernetes sandbox); multi-turn sandboxed rollout workers with per-rollout network interception are in phased rollout.
+**Today:** Hosted Evaluations persist every answer and score incrementally in PostgreSQL so dedicated hosted evaluations workers resume pending tasks across restarts. Tasks currently execute single-turn chat completion calls (only FDE connector contract checks execute inside a Kubernetes sandbox); multi-turn sandboxed rollout workers with per-rollout network interception are in phased rollout.
 </Note>
 
 - **Available today in the `fwdi-verifiers` SDK:** `AntiRewardHackingProxy` provides local mount-path filtering (`sanitize_sandbox_mounts`), command and path pattern checks (`assert_command_safe`, `assert_path_safe`), and in-memory turn logging (`record_gateway_turn`).
