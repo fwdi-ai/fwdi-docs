@@ -57,14 +57,15 @@ fwdi pods availability [-h] [--kind {gpu,cpu,all}] [--capacity {spot,on_demand,f
 Launch a GPU or CPU Forward Compute Pod (`POST /v1/compute/pods`). Honors the image's native OCI `ENTRYPOINT`/`CMD` when `--command` is omitted. In `Rust`, `--spec` accepts an inline JSON object or path to a JSON spec file merged with explicit flags.
 
 ```text
-fwdi pods create [-h] [--spec SPEC] [--name NAME] [--image IMAGE] [--image-pull-secret IMAGE_PULL_SECRET] [--kind {gpu,cpu}] [--sku SKU] [--gpu-count GPU_COUNT] [--vcpus VCPUS] [--memory-gib MEMORY_GIB] [--arch {amd64,arm64}] [--ephemeral-disk-gib EPHEMERAL_DISK_GIB] [--capacity {spot,on_demand,flex_start,elastic_yield,auto_cheapest}] [--interruption-policy {terminate,requeue,checkpoint_and_requeue}] [--max-price MAX_PRICE] [--price-quote-token PRICE_QUOTE_TOKEN] [--allow-fallback-to-on-demand] [--cloud {any,gcp,aws,owned}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--region REGION] [--command POD_COMMAND] [--arg POD_ARGS] [--env ENV_VARS] [--secret-ref SECRET_REFS] [--port PORTS] [--volume VOLUMES] [--ssh] [--ssh-key SSH_KEY] [--ssh-allow-cidr SSH_ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP]
+fwdi pods create [-h] [--spec SPEC] [--name NAME] [--image IMAGE] [--fast-image-policy {prefer,require,oci_only}] [--image-pull-secret IMAGE_PULL_SECRET] [--kind {gpu,cpu}] [--sku SKU] [--gpu-count GPU_COUNT] [--vcpus VCPUS] [--memory-gib MEMORY_GIB] [--arch {amd64,arm64}] [--ephemeral-disk-gib EPHEMERAL_DISK_GIB] [--capacity {spot,on_demand,flex_start,elastic_yield,auto_cheapest}] [--interruption-policy {terminate,requeue,checkpoint_and_requeue}] [--max-price MAX_PRICE] [--price-quote-token PRICE_QUOTE_TOKEN] [--allow-fallback-to-on-demand] [--cloud {any,gcp,aws,owned}] [--residency {us_only,eu_gdpr,br_lgpd,apac,global}] [--region REGION] [--command POD_COMMAND] [--arg POD_ARGS] [--env ENV_VARS] [--secret-ref SECRET_REFS] [--port PORTS] [--volume VOLUMES] [--ssh] [--ssh-key SSH_KEY] [--ssh-allow-cidr SSH_ALLOW_CIDRS] [--allow-my-ip] [--my-ip MY_IP]
 ```
 
 | Argument / Flag | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--spec` | No | - | `Rust`: Inline JSON object or path to a JSON spec file (merged with explicit CLI flags). |
 | `--name` | No | - | Optional Compute Pod name. |
-| `--image` | Yes* | - | OCI container image reference (*required unless supplied via `--spec` in `Rust`). |
+| `--image` | Yes* | - | OCI container image reference or Forward Fast Image URI (`fwdi://img_...` / `fwdi://img_...@sha256:...`; *required unless supplied via `--spec` in `Rust`). |
+| `--fast-image-policy` | No | `prefer` | `Rust`: Forward Fast Image resolution policy (`prefer`, `require` to fail closed with HTTP `409 FAST_IMAGE_NOT_READY`, or `oci_only`). See [Forward Fast Images](/guides/compute/fast-images). |
 | `--image-pull-secret` | No | `[]` | Private registry image pull secret reference (repeatable in `Rust`). |
 | `--kind` | No | `gpu` | Compute kind (`gpu` or `cpu`). Choices: `gpu`, `cpu`. |
 | `--sku` | No | - | GPU or CPU SKU ID (for example `l4`, `b200`, `h100`, `a100_80gb`, `rtx_pro_6000`, `cpu_arm64`). |
@@ -246,4 +247,5 @@ fwdi pods tunnels create [-h] --port PORT [--protocol {http,https,tcp}] [--auth 
 ## Related Reference
 
 - [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods)
-- [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler) · [`fwdi sandbox`](/cli/sandbox)
+- [Forward Fast Images (`fwdi-fast-v1`)](/guides/compute/fast-images)
+- [`fwdi image`](/cli/image) · [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler) · [`fwdi sandbox`](/cli/sandbox)

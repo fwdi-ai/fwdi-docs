@@ -1,0 +1,243 @@
+---
+title: "fwdi image"
+description: "Build, convert, inspect, list, replicate, and delete Forward Fast Images (fwdi-fast-v1) and curated base images with the native Rust fwdi CLI."
+keywords: ["fwdi image", "fwdi image build", "fwdi image convert", "fwdi image inspect", "fwdi image bases", "fast images cli", "rafs v6"]
+---
+
+Build, convert, inspect, replicate, and manage **Forward Fast Images (`fwdi-fast-v1`)** on the Forward Control Plane (`/v1/compute/images/*`). Every build publishes a Dual-Format OCI Image Index (standard OCI `zstd` manifest for local `docker run` portability plus a Forward-signed Nydus RAFS v6 / EROFS bootstrap with optional boot-trace `lz4_block` prefetch and `--prewarm` snapshots).
+
+**Runtime support:** `Rust` (`7` commands; canonical native CLI)  
+**Aliases:** `fwdi image` / `fwdi images` / `forward image` / `forward images`  
+**Leaf commands:** 7
+
+For architecture details, curated base inheritance, `fwdi.image.toml` examples, and security guarantees, see [Forward Fast Images (`fwdi-fast-v1`)](/guides/compute/fast-images).
+
+## Command Summary
+
+| Command | Runtime | API Route | Description |
+| :--- | :--- | :--- | :--- |
+| `fwdi image build` | `Rust` | `POST /v1/compute/images/builds` | Package local build context, upload via presigned URL, run remote build, and stream SSE logs |
+| `fwdi image convert` | `Rust` | `POST /v1/compute/images/convert` | Eagerly convert an external OCI image into a regional Forward Fast Image |
+| `fwdi image inspect` | `Rust` | `GET /v1/compute/images/{imageId}` | Inspect deduplication %, base inheritance %, boot-prefetch ratio, regional readiness, and prewarm snapshots |
+| `fwdi image bases` | `Rust` | `GET /v1/compute/images/bases` | List Forward-curated signed public base images (`ghcr.io/fwdi-ai/base:*`) pre-seeded on regional NVMe |
+| `fwdi image list` | `Rust` | `GET /v1/compute/images` | List Forward Fast Images in the active organization |
+| `fwdi image replicate` | `Rust` | `POST /v1/compute/images/{imageId}/replicate` | Replicate a ready Fast Image into additional regions inside your residency fence |
+| `fwdi image delete` | `Rust` | `DELETE /v1/compute/images/{imageId}` | Delete a Fast Image and schedule cleanup of tenant-scoped delta chunks and snapshots |
+
+## Global Flags
+
+All `fwdi image` subcommands inherit the global flags of the native Rust `fwdi` CLI (see [CLI Reference Overview](/cli/overview) for the full list):
+
+| Flag | Environment Variable | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--target-region` | `FWDI_TARGET_REGION` | - | Explicit target execution region (for example `us-central1` or `europe-west4`) sent as `X-Fwdi-Target-Region` (alias: `--execution-region`). |
+| `--output, -o` | - | `json` | Output format (`json`, `jsonl`, `table`, `text`, or `yaml`; alias: `--format`). |
+| `--idempotency-key` | `FWDI_IDEMPOTENCY_KEY` | - | Explicit `Idempotency-Key` header for safe retries on mutating commands (`build`, `convert`, `replicate`, `delete`). |
+| `--endpoint-region` | `FWDI_REGION` | `us` | Regional control-plane ingress preset (`us`, `eu`, `br`, `apac`, `us-central1`, `europe-west4`). |
+| `--placement-zone` | `FWDI_PLACEMENT_ZONE` | - | Placement zone override (`global`, `us`, `eu`, `br`, `apac`) forwarded as `X-Fwdi-Target-Region`. |
+| `--grant-envelope` | `FWDI_GRANT_ENVELOPE` | - | Optional signed commercial entitlement grant envelope sent as `X-Fwdi-Grant-Envelope`. |
+| `--profile` | `FWDI_PROFILE` | - | Named local CLI profile. |
+| `--org-id` | `FWDI_ORG_ID` | - | Explicit organization ID override. |
+| `--request-timeout` | `FWDI_TIMEOUT` | `180` | HTTP request timeout in seconds. |
+
+## Commands
+
+### `fwdi image build`
+
+**Runtime:** `Rust`
+
+Package a local Dockerfile project and build a Dual-Format Forward Fast Image on Forward's isolated Remote Builder (`POST /v1/compute/images/builds`, presigned direct `zstd` tar upload, `POST /v1/compute/images/builds/{buildId}/start`, and SSE log stream via `GET /v1/compute/images/builds/{buildId}/logs`).
+
+The local context packer respects `.fwdiignore` and `.dockerignore`, excludes `.git` and `.env*` automatically, computes a deterministic `context_sha256` for `< 100 ms` repeat-build cache hits, and streams the archive directly to the presigned regional bucket without buffering in memory.
+
+```text
+fwdi image build [-h] [PATH] [-f DOCKERFILE] [-t NAME:TAG] [--config FWDI_IMAGE_TOML] [--platform {linux/amd64,linux/arm64}] [--compression {fast_boot,balanced,compact}] [--profile-boot] [--prewarm SKU] [--build-arg KEY=VAL] [--secret id=ID,src=PATH]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `PATH` | No | `.` | Local build context directory containing your `Dockerfile` (and optional `fwdi.image.toml`). |
+| `-f, --file` | No | `Dockerfile` | Path to the Dockerfile relative to `PATH` (overrides `[build].dockerfile` in `fwdi.image.toml`). |
+| `-t, --tag` | No | - | Target image name and tag (`name:tag`, for example `docling-ocr:v1`). |
+| `--config` | No | `fwdi.image.toml` | Path to an optional declarative `fwdi.image.toml` manifest (`schema_version = "fwdi-fast-image/v1"`). |
+| `--platform` | No | `linux/amd64` | Target container platform. Choices: `linux/amd64`, `linux/arm64`. |
+| `--compression` | No | `fast_boot` | RAFS v6 compression profile. Choices: `fast_boot` (`lz4_block` hot boot blob + `zstd` cold blob), `balanced`, `compact`. |
+| `--profile-boot` | No | `false` | Run the Pass 2b network-isolated, secret-free boot-trace profiler (`<= 15 s`) and pack traced files contiguously. |
+| `--prewarm` | No | `[]` | Target Launchpad SKU for optional Pass 4 build-time tenant-KMS-encrypted snapshot capture (repeatable, for example `--prewarm gcp-l4-1g`). |
+| `--build-arg` | No | `[]` | BuildKit build argument `KEY=VAL` (repeatable; included in the idempotent build cache key). |
+| `--secret` | No | `[]` | BuildKit ephemeral `tmpfs`-only secret mount `id=<id>,src=<path>` (repeatable; never written to layers, chunks, boot traces, or SSE logs). |
+
+```console Rust CLI (fwdi-cli)
+# Standard Dockerfile build with boot-trace profiling
+fwdi image build . -t myapp:v1 --profile-boot
+
+# Build with fwdi.image.toml, build-time prewarm on L4, and a tmpfs-only PyPI token
+fwdi image build . \
+  -f Dockerfile \
+  -t docling:v1 \
+  --config fwdi.image.toml \
+  --profile-boot \
+  --prewarm gcp-l4-1g \
+  --compression fast_boot \
+  --secret id=pip_auth,src=.pip_token \
+  --target-region us-central1 \
+  --idempotency-key build-docling-v1
+```
+
+### `fwdi image convert`
+
+**Runtime:** `Rust`
+
+Eagerly convert an external OCI image (Docker Hub, GHCR, or private registry) into a regional Forward-signed Fast Image (`POST /v1/compute/images/convert`) so Deploy #1 mounts directly from Nydus RAFS v6 with zero tarball fallback.
+
+```text
+fwdi image convert [-h] OCI_REF [--image-pull-secret SECRET_REF] [--compression {fast_boot,balanced,compact}] [--profile-boot]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `OCI_REF` | Yes | - | External OCI image reference (for example `ghcr.io/your-org/inference-api:v2` or `vllm/vllm-openai:v0.7.3`). |
+| `--image-pull-secret` | No | - | Private registry pull secret reference configured in your organization. |
+| `--compression` | No | `fast_boot` | RAFS v6 compression profile. Choices: `fast_boot`, `balanced`, `compact`. |
+| `--profile-boot` | No | `false` | Run sandboxed boot-trace profiling (`<= 15 s`) and pack the startup working set contiguously in `lz4_block`. |
+
+```console Rust CLI (fwdi-cli)
+# Convert a private GHCR image with boot-trace profiling in europe-west4
+fwdi image convert ghcr.io/your-org/inference-api:v2 \
+  --image-pull-secret prod-ghcr-pull \
+  --profile-boot \
+  --target-region europe-west4
+```
+
+### `fwdi image inspect`
+
+**Runtime:** `Rust`
+
+Inspect a Forward Fast Image (`GET /v1/compute/images/{imageId}`), including its `fwdi://img_...` URI, Dual-Format OCI Index digest, chunk deduplication percentage, curated base inheritance ratio, boot-prefetch ratio, regional RAFS v6 verification status, externalized weight pointers, and `--prewarm` snapshot readiness per SKU.
+
+```text
+fwdi image inspect [-h] IMAGE_ID
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `IMAGE_ID` | Yes | - | Forward Fast Image identifier (for example `img_01j9example00000000000000`). |
+
+```console Rust CLI (fwdi-cli)
+fwdi image inspect img_01j9example00000000000000 --output json
+```
+
+### `fwdi image bases`
+
+**Runtime:** `Rust`
+
+List Forward-curated, signed public base images (`GET /v1/compute/images/bases`) pre-seeded in regional Launchpad NVMe caches (`ghcr.io/fwdi-ai/base:*`). Inheriting these bases yields `90-98%` instant NVMe cache hits.
+
+```text
+fwdi image bases [-h]
+```
+
+Use global `--target-region` to inspect base digests available in a specific region and `--output table` for a human-readable summary.
+
+```console Rust CLI (fwdi-cli)
+fwdi image bases --target-region us-central1 --output table
+```
+
+### `fwdi image list`
+
+**Runtime:** `Rust`
+
+List Forward Fast Images owned by the active organization (`GET /v1/compute/images`).
+
+```text
+fwdi image list [-h] [--limit LIMIT] [--after CURSOR]
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--limit` | No | `50` | Maximum number of Fast Images to return per page (`1`-`200`). |
+| `--after` | No | - | Opaque pagination cursor returned by a previous `list` response (`nextCursor`). |
+
+```console Rust CLI (fwdi-cli)
+fwdi image list --output table --limit 25
+```
+
+### `fwdi image replicate`
+
+**Runtime:** `Rust`
+
+Replicate a ready Forward Fast Image (`POST /v1/compute/images/{imageId}/replicate`) into additional regional chunk stores and registries strictly inside your organization's data residency fence. Cross-jurisdiction targets fail closed with HTTP `403 RESIDENCY_FENCE_VIOLATION`.
+
+```text
+fwdi image replicate [-h] IMAGE_ID --regions REGIONS
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `IMAGE_ID` | Yes | - | Source Forward Fast Image identifier. |
+| `--regions` | Yes | - | Target region(s) inside your residency boundary (for example `--regions europe-west4` or comma-separated `--regions us-central1,us-east-2`). |
+
+```console Rust CLI (fwdi-cli)
+fwdi image replicate img_01j9example00000000000000 \
+  --regions us-central1,us-east-2 \
+  --idempotency-key replicate-img-us-001
+```
+
+### `fwdi image delete`
+
+**Runtime:** `Rust`
+
+Delete a Forward Fast Image record (`DELETE /v1/compute/images/{imageId}`) and schedule asynchronous cleanup of its tenant-scoped delta chunks and prewarm snapshots.
+
+```text
+fwdi image delete [-h] IMAGE_ID
+```
+
+| Argument / Flag | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `IMAGE_ID` | Yes | - | Forward Fast Image identifier to delete. |
+
+```console Rust CLI (fwdi-cli)
+fwdi image delete img_01j9example00000000000000
+```
+
+## Launching Fast Images on Launchpad Compute Pods
+
+Pass any ready Fast Image URI (`fwdi://img_...` or `fwdi://img_...@sha256:...`) to [`fwdi pods create`](/cli/pods) along with `--fast-image-policy`:
+
+```console Rust CLI (fwdi-cli)
+fwdi pods create \
+  --name docling-prod \
+  --image fwdi://img_01j9example00000000000000 \
+  --fast-image-policy prefer \
+  --sku l4 \
+  --gpu-count 1 \
+  --capacity spot \
+  --port 8000:http:org
+```
+
+Allowed values for `--fast-image-policy`: `prefer` (default), `require` (fails closed with HTTP `409 FAST_IMAGE_NOT_READY` if not ready in the target region), and `oci_only`.
+
+## Exit Codes
+
+`fwdi image` enforces the canonical Forward CLI exit codes (`0` to `9`) for CI pipelines and automation:
+
+| Exit Code | Constant | Fast Image & HTTP Mapping |
+| :--- | :--- | :--- |
+| `0` | `OK` | Command completed successfully (including `< 100 ms` build cache hits). |
+| `1` | `ERROR` | General CLI error, local context packaging error, or failed remote BuildKit/RAFS build. |
+| `2` | `USAGE` | Invalid arguments, malformed `fwdi.image.toml`, or HTTP `422` validation failure (such as an unpinned weight URI or non-power-of-two `chunk_size_bytes`). |
+| `3` | `AUTH` | HTTP `401` missing, invalid, expired, or revoked credentials. |
+| `4` | `ENTITLEMENT` | HTTP `403` (`MISSING_SCOPE` for `compute_images:write`/`compute_images:read`, `NYDUS_TENANT_ACCESS_DENIED`, `RESIDENCY_FENCE_VIOLATION`) or HTTP `421` strict home-region lock mismatch. |
+| `5` | `NOT_FOUND` | HTTP `404` Fast Image, build, or base digest not found in tenant scope. |
+| `6` | `CONFLICT` | HTTP `409` (`FAST_IMAGE_NOT_READY`, idempotency collision) or HTTP `412` precondition failed. |
+| `7` | `RATE_LIMITED` | HTTP `429` rate limit or concurrent build quota exceeded; retry after `Retry-After`. |
+| `8` | `TRANSIENT` | HTTP `5xx` upstream failure or presigned upload / SSE transport interruption. |
+| `9` | `TIMEOUT` | Build polling or client request timeout exceeded (`--request-timeout`). |
+
+## Related Reference
+
+- [Forward Fast Images (`fwdi-fast-v1`) Guide](/guides/compute/fast-images)
+- [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods)
+- [`fwdi pods`](/cli/pods) · [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler)
+- [Errors, Cold Start, Status & Exit Codes](/guides/errors-and-retries)
