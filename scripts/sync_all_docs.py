@@ -197,6 +197,7 @@ def _build_docs_json(docs_root: Path) -> dict[str, Any]:
                             "group": "Compute",
                             "pages": [
                                 "guides/compute/launchpad-compute-pods",
+                                "guides/compute/fast-images",
                                 "guides/compute/dedicated-clusters",
                                 "guides/compute/on-demand-and-elastic-yield",
                             ],

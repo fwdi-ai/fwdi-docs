@@ -1,0 +1,386 @@
+---
+title: "Forward Fast Images (fwdi-fast-v1)"
+sidebarTitle: "Fast Images"
+description: "Build dual-format OCI and signed Nydus RAFS v6 / EROFS images with boot-trace prefetch, curated base inheritance, externalized weights, and prewarm snapshots."
+keywords: ["fast images", "fwdi-fast-v1", "nydus", "rafs v6", "erofs", "fwdi image build", "fwdi.image.toml", "launchpad", "cold start"]
+---
+
+**Forward Fast Images (`fwdi-fast-v1`)** compile standard `Dockerfile` projects on Forward's isolated Remote Builder into a **Dual-Format OCI Image Index** that boots in `100-300 ms` on Deploy #1 while keeping 100% local `docker run` portability. Use `fwdi image build` (or `fwdi image convert` for existing external registry images) to eliminate multi-gigabyte tarball unpack delays and random Python/CUDA page faults on [Forward Launchpad Compute Pods](/guides/compute/launchpad-compute-pods).
+
+---
+
+## How Forward Fast Images Work
+
+Standard `.tar.gz` OCI images force container runtimes to download and unpack gigabytes of layers before the first process starts. Even passive server-side conversion after first launch incurs a slow Deploy #1 fallback and leaves Python, PyTorch, and CUDA imports stalling on thousands of scattered random reads.
+
+Every `fwdi image build` publishes an immutable **Dual-Format OCI Image Index** to `<region>.registry.fwdi.ai/<org_hash>/<name>:<tag>` (`@sha256:...`):
+
+1. **Standard OCI Manifest (`application/vnd.oci.image.manifest.v1+json`):** Standard OCI `zstd` layers. Guarantees zero vendor lock-in: `docker pull` and `docker run` work on developer laptops and external CI pipelines with no Forward-specific tooling.
+2. **Forward Fast Image Manifest (`application/vnd.fwdi.fast-image.rafs.v6+json`):** A Forward-signed **Nydus RAFS v6 / EROFS** metadata bootstrap (`rafs-v6.bootstrap`) backed by `1 MiB` content-addressed chunks, a contiguous `lz4_block` boot-prefetch blob, and an optional read-only `EROFS + dm-verity` block disk (`block_image_uri`) for microVM attachment.
+
+### Three-Pass Build Pipeline & 3-Tier Chunk Fabric
+
+During `fwdi image build`, Forward's isolated Remote Builder runs a deterministic pipeline inside your organization's residency region:
+
+- **Pass 1 (Isolated BuildKit):** Compiles your standard `Dockerfile` with rootless BuildKit inside hardware- and sandbox-isolated builder workers.
+- **Pass 2a (Base-Inherited RAFS v6 Pack):** Converts the resulting filesystem into `1 MiB`-aligned RAFS v6 chunks, inheriting unchanged base chunks directly from Forward's signed public base catalog (`public/chunks/`).
+- **Pass 2b (Sandboxed Boot-Trace Profiler):** When `--profile-boot` (or `[boot_profile]`) is enabled, runs your startup import probe for up to `15` seconds inside a network-isolated, secret-free sandbox to record the exact file and chunk read order (`StartupPrefetchTrace`).
+- **Pass 3 (Contiguous Repack & KMS DSSE Sign):** Repacks the traced startup working set into a contiguous `lz4_block` hot boot blob (fast kernel decompression) while keeping cold chunks in `zstd`, signs the bootstrap attestation envelope with a regional asymmetric KMS key, and publishes the Dual-Format OCI Index.
+- **Optional Pass 4 (Build-Time `--prewarm`):** When configured via `--prewarm` or `[prewarm]`, launches an ephemeral single-tenant prewarm pod per target SKU, waits for your `readiness_probe`, captures a tenant-KMS-encrypted GPU/CPU memory snapshot, and scrubs GPU HBM and local NVMe immediately after capture.
+
+At launch time, Launchpad workers serve chunks through a 3-tier content-addressed fabric: **L1 Local NVMe RAID0 chunk cache** (with pre-seeded public bases) -> **L2 Same-AZ P2P mesh** -> **L3 Regional Object Store**.
+
+### Cold-Start Latency Comparison (15 GB PyTorch / vLLM Image, Warm Node Hit)
+
+| Startup Stage (p95) | Standard Customer OCI (Cold Deploy #1) | Passive Server-Side Conversion (Deploy #2+) | Forward Fast Image (`fwdi image build`) | Fast Image + `--prewarm` + Externalized Weights |
+| :--- | :---: | :---: | :---: | :---: |
+| **Image Pull & Mount** | `25-65 s` (tarball unpack) | `0.8-2.0 s` (Deploy #1 falls back to OCI) | **`0.10-0.30 s`** (Deploy #1 hit + `lz4_block` prefetch) | **`0.10-0.25 s`** |
+| **Python / PyTorch / CUDA Init** | `8-25 s` | `6-15 s` (scattered page faults) | **`2-5 s`** (contiguous boot set prefetched in one burst) | **`0.30-0.80 s`** (tenant-KMS snapshot restore) |
+| **Model Weights (`8B` on L4)** | `15-45 s` (if baked into image) | `10-25 s` | **`2-4 s`** (parallel weight streaming) | **`< 1.0 s`** (P2P NVMe/RDMA + thin snapshot) |
+| **Total Ready-to-Serve (`L4` `8B`)** | **`50-135 s`** | **`18-42 s`** | **`4-9 s`** (no snapshot required) | **`<= 1.5 s`** |
+
+---
+
+## Quickstart: Build and Launch on Deploy #1
+
+You do not need to modify your application code or abandon standard Dockerfiles. The workflow below builds a Fast Image from a local directory with boot-trace profiling, inspects its chunk deduplication and prefetch ratio, launches it on a Launchpad Compute Pod, and verifies standard local `docker run` portability.
+
+<Steps>
+  <Step title="Start from a standard Dockerfile">
+    Inherit one of Forward's curated base images (`ghcr.io/fwdi-ai/base:*`) so CUDA, Python, and PyTorch chunks already sit warm on regional worker NVMe:
+
+    ```dockerfile Dockerfile
+    FROM ghcr.io/fwdi-ai/base:cuda12.8-torch2.7
+
+    WORKDIR /app
+    COPY requirements.txt .
+    RUN pip install --no-cache-dir -r requirements.txt
+
+    COPY src/ ./src/
+    EXPOSE 8000
+    ENTRYPOINT ["uvicorn", "src.server:app", "--host", "0.0.0.0", "--port", "8000"]
+    ```
+  </Step>
+
+  <Step title="Build a Forward Fast Image remotely">
+    Run `fwdi image build` from your project root. The native Rust CLI respects `.fwdiignore` and `.dockerignore`, excludes `.git` and `.env*` by default, computes a deterministic `context_sha256` for `< 100 ms` repeat-build cache short-circuiting, streams a `zstd`-compressed context archive directly to a regional presigned upload URL, and tails live SSE build logs:
+
+    ```bash Rust CLI (fwdi-cli)
+    fwdi image build . \
+      -t myapp:v1 \
+      --profile-boot \
+      --compression fast_boot
+    ```
+
+    When the build finishes, the CLI prints your immutable Fast Image URI (`fwdi://img_...`), Dual-Format OCI Index reference, base deduplication percentage, and boot-prefetch ratio.
+  </Step>
+
+  <Step title="Inspect deduplication, boot prefetch, and regional status">
+    ```bash Rust CLI (fwdi-cli)
+    fwdi image inspect img_01j9example00000000000000
+    ```
+  </Step>
+
+  <Step title="Launch a Launchpad Compute Pod on Deploy #1">
+    Pass the `fwdi://img_...` URI directly to `fwdi pods create`. Set `--fast-image-policy require` if you want launches to fail closed (`HTTP 409 FAST_IMAGE_NOT_READY`) rather than fall back to OCI tarball pulls:
+
+    ```bash Rust CLI (fwdi-cli)
+    fwdi pods create \
+      --name myapp-l4 \
+      --image fwdi://img_01j9example00000000000000 \
+      --fast-image-policy require \
+      --sku l4 \
+      --gpu-count 1 \
+      --capacity spot \
+      --region us-central1 \
+      --port 8000:http:org
+    ```
+  </Step>
+
+  <Step title="Verify local Docker portability (zero lock-in)">
+    Because every Fast Image publishes a standard OCI `zstd` manifest inside its Dual-Format OCI Index, you can pull and run the exact same image locally or in external CI:
+
+    ```bash Local Docker portability
+    docker run --rm -p 8000:8000 us-central1.registry.fwdi.ai/<org_hash>/myapp:v1
+    ```
+  </Step>
+</Steps>
+
+---
+
+## Curated Forward Base Images (`ghcr.io/fwdi-ai/base:*`)
+
+Building on top of arbitrary upstream CUDA or PyTorch images forces every build and worker node to upload, store, and fetch gigabytes of common framework layers as private tenant chunks. Inheriting a **Curated Forward Base Image** gives **`90-98%` instant local NVMe cache hits** because Forward pre-seeds signed public base chunks into local NVMe caches across regional Launchpad worker pools.
+
+During Pass 2a, the Remote Builder passes your parent base digest as a verified chunk dictionary (`public/chunks/`). Only your application code and added packages are stored under your private tenant chunk prefix (`tenants/<org_hash>/chunks/`), cutting both build upload times and Deploy #1 cold-start I/O.
+
+| Curated Base Image | Target Workloads | Included Runtime Stack |
+| :--- | :--- | :--- |
+| `ghcr.io/fwdi-ai/base:python3.13` | CPU microservices, ETL, agent workers, API gateways | Minimal Python 3.13 runtime with pre-indexed standard library and scientific wheel tooling |
+| `ghcr.io/fwdi-ai/base:cuda12.8-torch2.7` | Custom PyTorch serving, training, fine-tuning, evaluation | CUDA 12.8, cuDNN, NCCL, and PyTorch 2.7 with pre-warmed shared libraries |
+| `ghcr.io/fwdi-ai/base:vllm-0.35` | OpenAI-compatible LLM serving and batched throughput | CUDA 12.8 + vLLM 0.35 runtime ready for externalized weights |
+| `ghcr.io/fwdi-ai/base:sglang-1.0` | Structured generation, RadixAttention serving, tool loops | CUDA 12.8 + SGLang 1.0 serving runtime |
+| `ghcr.io/fwdi-ai/base:docling` | Document OCR, PDF layout extraction, multimodal pipelines | CUDA 12.8 + PyTorch + Docling OCR dependencies |
+
+Query the live regional catalog and exact pinned digests available in your active region at any time:
+
+```bash Rust CLI (fwdi-cli)
+fwdi image bases --output table
+```
+
+<Tip>
+Pin your `FROM` line (and optional `build.base_cache_hint` in `fwdi.image.toml`) to one of the curated tags above whenever possible. If your image already starts from `ghcr.io/fwdi-ai/base:*`, the Remote Builder detects the verified public parent digest automatically.
+</Tip>
+
+---
+
+## `fwdi.image.toml` Configuration Reference
+
+`fwdi.image.toml` is an optional declarative configuration file placed next to your `Dockerfile`. You can run `fwdi image build .` with only a `Dockerfile` and zero config files; add `fwdi.image.toml` when you want version-controlled boot profiling, externalized model weights, or build-time `--prewarm` snapshots.
+
+### Top-Level Fields
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `schema_version` | `string` | Yes | Must be `"fwdi-fast-image/v1"`. |
+| `name` | `string` | Yes | Logical image name used for tagging and registry publication. |
+
+### `[build]`
+
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `dockerfile` | `string` | `"Dockerfile"` | Path to the Dockerfile relative to the build context directory. |
+| `platform` | `string` | `"linux/amd64"` | Target architecture: `"linux/amd64"` or `"linux/arm64"`. |
+| `compression_profile` | `string` | `"fast_boot"` | `"fast_boot"` (`lz4_block` contiguous boot-prefetch blob + `zstd` cold blob), `"balanced"`, or `"compact"`. |
+| `chunk_size_bytes` | `integer` | `1048576` | Content-addressed RAFS v6 chunk size. Must be a power of two between `4096` (`4 KiB`) and `16777216` (`16 MiB`); default is `1 MiB`. |
+| `base_cache_hint` | `string` | - | Optional curated public base reference (for example `"ghcr.io/fwdi-ai/base:cuda12.8-torch2.7"`) to guide base chunk inheritance. |
+
+### `[boot_profile]`
+
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `enabled` | `boolean` | `false` | Enable Pass 2b sandboxed boot-trace profiling (also toggleable via `--profile-boot`). |
+| `command` | `string[]` | - | Startup import or initialization command executed inside the network-isolated, secret-free profiler sandbox to record exact file read order. |
+| `timeout_seconds` | `integer` | `15` | Profiler execution timeout in seconds (maximum `15` seconds). |
+| `extra_prefetch_paths` | `string[]` | `[]` | Additional glob patterns (such as application `.py` modules or native `.so` libraries) guaranteed to be packed into the contiguous `lz4_block` boot blob. |
+
+### `[weights]` (`[[weights.models]]`)
+
+Never bake `15-150 GB` `.safetensors` checkpoints into Docker layers. Declare immutable model weight pointers under `[[weights.models]]` so Forward keeps your rootfs small and streams weights in parallel on pod startup (`Model Express` / `runai-model-streamer`).
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | Logical identifier for the weight entry (for example `"primary"` or `"reranker"`). |
+| `source` | `string` | Yes | Immutable pinned model URI: `hf://<org>/<repo>@<commit_sha>` or `fwdi-model://<id>@sha256:<digest>`. Unpinned `main` or `latest` references fail validation (`HTTP 422`). |
+| `mount_path` | `string` | Yes | Read-only mount path inside the container (for example `"/models/qwen3-8b"`). |
+| `preload_mode` | `string` | `"nvme_cache"` | Weight hydration strategy: `"gpu_hbm_parallel"` (parallel direct-to-GPU HBM streaming) or `"nvme_cache"` (regional NVMe cache mount). |
+
+### `[prewarm]`
+
+Build-time prewarming captures a tenant-KMS-encrypted GPU/CPU memory snapshot after your service reports healthy, reducing ready-to-serve cold starts on L4 from `4-9 s` down to `<= 1.5 s` p95. Snapshots are keyed strictly by `(tenant_id, image_digest, env_schema_hash, sku_id, driver_major)` and invalidated automatically whenever your image digest, environment schema, SKU, or host GPU driver major version changes.
+
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `enabled` | `boolean` | `false` | Enable Pass 4 build-time snapshot capture (can also be triggered per SKU via `--prewarm <sku>`). |
+| `target_skus` | `string[]` | `[]` | Launchpad target SKUs to prewarm (for example `["gcp-l4-1g", "aws-g6-2xl"]`). |
+| `readiness_probe` | `object` | - | Readiness gate checked before snapshot capture: `{ http_get = "/healthz", port = 8000, timeout_seconds = 90 }`. |
+
+### Copy-Pasteable `fwdi.image.toml` Examples
+
+<CodeGroup>
+```toml Docling OCR + PyTorch (fwdi.image.toml)
+schema_version = "fwdi-fast-image/v1"
+name = "docling-ocr-worker"
+
+[build]
+dockerfile = "Dockerfile"
+platform = "linux/amd64"
+compression_profile = "fast_boot"
+chunk_size_bytes = 1048576
+base_cache_hint = "ghcr.io/fwdi-ai/base:docling"
+
+[boot_profile]
+enabled = true
+command = ["python3", "-c", "import torch, docling, uvicorn; print('boot-trace-ok')"]
+timeout_seconds = 15
+extra_prefetch_paths = [
+  "/app/src/**/*.py",
+  "/usr/local/lib/python3.13/site-packages/torch/lib/*.so",
+]
+
+[weights]
+[[weights.models]]
+id = "primary"
+source = "hf://Qwen/Qwen3-8B@9c4a12e8f1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+mount_path = "/models/qwen3-8b"
+preload_mode = "gpu_hbm_parallel"
+
+[prewarm]
+enabled = true
+target_skus = ["gcp-l4-1g", "aws-g6-2xl"]
+readiness_probe = { http_get = "/healthz", port = 8000, timeout_seconds = 90 }
+```
+
+```toml vLLM Serving + External Weights (fwdi.image.toml)
+schema_version = "fwdi-fast-image/v1"
+name = "qwen3-8b-vllm"
+
+[build]
+dockerfile = "Dockerfile"
+platform = "linux/amd64"
+compression_profile = "fast_boot"
+chunk_size_bytes = 1048576
+base_cache_hint = "ghcr.io/fwdi-ai/base:vllm-0.35"
+
+[boot_profile]
+enabled = true
+command = ["python3", "-c", "import torch, vllm; print('vllm-trace-ok')"]
+timeout_seconds = 15
+extra_prefetch_paths = [
+  "/usr/local/lib/python3.13/site-packages/vllm/**/*.py",
+  "/usr/local/lib/python3.13/site-packages/torch/lib/*.so",
+]
+
+[weights]
+[[weights.models]]
+id = "llm"
+source = "hf://Qwen/Qwen3-8B@9c4a12e8f1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+mount_path = "/models/qwen3-8b"
+preload_mode = "gpu_hbm_parallel"
+
+[prewarm]
+enabled = true
+target_skus = ["gcp-l4-1g"]
+readiness_probe = { http_get = "/health", port = 8000, timeout_seconds = 90 }
+```
+
+```toml PyTorch Custom Evaluation Worker (fwdi.image.toml)
+schema_version = "fwdi-fast-image/v1"
+name = "pytorch-eval-worker"
+
+[build]
+dockerfile = "Dockerfile"
+platform = "linux/amd64"
+compression_profile = "fast_boot"
+chunk_size_bytes = 1048576
+base_cache_hint = "ghcr.io/fwdi-ai/base:cuda12.8-torch2.7"
+
+[boot_profile]
+enabled = true
+command = ["python3", "-c", "import torch, safetensors, transformers; print('torch-trace-ok')"]
+timeout_seconds = 15
+extra_prefetch_paths = [
+  "/app/eval_runner/**/*.py",
+]
+
+[weights]
+[[weights.models]]
+id = "encoder"
+source = "fwdi-model://org-reranker-v2@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+mount_path = "/models/reranker"
+preload_mode = "nvme_cache"
+
+[prewarm]
+enabled = false
+```
+</CodeGroup>
+
+Build using your manifest (auto-detected when named `fwdi.image.toml` in the context root, or passed explicitly with `--config`):
+
+```bash Rust CLI (fwdi-cli)
+fwdi image build . --config fwdi.image.toml -t docling-ocr-worker:v1
+```
+
+---
+
+## Converting Existing External Images & Launch Policies
+
+If your CI already builds and pushes OCI images to Docker Hub, GitHub Container Registry (`ghcr.io`), or a private registry, you can convert them eagerly before Deploy #1 with `fwdi image convert`:
+
+<CodeGroup>
+```bash Rust CLI (fwdi-cli)
+# Convert a public or private external OCI image into a regional Forward Fast Image
+fwdi image convert ghcr.io/your-org/inference-api:v2.4.0 \
+  --image-pull-secret prod-ghcr-pull \
+  --profile-boot
+
+# Replicate the ready Fast Image to an additional authorized region
+fwdi image replicate img_01j9example00000000000000 \
+  --regions europe-west4
+
+# Launch a Compute Pod requiring the verified Fast Image on Deploy #1
+fwdi pods create \
+  --name inference-v2 \
+  --image fwdi://img_01j9example00000000000000 \
+  --fast-image-policy require \
+  --sku l4 \
+  --gpu-count 1 \
+  --capacity spot \
+  --port 8000:http:org
+```
+
+```bash cURL (https://bff.fwdi.ai)
+# 1. Eagerly convert an external OCI image
+curl -sS -X POST "https://bff.fwdi.ai/v1/compute/images/convert" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Idempotency-Key: convert-inference-v2-4-0" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sourceImage": "ghcr.io/your-org/inference-api:v2.4.0",
+    "imagePullSecretRef": "prod-ghcr-pull",
+    "profileBoot": true
+  }'
+
+# 2. Launch a Compute Pod with fastImagePolicy="require"
+curl -sS -X POST "https://bff.fwdi.ai/v1/compute/pods" \
+  -H "Authorization: Bearer ${FWDI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "inference-v2",
+    "image": "fwdi://img_01j9example00000000000000",
+    "fastImagePolicy": "require",
+    "gpuType": "l4",
+    "gpuCount": 1,
+    "billingMode": "spot",
+    "region": "us-central1",
+    "ports": [
+      {"containerPort": 8000, "protocol": "http", "exposeTunnel": true, "requireAuth": true}
+    ]
+  }'
+```
+</CodeGroup>
+
+### `--fast-image-policy` (`fastImagePolicy`)
+
+Control how Launchpad Compute Pods resolve `fwdi://img_...` (or `fwdi://img_...@sha256:...`) and converted OCI images at launch time:
+
+| Policy | Behavior at Pod Launch | When to Use |
+| :--- | :--- | :--- |
+| **`prefer`** *(default)* | Mounts the verified Nydus RAFS v6 Fast Image (`source: "nydus_rafs_v6"`) when ready in the target region; falls back transparently to the regional OCI mirror if conversion or replication is still in progress. | General development and workloads that prefer availability over strict cold-start latency budgets. |
+| **`require`** | Requires a ready, signature-verified Fast Image in the target region. Fails closed with HTTP `409 FAST_IMAGE_NOT_READY` instead of falling back to slow OCI tarball unpacking. | Latency-critical production serving and autoscaling fleets that enforce sub-second mount SLAs. |
+| **`oci_only`** | Bypasses RAFS v6 resolution and launches directly from the standard OCI manifest inside the Dual-Format OCI Index. | Debugging filesystem behavior or running A/B cold-start comparisons. |
+
+---
+
+## Security, Tenant Isolation & Data Residency
+
+Forward Fast Images enforce fail-closed security and compliance invariants at every step of the build, storage, and mount lifecycle:
+
+- **Forward-Signed EROFS Verification (Zero Untrusted Binary Mounts):** Customers submit standard Dockerfiles and OCI references, never raw `EROFS`, `ext4`, or `squashfs` binary filesystem images. Every RAFS v6 / EROFS bootstrap is generated exclusively inside Forward's isolated Remote Builder (rootless BuildKit inside sandboxed/hardware-virtualized workers with cloud instance metadata / link-local IMDS and cluster API access blocked, and ephemeral NVMe wiped after each build). Each bootstrap is signed via a regional asymmetric KMS key (`DSSE` attestation over `organizationId`, `tenantChunkHash`, `sourceDigestSha256`, `bootstrapSha256`, and `chunkMerkleRoot`) and cryptographically verified before any host or microVM mount. Tampered or unsigned metadata is rejected before `mount(2)` or `virtio-blk` attach.
+- **Strict Dual-Namespace Chunk Isolation (Zero Cross-Tenant Private Dedup):** Shared deduplication (`public/chunks/`) is limited strictly to Forward-curated, signed public base images. All private customer layers and deltas are stored exclusively under an isolated per-organization prefix (`tenants/<org_hash>/chunks/`) with **zero** deduplication across private organizations, eliminating cross-tenant chunk existence-oracle timing side channels. Any attempt to reference another organization's `fwdi://img_...` URI fails closed with HTTP `403 NYDUS_TENANT_ACCESS_DENIED` **before** any prepaid wallet debit occurs.
+- **Ephemeral `tmpfs`-Only Build Secrets (`--secret`):** Private PyPI, npm, or Hugging Face tokens passed via `--secret id=...,src=...` are mounted strictly on `tmpfs` during BuildKit compilation. Secret bytes are never persisted into OCI layers, RAFS chunks, boot-trace profiles (Pass 2b runs without secrets and with no network access), or SSE build logs.
+- **Strict Regional Data Residency Fencing:** Remote builder placement, ephemeral KMS-encrypted context staging buckets (auto-expired after 24 hours), regional chunk buckets, OCI registries, external weight mirrors, replication targets, and `--prewarm` snapshots stay strictly inside your organization's residency boundary (`us_strict`, `eu_strict`, `br_strict`, `apac_strict`). Cross-jurisdiction build or replication requests fail closed with HTTP `403 RESIDENCY_FENCE_VIOLATION` (or HTTP `421` under strict home-region lock).
+
+<Note>
+**Service account scopes & transparent metering:** Building, converting, replicating, or deleting Fast Images with a service account requires a spend-capped principal holding `compute_images:write` (and `compute_images:read` for `list`, `inspect`, and `bases`). Builds validate prepaid wallet balance prior to execution and meter transparently under `grid_image_build_cpu_sec`, `grid_image_build_gpu_sec`, and `grid_image_storage_gib_mo`. See [Authentication, Service Accounts & OIDC](/guides/authentication) and [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement).
+</Note>
+
+---
+
+## Related Reference
+
+- [`fwdi image` CLI Reference](/cli/image) · [`fwdi pods` CLI Reference](/cli/pods)
+- [Forward Launchpad: Serverless Compute Pods](/guides/compute/launchpad-compute-pods)
+- [Authentication, Service Accounts & OIDC](/guides/authentication)
+- [Billing, Metering & Enterprise Procurement](/guides/billing-and-procurement)
+- [Errors, Cold Start, Status & Exit Codes](/guides/errors-and-retries)

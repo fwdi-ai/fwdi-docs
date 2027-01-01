@@ -1,0 +1,51 @@
+name: Live Docs Smoke
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Base published docs URL to verify"
+        required: false
+        default: "https://fwdi.ai/docs"
+        type: string
+      initial_delay_seconds:
+        description: "Initial delay in seconds before probing (for Mintlify deploy propagation)"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-docs-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live-docs-smoke:
+    name: Verify published Mintlify docs (https://fwdi.ai/docs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify live Mintlify docs routes, canonical links, and brand hygiene
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://fwdi.ai/docs' }}
+          INITIAL_DELAY_SECONDS: ${{ github.event_name == 'push' && '30' || (inputs.initial_delay_seconds || '0') }}
+        run: |
+          python3 scripts/verify_live_docs.py \
+            --base-url "${BASE_URL}" \
+            --initial-delay "${INITIAL_DELAY_SECONDS}" \
+            --max-attempts 10 \
+            --retry-delay 10
