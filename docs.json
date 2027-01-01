@@ -232,6 +232,7 @@
             "group": "Compute",
             "pages": [
               "guides/compute/launchpad-compute-pods",
+              "guides/compute/fast-images",
               "guides/compute/dedicated-clusters",
               "guides/compute/on-demand-and-elastic-yield"
             ]
@@ -310,6 +311,7 @@
               "cli/clusters",
               "cli/compute",
               "cli/pods",
+              "cli/image",
               "cli/sandbox",
               "cli/tunnel",
               "cli/yield",
