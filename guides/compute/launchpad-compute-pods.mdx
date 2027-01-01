@@ -106,6 +106,10 @@ Every Launchpad Compute Pod is hardened by default:
 
 ## End-to-End Quickstart
 
+<Tip>
+**Sub-300 ms Deploy #1 container mounts:** Build your `Dockerfile` with [`fwdi image build`](/cli/image) (or convert an existing registry image with `fwdi image convert`) and pass `--image fwdi://img_...` with `--fast-image-policy prefer|require|oci_only`. See [Forward Fast Images (`fwdi-fast-v1`)](/guides/compute/fast-images) for curated base images, boot-trace prefetch, externalized weights, and `--prewarm` snapshots.
+</Tip>
+
 The examples below discover live L4 Spot availability, launch a `1x L4` vLLM container with an org-authenticated HTTPS tunnel on port `8000` and CIDR-allowlisted SSH (`203.0.113.7/32`), inspect logs and endpoints, mint a short-lived Ed25519 SSH certificate, execute a check inside the container, and delete the pod.
 
 <CodeGroup>
@@ -291,6 +295,7 @@ curl -sS -X DELETE "https://bff.fwdi.ai/v1/compute/pods/${POD_ID}" \
 
 ## Related Reference
 
+- [Forward Fast Images (`fwdi-fast-v1`)](/guides/compute/fast-images) · [`fwdi image`](/cli/image)
 - [`fwdi pods`](/cli/pods) · [`fwdi compute`](/cli/compute) · [`fwdi scheduler`](/cli/scheduler)
 - [On-Demand GPUs & Forward Elastic Yield](/guides/compute/on-demand-and-elastic-yield)
 - [Dedicated Multi-XPU Clusters & Day-2 Operations](/guides/compute/dedicated-clusters)
