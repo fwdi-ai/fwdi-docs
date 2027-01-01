@@ -24,6 +24,7 @@ DEFAULT_ROUTES: tuple[str, ...] = (
 )
 
 RETIRED_BRAND_TERMS: tuple[str, ...] = (
+    "Forlex Grid",
     "Forlex Labs",
     "Axiom Cloud",
     "forwardintelligence.ai",
