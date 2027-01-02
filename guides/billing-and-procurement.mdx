@@ -31,7 +31,7 @@ monthly_usd = (uncached_input / 1,000,000) * input_rate
 - **Dynamic Spot Pass-Through Metering (`grid_compute_spot_usd`):** Spot Compute Pods settle strictly across **`[Ready=True, Exit/PreemptionNotice]`** in USD under billable metric code **`grid_compute_spot_usd`**. Queue wait and container image pull time bill **`$0.00`**.
 - **24-Hour Spot Price Hold (`PD-6`):** Every Spot Compute Pod locks its starting quoted hourly rate (`lockedHourlyRateUsd`) for **24 hours** from launch (`priceHoldUntil`). After 24 hours, continued Spot runtime automatically transitions to the prevailing re-quoted Spot rate. Supplying `maxHourlyPriceUsd` (`--max-price`) guarantees launch or opt-in `requeue` never exceeds your hourly ceiling (`HTTP 409 SPOT_PRICE_EXCEEDED_MAX_BID`).
 - **60-Second Startup Preemption Waiver:** If a Spot Compute Pod is preempted within **60 seconds** of reaching `Ready=True`, usage for that preempted attempt is automatically waived (`waiverReason: "spot_startup_churn_lt_60s"`).
-- **Prepaid Wallet Top-Ups & Empty-Wallet Workload Stop:** Self-serve accounts fund usage through a USD prepaid wallet (with a minimum top-up displayed at checkout and optional auto-recharge when your balance crosses your configured threshold). Prepaid wallet credits are non-refundable except as required by applicable law. When a prepaid wallet balance reaches zero, new metered API requests fail closed (`HTTP 402`) and running **Launchpad Compute Pods** and **Forward Sandboxes** are automatically stopped/paused until credit is added.
+- **Prepaid Wallet Top-Ups & Empty-Wallet Workload Stop:** Self-serve accounts fund usage through a USD prepaid wallet (with a minimum top-up displayed at checkout and optional auto-recharge when your balance crosses your configured threshold). Prepaid wallet credits are non-refundable except where applicable law or your agreement requires a refund. When a prepaid wallet balance reaches zero, new metered API requests fail closed (`HTTP 402`) and running **Launchpad Compute Pods** and **Forward Sandboxes** are automatically stopped/paused until credit is added.
 
 ---
 
@@ -74,13 +74,16 @@ fwdi usage export --export-format csv --out ./usage-utc.csv
 
 ## Enterprise Purchasing & Evidence Checklist
 
-Before signing a production agreement for Forward Inference, Agent Factory, Dedicated AI Clusters, or Reimaginer engagements, verify these items with technical, finance, and procurement stakeholders:
+You can request the [current enterprise agreements](https://fwdi.ai/terms#enterprise-agreements), including the Master Services Agreement, Order Form, Global Data Processing Addendum (DPA), and Transfer and Exit Schedule. A new template does not change your signed order. Both parties must agree in writing to adopt it.
+
+Before signing, review each selected service with your technical, finance, and procurement teams. Specify Forward AI Clusters and Forward AI Storage separately, including any dedicated configuration.
 
 | Area | Confirm in Writing |
 | :--- | :--- |
 | **Service & Commercial Terms** | Eligible models/versions, run modes, currency, effective rates, minimums, inclusions (storage, egress, support, included usage), overages, and acceptance test |
-| **Data Processing & Residency** | Processing region (`us-central1` active launch; EU `europe-west4` & LATAM `southamerica-east1` scoped by quote), subprocessors, explicit opt-in trace/retention TTLs, and deletion procedures |
-| **Architecture & Isolation** | Identity/OIDC boundaries, key control, GKE gVisor + Envoy L7 vs Dedicated/Private isolation, and shared vs customer operating responsibilities |
+| **Data Processing & Residency** | Processing, storage, support, and remote access countries; the dated list of [subprocessors](https://fwdi.ai/subprocessors); transfer instruments; and any required local terms. Specify optional trace capture and retention by record type. |
+| **Return & Service Exit** | Export formats, retrieval and deletion deadlines, and backup expiry. For services covered by the EU Data Act, record all portable and excluded categories, assistance, charges, and links to the current format register and infrastructure and government access disclosures. |
+| **Architecture & Isolation** | Identity and access controls, key management, isolation boundaries, and responsibility for operations and recovery. |
 | **Security & Assurance Evidence** | Applicable security controls, audit logging sinks, incident escalation, and scope/date of independent reports. Forward Intelligence is **pursuing ISO/IEC 27001 and 42001**; do not treat pursuit as completed certification. |
 
 Start a deployment brief or security document review at [fwdi.ai/trust](https://fwdi.ai/trust) and review commercial comparisons at [fwdi.ai/pricing](https://fwdi.ai/pricing).
