@@ -31,12 +31,12 @@ Agent Factory sandboxes enforce fail-closed security defaults on the GA GKE gVis
 ## Learning Authorization Boundary
 
 <Warning>
-**Execution permission never grants training permission.** Customer prompts, Vault files, tool outputs, and agent traces are never used to train shared models without explicit written authorization.
+**Execution permission never grants training permission.** Neither Forward Intelligence nor its suppliers may use your data to train, evaluate, or improve shared models or models for their own use. This includes prompts, files, outputs, agent traces, feedback, service metadata, and derived data, even when aggregated or anonymized. There is no opt-in for shared training.
 </Warning>
 
-Before running any [Agent Learning (RL)](/guides/model-factory/rl-and-rollouts) or fine-tuning job:
+Private training and evaluation are off by default. Enabling traces, connecting tools, or submitting feedback does not authorize either use. Before running [Agent Learning (RL)](/guides/model-factory/rl-and-rollouts), fine-tuning, or evaluation exclusively for your organization:
 
-- Specify authorized feedback sources, data rights, tenant boundaries, retention TTL, and compute budget in writing.
+- Obtain a separate written instruction for the job or defined series of jobs. Specify the data and feedback sources, purpose, model, workspace, region, and retention period. Confirm data rights and the compute budget.
 - Keep governance, RBAC, and tool-authorization policies strictly **outside** reward optimization: learning can never expand an agent's permissions.
 - Evaluate prompt, retrieval, memory, and tool-config changes on their own regression suite separately from weight updates.
 

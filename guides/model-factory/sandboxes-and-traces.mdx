@@ -70,7 +70,7 @@ Capture structured execution telemetry across Agent Factory, Forward Inference, 
 
 1. **Off by Default (Explicit Opt-In):** Trace capture is disabled unless turned on per project in Console or passed explicitly per request (`X-Forward-Trace: enabled`). Configurable TTLs (`7d`, `30d`, `90d`, `365d`) enforce automatic expiration.
 2. **Synchronous Pre-Write PII Redaction:** Sensitive patterns (emails, national/tax IDs such as CPF/CNPJ/SSN, API keys, and `Authorization` headers) are scrubbed synchronously before payloads reach regional per-tenant DEK-encrypted object storage.
-3. **Zero Cross-Tenant Training:** Customer traces stay strictly inside your organization and are never used to train shared models.
+3. **Separate training permission:** Traces stay within your organization. Capturing a trace does not authorize training or evaluation. Using a trace in a private job requires a [separate instruction](/guides/agent-factory/governance#learning-authorization-boundary). We never use traces or data derived from them to train or improve shared models.
 
 ### Opt In Per Request & Promote Failures to Tasksets
 
